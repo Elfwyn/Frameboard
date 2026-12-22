@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import type { Mark } from './model'
 import { shapeBox, motifTransform, layerShape, isLayer, maskPoints } from './effects'
 import { bounds } from './motion'
+import { tr } from './i18n'
 const props = defineProps<{
   marks: Mark[]
   selected?: number
@@ -12,9 +13,36 @@ const props = defineProps<{
 }>()
 const box = computed(() => {
   const m = props.marks[props.selected ?? -1]
-  if (!m || !isLayer(m) || m.type !== 'mask' || !m.layer.flip || m.layer.locked || props.contour) return
+  if (
+    !m ||
+    !isLayer(m) ||
+    m.type !== 'mask' ||
+    !m.layer.flip ||
+    m.layer.locked ||
+    m.layer.hidden ||
+    props.contour
+  )
+    return
   const { x, y, w, h } = shapeBox(m)
+  // Keep the handle reachable when the top of a tall or rotated frame
+  // extends off the canvas. Mirroring the art must not flip the controls.
+  const cx = x + w / 2,
+    cy = y + h / 2
+  const angle = m.layer.rotation || 0
+  const radians = (angle * Math.PI) / 180
+  const dx = Math.sin(radians),
+    dy = -Math.cos(radians)
+  const room = (center: number, limit: number, direction: number) =>
+    direction === 0 ? Infinity : ((direction > 0 ? limit - 18 : 18) - center) / direction
+  const available = (sign: number) => Math.min(room(cx, 1280, sign * dx), room(cy, 720, sign * dy))
+  const side = available(1) < 26 ? -1 : 1
+  const distance = Math.max(20, Math.min(h / 2 + 30, available(side)))
   return {
+    rotation: {
+      transform: `translate(${cx} ${cy}) rotate(${angle})`,
+      edge: (-side * h) / 2,
+      grip: -side * distance,
+    },
     x,
     y,
     width: w,
@@ -237,5 +265,27 @@ function head(m: Mark) {
         </template>
       </g>
     </template>
+    <g v-if="box" :transform="box.rotation.transform" stroke="#17665e" stroke-width="3">
+      <line :y1="box.rotation.edge" :y2="box.rotation.grip" pointer-events="none" />
+      <g :transform="'translate(0 ' + box.rotation.grip + ')'">
+        <circle
+          data-handle="rotate"
+          :data-pick="selected"
+          r="15"
+          fill="#17665e"
+          stroke="white"
+          stroke-width="2"
+        >
+          <title>{{ tr('rotateCutout') }}</title>
+        </circle>
+        <path
+          d="M7 2 A7.5 7.5 0 1 1 6 -4 L6 -9 M6 -4 H1"
+          fill="none"
+          stroke="white"
+          stroke-width="2.4"
+          pointer-events="none"
+        />
+      </g>
+    </g>
   </svg>
 </template>

@@ -378,5 +378,6 @@
   "newCutout": "Cut out as new layer",
   "manualCutout": "By hand",
   "selectedLayer": "Selected layer",
-  "dragCutout": "Drag to move · Drag corners to resize"
+  "rotateCutout": "Drag to rotate · Hold Shift for 15° steps",
+  "dragCutout": "Drag corners to resize · Round handle to rotate"
 }

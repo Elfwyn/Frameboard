@@ -907,7 +907,7 @@ page(
     "Eine Maske ist eine geschlossene Kontur. Entscheide vor dem Zeichnen, ob du ein Motiv hinzufügen oder den Hintergrund des vorhandenen Motivs austauschen möchtest.",
     fig(
         "arranged", 204,
-        "„Drei am Gleis“ mit drei freigestellten Figuren. Der grüne Rahmen gehört zur gewählten Figur Lea.",
+        "„Drei am Gleis“ mit drei freigestellten Figuren. Am runden Pfeil über Leas Rahmen drehst du sie.",
         (0.035,0.30,0.97,0.88),
     ),
     wide(
@@ -921,7 +921,7 @@ page(
         ),
         (
             "Die Kante korrigieren",
-            "„Kontur bearbeiten“ zeigt einzelne Punkte. Ziehe diese an die Bildkante. „Motiv verschieben“ bringt die vier Eckgriffe zurück. Über die Pfeile in der Liste holst du die Figur nach vorn oder hinten.",
+            "„Kontur bearbeiten“ zeigt einzelne Punkte. Ziehe diese an die Bildkante. „Motiv verschieben“ zeigt wieder den Rahmen mit Drehgriff. Über die Pfeile in der Liste holst du die Figur nach vorn oder hinten.",
         ),
     ),
     wide(
@@ -929,8 +929,8 @@ page(
         "Wähle am Plus „Freistellung“ und umrande den Teil des Szenenbilds, der bleiben soll. Lass „Motiv aus der Quelle“ aus. Wähle einen neuen Hintergrund. Dieser kann andere Ebenen verdecken.",
     ),
     tip(
-        "Wenn du mehrere Figuren kombinieren willst",
-        "Ziehe Lea in „Drei am Gleis“ zu Emil. Ändere ihre Größe an einer Rahmenecke oder mit Alt + Mausrad. Mit R siehst du die Vorschau. Mit P kannst du über die Figuren zeichnen.",
+        "Lea drehen und skalieren",
+        "Ziehe am runden Pfeil, um Lea um ihre Mitte zu drehen. Halte Umschalt für 15°-Schritte. Die Größe änderst du an einer Ecke oder mit Alt + Mausrad. Mit P zeichnest du über die Figur.",
         "wand",
     ),
 )

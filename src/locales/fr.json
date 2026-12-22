@@ -378,5 +378,6 @@
   "newCutout": "Détourer sur un nouveau calque",
   "manualCutout": "À la main",
   "selectedLayer": "Calque sélectionné",
-  "dragCutout": "Glisser pour déplacer · Tirer les coins pour redimensionner"
+  "rotateCutout": "Faire glisser pour pivoter · Maj pour des pas de 15°",
+  "dragCutout": "Coins pour redimensionner · Poignée ronde pour pivoter"
 }

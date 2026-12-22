@@ -378,5 +378,6 @@
   "newCutout": "新しいレイヤーに切り抜く",
   "manualCutout": "手描き",
   "selectedLayer": "選択したレイヤー",
-  "dragCutout": "ドラッグで移動 · 角をドラッグしてサイズ変更"
+  "rotateCutout": "ドラッグで回転 · Shiftで15°ずつ回転",
+  "dragCutout": "角でサイズ変更 · 丸いハンドルで回転"
 }

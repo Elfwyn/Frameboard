@@ -45,6 +45,32 @@ const draw = async (dx, dy = 0) => {
   await page.mouse.move(x + dx * r.width, y + dy * r.height, { steps: 10 })
   await page.mouse.up()
 }
+const knob = '.drawing [data-handle=rotate]'
+const center = async (selector) => {
+  const r = await q(selector).boundingBox()
+  return [r.x + r.width / 2, r.y + r.height / 2]
+}
+async function turn(delta, snap = false) {
+  const [x, y] = await center('.motif-box')
+  const [u, v] = await center(knob)
+  const angle = Math.atan2(v - y, u - x)
+  const radius = Math.hypot(u - x, v - y)
+  await page.mouse.move(u, v)
+  if (snap) await page.keyboard.down('Shift')
+  await page.mouse.down()
+  for (let i = 1; i <= 10; i++) {
+    const a = angle + (((delta * Math.PI) / 180) * i) / 10
+    await page.mouse.move(x + radius * Math.cos(a), y + radius * Math.sin(a))
+  }
+  await q('.turn-angle').waitFor()
+  const degrees = Number((await q('.turn-angle').innerText()).replace(',', '.').replace('°', ''))
+  if (!snap) await shot('rotation')
+  await page.mouse.up()
+  if (snap) await page.keyboard.up('Shift')
+  const [cx, cy] = await center('.motif-box')
+  assert.ok(Math.hypot(cx - x, cy - y) < 1, 'rotation moved the center')
+  return degrees
+}
 const insert = async (name) => {
   await click('.cutout-add')
   await q('.cutout-picker').waitFor()
@@ -130,6 +156,7 @@ try {
   assert.ok((await q('.motif-box').boundingBox()).height < after.height - 50)
   await click('.toggle-contour')
   assert.ok((await page.locator('[data-handle]').count()) > 10)
+  assert.equal(await page.locator(knob).count(), 0)
   await click('.toggle-contour')
   await click('.refine')
   await q('.wand-stage canvas').waitFor()
@@ -190,6 +217,19 @@ try {
   await picked(755, 145, 0) // Lea through an empty part of Emil's bounding box
   await page.mouse.up()
   assert.equal(await page.locator('.drawing [data-kind=pen]').count(), 0)
+  const angle = await turn(23.4)
+  assert.ok(Math.abs(angle - 23.4) < 0.4, 'free angle ' + angle)
+  const artworkTransform = () =>
+    q('.drawing g[data-pick="0"]').evaluate((el) =>
+      el.parentElement.parentElement.getAttribute('transform'),
+    )
+  const rotated = await artworkTransform()
+  assert.ok(rotated.includes('rotate(' + angle + ')'))
+  await key('Control+z')
+  assert.doesNotMatch(await artworkTransform(), /rotate\(/)
+  await key('Control+y')
+  assert.equal(await artworkTransform(), rotated)
+  await key('Control+z')
   await key('p')
   await point(830, 260)
   await page.mouse.down()
@@ -223,8 +263,13 @@ try {
   await click('.layers-tab')
   assert.match(await levels.last().innerText(), /Mio/)
   await row('Mio').locator('.grip').dragTo(levels.first())
+  await row('Mio').locator('.eye').click()
+  assert.equal(await page.locator(knob).count(), 0)
+  await row('Mio').locator('.eye').click()
+  await q(knob).waitFor()
   await row('Mio').locator('.lock').click()
   assert.ok(await row('Mio').locator('.grip').isDisabled())
+  assert.equal(await page.locator(knob).count(), 0)
   await click('.cancel-edit')
   await q('.editor').waitFor({ state: 'detached' })
   assert.deepEqual(await read(), saved)
@@ -255,15 +300,18 @@ try {
   await key('Control+y')
   await row('Lea').locator('.name button').click()
   await q('.motif-box').waitFor()
+  assert.equal(await turn(-26, true), -30)
+  assert.equal(await turn(-165, true), 165)
   await save()
   const updated = JSON.parse(await readFile(file, 'utf8'))
   const moved = updated.scenes[0].marks.find((m) => m.layer.image === 'person-7.png')
   assert.ok(Math.abs(moved.points[0][0] - lea.points[0][0] + 100) < 2)
   assert.equal(moved.layer.through, later.id)
+  assert.equal(moved.layer.rotation, 165)
   assert.deepEqual(updated.scenes.at(-1).marks, [])
   assert.deepEqual(errors, [])
   console.log(
-    'Direct picking, dragging, pen override, overlapping cutouts, quick extraction, scale, contour, layer depth, reload and cancel OK',
+    'Direct picking, rotating, snapping, undo, shared cutouts, dragging, pen override, overlapping cutouts, quick extraction, scale, contour, layer depth, reload and cancel OK',
   )
 } catch (e) {
   await shot('overlap-fail')

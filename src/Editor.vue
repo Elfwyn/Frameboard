@@ -482,6 +482,12 @@ let drag: {
   previous: Scene
   shared?: { m: LayerMark; before: Record<number, Scene> }
 } | null = null
+// Measure in screen coordinates so the pivot stays fixed under zoom and pan,
+// including when the pointer leaves the canvas during a captured drag.
+const turning = ref<{ cx: number; cy: number; start: number; degrees: number }>()
+function direction(e: PointerEvent, cx: number, cy: number) {
+  return (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI
+}
 let pointer: number | undefined
 function start(e: PointerEvent) {
   if ((e.button !== 0 && e.button !== 1) || pointer !== undefined || loading.value) return
@@ -518,13 +524,21 @@ function start(e: PointerEvent) {
   pinned.value = undefined
   sharedSelection.value = undefined
   if (!armed.value && targetMark?.layer?.locked) return
-  if (shared && !armed.value && !shortcut(e)) {
+  const handle = target.getAttribute('data-handle') || ''
+  if (handle === 'rotate' && targetMark?.layer && !armed.value) {
+    const rect = viewport.value!.querySelector('.motif-box')!.getBoundingClientRect()
+    const cx = rect.x + rect.width / 2,
+      cy = rect.y + rect.height / 2
+    turning.value = { cx, cy, start: direction(e, cx, cy), degrees: targetMark.layer.rotation ?? 0 }
+  }
+  const tool = turning.value ? undefined : shortcut(e)
+  if (shared && !armed.value && !tool) {
     selected.value = -1
     sharedSelection.value = shared
     drag = {
       at,
       original: clone(shared),
-      handle: target.getAttribute('data-handle') || '',
+      handle,
       creating: false,
       previous: clone(draft.value),
       shared: { m: shared, before: clone(linked.value) },
@@ -533,7 +547,7 @@ function start(e: PointerEvent) {
   }
   const type = pendingImage.value
     ? armed.value
-    : shortcut(e) || armed.value || (idx < 0 && !selectOnly.value ? 'pen' : undefined)
+    : tool || armed.value || (idx < 0 && !selectOnly.value ? 'pen' : undefined)
   if (!type && idx < 0) {
     selected.value = -1
     return
@@ -570,7 +584,7 @@ function start(e: PointerEvent) {
   drag = {
     at,
     original: clone(mark.value),
-    handle: type ? '' : target.getAttribute('data-handle') || '',
+    handle: type ? '' : handle,
     creating: !!type,
     previous,
   }
@@ -593,6 +607,19 @@ function move(e: PointerEvent) {
   if (!drag) return
   const m = drag.shared?.m ?? mark.value
   if (!m) return
+  if (turning.value && m.layer) {
+    const { cx, cy, start } = turning.value
+    if (Math.hypot(e.clientX - cx, e.clientY - cy) < 3) return
+    const base = drag.original.layer?.rotation ?? 0
+    const angle = base + direction(e, cx, cy) - start
+    // Normalize in tenths of a degree to match the layer controls.
+    const tenths = e.shiftKey ? Math.round(angle / 15) * 150 : Math.round(angle * 10)
+    const degrees = (((tenths + 5400) % 3600) - 1800) / 10
+    turning.value.degrees = degrees
+    if (degrees === 0 && drag.original.layer?.rotation === undefined) delete m.layer.rotation
+    else m.layer.rotation = degrees
+    return
+  }
   const p = point(e),
     { at, original: o, handle, creating } = drag
   if (handle === 'travel' && m.layer) {
@@ -658,6 +685,7 @@ function move(e: PointerEvent) {
   } else m[key] = p
 }
 function cancelDrag() {
+  turning.value = undefined
   if (cropDrag) draft.value.crop = cropDrag.start
   cropDrag = undefined
   tracing.value = false
@@ -673,6 +701,7 @@ function cancelDrag() {
 }
 function finish(e: PointerEvent) {
   if (e.pointerId !== pointer) return
+  turning.value = undefined
   cropDrag = undefined
   pointer = undefined
   panning.value = false
@@ -948,6 +977,7 @@ function save() {
       ref="viewport"
       tabindex="-1"
       :class="{
+        turning: !!turning,
         moving: panning,
         grab: space || !!beforeCrop,
         cropping: !!beforeCrop,
@@ -1025,6 +1055,7 @@ function save() {
           </Overlay>
         </template>
       </div>
+      <output v-if="turning" class="turn-angle">{{ turning.degrees.toLocaleString() }}°</output>
       <input
         v-if="editing && mark?.type === 'text'"
         ref="input"
@@ -1703,6 +1734,25 @@ footer {
 }
 .drawing :deep(circle[data-handle='scale']) {
   cursor: nwse-resize !important;
+}
+.drawing :deep(circle[data-handle='rotate']) {
+  cursor: grab !important;
+}
+.drawing.turning {
+  cursor: grabbing !important;
+}
+.turn-angle {
+  pointer-events: none;
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: #13564f;
+  color: white;
+  font: 600 16px / 1.4 sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 .contour-switch {
   cursor: pointer;

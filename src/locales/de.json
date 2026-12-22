@@ -378,5 +378,6 @@
   "newCutout": "Als neue Ebene freistellen",
   "manualCutout": "Von Hand",
   "selectedLayer": "Ausgewählte Ebene",
-  "dragCutout": "Ziehen zum Verschieben · Ecken ziehen für Größe"
+  "rotateCutout": "Zum Drehen ziehen · Umschalt für 15°-Schritte",
+  "dragCutout": "Ecken zum Skalieren · Runder Griff zum Drehen"
 }
