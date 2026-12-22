@@ -147,6 +147,8 @@ function rhythmUpdate(updated: Board) {
   board.value = updated
 }
 const galleryOpen = ref(false)
+const gallery = ref<InstanceType<typeof Gallery>>()
+const concept = computed(() => gallery.value?.chosen)
 const videoOpen = ref(false)
 const busy = computed(
   () =>
@@ -178,6 +180,14 @@ const {
   save,
   keepLocal,
 } = useWorkspace(busy)
+const saveState = computed(() => {
+  if (editor.value) return { icon: 'edit', label: tr('inProgress') }
+  if (error.value || conflict.value)
+    return { icon: 'o_error_outline', label: tr('unsaved'), warning: true }
+  if (!ready.value || saving.value)
+    return { icon: 'sync', label: tr(ready.value ? 'saving' : 'loading') }
+  return { icon: 'done', label: tr('saved') }
+})
 const scenes = computed(() => board.value.scenes)
 const chosenId = ref('')
 const chosenIndex = computed(() =>
@@ -236,6 +246,11 @@ watch(trackLoading, (loading) => {
   if (!loading && trackLength.value < 0.03) rhythmOpen.value = false
 })
 const audioInput = ref<HTMLInputElement>()
+function showMusic(rhythm: boolean) {
+  if (galleryOpen.value) toggleGallery()
+  if (rhythm) rhythmOpen.value = true
+  else revealTrack()
+}
 function revealTrack() {
   if (!shown.value.includes('track') || !shown.value.includes('lyrics')) {
     if (board.value.track) checkpoint()
@@ -704,25 +719,44 @@ onUnmounted(() => window.removeEventListener('keydown', key))
   <div class="ribbon-space" :class="{ 'with-rail': hasRail }" @focusin="focus" @focusout="focus">
     <Handbook @open="transport.pause()" />
     <header :inert="!!editor || rhythmOpen">
+      <input
+        type="file"
+        ref="audioInput"
+        hidden
+        :accept="audioAccept"
+        @change="loadTrack(($event.target as HTMLInputElement).files?.[0])"
+      />
+      <input ref="file" type="file" accept=".json" hidden @change="openFile" />
+
       <Ribbon
-        v-if="ready && ribbonVisible && !editor && !galleryOpen && !rhythmOpen"
-        :tabs="['board', 'scene', 'picture', 'track', 'project']"
-        :context="chosen ? number(chosenIndex) + ' · ' + chosen.title : board.title"
+        v-if="ready && ribbonVisible && !editor && !rhythmOpen"
+        :tabs="
+          galleryOpen
+            ? ['gallery', 'picture', 'track', 'project']
+            : ['board', 'scene', 'picture', 'track', 'project']
+        "
+        :context="
+          galleryOpen
+            ? concept?.title
+            : chosen
+              ? number(chosenIndex) + ' · ' + chosen.title
+              : board.title
+        "
+        :can-undo="!!past.length"
+        :can-redo="!!future.length"
+        :status="saveState"
+        :switch-to="galleryOpen ? 'board' : 'gallery'"
+        :switch-disabled="importing || gallery?.picking"
+        preview-label="preview"
+        :preview-disabled="!scenes.length || trackLoading"
+        @step="undo"
+        @switch="toggleGallery"
+        @preview="preview"
         v-slot="{ tab }"
       >
         <template v-if="tab === 'board'">
-          <Cmd icon="undo" :label="tr('undo')" :disabled="!past.length" @click="undo()" />
-          <Cmd icon="redo" :label="tr('redo')" :disabled="!future.length" @click="undo(true)" />
-          <hr />
           <Cmd icon="add" :label="tr('newScene')" @click="option('add')" />
           <Cmd icon="o_edit" :label="tr('editSketch')" :disabled="!chosen" @click="openEditor(chosen)" />
-          <Cmd icon="o_collections" :label="tr('gallery')" @click="toggleGallery" />
-          <Cmd
-            icon="play_arrow"
-            :label="tr('preview')"
-            :disabled="!chosen || trackLoading"
-            @click="preview"
-          />
           <hr />
           <Cmd icon="view_column" :label="tr('columns')"><ColumnMenu v-model="shown" /></Cmd>
           <Cmd
@@ -737,16 +771,27 @@ onUnmounted(() => window.removeEventListener('keydown', key))
             :active="showStrips"
             @click="toggleStrips"
           />
-          <Cmd icon="o_menu_book" :label="tr('handbook')" @click="option('handbook')" />
         </template>
         <template v-else-if="tab === 'project'">
-          <Cmd icon="note_add" :label="tr('newBoard')" @click="option('new')" />
-          <Cmd icon="folder_open" :label="tr('openProject')" @click="option('open')" />
-          <Cmd icon="file_download" :label="tr('exportProject')" @click="option('json')" />
+          <Cmd icon="note_add" data-help="save" :label="tr('newBoard')" @click="option('new')" />
+          <Cmd icon="folder_open" data-help="save" :label="tr('openProject')" @click="option('open')" />
+          <Cmd
+            icon="file_download"
+            data-help="save"
+            :label="tr('exportProject')"
+            @click="option('json')"
+          />
           <hr />
-          <Cmd icon="picture_as_pdf" :label="tr('pdf')" @click="option('pdf')" />
-          <Cmd v-if="isTauri()" icon="content_cut" :label="tr('clipExport')" @click="option('clips')" />
-          <Cmd icon="translate" :label="tr('language')"
+          <Cmd icon="picture_as_pdf" data-help="share" :label="tr('pdf')" @click="option('pdf')" />
+          <Cmd
+            v-if="isTauri()"
+            icon="content_cut"
+            data-help="clips"
+            :label="tr('clipExport')"
+            @click="option('clips')"
+          />
+          <hr />
+          <Cmd icon="translate" data-help="interface" :label="tr('language')"
             ><q-list
               ><q-item
                 v-for="(label, code) in languages"
@@ -756,16 +801,22 @@ onUnmounted(() => window.removeEventListener('keydown', key))
                 @click="selectLanguage(code)"
                 >{{ label }} <q-icon v-if="language === code" name="done" /></q-item></q-list
           ></Cmd>
-          <Cmd icon="o_menu_book" :label="tr('handbook')" @click="option('handbook')" />
+          <Cmd
+            icon="o_menu_book"
+            data-help="interface"
+            :label="tr('handbook')"
+            @click="option('handbook')"
+          />
         </template>
         <template v-else-if="tab === 'track'">
           <Cmd
             icon="library_music"
+            data-help="music"
             :label="tr(board.track ? 'replaceTrack' : 'loadTrack')"
             @click="option('audio')"
           />
           <template v-if="board.track">
-            <Cmd icon="visibility" :label="tr('showTrack')" @click="revealTrack" />
+            <Cmd icon="visibility" :label="tr('showTrack')" @click="showMusic(false)" />
             <hr />
             <Cmd
               :icon="playing ? 'pause' : 'play_arrow'"
@@ -776,12 +827,71 @@ onUnmounted(() => window.removeEventListener('keydown', key))
             <Cmd icon="skip_previous" :label="tr('rewind')" @click="transport.seek(0)" />
             <Cmd
               icon="graphic_eq"
+              data-help="rhythm"
               :label="tr('rhythm')"
               :disabled="trackLoading || trackLength < 0.03"
-              @click="rhythmOpen = true"
+              @click="showMusic(true)"
             />
             <hr />
             <Cmd icon="delete_outline" :label="tr('removeTrack')" @click="removeTrack" />
+          </template>
+        </template>
+        <template v-else-if="galleryOpen">
+          <template v-if="tab === 'gallery' || !concept">
+            <Cmd
+              icon="add_photo_alternate"
+              :label="tr('addConcept')"
+              :disabled="importing"
+              @click="gallery?.addImages()"
+            />
+            <Cmd
+              icon="movie"
+              data-help="import"
+              :label="tr('importVideo')"
+              :disabled="importing || gallery?.picking"
+              @click="gallery?.pick()"
+            />
+            <Cmd
+              icon="folder_open"
+              data-help="import"
+              :label="tr('folder')"
+              :disabled="importing || gallery?.picking"
+              @click="gallery?.pickFolder()"
+            />
+          </template>
+          <template v-if="concept">
+            <hr v-if="tab === 'gallery'" />
+            <select
+              :value="concept.id"
+              :aria-label="tr('picture')"
+              @change="gallery?.select(($event.target as HTMLSelectElement).value)"
+            >
+              <option v-for="(c, i) in board.gallery" :value="c.id" :key="c.id">
+                {{ number(i) }} · {{ c.title }}
+              </option>
+            </select>
+            <Cmd icon="zoom_in" :label="tr('enlargeImage')" @click="gallery?.enlarge(concept.id)" />
+            <Cmd icon="add" :label="tr('placeConcept')" @click="placeConcept(concept)" />
+            <Cmd icon="o_movie" :label="tr('replaceConcept')" :disabled="!scenes.length">
+              <q-list
+                ><q-item
+                  v-for="(s, n) in scenes"
+                  :key="s.id"
+                  clickable
+                  v-close-popup
+                  @click="placeConcept(concept, s)"
+                >
+                  {{ number(n) }} · {{ s.title || tr('untitled') }}
+                </q-item></q-list
+              >
+            </Cmd>
+            <Cmd
+              v-if="concept.video"
+              icon="movie"
+              :label="tr('findVideoFrame')"
+              @click="gallery?.pick(concept)"
+            />
+            <Cmd icon="delete_outline" :label="tr('removeConcept')" @click="removeConcept(concept)" />
           </template>
         </template>
         <template v-else-if="chosen">
@@ -869,7 +979,7 @@ onUnmounted(() => window.removeEventListener('keydown', key))
         </template>
         <Cmd v-else icon="add" :label="tr('newScene')" @click="option('add')" />
       </Ribbon>
-      <div class="topbar">
+      <div v-if="!ribbonVisible" class="topbar">
         <q-menu context-menu touch-position v-if="ready"><ColumnMenu v-model="shown" /></q-menu>
         <q-btn
           flat
@@ -900,39 +1010,8 @@ onUnmounted(() => window.removeEventListener('keydown', key))
           :disable="!ready || importing"
           @click="toggleGallery"
         />
-        <input
-          type="file"
-          ref="audioInput"
-          hidden
-          :accept="audioAccept"
-          @change="loadTrack(($event.target as HTMLInputElement).files?.[0])"
-        />
-        <input ref="file" type="file" accept=".json" hidden @change="openFile" />
         <q-space />
-        <span class="status"
-          ><q-icon
-            size="16px"
-            :name="
-              editor
-                ? 'edit'
-                : error || conflict
-                  ? 'o_error_outline'
-                  : saving || !ready
-                    ? 'sync'
-                    : 'done'
-            "
-          />{{
-            editor
-              ? tr('inProgress')
-              : error || conflict
-                ? tr('unsaved')
-                : saving
-                  ? tr('saving')
-                  : ready
-                    ? tr('saved')
-                    : tr('loading')
-          }}</span
-        >
+        <span class="status"><q-icon size="16px" :name="saveState.icon" />{{ saveState.label }}</span>
         <q-btn
           flat
           no-caps
@@ -958,6 +1037,9 @@ onUnmounted(() => window.removeEventListener('keydown', key))
       </div>
     </header>
     <main :inert="rhythmOpen" @dragover.prevent @drop.prevent="dropTrack">
+      <div v-if="ribbonVisible && !ready && !error" role="status" class="notice">
+        {{ tr('loading') }}
+      </div>
       <div class="notice" v-if="conflict">
         {{ tr('conflict') }}
         <q-btn flat no-caps :label="tr('reload')" @click="refresh(true)" /><q-btn
@@ -1012,7 +1094,7 @@ onUnmounted(() => window.removeEventListener('keydown', key))
           /></q-menu>
         </section>
         <Gallery
-          @board="toggleGallery"
+          ref="gallery"
           v-if="galleryOpen"
           :items="board.gallery || []"
           :scenes="scenes"

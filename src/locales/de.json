@@ -19,6 +19,7 @@
   "originalVideos": "Originalvideos",
   "originalHelp": "Videomarken ab Szenen- oder Ebenenstart abspielen. Ton von der Musikspur.",
   "stillFallback": "Standbild",
+  "enlargeImage": "Bild vergrößern",
   "preview": "Vorschau",
   "more": "Weitere Optionen",
   "conflict": "Die Datei wurde gleichzeitig geändert. Beide Stände bleiben über „Rückgängig“ erreichbar.",

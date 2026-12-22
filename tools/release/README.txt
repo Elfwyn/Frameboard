@@ -12,7 +12,13 @@ noch Rust. FFmpeg und FFprobe sind bereits enthalten.
 
 2   ANSICHTEN UND HANDBUCH
 -------------------------------------------------------------
-„Frameboard“ → „Handbuch“ öffnet das Nachschlagewerk in der App.
+Strg + F1 wechselt zwischen Kopfzeile und Menüband. Im Menüband
+stehen Rückgängig und Wiederholen links neben den Reitern,
+Ansichtswechsel und Vorschau rechts. „Projekt“ enthält die
+Dateibefehle, Sprache und Handbuch. Ohne Menüband findest du
+diese Funktionen im Menü „Frameboard“.
+
+„Handbuch“ öffnet das Nachschlagewerk in der App.
 F1 zeigt das Thema zum aktiven Werkzeug. Über „Themen im Kapitel“
 sind alle Funktionen des aktuellen Bereichs direkt erreichbar.
 Der Kapitelname führt zur Übersicht. Strg + F sucht nach Begriffen
@@ -42,8 +48,8 @@ Frameboard speichert das aktive Board automatisch pro Benutzer.
 Der Standardordner ist
 {workspace}
 
-Exportiere vor einem Projektwechsel eine Kopie über „Frameboard“
-und „Projekt exportieren“. Die Datei mit der Endung .frameboard.json
+Sichere vor einem Projektwechsel eine Kopie mit „Projekt
+exportieren“. Die Datei mit der Endung .frameboard.json
 enthält Bilder und geladene Musik. Für Vorschau und Schnittexport
 auf einem anderen Rechner gib die Originalvideos zusätzlich weiter.
 Beim Öffnen eines Projekts wird das aktive Board ersetzt. Das Beispiel

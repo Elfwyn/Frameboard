@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import Ribbon from './Ribbon.vue'
-import Cmd from './RibbonButton.vue'
 import { ribbonVisible } from './ribbon'
 
 import { computed, ref, shallowRef, onMounted, onUnmounted, watch } from 'vue'
@@ -23,7 +21,6 @@ import {
 import VideoScrubber from './VideoScrubber.vue'
 const props = defineProps<{ items: Concept[]; scenes: Scene[]; busy: boolean }>()
 const emit = defineEmits<{
-  board: []
   import: [files: File[]]
   video: [opened: boolean]
   grab: [items: Concept[]]
@@ -146,49 +143,22 @@ onUnmounted(() => {
   window.removeEventListener('keydown', key)
   window.removeEventListener('paste', paste)
 })
+// The workspace ribbon shares the selection and file pickers with the gallery.
+defineExpose({
+  chosen,
+  picking,
+  pick,
+  pickFolder,
+  addImages: () => input.value?.click(),
+  select: (id: string) => {
+    chosenId.value = id
+  },
+  enlarge: (id: string) => {
+    current.value = id
+  },
+})
 </script>
 <template>
-  <Ribbon v-if="ribbonVisible" :tabs="['gallery', 'picture']" :context="chosen?.title" v-slot="{ tab }">
-    <Cmd icon="arrow_back" :label="tr('board')" @click="emit('board')" />
-    <template v-if="tab === 'gallery'">
-      <Cmd
-        icon="add_photo_alternate"
-        :label="tr('addConcept')"
-        :disabled="busy"
-        @click="input?.click()"
-      />
-      <Cmd icon="movie" :label="tr('importVideo')" :disabled="busy || picking" @click="pick()" />
-      <Cmd icon="folder_open" :label="tr('folder')" :disabled="busy || picking" @click="pickFolder" />
-    </template>
-    <template v-if="chosen">
-      <hr />
-      <select
-        :value="chosen.id"
-        :aria-label="tr('picture')"
-        @change="chosenId = ($event.target as HTMLSelectElement).value"
-      >
-        <option v-for="(c, i) in items" :value="c.id" :key="c.id">
-          {{ number(i) }} · {{ c.title }}
-        </option>
-      </select>
-      <Cmd icon="zoom_in" :label="tr('preview')" @click="current = chosen.id" />
-      <Cmd icon="add" :label="tr('placeConcept')" @click="emit('place', chosen)" />
-      <Cmd icon="o_movie" :label="tr('replaceConcept')" :disabled="!scenes.length"
-        ><q-list
-          ><q-item
-            v-for="(s, n) in scenes"
-            :key="s.id"
-            clickable
-            v-close-popup
-            @click="emit('place', chosen, s)"
-            >{{ number(n) }} · {{ s.title || tr('untitled') }}</q-item
-          ></q-list
-        ></Cmd
-      >
-      <Cmd v-if="chosen.video" icon="movie" :label="tr('findVideoFrame')" @click="pick(chosen)" />
-      <Cmd icon="delete_outline" :label="tr('removeConcept')" @click="emit('remove', chosen)" />
-    </template>
-  </Ribbon>
   <input
     v-if="!desktop"
     ref="videoInput"

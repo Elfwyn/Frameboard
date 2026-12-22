@@ -19,6 +19,7 @@
   "originalVideos": "Source videos",
   "originalHelp": "Play from each video mark at scene or layer start. Sound from the music track.",
   "stillFallback": "Still frame",
+  "enlargeImage": "Enlarge image",
   "preview": "Preview",
   "more": "More options",
   "conflict": "The file changed elsewhere. Undo lets you recover either version.",

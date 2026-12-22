@@ -19,6 +19,7 @@
   "originalVideos": "Vidéos sources",
   "originalHelp": "Lire chaque vidéo à partir de son repère au début de la scène ou du calque. Son de la piste musicale.",
   "stillFallback": "Image fixe",
+  "enlargeImage": "Agrandir l’image",
   "preview": "Aperçu",
   "more": "Autres options",
   "conflict": "Le fichier a été modifié ailleurs. La commande « Annuler » permet de retrouver les deux versions.",

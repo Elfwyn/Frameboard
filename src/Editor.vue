@@ -1044,21 +1044,15 @@ function save() {
         .filter(Boolean)
         .join(' · ')
     "
+    :can-undo="wand ? !!wandTool?.canUndo : !beforeCrop && canUndo && !loading"
+    :can-redo="wand ? !!wandTool?.canRedo : !beforeCrop && canRedo && !loading"
+    :preview-label="wand || beforeCrop ? undefined : 'draftPreview'"
+    :preview-disabled="loading"
+    @step="wand ? wandTool?.undo($event) : undo($event)"
+    @preview="runPreview"
     v-slot="{ tab }"
   >
     <template v-if="wand">
-      <Cmd
-        icon="undo"
-        :label="tr('undo')"
-        :disabled="!wandTool?.canUndo"
-        @click="wandTool?.undo(false)"
-      />
-      <Cmd
-        icon="redo"
-        :label="tr('redo')"
-        :disabled="!wandTool?.canRedo"
-        @click="wandTool?.undo(true)"
-      />
       <Cmd icon="invert_colors" :label="tr('invertRegion')" @click="wandTool?.invert()" />
       <Cmd icon="check" :label="tr('apply')" :disabled="!wandTool?.hasMask" @click="wandTool?.apply()" />
       <Cmd icon="close" :label="tr('cancel')" @click="endWand()" />
@@ -1068,9 +1062,6 @@ function save() {
       <Cmd icon="close" :label="tr('cancel')" @click="endCrop(true)" />
     </template>
     <template v-else>
-      <Cmd icon="undo" :label="tr('undo')" :disabled="!canUndo || loading" @click="undo()" />
-      <Cmd icon="redo" :label="tr('redo')" :disabled="!canRedo || loading" @click="undo(true)" />
-      <hr />
       <template v-if="tab === 'selectedLayer' && selectedLevel">
         <ImageControls
           inline
@@ -1189,7 +1180,6 @@ function save() {
           @click="toggleSelection"
         />
         <Cmd icon="layers" :label="tr('layers')" :active="layersOpen" @click="toggleLayers" />
-        <Cmd icon="play_arrow" :label="tr('draftPreview')" @click="runPreview" />
         <Cmd icon="fit_screen" :label="tr('resetView')" :disabled="scale === 1" @click="reset" />
         <Cmd icon="o_gradient" :label="tr('transition')"
           ><q-list

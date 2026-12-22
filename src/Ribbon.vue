@@ -1,9 +1,22 @@
 <script setup lang="ts">
 import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { tr } from './i18n'
+import HistoryButtons from './HistoryButtons.vue'
 import { toggleRibbon } from './ribbon'
 type Tab = Parameters<typeof tr>[0]
-const props = defineProps<{ tabs: Tab[]; context?: string; selection?: object }>()
+const props = defineProps<{
+  tabs: Tab[]
+  context?: string
+  selection?: object
+  canUndo: boolean
+  canRedo: boolean
+  status?: { label: string; icon: string; warning?: boolean }
+  switchTo?: 'gallery' | 'board'
+  switchDisabled?: boolean
+  previewLabel?: 'preview' | 'draftPreview'
+  previewDisabled?: boolean
+}>()
+defineEmits<{ step: [redo: boolean]; switch: []; preview: [] }>()
 const tab = ref(props.tabs[0])
 const row = ref<HTMLElement>()
 const items = ref<HTMLElement>()
@@ -44,6 +57,7 @@ function scroll(e: WheelEvent) {
   <Teleport to="body"
     ><nav class="app-ribbon" :aria-label="tr('ribbon')" @keydown.space.stop>
       <div class="ribbon-head">
+        <HistoryButtons :can-undo="canUndo" :can-redo="canRedo" @step="$emit('step', $event)" />
         <div class="ribbon-tabs">
           <button
             type="button"
@@ -56,7 +70,45 @@ function scroll(e: WheelEvent) {
             {{ tr(name) }}
           </button>
         </div>
+        <select v-model="tab" class="ribbon-select" :aria-label="tr('ribbon')">
+          <option v-for="name in tabs" :key="name" :value="name">{{ tr(name) }}</option>
+        </select>
         <span class="ribbon-context" :title="context">{{ context }}</span>
+        <span
+          v-if="status"
+          class="status"
+          :title="status.label"
+          :aria-label="status.label"
+          role="status"
+          :class="{ warning: status.warning }"
+        >
+          <q-icon size="16px" :name="status.icon" /><span class="status-text">{{ status.label }}</span>
+        </span>
+        <button
+          v-if="switchTo"
+          type="button"
+          class="switch-view ribbon-action"
+          :data-help="switchTo === 'board' ? 'scenes' : 'gallery'"
+          :title="tr(switchTo)"
+          :aria-label="tr(switchTo)"
+          :disabled="switchDisabled"
+          @click="$emit('switch')"
+        >
+          <q-icon :name="switchTo === 'board' ? 'o_view_agenda' : 'o_collections'" />
+          <span class="action-text">{{ tr(switchTo) }}</span>
+        </button>
+        <button
+          v-if="previewLabel"
+          type="button"
+          class="preview ribbon-action"
+          data-help="preview"
+          :title="tr(previewLabel)"
+          :aria-label="tr(previewLabel)"
+          :disabled="previewDisabled"
+          @click="$emit('preview')"
+        >
+          <q-icon name="play_arrow" /><span class="action-text">{{ tr(previewLabel) }}</span>
+        </button>
         <button
           type="button"
           class="fold-ribbon"
@@ -112,7 +164,7 @@ html:has(.app-ribbon) {
   background: #f3f2eb;
   border-bottom: 1px solid #dadbd4;
   padding-inline: 12px;
-  gap: 14px;
+  gap: 8px;
 }
 .ribbon-tabs {
   overflow-x: auto;
@@ -135,6 +187,90 @@ html:has(.app-ribbon) {
 .ribbon-tabs button:hover,
 .fold-ribbon:hover {
   background: #dde7df;
+}
+.ribbon-head .history-buttons {
+  border-right: 1px solid #d5d5cd;
+  padding-right: 7px;
+}
+.ribbon-head .status {
+  display: flex;
+  flex: none;
+  margin: 0;
+  white-space: nowrap;
+}
+.ribbon-head .status.warning {
+  color: #aa3124;
+}
+.ribbon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1;
+  height: 27px;
+  border-radius: 5px;
+  padding: 0 9px;
+  color: #145c54;
+}
+.ribbon-action .q-icon {
+  font-size: 18px;
+  margin: 0;
+}
+.ribbon-action:hover {
+  background: #dde7df;
+}
+.ribbon-action.preview {
+  background: #17665e;
+  color: white;
+}
+.ribbon-action.preview:hover {
+  background: #104e47;
+}
+.ribbon-action:disabled {
+  opacity: 0.45;
+}
+.ribbon-select {
+  display: none;
+  border: 1px solid #bdc5bd;
+  border-radius: 5px;
+  background: #fffef9;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #145c54;
+  min-width: 0;
+  height: 27px;
+}
+@media (max-width: 1080px) {
+  .ribbon-tabs button {
+    padding-inline: 8px;
+  }
+  .ribbon-head .status-text {
+    display: none;
+  }
+}
+@media (max-width: 930px) {
+  .ribbon-head {
+    gap: 4px;
+    padding-inline: 5px;
+  }
+  .ribbon-action .action-text {
+    display: none;
+  }
+  .ribbon-action {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 760px) {
+  .ribbon-tabs {
+    display: none;
+  }
+  .ribbon-select {
+    display: block;
+  }
 }
 .ribbon-context {
   flex: 1;

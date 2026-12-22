@@ -19,6 +19,7 @@
   "originalVideos": "元の動画",
   "originalHelp": "シーンまたはレイヤーの開始時にマーク位置から再生します。音声は音楽トラックです。",
   "stillFallback": "静止画",
+  "enlargeImage": "画像を拡大",
   "preview": "プレビュー",
   "more": "その他のオプション",
   "conflict": "別の場所でファイルが変更されました。「元に戻す」で両方の版を復元できます。",

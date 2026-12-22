@@ -79,7 +79,7 @@ page(
     ),
     tip(
         "Ansichten und Menüband",
-        "„Konzeptgalerie“ öffnet die Bildsammlung. „Rhythmus“ öffnet bei geladener Musik die große Wellenform. Strg + F1 blendet das Menüband mit den Befehlen der aktiven Ansicht ein oder aus.",
+        "„Konzeptgalerie“ und „Vorschau“ stehen in der Kopfzeile. Strg + F1 ersetzt die Kopfzeile durch das Menüband. Beide Schaltflächen bleiben rechts neben den Reitern erreichbar.",
         "interface",
     ),
 )
@@ -199,7 +199,7 @@ page(
         "spalten", 132, 319,
         (
             "Spaltenauswahl",
-            "Rechtsklick auf einen Spaltentitel oder „Frameboard“ → „Spalten“ öffnet die Auswahl. Häkchen schalten einzelne Spalten ein und aus. „Zurücksetzen“ stellt Handlung, Regie und Ton wieder her.",
+            "Ein Rechtsklick auf einen Spaltentitel öffnet die Auswahl. „Spalten“ steht im Reiter „Storyboard“ oder im Menü „Frameboard“. „Zurücksetzen“ zeigt Handlung, Regie und Ton.",
         ),
         (
             "Texteingabe",
@@ -498,7 +498,7 @@ page(
 page(
     "music",
     "Musikspur und Lyrics",
-    "„Musikspur laden …“ im Menü „Frameboard“ oder Ziehen aufs Blatt fügt die Musik hinzu. Beim ersten Laden erscheinen die Spalten „Musikspur“ und „Lyrics“ im Storyboard.",
+    "„Musikspur laden …“ steht im Reiter „Musikspur“ oder im Menü „Frameboard“. Auch das Ziehen einer Audiodatei aufs Blatt blendet beim ersten Laden „Musikspur“ und „Lyrics“ ein.",
     fig(
         [("musik", (0.05, 0.18, 0.95, 0.72))], 203,
         "Der obere Regler zeigt die Liedposition. Die rote Linie im Blatt markiert dieselbe Zeit innerhalb der Szene.",
@@ -1264,7 +1264,7 @@ page(
     "Frameboard verwaltet ein aktives Storyboard pro Arbeitsbereich. Beim Start erscheint der zuletzt gespeicherte Stand. Eine exportierte Projektdatei hält eine eigene Fassung fest.",
     wide(
         "Projektmenü",
-        "„Frameboard“ enthält die Befehle für neue und bestehende Storyboards, Sicherung und Ausgabe. Im Menüband stehen die Dateibefehle unter „Projekt“. Ein Klick auf den Titel des Boards ändert den Projektnamen.",
+        "Im Storyboard und in der Galerie enthält der Reiter „Projekt“ die Befehle zum Anlegen, Öffnen und Exportieren. Ohne Menüband stehen sie unter „Frameboard“. Ein Klick auf den Titel ändert den Projektnamen.",
     ),
     rows(
         (
@@ -1357,7 +1357,7 @@ page(
     ),
     wide(
         "Regiezeichen und Bildinhalt",
-        "„Regiezeichen ausblenden“ und „Regiezeichen einblenden“ im Menü „Frameboard“ steuern die Darstellung der Planungshinweise. Freihandlinien bleiben sichtbar. Die Ebenenliste bestimmt, welche Bildteile eingeblendet sind.",
+        "„Regiezeichen ausblenden“ im Reiter „Storyboard“ oder im Menü „Frameboard“ verbirgt die Planungshinweise. Freihandlinien bleiben sichtbar. Die Ebenenliste bestimmt, welche Bildteile eingeblendet sind.",
     ),
     wide(
         "Angaben pro Szene",
@@ -1381,7 +1381,7 @@ page(
     "Die Desktop-App schreibt pro Szene einen nummerierten Ordner. Für das Szenenbild und jede sichtbare Ebene mit Videomarke entsteht jeweils ein eigener Clip.",
     wide(
         "Exportziel",
-        "„Frameboard“ → „Videoclips für den Schnitt exportieren“ öffnet die Ordnerauswahl. Jeder Durchlauf erhält einen neuen Projektordner. Vorhandene Exporte bleiben erhalten. ProRes-Dateien benötigen viel Speicherplatz.",
+        "„Videoclips für den Schnitt exportieren“ im Reiter „Projekt“ oder im Menü „Frameboard“ öffnet die Ordnerauswahl. Jeder Export erhält einen eigenen Ordner. ProRes-Dateien benötigen viel Speicherplatz.",
     ),
     rows(
         (
@@ -1521,31 +1521,39 @@ chapter("Bedienung und Hilfe")
 page(
     "interface",
     "Menüband, Sprache und Hilfe",
-    "Die allgemeinen Einstellungen stehen unter „Frameboard“. Das optionale Menüband zeigt Befehle der aktiven Ansicht. Kontextmenüs beziehen sich auf das angeklickte Element.",
+    "Strg + F1 wechselt zwischen der klassischen Kopfzeile mit dem Menü „Frameboard“ und dem Menüband. Der Pfeil ganz rechts klappt das Band wieder ein.",
+    fig(
+        "menueband", 42,
+        "Im Storyboard bleiben die Pfeile links und die Vorschau rechts bei jedem Reiter erreichbar.",
+    ),
     rows(
         (
-            "Menüband",
-            "„Menüband einblenden“ oder Strg + F1 schaltet das Band ein. Der Pfeil oben rechts klappt es ein. Bei wenig Platz verschieben seitliche Pfeile oder das Mausrad den sichtbaren Ausschnitt.",
+            "Reiterzeile",
+            "Links stehen „Rückgängig“ und „Wiederholen“. Rechts zeigt der Haken den Speicherstand. „Konzeptgalerie“ und „Storyboard“ wechseln die Ansicht. „Vorschau“ spielt das Storyboard auch aus der Galerie ab.",
         ),
         (
-            "Ziel der Befehle",
-            "Im Storyboard markiert die farbige Szenennummer das Ziel, in der Galerie der Kreis an der Kachel. Im Editor wechselt das Menüband mit der ausgewählten Ebene oder dem aktiven Werkzeug.",
+            "Werkzeuge",
+            "Die farbige Szenennummer oder der Kreis an der Galeriekachel zeigt die Auswahl. Im Editor folgen die Reiter der ausgewählten Ebene. Bei wenig Platz ersetzt eine Liste die Reiter. Mausrad oder Seitenpfeile verschieben die Befehle.",
+        ),
+        (
+            "Projekt",
+            "Der Reiter „Projekt“ enthält Öffnen, Export, Sprache und Handbuch. Unter „Musikspur“ stehen Laden und Rhythmus. „Storyboard“ enthält Spalten und Regiezeichen.",
         ),
         (
             "Sprache",
-            "Deutsch, Englisch, Französisch und Japanisch stehen zur Wahl. Sprache und Sichtbarkeit des Menübands gelten auf diesem Gerät für alle Projekte. Eigene Texte bleiben unverändert.",
+            "Deutsch, Englisch, Französisch und Japanisch stehen zur Wahl. Sprache und Menüband gelten auf diesem Gerät für alle Projekte. Eigene Texte bleiben unverändert.",
         ),
         (
             "Handbuch",
-            "„Frameboard“ → „Handbuch“ öffnet den Inhalt. F1 führt aus der aktiven Ansicht zum passenden Thema. F1 oder Esc schließt die Hilfe. Eine unterbrochene Wiedergabe bleibt pausiert.",
+            "„Handbuch“ öffnet den Inhalt. F1 führt zum aktiven Werkzeug. F1 oder Esc schließt die Hilfe. Eine unterbrochene Wiedergabe bleibt pausiert.",
         ),
         (
             "Suche",
-            "Strg + F aktiviert das Suchfeld. Begriffe oder Seitenzahlen führen direkt zum Abschnitt. Die Eingabetaste öffnet den ersten Treffer.",
+            "Strg + F aktiviert das Suchfeld für Begriffe und Seitenzahlen. Die Eingabetaste öffnet den ersten Treffer.",
         ),
         (
             "Navigation",
-            "Pfeil links und rechts wechseln die Seite. Der Zurück-Pfeil führt zum zuletzt besuchten Thema. Das Register enthält Direktverweise nach Stichwort.",
+            "Pfeil links und rechts blättern. Der Zurück-Pfeil führt zum zuletzt besuchten Thema. Das Register verlinkt die Stichwörter.",
         ),
     ),
     links(

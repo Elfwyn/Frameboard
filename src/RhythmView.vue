@@ -354,12 +354,18 @@ onUnmounted(() => {
       v-if="ribbonVisible"
       :tabs="['rhythm', 'beatMarks', 'scenes']"
       :context="board.track?.label"
+      :can-undo="canUndo"
+      :can-redo="canRedo"
+      :status="{
+        label: tr(failed ? 'unsaved' : saving ? 'saving' : 'saved'),
+        icon: failed ? 'o_error_outline' : saving ? 'sync' : 'done',
+        warning: failed,
+      }"
+      switch-to="board"
+      @step="history"
+      @switch="emit('close')"
       v-slot="{ tab }"
     >
-      <Cmd icon="arrow_back" :label="tr('board')" @click="emit('close')" />
-      <Cmd icon="undo" :label="tr('undo')" :disabled="!canUndo" @click="history(false)" />
-      <Cmd icon="redo" :label="tr('redo')" :disabled="!canRedo" @click="history(true)" />
-      <hr />
       <template v-if="tab === 'rhythm'">
         <Cmd
           :icon="playing ? 'pause' : 'play_arrow'"
@@ -419,7 +425,7 @@ onUnmounted(() => {
         />
       </template>
     </Ribbon>
-    <div class="bar mast">
+    <div v-else class="bar mast">
       <RibbonToggle />
       <q-btn flat dense no-caps icon="arrow_back" :label="tr('board')" @click="emit('close')" />
       <i />
