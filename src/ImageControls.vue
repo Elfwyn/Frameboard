@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { tr } from './i18n'
 import type { ImageLook } from './imageLook'
 const props = defineProps<{
@@ -14,23 +15,63 @@ function focusRange({ target }: PointerEvent) {
   if (target instanceof HTMLInputElement && target.type === 'range')
     target.focus({ preventScroll: true })
 }
-function resize(e: Event) {
+const controls = computed(() => [
+  {
+    key: 'opacity',
+    label: tr('opacity'),
+    field: 'opacity-percent',
+    unit: '%',
+    min: 0,
+    max: 100,
+    value: Math.round((props.look?.opacity ?? 1) * 1000) / 10,
+  },
+  {
+    key: 'rotation',
+    label: tr('rotation'),
+    field: 'degrees',
+    unit: '°',
+    min: -180,
+    max: 180,
+    value: props.look?.rotation ?? 0,
+  },
+  ...(props.size
+    ? [
+        {
+          key: 'scale',
+          label: tr('motifSize'),
+          field: 'scale-percent',
+          unit: '%',
+          min: 5,
+          max: props.size.max,
+          value: props.size.percent,
+        },
+      ]
+    : []),
+])
+type Control = (typeof controls.value)[number]
+function adjust(control: Control, e: Event) {
   const input = e.target as HTMLInputElement
-  const size = props.size
-  if (!size) return
-  const value = input.valueAsNumber
-  const percent = Number.isFinite(value)
-    ? Math.max(5, Math.min(size.max, Math.round(value * 10) / 10))
-    : size.percent
-  if (percent !== size.percent) emit('patch', {}, percent / 100)
-  if (input.type === 'number') input.value = String(percent)
+  const raw = input.valueAsNumber
+  const value = Number.isFinite(raw)
+    ? Math.max(control.min, Math.min(control.max, Math.round(raw * 10) / 10))
+    : control.value
+  if (input.type === 'number') input.value = String(value)
+  if (value === control.value) return
+  if (control.key === 'scale') emit('patch', {}, value / 100)
+  else if (control.key === 'opacity') emit('patch', { opacity: value / 100 })
+  else emit('patch', { rotation: value })
 }
-function angle(e: Event) {
-  const input = e.target as HTMLInputElement
-  if (!Number.isFinite(input.valueAsNumber)) return
-  const rotation = Math.max(-180, Math.min(180, input.valueAsNumber))
-  emit('patch', { rotation })
-  if (input.type === 'number') input.value = String(rotation)
+// Keep the opacity slider's one-point keyboard increments alongside decimal input.
+function stepOpacity(control: Control, event: KeyboardEvent) {
+  if (control.key !== 'opacity' || event.altKey || event.ctrlKey || event.metaKey) return
+  const keys = ['ArrowLeft', 'ArrowDown', 'ArrowRight', 'ArrowUp']
+  const index = keys.indexOf(event.key)
+  if (index < 0) return
+  event.preventDefault()
+  const input = event.target as HTMLInputElement
+  input.stepUp(index < 2 ? -10 : 10)
+  adjust(control, event)
+  input.dispatchEvent(new Event('change', { bubbles: true }))
 }
 </script>
 <template>
@@ -42,77 +83,36 @@ function angle(e: Event) {
     @keydown.enter.stop
     @keydown.space.stop
   >
-    <div class="adjustment">
-      <label
-        >{{ tr('opacity')
-        }}<input
-          type="range"
-          :disabled="disabled"
-          min="0"
-          max="100"
-          class="image-opacity"
-          :value="Math.round((look?.opacity ?? 1) * 100)"
-          @input="emit('patch', { opacity: ($event.target as HTMLInputElement).valueAsNumber / 100 })"
-      /></label>
-      <output>{{ Math.round((look?.opacity ?? 1) * 100) }} %</output>
-    </div>
-    <div class="adjustment">
-      <label
-        >{{ tr('rotation')
-        }}<input
-          class="image-rotation"
-          type="range"
-          :disabled="disabled"
-          min="-180"
-          max="180"
-          step="0.1"
-          :value="look?.rotation || 0"
-          @input="angle"
-      /></label>
-      <div>
+    <div v-for="control in controls" :key="control.key" class="adjustment">
+      <label>
+        {{ control.label }}
         <input
-          class="degrees"
-          type="number"
-          :disabled="disabled"
-          @keydown.enter="($event.target as HTMLInputElement).blur()"
-          min="-180"
-          max="180"
-          step="0.1"
-          :aria-label="tr('rotation')"
-          :value="look?.rotation || 0"
-          @change="angle"
-        />°
-      </div>
-    </div>
-    <div v-if="size" class="adjustment">
-      <label
-        >{{ tr('motifSize') }}
-        <input
-          class="image-scale"
+          :class="'image-' + control.key"
           type="range"
           :disabled="disabled"
-          min="5"
-          :max="size.max"
+          :min="control.min"
+          :max="control.max"
           step="0.1"
-          :value="size.percent"
-          :aria-valuetext="size.percent + ' %'"
-          @input="resize"
+          :value="control.value"
+          :aria-valuetext="control.value + ' ' + control.unit"
+          @input="adjust(control, $event)"
+          @keydown="stepOpacity(control, $event)"
         />
       </label>
       <div>
         <input
-          class="scale-percent"
+          :class="control.field"
           type="number"
           :disabled="disabled"
-          min="5"
-          :max="size.max"
+          :min="control.min"
+          :max="control.max"
           step="0.1"
-          :aria-label="tr('motifSize') + ' (%)'"
-          :value="size.percent"
-          @change="resize"
+          :aria-label="control.unit === '%' ? control.label + ' (%)' : control.label"
+          :value="control.value"
+          @change="adjust(control, $event)"
           @keydown.enter="($event.target as HTMLInputElement).blur()"
         />
-        %
+        {{ control.unit }}
       </div>
     </div>
     <div class="mirrors">
@@ -185,7 +185,7 @@ function angle(e: Event) {
   cursor: ew-resize;
 }
 .adjustment input[type='number'] {
-  width: 66px;
+  width: 61px;
   background: #fffef7;
   color: var(--pen);
   border: 1px solid #c5c2b9;
@@ -250,10 +250,6 @@ function angle(e: Event) {
 .inline-look .adjustment input[type='range'] {
   height: 26px;
 }
-.inline-look .adjustment output {
-  text-align: right;
-  padding-right: 7px;
-}
 .inline-look .adjustment input[type='number'] {
   font: inherit;
   padding: 2px 3px;
@@ -273,13 +269,12 @@ function angle(e: Event) {
 .with-size .adjustment input[type='range'] {
   height: 20px;
 }
-.with-size .adjustment > div {
+.adjustment > div {
   display: flex;
   align-items: center;
   gap: 3px;
 }
 .inline-look.with-size .adjustment input[type='number'] {
-  width: 61px;
   height: 20px;
   padding-block: 0;
 }

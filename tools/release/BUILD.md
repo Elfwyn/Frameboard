@@ -21,6 +21,8 @@ media="$PWD/tools/release/build-media.sh"
 
 ## Beispiele, Handbuch und App
 
+Wenn sich die Bedienung ändert, aktualisiere im selben Arbeitsschritt die Anleitung im passenden Kapitel, die betroffenen Abbildungen und das Stichwortregister. Prüfe in der App, ob F1 von der geänderten Funktion zur richtigen Seite führt.
+
 Die App liest die lokale Fassung aus `src/handbook.json` und `public/handbook/`. Beide sind eingecheckt, damit ein normaler Build die Hilfe ohne Python einbindet. Bei Änderungen des Handbuchs erzeugt `manual.py` diese Dateien zusammen mit dem PDF vor dem App-Build. Die Zuordnung von F1 zu den Seitenschlüsseln erfolgt in `src/help.ts` und den jeweiligen Komponenten.
 
 Das Manuskript steht in `manual_content.py`. Die Reihenfolge der Kapitel und Seiten bestimmt das Inhaltsverzeichnis, die Lesezeichen und die Seitenzahlen. Verwende für Verweise die stabilen Seitenschlüssel. Die Gestaltung in `manual.py` prüft die verfügbaren Textbreiten und Seitenhöhen. Nach einer Änderung der Gliederung die Seitenangaben beider READMEs abgleichen, alle Seiten als Bilder prüfen und die ZIPs mit dem aktuellen PDF neu packen.
@@ -33,10 +35,12 @@ node tools/release/examples.mjs
 PATH="$B/linux/tools:$PATH" node tools/release/screens.mjs
 SHOTS=tmp/pdfs node tests/layers.mjs
 SHOTS=tmp/pdfs node tests/overlap.mjs
+SHOTS=tmp/pdfs node tests/ribbon.mjs
 SHOTS=tmp/pdfs node tests/frame-layers.mjs
 SHOTS=tmp/pdfs node tests/wand.mjs
 node tests/footage.mjs  # benötigt ein System-FFmpeg mit Testquellen
 python3 tools/release/manual.py
+cp output/pdf/Frameboard-Handbuch.pdf docs/Frameboard-Handbuch.pdf
 node tests/handbook.mjs
 node tests/spans.mjs
 node tests/rhythm.mjs

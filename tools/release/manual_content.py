@@ -610,37 +610,41 @@ page(
 page(
     "look",
     "Bilder drehen und mischen",
-    "Öffne „Am Gleis im Takt“. In Szene 02 liegt das Gesicht als kleines Bild über dem Bahnsteig. Ändere das Gesicht und beobachte die Kante des Fensters.",
+    "Öffne „Am Gleis im Takt“. In Szene 02 liegt ein Gesicht über dem Bahnsteig. Probiere aus, wie sich beide Bilder mischen, wenn du die Deckkraft veränderst.",
     aside(
         "bildwerte",
-        226,
-        244,
+        220,
+        237,
         (
             "Das Bild wählen",
-            "Klicke im Bildeditor auf das Gesicht. Im Menüband (Strg + F1) siehst du Deckkraft, Drehung und beide Spiegelknöpfe. Für den Bahnsteig wählst du die verknüpfte Ebene.",
+            "Klicke mit rechts auf das Szenenbild und wähle „Bild anpassen“. Im Bildeditor erreichst du die Regler auch im Menüband (Strg + F1). Klicke dazu auf das Motiv.",
         ),
         (
-            "Das Fenster drehen",
-            "Ziehe den Regler auf −8° oder tippe den Winkel ins Zahlenfeld. Das Bild dreht sich samt Fenster um die Mitte. An den freigelegten Ecken siehst du den Bahnsteig. Am äußeren Filmrand endet das Bild.",
+            "Werte eingeben",
+            "Ziehe am Regler oder klicke ins Zahlenfeld daneben. Gib bei „Deckkraft“ 34,5 ein und drücke die Eingabetaste. Mit Tab übernimmst du den Wert ebenfalls. Stelle „Drehung“ auf −8°. Das Fenster dreht sich um seine Mitte.",
         ),
+    ),
+    fig(
+        "bildregler", 92,
+        "Im Menüband der ausgewählten Figur kannst du zusätzlich die Größe in Prozent eingeben.",
     ),
     rows(
         (
             "Deckkraft",
-            "Bei 100 % deckt ein opakes Motiv die Ebene dahinter ab. Stelle probeweise 34 % ein. Die Gleise scheinen durch das Gesicht. Bei 0 % verschwindet das Bild. Ohne weitere Ebene siehst du die Blattfarbe.",
+            "Bei 34,5 % scheinen die Gleise durch das Gesicht. Bei 0 % verschwindet es. Mit 100 % siehst du das Motiv in seiner ursprünglichen Deckkraft.",
         ),
         (
             "Spiegeln",
-            "Im Menüband tauscht der obere Knopf links und rechts, der untere oben und unten. Grün zeigt eine aktive Spiegelung. Klicke erneut, um sie aufzuheben.",
+            "Im Menüband vertauscht der obere Knopf links und rechts, der untere oben und unten. Grün zeigt eine aktive Spiegelung.",
         ),
         (
             "Zurücksetzen",
-            "Der runde Pfeil setzt alle angezeigten Bildwerte zurück. Ein Reglerzug zählt als ein Schritt für „Rückgängig“. Im Bildeditor speichert „Fertig“ den Entwurf. „Abbrechen“ verwirft ihn.",
+            "Der runde Pfeil setzt alle angezeigten Werte zurück. Willst du nur die letzte Eingabe oder einen Reglerzug zurücknehmen, drücke Strg + Z.",
         ),
     ),
     tip(
         "Bleibt der Bahnsteig unverändert?",
-        "An der Zeile „Szenenbild“ änderst du hier das kleine Bild. Am Kettensymbol bearbeitest du den gemeinsamen Hintergrund für den ganzen Bereich. Für den Ausschnitt innerhalb eines Motivs nutze „Bild zuschneiden“.",
+        "„Szenenbild“ ändert hier nur das Gesicht. Am Kettensymbol änderst du den Hintergrund für alle verknüpften Szenen. Im Dialog speicherst du mit „Übernehmen“, im Bildeditor mit „Fertig“.",
         "manage",
     ),
 )
@@ -930,7 +934,7 @@ page(
     ),
     tip(
         "Lea drehen und skalieren",
-        "Stelle „Größe“ im Menüband auf 75 % oder ziehe am Regler. 100 % ist die Ausgangsgröße. Ecken und Alt + Mausrad ändern denselben Wert. Drehe Lea am Pfeil, mit Umschalt in 15°-Schritten.",
+        "Gib bei „Größe“ 75 ein und drücke die Eingabetaste. 100 % stellt Leas Ausgangsgröße wieder her. Regler, Eckgriffe und Alt + Mausrad ändern denselben Wert. Halte beim Drehen Umschalt für 15°-Schritte.",
         "wand",
     ),
 )
@@ -984,7 +988,7 @@ page(
         326,
         (
             "Sichtbarkeit begrenzen",
-            "Trage bei „Von“ 1 und bei „Bis“ 3 ein. Das Fenster erscheint eine Sekunde nach Szenenbeginn und verschwindet nach der dritten Sekunde. Mit „Deckkraft“ regelst du, wie stark die untere Ebene durchscheint.",
+            "Trage bei „Von“ 1 und bei „Bis“ 3 ein. Das Fenster erscheint eine Sekunde nach Szenenbeginn und verschwindet nach der dritten Sekunde. Gib bei „Deckkraft“ 60 ein, damit die Ebene darunter durchscheint.",
         ),
         (
             "Einblendung wählen",
@@ -994,7 +998,7 @@ page(
             "Einen Weg zeichnen",
             "Wähle „Bewegungspfeil zeichnen“ und ziehe im Bild nach rechts. Die Ebene wandert um die Länge des Pfeils. Sein Anfang muss nicht auf der Figur liegen. Die Bewegungskurve steuert das Tempo. „Bewegung entfernen“ löscht nur den Weg.",
         ),
-        crop=(0, 0, 1, 0.74),
+        crop=(0, 0.24, 1, 0.84),
     ),
     diagram(
         "Beispiel mit „Ein- und ausblenden“ und einer Bewegung",
@@ -1780,7 +1784,7 @@ page(
             ("BPM", ["beats"]),
             ("Deckkraft", ["look", "move"]),
             ("Dialog", ["notes"]),
-            ("Drehung", ["look"]),
+            ("Drehung", ["look", "mask"]),
             ("Ebenenliste", ["manage", "ten"]),
             ("Einblendung", ["move", "transition"]),
             ("Einzelbild", ["mark", "four"]),
@@ -1789,6 +1793,7 @@ page(
             ("Filmklappe", ["mark", "four"]),
             ("Freistellung", ["mask", "wand"]),
             ("Galerie", ["gallery", "layers"]),
+            ("Größe einer Figur", ["mask", "look"]),
             ("Hintergrund", ["crop", "mask"]),
             ("Kamerafahrt", ["camera", "cue"]),
             ("Kapitel", ["import", "mark"]),
@@ -1797,6 +1802,7 @@ page(
             ("Konturpunkte", ["mask", "wand"]),
             ("Lyrics", ["music", "notes"]),
             ("Maske", ["mask", "originals"]),
+            ("Menüband", ["start", "look"]),
             ("Musikspur", ["music", "errors"]),
             ("Originalvideos", ["originals", "clips"]),
             ("PDF", ["share"]),
@@ -1825,7 +1831,7 @@ page(
     ),
     tip(
         "Zum Einstieg",
-        "Der erste Durchlauf führt dich vom Bearbeiten einer Anweisung bis zum Kontrollieren des Schnitts. Im Inhalt findest du die vollständige Reihenfolge aller Kapitel.",
+        "Der erste Durchlauf zeigt dir den Weg von der ersten Anweisung bis zur Schnittkontrolle.",
         "tour",
     ),
 )

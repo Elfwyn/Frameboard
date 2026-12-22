@@ -31,7 +31,11 @@ process.env.FRAMEBOARD_DIR = dir
 const server = await createServer({ server: { port: 5485, host: '127.0.0.1' } })
 await server.listen()
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM })
-const page = await browser.newPage({ locale: 'de-DE', viewport: { width: 1280, height: 840 } })
+const page = await browser.newPage({
+  locale: 'de-DE',
+  viewport: { width: 1280, height: 840 },
+  deviceScaleFactor: process.env.SHOTS ? 2 : 1,
+})
 page.setDefaultTimeout(4500)
 const errors = []
 page.on('pageerror', (e) => errors.push(e.message))
@@ -95,6 +99,7 @@ try {
   // accessible after undo and bind to the figure actually picked.
   const control = (name) => q('.app-ribbon .inline-look .' + name)
   const opacity = control('image-opacity')
+  const opacityPercent = control('opacity-percent')
   const rotation = control('image-rotation')
   const degrees = control('degrees')
   const scale = control('image-scale')
@@ -147,10 +152,27 @@ try {
   await page.mouse.up()
   const changed = Number(await opacity.inputValue())
   assert.ok(changed > 25 && changed < 50)
+  assert.equal(Number(await opacityPercent.inputValue()), changed)
   await page.keyboard.press('Control+z')
   assert.equal(await opacity.inputValue(), '100')
+  assert.equal(await opacityPercent.inputValue(), '100')
   await cmd('Wiederholen')
   assert.equal(Number(await opacity.inputValue()), changed)
+  for (const [typed, expected] of [
+    ['', String(changed)],
+    ['-10', '0'],
+    ['123', '100'],
+    ['34.5', '34.5'],
+  ]) {
+    await opacityPercent.fill(typed)
+    await opacityPercent.press('Enter')
+    assert.equal(await opacityPercent.inputValue(), expected)
+    assert.equal(await opacity.inputValue(), expected)
+  }
+  await cmd('Rückgängig')
+  assert.equal(await opacityPercent.inputValue(), '100')
+  await cmd('Wiederholen')
+  assert.equal(await opacityPercent.inputValue(), '34.5')
   await rotation.press('ArrowRight')
   assert.equal(await degrees.inputValue(), '0.1')
   await degrees.fill('-17.4')
@@ -167,8 +189,16 @@ try {
   )
   await control('mirrorY').click()
   await shot('layers')
+  if (process.env.SHOTS) {
+    const { x, y, width, height } = await q('.app-ribbon .inline-look').boundingBox()
+    await page.screenshot({
+      clip: { x: x - 6, y: y - 2, width: width + 12, height: height + 4 },
+      path: path.join(process.env.SHOTS, 'bildregler.png'),
+    })
+  }
   await cmd('Ebene sperren')
   assert.ok(await opacity.isDisabled())
+  assert.ok(await opacityPercent.isDisabled())
   assert.ok(await scale.isDisabled())
   assert.ok(await percent.isDisabled())
   assert.ok(await control('mirrorY').isDisabled())
@@ -185,15 +215,18 @@ try {
   assert.match(await q('.ribbon-context').innerText(), /Mio/)
   assert.notEqual(await percent.inputValue(), '82.5')
   assert.equal(await opacity.inputValue(), '100')
+  assert.equal(await opacityPercent.inputValue(), '100')
   assert.equal(await degrees.inputValue(), '0')
   assert.equal(await control('mirrorX').getAttribute('aria-pressed'), 'false')
   await lea()
-  assert.equal(Number(await opacity.inputValue()), changed)
+  assert.equal(await opacityPercent.inputValue(), '34.5')
   await control('reset-look').click()
+  assert.equal(await opacityPercent.inputValue(), '100')
   assert.equal(await degrees.inputValue(), '0')
   assert.equal(await percent.inputValue(), '100')
   await cmd('Rückgängig')
   assert.equal(await degrees.inputValue(), '-17.4')
+  assert.equal(await opacityPercent.inputValue(), '34.5')
   assert.equal(await percent.inputValue(), '82.5')
   await cmd('Ebenen')
   await q('.ribbon-levels').waitFor()
@@ -246,7 +279,7 @@ try {
   const look = saved.scenes[0].marks.at(-1).layer
   assert.equal(look.rotation, -17.4)
   assert.equal(look.placement.scale, 0.825)
-  assert.equal(look.opacity, changed / 100)
+  assert.equal(look.opacity, 0.345)
   assert.equal(look.mirrorX, true)
   assert.equal(look.mirrorY, false)
   await click('.switch-view')
