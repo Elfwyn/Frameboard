@@ -23,6 +23,7 @@ export type Cue = {
 }
 export type Layer = Cue &
   ImageLook & {
+    orderId?: string
     through?: string
     behind?: boolean
     source?: string
@@ -63,6 +64,8 @@ export function validLayer(m: Mark, point: (p: Point) => boolean) {
   const { source, image, flip, round, entry = 'instant', travel, hidden, follow } = m.layer
   return (
     validCue(m.layer) &&
+    (m.layer.orderId === undefined ||
+      (typeof m.layer.orderId === 'string' && m.layer.orderId.length > 0)) &&
     (m.layer.through === undefined || typeof m.layer.through === 'string') &&
     (m.layer.behind === undefined || (m.type === 'pip' && typeof m.layer.behind === 'boolean')) &&
     (m.rings === undefined ||
@@ -131,7 +134,7 @@ export function layerShape(m: Mark) {
 export function maskPoints(mark: Mark) {
   return mark.rings ? [mark.points!, ...mark.rings].flat() : mark.points!
 }
-function shapeBox(mark: LayerMark) {
+export function shapeBox(mark: LayerMark) {
   if (mark.type === 'pip') return bounds(mark)
   const points = mark.type === 'mask' ? maskPoints(mark) : splitPoints(mark)
   if (!points.length) return bounds(mark)

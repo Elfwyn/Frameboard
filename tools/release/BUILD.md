@@ -32,6 +32,7 @@ node tools/release/ensemble.mjs
 node tools/release/examples.mjs
 PATH="$B/linux/tools:$PATH" node tools/release/screens.mjs
 SHOTS=tmp/pdfs node tests/layers.mjs
+SHOTS=tmp/pdfs node tests/overlap.mjs
 SHOTS=tmp/pdfs node tests/frame-layers.mjs
 SHOTS=tmp/pdfs node tests/wand.mjs
 node tests/footage.mjs  # benötigt ein System-FFmpeg mit Testquellen

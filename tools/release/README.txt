@@ -51,7 +51,9 @@ und das Stichwortregister auf Seite 41 direkt zum passenden Abschnitt.
   Seiten 35 bis 38   Weitergabe, Originalclips und Schnittliste
   Seiten 39 bis 41   Tastenkürzel, Fehlerhilfe und Register
 
-Im Ordner „Beispiele“ liegen „Zehn Ebenen“ und „Vier Frames“ für die
+Öffne „Drei am Gleis“ aus dem Ordner „Beispiele“. Auf Seite 22 siehst
+du, wie du die Figuren verschiebst und ihre Reihenfolge änderst.
+Im selben Ordner liegen „Zehn Ebenen“ und „Vier Frames“ für die
 Übungen auf Seite 25 und 26. Verbinde „Vier Frames“ bei Bedarf mit
 „Probefilm.mkv“ aus demselben Ordner. „Am Gleis im Takt“ auf Seite 31
 zeigt, wie ein Hintergrund über drei Szenen stehen bleibt. Öffne

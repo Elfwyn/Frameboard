@@ -11,11 +11,13 @@ import HistoryButtons from './HistoryButtons.vue'
 import { editHistory, historyKey } from './editHistory'
 import ImageControls from './ImageControls.vue'
 import LayerPanel from './LayerPanel.vue'
+import { panelRows, saveOrder, type Level } from './layerOrder'
 import { compose, type Strip } from './spans'
 import LayerStack from './LayerStack.vue'
 import LayerFields from './LayerFields.vue'
 import CueFields from './CueFields.vue'
 import {
+  shapeBox,
   sizeMotif,
   maskPoints,
   isLayer,
@@ -29,7 +31,7 @@ import { number, type Concept } from './model'
 import Overlay from './Overlay.vue'
 import { sceneImage, prepareFilter, replaceBackground } from './model'
 import { filters, type ImageFilter } from './filters'
-import { imageStyle, type ImageLook } from './imageLook'
+import { imageStyle, svgLook, type ImageLook } from './imageLook'
 import { cropStyle, fillFrame, zoomCrop, shiftCrop, type Crop } from './crop'
 import { credit } from './video'
 
@@ -97,13 +99,18 @@ const tracing = ref(false)
 const fileTarget = ref<LayerMark>()
 const layers = computed(() => draft.value.marks.filter(isLayer))
 const activeLayer = computed(() => (mark.value && isLayer(mark.value) ? mark.value : undefined))
+const contour = ref<LayerMark>()
+function toggleContour() {
+  contour.value = contour.value === activeLayer.value ? undefined : activeLayer.value
+}
 const layerUpload = ref<HTMLInputElement>()
 const layersOpen = ref(false)
-function selectLayer(l: LayerMark) {
+function selectLayer(l: Level) {
   if (pointer !== undefined) return
   endText()
   choose()
-  selected.value = draft.value.marks.indexOf(l)
+  selected.value = l ? draft.value.marks.indexOf(l) : -1
+  selectOnly.value = true
 }
 function changeImage(value: ImageLook) {
   remember()
@@ -115,16 +122,16 @@ function patch(layer: LayerMark, change: Partial<Layer>) {
   remember()
   Object.assign(layer.layer, change)
 }
-function order(layer: LayerMark, delta: number) {
-  const ordered = layers.value.slice()
-  const at = ordered.indexOf(layer)
-  if (layer.layer.locked || at < 0 || !delta || !ordered[at + delta]) return
+function order(layer: Level, delta: number) {
+  const rows = panelRows(draft.value, layers.value, composition.value.strips[index])
+  const at = rows.indexOf(layer)
+  const to = at - delta
+  if (layer?.layer.locked || at < 0 || !delta || to < 0 || to >= rows.length) return
   remember()
-  ordered.splice(at, 1)
-  ordered.splice(at + delta, 0, layer)
-  let pos = 0
-  draft.value.marks = draft.value.marks.map((m) => (isLayer(m) ? ordered[pos++] : m))
-  selected.value = draft.value.marks.indexOf(layer)
+  rows.splice(at, 1)
+  rows.splice(to, 0, layer)
+  saveOrder(draft.value, rows)
+  selected.value = layer ? draft.value.marks.indexOf(layer) : -1
   menu.value?.hide()
 }
 function layerAction(l: LayerMark, action: 'wand' | 'travel' | 'upload' | 'delete') {
@@ -210,11 +217,15 @@ function sourceOptions(item: Concept, e: MouseEvent) {
   sourceItem.value = item
   sourceMenu.value?.show(e)
 }
-function insertSource(type: 'mask' | 'pip' | 'split') {
-  if (!sourceItem.value || pointer !== undefined || loading.value) return
+function extract(image: string, type: 'wand' | 'mask') {
+  if (type === 'wand') startWand(image)
+  else insertSource('mask', image)
+}
+function insertSource(type: 'mask' | 'pip' | 'split', image = sourceItem.value?.image) {
+  if (!image || pointer !== undefined || loading.value) return
   endText()
   choose(type)
-  pendingImage.value = sourceItem.value.image
+  pendingImage.value = image
   galleryOpen.value = false
   if (type === 'mask') reset()
 }
@@ -321,6 +332,7 @@ function undo(redo = false) {
 }
 function choose(type?: Tool) {
   pendingImage.value = undefined
+  contour.value = undefined
   menu.value?.hide()
   travelTarget.value = undefined
   selectOnly.value = false
@@ -406,7 +418,36 @@ function doubleClick(e: MouseEvent) {
   if (mark.value?.type === 'text') editText(false)
 }
 
-let drag: { at: Point; original: Mark; handle: string; creating: boolean; previous: Scene } | null = null
+// Shared windows live on a private copy of their first shot. Dragging one
+// must preserve the owner's timing and participate in the editor history.
+const windows = computed(() => {
+  if (!layersOpen.value || armed.value || mark.value || tracing.value) return []
+  return composition.value.strips[index].flatMap(({ mark: m, owner, last }) => {
+    if (
+      !m ||
+      owner === index ||
+      m.type !== 'pip' ||
+      m.layer.hidden ||
+      m.layer.locked ||
+      (m.layer.behind && m.layer.source === draft.value.id)
+    )
+      return []
+    const { x, y, w, h } = shapeBox(m)
+    const source = m.layer.behind ? draft.value : editScenes.value.find((s) => s.id === m.layer.source)
+    const transform =
+      (m.layer.behind ? '' : svgLook(m.layer, x + w / 2, y + h / 2) || '') +
+      (svgLook(source?.look, x + w / 2, y + h / 2) || '')
+    return [{ m, x, y, w, h, transform, range: number(owner) + '–' + number(last) }]
+  })
+})
+let drag: {
+  at: Point
+  original: Mark
+  handle: string
+  creating: boolean
+  previous: Scene
+  shared?: { m: LayerMark; before: Record<number, Scene> }
+} | null = null
 let pointer: number | undefined
 function start(e: PointerEvent) {
   if ((e.button !== 0 && e.button !== 1) || pointer !== undefined || loading.value) return
@@ -432,6 +473,18 @@ function start(e: PointerEvent) {
     drag = { at, original: clone(m), handle: 'travel', creating: false, previous: clone(draft.value) }
     m.layer.travel = [at, at]
     travelTarget.value = undefined
+    return
+  }
+  const window = windows.value[Number(target.getAttribute('data-window') ?? -1)]
+  if (window && !shortcut(e)) {
+    drag = {
+      at,
+      original: clone(window.m),
+      handle: '',
+      creating: false,
+      previous: clone(draft.value),
+      shared: { m: window.m, before: clone(linked.value) },
+    }
     return
   }
   const idx = hit(target)
@@ -495,9 +548,10 @@ function move(e: PointerEvent) {
     pan(e)
     return
   }
-  if (!drag || !mark.value) return
-  const m = mark.value,
-    p = point(e),
+  if (!drag) return
+  const m = drag.shared?.m ?? mark.value
+  if (!m) return
+  const p = point(e),
     { at, original: o, handle, creating } = drag
   if (handle === 'travel' && m.layer) {
     m.layer.travel = [at, p]
@@ -507,6 +561,13 @@ function move(e: PointerEvent) {
     const last = m.points!.at(-1)!
     if (Math.hypot(last[0] - p[0], last[1] - p[1]) >= 12) m.points!.push(p)
     m.b = p
+    return
+  }
+  if (handle === 'scale' && isLayer(o)) {
+    const { x, y, w, h } = shapeBox(o)
+    const radius = ([px, py]: Point) => Math.hypot(px - x - w / 2, py - y - h / 2)
+    Object.assign(m, clone(o))
+    if (isLayer(m)) sizeMotif(m, radius(p) / Math.max(1, radius(at)))
     return
   }
   if (m.type === 'mask' && handle) {
@@ -558,7 +619,8 @@ function cancelDrag() {
   if (cropDrag) draft.value.crop = cropDrag.start
   cropDrag = undefined
   tracing.value = false
-  if (drag) draft.value = drag.previous
+  if (drag?.shared) linked.value = drag.shared.before
+  else if (drag) draft.value = drag.previous
   if (pointer !== undefined && viewport.value?.hasPointerCapture(pointer))
     viewport.value.releasePointerCapture(pointer)
   drag = null
@@ -573,8 +635,13 @@ function finish(e: PointerEvent) {
   panning.value = false
   if (!drag) return
   tracing.value = false
-  const { previous, creating, original } = drag
+  const { previous, creating, original, shared } = drag
   drag = null
+  if (shared) {
+    if (JSON.stringify(original) !== JSON.stringify(shared.m))
+      record({ scene: previous, linked: shared.before })
+    return
+  }
   const m = mark.value
   const tooShort =
     m.type === 'mask'
@@ -628,7 +695,9 @@ function key(e: KeyboardEvent) {
     editing.value ||
     menuOpen.value ||
     (!wand.value &&
-      document.querySelector('.q-menu .layer-fields,.q-menu .image-controls,.source-actions')) ||
+      document.querySelector(
+        '.q-menu .layer-fields,.q-menu .image-controls,.source-actions,.cutout-picker',
+      )) ||
     (e.target as HTMLElement)?.matches('input,textarea')
   )
     return
@@ -874,8 +943,29 @@ function save() {
             :marks="draft.marks"
             :selected="tracing ? -1 : selected"
             :selecting="selectOnly"
+            :contour="!!activeLayer && contour === activeLayer"
           >
             <LayerStack v-if="!tracing" :scene="composition.frames[index]" :scenes="editScenes" />
+            <g v-for="(win, i) in windows" :key="i" :transform="win.transform">
+              <rect
+                class="shared-window"
+                :data-window="i"
+                :x="win.x"
+                :y="win.y"
+                :width="win.w"
+                :height="win.h"
+                fill="transparent"
+                stroke="#17665e"
+                stroke-width="3"
+                stroke-dasharray="10 5"
+              >
+                <title>{{ tr('sharedLayer', { range: win.range }) }}</title>
+              </rect>
+              <g pointer-events="none" :transform="'translate(' + win.x + ' ' + win.y + ')'">
+                <rect width="105" height="31" rx="4" fill="#17665e" />
+                <text x="8" y="22" font-size="20" fill="white">✥ {{ win.range }}</text>
+              </g>
+            </g>
           </Overlay>
         </template>
       </div>
@@ -1212,6 +1302,9 @@ function save() {
         :layers="layers"
         :strips="composition.strips[index]"
         :active="activeLayer"
+        :contour="!!activeLayer && contour === activeLayer"
+        @contour="toggleContour"
+        @extract="extract"
         :scene="draft"
         :scenes="editScenes"
         :gallery="gallery"
@@ -1303,9 +1396,21 @@ function save() {
         <span v-else-if="currentTool" :style="{ color: currentTool.color }"
           >{{ currentTool.name }} · {{ tr('drag') }}</span
         >
-        <span v-else-if="activeLayer?.type === 'mask' && activeLayer.layer.flip" class="selection-tip">{{
-          tr('moveMotif')
-        }}</span>
+        <span
+          v-else-if="layersOpen && activeLayer?.type === 'mask' && activeLayer.layer.flip"
+          class="selection-tip"
+          >{{ tr(contour === activeLayer ? 'editContour' : 'moveMotif') }}</span
+        >
+        <button
+          v-else-if="activeLayer?.type === 'mask' && activeLayer.layer.flip"
+          class="selection-tip contour-switch"
+          :aria-pressed="contour === activeLayer"
+          @click="toggleContour"
+        >
+          <q-icon :name="contour === activeLayer ? 'open_with' : 'polyline'" />{{
+            tr(contour === activeLayer ? 'moveCutout' : 'editContour')
+          }}
+        </button>
         <span v-else-if="activeLayer" class="selection-tip"
           >{{ tr(activeLayer.type) }} · {{ tr('layerHelp') }}</span
         >
@@ -1534,6 +1639,20 @@ footer {
 }
 .drawing:not(.creating, .grab, .moving) :deep(circle) {
   cursor: crosshair;
+}
+.shared-window {
+  cursor: move;
+}
+.drawing :deep(circle[data-handle='scale']) {
+  cursor: nwse-resize !important;
+}
+.contour-switch {
+  cursor: pointer;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  pointer-events: auto;
 }
 .drawing.cropping::after {
   content: '';

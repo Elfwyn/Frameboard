@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { depth } from './layerOrder'
 import { svgLook } from './imageLook'
 import { cropRect } from './crop'
 import { computed, useId } from 'vue'
@@ -41,19 +42,60 @@ const layers = computed(() =>
     }
   }),
 )
+// Keep each footage slot tied to its source. A shared backdrop and the
+// local inset are separate visible rows, even though they share a clip.
+const paint = computed(() => {
+  const rank = depth(props.scene)
+  const active = layers.value.filter((l) => l.active)
+  const inset = active.some((l) => l.mark.layer.behind)
+  type RenderLayer = (typeof active)[number]
+  const passes: { layer: RenderLayer | null; rank: number; key: string; inset: boolean }[] = []
+  for (const layer of active) {
+    passes.push({ layer, rank: rank(layer.mark), key: layer.id, inset: false })
+    if (layer.mark.layer.behind && layer.source?.id !== props.scene.id)
+      passes.push({ layer, rank: rank(null), key: layer.id + '-inset', inset: true })
+  }
+  // The host normally paints the base image below the SVG. Redraw it only
+  // if the user moved a layer underneath it.
+  const redraw = !inset && passes.some((p) => p.rank > rank(null))
+  if (redraw) passes.push({ layer: null, rank: rank(null), key: 'base', inset: false })
+  passes.sort((a, b) => b.rank - a.rank)
+  return { clear: inset || redraw, passes }
+})
 </script>
 <template>
-  <!-- The local picture moves into the inset. Clear the full-size copy once,
-       below all backdrops, so it cannot bleed through a translucent background. -->
-  <rect
-    v-if="layers.some((l) => l.active && l.mark.layer.behind)"
-    width="1280"
-    height="720"
-    fill="white"
-  />
-  <g v-for="layer in layers" :key="layer.id" class="montage" pointer-events="none">
-    <g v-if="layer.active" :data-layer="layer.mark.type">
-      <defs>
+  <rect v-if="paint.clear" width="1280" height="720" fill="white" pointer-events="none" />
+  <g v-for="{ layer, key, inset } in paint.passes" :key="key" class="montage" pointer-events="none">
+    <g
+      v-if="!layer"
+      data-artwork="base"
+      :style="{
+        transform: time === undefined ? undefined : cameraTransform(scene, time),
+        transformOrigin: '0 0',
+      }"
+    >
+      <image
+        v-if="scene.image"
+        :href="footage?.[0] || sceneImage(scene)"
+        :opacity="scene.look?.opacity"
+        :transform="svgLook(scene.look)"
+        v-bind="cropRect(scene.crop)"
+      />
+      <template v-for="m in scene.marks">
+        <polyline
+          v-if="m.type === 'pen'"
+          :points="m.points?.join(' ')"
+          :stroke-width="m.width"
+          :stroke="m.color"
+        />
+      </template>
+    </g>
+    <g
+      v-else
+      :data-layer="inset ? undefined : layer.mark.type"
+      :data-artwork="inset ? 'inset' : layer.mark.layer.behind ? 'backdrop' : 'layer'"
+    >
+      <defs v-if="inset || !layer.mark.layer.behind">
         <clipPath :id="layer.id"><path clip-rule="evenodd" :d="layerShape(layer.mark)" /></clipPath>
         <clipPath :id="layer.id + '-wipe'">
           <rect
@@ -64,7 +106,10 @@ const layers = computed(() =>
           />
         </clipPath>
       </defs>
-      <g v-if="layer.cutout" :opacity="layer.mark.layer.behind ? layer.mark.layer.opacity : undefined">
+      <g
+        v-if="layer.cutout && !inset"
+        :opacity="layer.mark.layer.behind ? layer.mark.layer.opacity : undefined"
+      >
         <g :transform="layer.mark.layer.behind ? svgLook(layer.mark.layer) : undefined">
           <rect v-if="!layer.mark.layer.behind" width="1280" height="720" fill="white" />
           <image
@@ -87,7 +132,7 @@ const layers = computed(() =>
           </template> </g
       ></g>
       <g
-        v-if="!(layer.mark.layer.behind && layer.source?.id === scene.id)"
+        v-if="inset || !layer.mark.layer.behind"
         :transform="layer.transform + (layer.windowTransform || '')"
         :opacity="layer.alpha"
       >

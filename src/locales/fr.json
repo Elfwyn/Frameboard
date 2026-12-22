@@ -372,5 +372,11 @@
   "adjustImage": "Ajuster l’image",
   "rotation": "Rotation",
   "mirrorX": "Miroir horizontal",
-  "mirrorY": "Miroir vertical"
+  "mirrorY": "Miroir vertical",
+  "editContour": "Modifier le contour",
+  "moveCutout": "Déplacer le motif",
+  "newCutout": "Détourer sur un nouveau calque",
+  "manualCutout": "À la main",
+  "selectedLayer": "Calque sélectionné",
+  "dragCutout": "Glisser pour déplacer · Tirer les coins pour redimensionner"
 }

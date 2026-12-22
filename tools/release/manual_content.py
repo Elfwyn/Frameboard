@@ -788,18 +788,18 @@ page(
     ),
     pair(
         (
-            "Lokale Ebene",
-            "Klicke auf das Szenenbild für seine Bildwerte. Zusätzliche lokale Ebenen benennst du per Doppelklick oder F2. Enter bestätigt. Ziehe am Punktgriff oder nutze Alt + Pfeil auf oder ab zum Sortieren.",
+            "Vorn und hinten",
+            "Ziehe den Punktgriff links auf die Zielzeile. Die grüne Linie zeigt den neuen Platz. Auch das Szenenbild lässt sich sortieren. Alternativ nutze Alt + ↑ oder ↓. Die Reihenfolge gilt nur in dieser Szene.",
         ),
         (
             "Geteilte Ebene",
-            "Die Kette zeigt den Bereich. Die Quelle zählt in ihrer eigenen Szene nur einmal. Änderungen an Deckkraft, Auge oder Schloss gelten im ganzen Bereich. Position und Ablauf bearbeitest du in der ersten Zeile.",
+            "Die Kette zeigt den gemeinsamen Bereich. Ziehe das gestrichelte Bildfenster direkt in einer Folgeszene. Seine Position, Deckkraft der verknüpften Ebene und Sichtbarkeit gelten für den ganzen Bereich.",
         ),
     ),
     rows(
         (
             "Miniatur",
-            "Öffnet die Eigenschaften. Bei lokalen Einfügungen kannst du die Bildquelle wechseln oder „Bilddatei …“ verwenden.",
+            "Öffnet die Eigenschaften. Doppelklick auf den Namen oder F2 benennt die Ebene um. Enter bestätigt.",
         ),
         (
             "Auge",
@@ -896,7 +896,7 @@ page(
     ),
     tip(
         "Wo läuft die Bewegung?",
-        "„Skizze bearbeiten“ führt zur ersten Szene. Von und Bis, Fahrt und Einblendung beziehen sich auf die Gesamtdauer der Spur. Auch ein Splitscreen kann über die nächste Schnittkante hinausreichen.",
+        "Ziehe das kleine Bild bei offener Ebenenliste in Szene 02. Die Zahl am Rahmen zeigt, welche Szenen mitziehen. „Skizze bearbeiten“ führt zur ersten Szene. Dort stellst du den Ablauf über die gesamte Spurdauer ein.",
         "move",
     ),
 )
@@ -906,31 +906,31 @@ page(
     "Motive von Hand freistellen",
     "Eine Maske ist eine geschlossene Kontur. Entscheide vor dem Zeichnen, ob du ein Motiv hinzufügen oder den Hintergrund des vorhandenen Motivs austauschen möchtest.",
     fig(
-        [("ticket-clean", None), ("vier-vorschau", (0.0, 0.0, 0.54, 1))],
-        143,
-        "Links das Ausgangsbild. Rechts liegt ein ausgeschnittenes Detail vor einem anderen Hintergrund.",
+        "arranged", 204,
+        "„Drei am Gleis“ mit drei freigestellten Figuren. Der grüne Rahmen gehört zur gewählten Figur Lea.",
+        (0.035,0.30,0.97,0.88),
     ),
     wide(
-        "Weg A  ·  Ein Motiv aus der Galerie hinzunehmen",
-        "Öffne die Galerielasche und wähle per Rechtsklick „Motiv freistellen“. Der Editor zeigt die Vorlage. Setze an einer gut erkennbaren Kante an. Umfahre das Motiv mit gedrückter Maustaste und kehre möglichst nah zum Startpunkt zurück. Beim Loslassen verbindet die App Anfang und Ende.",
+        "Weg A  ·  Ein Motiv als eigene Ebene hinzufügen",
+        "Klicke unter „Ebenen“ auf „Motiv freistellen“. Wähle neben dem Szenenbild, einer ausgewählten Bildquelle oder einer Galeriekachel „Von Hand“. Umfahre die Figur mit gedrückter linker Maustaste. Beim Loslassen schließt sich die Kontur.",
     ),
     pair(
         (
-            "Motiv platzieren",
-            "Ziehe das gewählte Motiv an seine Position. Mit Alt und Mausrad vergrößerst oder verkleinerst du das aktive Motiv samt Maske. Ziehst du dagegen an einem Konturpunkt, veränderst du nur die Maskenkante.",
+            "Das ganze Motiv bewegen",
+            "Klicke auf den Ebenennamen, auch wenn die Figur verdeckt ist. Ziehe im grünen Rahmen zum Verschieben und an einer Ecke zum Skalieren. Alt + Mausrad ändert ebenfalls die Größe.",
         ),
         (
-            "Die Maske prüfen",
-            "Öffne die Ebenenminiatur. „Motiv aus der Quelle“ ist aktiv. Prüfe den Rand vor einem andersfarbigen Hintergrund. Wenn Reste sichtbar sind, korrigiere die Punkte oder öffne „Maske nachbearbeiten“.",
+            "Die Kante korrigieren",
+            "„Kontur bearbeiten“ zeigt einzelne Punkte. Ziehe diese an die Bildkante. „Motiv verschieben“ bringt die vier Eckgriffe zurück. Über die Pfeile in der Liste holst du die Figur nach vorn oder hinten.",
         ),
     ),
     wide(
         "Weg B  ·  Das Szenenmotiv behalten",
-        "Wähle über das Plus der Ebenenliste „Freistellung“ und umrande den Teil des Szenenbilds, der bleiben soll. Lass „Motiv aus der Quelle“ aus. Wähle unter „Neuer Hintergrund“ eine andere Szene, ein Galeriebild oder „Leeres Papier“. Dadurch ersetzt du die Fläche außerhalb der Kontur. Diese Fläche kann zuvor angelegte Ebenen verdecken.",
+        "Wähle am Plus „Freistellung“ und umrande den Teil des Szenenbilds, der bleiben soll. Lass „Motiv aus der Quelle“ aus. Wähle einen neuen Hintergrund. Dieser kann andere Ebenen verdecken.",
     ),
     tip(
         "Wenn du mehrere Figuren kombinieren willst",
-        "Beginne mit einem gemeinsamen Szenenbild und füge jede Figur über Weg A hinzu. So kannst du sie unabhängig verschieben, sortieren und ausblenden. Bei klaren Farbkanten hilft der Zauberstab.",
+        "Öffne „Drei am Gleis“. Wähle Lea und ziehe sie zur Bildmitte. Hole sie vor Emil und schiebe sie wieder dahinter. Mit R siehst du die Überlappung ohne Hilfslinien.",
         "wand",
     ),
 )
@@ -938,7 +938,7 @@ page(
 page(
     "wand",
     "Mit dem Zauberstab freistellen",
-    "Klicke in der Galerielasche mit rechts auf ein Bild und wähle „Zauberstab“. Für eine Maske auf dem aktuellen Szenenbild findest du ihn im Kontextmenü unter „Bildmontage“.",
+    "Wähle „Ebenen“ → „Motiv freistellen“ → „Zauberstab“ neben deiner Quelle. So entsteht eine neue Ebene. Eine vorhandene Maske öffnest du mit „Maske nachbearbeiten“.",
     fig(
         [
             ("zauberstab", (0.24, 0.02, 0.76, 0.9)),
@@ -950,7 +950,7 @@ page(
     pair(
         (
             "Die erste Fläche wählen",
-            "Klicke ins Motiv. Der Zauberstab erfasst zusammenhängende Bereiche mit ähnlicher Farbe. Bei bereits transparenten Bildern nutzt er die sichtbare Form. Ein neuer normaler Klick ersetzt die Auswahl.",
+            "Bei transparenten Bildern ist die sichtbare Form bereits ausgewählt. Prüfe den Rand. Ein Klick ersetzt die Auswahl durch eine zusammenhängende Fläche mit ähnlicher Farbe.",
         ),
         (
             "Die Toleranz einstellen",
@@ -964,7 +964,7 @@ page(
         ),
         (
             "Die Kontur übernehmen",
-            "Enter erzeugt eine editierbare Maske. Ziehe einzelne Punkte an die Kante. Über die Ebenenminiatur und „Maske nachbearbeiten“ kommst du wieder zur Flächenauswahl. Esc bricht die laufende Maskenbearbeitung ab.",
+            "Enter übernimmt die Maske. Ziehe am Rahmen, um das Motiv zu platzieren. „Kontur bearbeiten“ zeigt die Punkte. Esc verwirft die laufende Zauberstabauswahl.",
         ),
     ),
     tip(
@@ -1725,7 +1725,7 @@ page(
         ),
         (
             "Kontur reagiert nicht",
-            "Löse das Schloss und wähle die Ebene in der Liste. Vergrößere die Arbeitsansicht. Ziehe einen einzelnen Punkt für die Kante oder das ausgewählte Quellmotiv für die Position.",
+            "Löse das Schloss. Wähle die Zeile und dann „Kontur bearbeiten“. Mit „Motiv verschieben“ kehrst du zum Rahmen zurück.",
         ),
         (
             "Auswahl läuft aus",

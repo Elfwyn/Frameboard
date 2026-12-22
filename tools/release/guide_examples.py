@@ -7,6 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 EXAMPLES = [
     Path("tmp/pdfs/Beispiele/Storyboard 01.frameboard.json"),
     Path("tmp/pdfs/Beispiele/Am Gleis im Takt.frameboard.json"),
+    Path("tmp/pdfs/Drei am Gleis.frameboard.json"),
     Path("tmp/pdfs/Beispiele/Vier Frames.frameboard.json"),
     Path("tmp/pdfs/Beispiele/Probefilm.mkv"),
     Path("tmp/pdfs/Beispiele/Taktspur.mp3"),

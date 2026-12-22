@@ -3,6 +3,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { credit } from './video'
 import { tr } from './i18n'
 import { layerTypes, type LayerType, type LayerMark, type Layer } from './effects'
+import { panelRows, type Level } from './layerOrder'
 import type { Strip } from './spans'
 import { images, number, sceneImage, type Scene, type Concept } from './model'
 import ImageControls from './ImageControls.vue'
@@ -13,15 +14,18 @@ import { type QMenu } from 'quasar'
 const props = defineProps<{
   layers: LayerMark[]
   strips: Strip[]
+  contour: boolean
   active?: LayerMark
   scene: Scene
   scenes: Scene[]
   gallery: Concept[]
 }>()
 const emit = defineEmits<{
+  contour: []
+  extract: [image: string, type: 'wand' | 'mask']
   create: [type: LayerType]
-  select: [m: LayerMark]
-  order: [m: LayerMark, delta: number]
+  select: [m: Level]
+  order: [m: Level, delta: number]
   patch: [m: LayerMark, change: Partial<Layer>]
   action: [m: LayerMark, action: 'travel' | 'delete' | 'upload' | 'wand']
   adjust: [value: ImageLook]
@@ -31,20 +35,7 @@ const strips = computed(
   () => new Map(props.strips.filter((bar) => bar.mark).map((bar) => [bar.mark!, bar])),
 )
 const inherited = (m: LayerMark) => !props.layers.includes(m)
-const backdrop = (m: LayerMark) => !!m.layer.behind
-const rows = computed(() => {
-  // Use the original marks, not the frame's time-adjusted copies. Keep local
-  // layers editable even if their cue begins in a later scene.
-  const shared = [...strips.value.keys()].filter(inherited)
-  const all = [...shared, ...props.layers]
-  const front = all.filter((m) => !backdrop(m)).reverse()
-  const back = all.filter(backdrop)
-  // compose removes the redundant base strip when it supplies its own backdrop.
-  const base =
-    props.strips.some((b) => !b.mark) ||
-    (!props.scene.image && props.scene.marks.some((m) => m.type === 'pen'))
-  return [...front, ...(base ? [null] : []), ...back]
-})
+const rows = computed(() => panelRows(props.scene, props.layers, props.strips))
 const inset = computed(() => rows.value.some((m) => m?.layer.behind && !m.layer.hidden))
 function span(m: LayerMark) {
   const bar = strips.value.get(m)
@@ -56,15 +47,30 @@ const linked = computed(() =>
     ? sharedSelection.value
     : undefined,
 )
-function select(m: LayerMark) {
-  sharedSelection.value = inherited(m) ? m : undefined
+function select(m: Level) {
+  sharedSelection.value = m && inherited(m) ? m : undefined
   emit('select', m)
 }
 
+const current = computed(() => props.active ?? linked.value)
+const selectedIndex = computed(() => (current.value ? rows.value.indexOf(current.value) : -1))
+const sources = computed(() => {
+  const names = new Map<string, string>()
+  const m = current.value
+  const image =
+    m && (m.type === 'mask' && !m.layer.flip ? props.scene.image : m.layer.image || source(m)?.image)
+  if (m && image) names.set(image, tr('selectedLayer') + ' · ' + label(m))
+  if (props.scene.image && !names.has(props.scene.image))
+    names.set(props.scene.image, tr('backgroundLayer') + ' · ' + props.scene.title)
+  for (const item of [...props.gallery].reverse())
+    if (!names.has(item.image)) names.set(item.image, item.title || tr('untitled'))
+  return [...names].map(([image, title]) => ({ image, title }))
+})
 const list = ref<HTMLElement>()
 const rename = ref<LayerMark>()
 const target = ref(-1)
-const moving = ref<LayerMark>()
+const moving = ref<Level>()
+const dragIndex = computed(() => (moving.value === undefined ? -1 : rows.value.indexOf(moving.value)))
 const properties = ref<QMenu>()
 const ids = new WeakMap<LayerMark, number>()
 let counter = 0
@@ -96,7 +102,8 @@ watch(
   () => props.active,
   async () => {
     await nextTick()
-    if (!moving.value) list.value?.querySelector('.current')?.scrollIntoView({ block: 'nearest' })
+    if (moving.value === undefined)
+      list.value?.querySelector('.current')?.scrollIntoView({ block: 'nearest' })
   },
   { immediate: true },
 )
@@ -111,35 +118,58 @@ function finish(m: LayerMark, input: HTMLInputElement) {
   const name = input.value.trim() || undefined
   if (name !== label(m) && name !== m.layer.name) emit('patch', m, { name })
 }
-function beginMove(e: PointerEvent, m: LayerMark) {
-  if (e.button !== 0) return
+let startY = 0
+function beginMove(e: PointerEvent, m: Level) {
+  if (e.button !== 0 || m?.layer.locked || rows.value.length < 2) return
   const grip = e.currentTarget as HTMLElement
+  grip.focus({ preventScroll: true })
   grip.setPointerCapture(e.pointerId)
+  startY = e.clientY
   moving.value = m
   select(m)
 }
 function move(e: PointerEvent) {
-  if (!moving.value) return
-  const box = list.value!.getBoundingClientRect()
-  if (e.clientY < box.top + 25) list.value!.scrollTop -= 14
-  if (e.clientY > box.bottom - 25) list.value!.scrollTop += 14
-  const row = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>('[data-level]')
-  target.value = Number(row?.dataset.level ?? -1)
+  if (moving.value === undefined || !list.value) return
+  if (Math.abs(e.clientY - startY) < 4) {
+    target.value = -1
+    return
+  }
+  const box = list.value.getBoundingClientRect()
+  if (e.clientY < box.top + 25) list.value.scrollTop -= 14
+  if (e.clientY > box.bottom - 25) list.value.scrollTop += 14
+  // Use the row bounds even over gaps, disabled controls or captured pointers.
+  const items = [...list.value.querySelectorAll<HTMLElement>('[data-level]')]
+  const hit = items.findIndex((el) => e.clientY < el.getBoundingClientRect().bottom)
+  const index = hit < 0 ? items.length - 1 : hit
+  target.value =
+    index === dragIndex.value ||
+    e.clientX < box.left - 20 ||
+    e.clientX > box.right + 20 ||
+    e.clientY < box.top - 40 ||
+    e.clientY > box.bottom + 40
+      ? -1
+      : index
+}
+function cancelByKey(e: KeyboardEvent) {
+  if (moving.value === undefined) return
+  e.stopPropagation()
+  cancelMove()
 }
 function cancelMove() {
   moving.value = undefined
   target.value = -1
 }
-function order(m: LayerMark, delta: number) {
+function order(m: Level, delta: number) {
   properties.value?.hide()
   emit('order', m, delta)
 }
-function drop() {
+function drop(e: PointerEvent) {
+  move(e)
   const m = moving.value
-  const destination = rows.value[target.value]
-  if (m && destination && !inherited(destination) && backdrop(m) === backdrop(destination))
-    emit('order', m, props.layers.indexOf(destination) - props.layers.indexOf(m))
+  const from = dragIndex.value
+  const to = target.value
   cancelMove()
+  if (m !== undefined && from >= 0 && to >= 0) order(m, from - to)
 }
 function show(m: LayerMark, e: MouseEvent) {
   if (m.layer.locked) return
@@ -173,12 +203,65 @@ function action(m: LayerMark, a: 'travel' | 'delete' | 'upload' | 'wand') {
         <q-icon name="close" />
       </button>
     </header>
+    <button v-if="sources.length" class="cutout-add" data-help="wand">
+      <q-icon name="content_cut" />{{ tr('traceSource') }}<q-space /><q-icon name="expand_more" />
+      <q-menu anchor="bottom right" self="top right" no-refocus>
+        <div class="cutout-picker" data-help-panel="wand">
+          <strong>{{ tr('newCutout') }}</strong>
+          <div v-for="{ image, title } in sources" :key="image" class="cutout-choice">
+            <img :src="images[image]" alt="" draggable="false" />
+            <strong :title="title">{{ title }}</strong>
+            <div>
+              <button v-close-popup class="quick-wand" @click="emit('extract', image, 'wand')">
+                <q-icon name="auto_fix_high" />{{ tr('wand') }}
+              </button>
+              <button v-close-popup class="quick-trace" @click="emit('extract', image, 'mask')">
+                <q-icon name="gesture" />{{ tr('manualCutout') }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </q-menu>
+    </button>
     <div class="stack" ref="list">
-      <template v-for="(m, i) in rows" :key="m ? id(m) : 'base'">
+      <div
+        v-for="(m, i) in rows"
+        :key="m ? id(m) : 'base'"
+        :data-level="i"
+        class="level"
+        :class="{
+          'scene-level': !m,
+          current: m && (m === active || m === linked),
+          inherited: m && inherited(m),
+          muted: m?.layer.hidden,
+          destination: i === target,
+          above: i === target && i < dragIndex,
+          moving: m === moving,
+        }"
+        @click="select(m)"
+        @contextmenu.prevent="m && show(m, $event)"
+        @keydown.alt.up.stop.prevent="order(m, 1)"
+        @keydown.alt.down.stop.prevent="order(m, -1)"
+      >
+        <button
+          class="grip"
+          :title="tr('moveLayer')"
+          :aria-label="tr('moveLayer')"
+          :disabled="m?.layer.locked || rows.length < 2"
+          @pointerdown="beginMove($event, m)"
+          @pointermove="move"
+          @pointerup="drop"
+          @pointercancel="cancelMove"
+          @keydown.esc="cancelByKey"
+          @lostpointercapture="cancelMove"
+          @click.stop
+        >
+          <q-icon name="drag_indicator" />
+        </button>
         <button
           v-if="!m"
           type="button"
-          class="level scene-level"
+          class="scene-settings"
           :title="tr('adjustImage')"
           :disabled="!scene.image"
         >
@@ -197,40 +280,7 @@ function action(m: LayerMark, a: 'travel' | 'delete' | 'upload' | 'wand') {
             ><ImageControls class="cue-fields" :look="scene.look" @patch="emit('adjust', $event)"
           /></q-menu>
         </button>
-        <div
-          v-else
-          :data-level="i"
-          class="level"
-          :class="{
-            current: m === active || m === linked,
-            inherited: inherited(m),
-            muted: m.layer.hidden,
-            destination: i === target,
-            moving: m === moving,
-          }"
-          @click="select(m)"
-          @contextmenu.prevent="show(m, $event)"
-          @keydown.alt.up.stop.prevent="!inherited(m) && emit('order', m, 1)"
-          @keydown.alt.down.stop.prevent="!inherited(m) && emit('order', m, -1)"
-        >
-          <q-icon
-            v-if="inherited(m)"
-            name="link"
-            class="link-icon"
-            :title="tr('sharedLayer', { range: span(m) })"
-          />
-          <button
-            v-else
-            class="grip"
-            :title="tr('moveLayer')"
-            :disabled="m.layer.locked"
-            @pointerdown="beginMove($event, m)"
-            @pointermove="move"
-            @pointerup="drop"
-            @lostpointercapture="cancelMove"
-          >
-            <q-icon name="drag_indicator" />
-          </button>
+        <template v-else>
           <button
             class="eye"
             :title="tr(m.layer.hidden ? 'showLayer' : 'hideLayer')"
@@ -276,7 +326,46 @@ function action(m: LayerMark, a: 'travel' | 'delete' | 'upload' | 'wand') {
           >
             <q-icon :name="m.layer.locked ? 'lock' : 'lock_open'" />
           </button>
-        </div>
+        </template>
+      </div>
+    </div>
+    <div v-if="current" class="level-tools">
+      <div class="tool-row">
+        <button
+          class="raise"
+          :title="tr('forward')"
+          :aria-label="tr('forward')"
+          :disabled="current.layer.locked || selectedIndex <= 0"
+          @click="order(current, 1)"
+        >
+          <q-icon name="arrow_upward" />
+        </button>
+        <button
+          class="lower"
+          :title="tr('backward')"
+          :aria-label="tr('backward')"
+          :disabled="current.layer.locked || selectedIndex >= rows.length - 1"
+          @click="order(current, -1)"
+        >
+          <q-icon name="arrow_downward" />
+        </button>
+        <q-space />
+        <button
+          v-if="active?.type === 'mask' && thumbnail(active)"
+          :disabled="active.layer.locked"
+          class="refine"
+          @click="action(active, 'wand')"
+        >
+          <q-icon name="auto_fix_high" />{{ tr('refineMask') }}
+        </button>
+      </div>
+      <template v-if="active?.type === 'mask' && active.layer.flip && !active.layer.locked">
+        <button class="toggle-contour" :aria-pressed="contour" @click="emit('contour')">
+          <q-icon :name="contour ? 'open_with' : 'polyline'" />{{
+            tr(contour ? 'moveCutout' : 'editContour')
+          }}
+        </button>
+        <small v-if="!contour">{{ tr('dragCutout') }}</small>
       </template>
     </div>
     <q-menu ref="properties" no-parent-event touch-position no-refocus>
@@ -326,12 +415,16 @@ header {
   border-bottom: 1px solid var(--rule);
   font-weight: 600;
 }
-.scene-level {
+.scene-settings {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: 24px 40px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 3px;
   width: 100%;
   text-align: left;
 }
 .scene-level .base-icon {
-  grid-column: span 2;
   justify-self: center;
   color: #676862;
 }
@@ -355,6 +448,78 @@ header {
   padding: 7px;
   border-radius: 4px;
 }
+.cutout-add,
+.tool-row,
+.cutout-choice button,
+.level-tools button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cutout-add,
+.level-tools {
+  background: #ebf4ef;
+  color: #145d57;
+  padding: 7px 9px;
+  border-block: 1px solid #17665e30;
+}
+.level-tools {
+  display: grid;
+  gap: 4px;
+}
+.level-tools button,
+.cutout-choice button {
+  padding: 5px 6px;
+  border-radius: 4px;
+}
+.level-tools button:enabled:hover,
+.cutout-add:hover,
+.cutout-choice button:hover {
+  background: #17665e19;
+}
+.level-tools small {
+  line-height: 1.35;
+}
+.cutout-picker {
+  width: min(360px, 92vw);
+  max-height: 56vh;
+  overflow: auto;
+  font-size: 13px;
+  padding: 8px;
+  background: var(--paper);
+}
+.cutout-picker > strong {
+  display: block;
+  padding: 6px;
+  position: sticky;
+  top: -8px;
+  background: var(--paper);
+  z-index: 1;
+}
+.cutout-choice {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 3px 8px;
+  padding: 7px 2px;
+  border-top: 1px solid #47474130;
+}
+.cutout-choice img {
+  width: 58px;
+  height: 53px;
+  object-fit: contain;
+  grid-row: span 2;
+  background: #fff;
+}
+.cutout-choice strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cutout-choice div {
+  display: flex;
+  flex-wrap: wrap;
+  color: #145d57;
+}
 .stack {
   flex: 1;
   overflow: auto;
@@ -363,7 +528,7 @@ header {
 }
 .level {
   display: grid;
-  grid-template-columns: 18px 24px 40px minmax(0, 1fr) 24px;
+  grid-template-columns: 23px 24px 40px minmax(0, 1fr) 24px;
   align-items: center;
   gap: 3px;
   padding: 4px 3px;
@@ -378,8 +543,11 @@ header {
   box-shadow: inset 3px 0 #b3483d;
 }
 .level.destination {
-  outline: 2px solid #285886;
-  outline-offset: -2px;
+  background: #d7eff0;
+  box-shadow: inset 0 -3px #17665e;
+}
+.level.destination.above {
+  box-shadow: inset 0 3px #17665e;
 }
 .level.moving {
   opacity: 0.6;
@@ -397,9 +565,17 @@ button {
   font-size: 17px;
 }
 .grip {
+  align-self: stretch;
   cursor: grab;
   touch-action: none;
   color: #747472;
+}
+.grip:active {
+  cursor: grabbing;
+}
+.grip:hover:enabled {
+  background: #17665e19;
+  color: #17665e;
 }
 button:disabled {
   opacity: 0.4;

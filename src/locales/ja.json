@@ -372,5 +372,11 @@
   "adjustImage": "画像を調整",
   "rotation": "回転",
   "mirrorX": "左右反転",
-  "mirrorY": "上下反転"
+  "mirrorY": "上下反転",
+  "editContour": "輪郭を編集",
+  "moveCutout": "切り抜きを移動",
+  "newCutout": "新しいレイヤーに切り抜く",
+  "manualCutout": "手描き",
+  "selectedLayer": "選択したレイヤー",
+  "dragCutout": "ドラッグで移動 · 角をドラッグしてサイズ変更"
 }

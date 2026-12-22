@@ -372,5 +372,11 @@
   "adjustImage": "Adjust image",
   "rotation": "Rotation",
   "mirrorX": "Flip horizontally",
-  "mirrorY": "Flip vertically"
+  "mirrorY": "Flip vertically",
+  "editContour": "Edit outline",
+  "moveCutout": "Move cutout",
+  "newCutout": "Cut out as new layer",
+  "manualCutout": "By hand",
+  "selectedLayer": "Selected layer",
+  "dragCutout": "Drag to move · Drag corners to resize"
 }

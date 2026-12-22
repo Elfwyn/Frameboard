@@ -76,6 +76,12 @@ onMounted(async () => {
     for (let x = Math.ceil((w - cw) / 2) + 1; x < (w + cw) / 2 - 1; x += 4)
       if (original.data[(y * w + x) * 4 + 3] < 16) empty++
   alphaOnly = empty > (cw * ch) / 320
+  if (alphaOnly && !props.existing) {
+    // All visible islands of an already transparent asset are ready to use.
+    // A click can still restrict the selection to a single connected area.
+    region = region.map((_, i) => Number(original!.data[i * 4 + 3] >= 16))
+    draw()
+  }
   if (props.existing) {
     ctx.clearRect(0, 0, w, h)
     ctx.beginPath()

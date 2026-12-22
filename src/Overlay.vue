@@ -1,9 +1,26 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { Mark } from './model'
-import { motifTransform, layerShape, isLayer, maskPoints } from './effects'
+import { shapeBox, motifTransform, layerShape, isLayer, maskPoints } from './effects'
 import { bounds } from './motion'
-const props = defineProps<{ marks: Mark[]; selected?: number; selecting?: boolean }>()
+const props = defineProps<{ marks: Mark[]; selected?: number; contour?: boolean; selecting?: boolean }>()
+const box = computed(() => {
+  const m = props.marks[props.selected ?? -1]
+  if (!m || !isLayer(m) || m.type !== 'mask' || !m.layer.flip || m.layer.locked || props.contour) return
+  const { x, y, w, h } = shapeBox(m)
+  return {
+    x,
+    y,
+    width: w,
+    height: h,
+    corners: [
+      [x, y],
+      [x + w, y],
+      [x + w, y + h],
+      [x, y + h],
+    ],
+  }
+})
 // Paint the sketch under composited layers and all direction guides above them.
 // Mark indices always refer to the unmodified scene, including during selection.
 const paintOrder = computed(() => {
@@ -12,6 +29,10 @@ const paintOrder = computed(() => {
   props.marks.forEach((m, i) => {
     if (!m.layer?.hidden) (m.type === 'pen' ? ink : guides).push(i)
   })
+  // The chosen motif owns its drag surface even underneath another cutout.
+  const selected = props.selected ?? -1
+  const i = guides.indexOf(selected)
+  if (i >= 0 && props.marks[selected].layer) guides.push(...guides.splice(i, 1))
   return [...ink, -1, ...guides]
 })
 function head(m: Mark) {
@@ -52,7 +73,13 @@ function head(m: Mark) {
             stroke="transparent"
             stroke-width="24"
           />
-          <path :d="layerShape(m)" :stroke-width="3" stroke-dasharray="14 7" fill="none" />
+          <path
+            v-if="!box || selected === i"
+            :d="layerShape(m)"
+            :stroke-width="3"
+            stroke-dasharray="14 7"
+            fill="none"
+          />
           <line
             v-if="m.type === 'split'"
             :x1="m.a[0]"
@@ -155,7 +182,30 @@ function head(m: Mark) {
           />
           <polyline :points="m.points?.join(' ')" />
         </template>
-        <template v-if="i === selected && !m.layer?.locked">
+        <template v-if="i === selected && box">
+          <rect
+            class="motif-box"
+            :x="box.x"
+            :y="box.y"
+            :width="box.width"
+            :height="box.height"
+            stroke="#17665e"
+            stroke-width="2"
+            fill="transparent"
+          />
+          <circle
+            v-for="(p, k) in box.corners"
+            :key="k"
+            data-handle="scale"
+            :cx="p[0]"
+            :cy="p[1]"
+            r="8"
+            stroke="#17665e"
+            fill="white"
+            stroke-width="3"
+          />
+        </template>
+        <template v-else-if="i === selected && !m.layer?.locked">
           <circle
             v-for="(p, k) in m.type === 'mask'
               ? maskPoints(m)

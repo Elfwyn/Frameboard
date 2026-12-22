@@ -22,6 +22,7 @@ export type Mark = {
 export type Scene = {
   id: string
   image: string
+  layerOrder?: (string | null)[]
   videoOffset?: number
   look?: ImageLook
   crop?: Crop
@@ -192,6 +193,10 @@ export function parse(raw: string): Board {
         (s.cameraCue === undefined || (!!s.cameraCue && validCue(s.cameraCue))) &&
         (s.transitionDuration === undefined ||
           (Number.isFinite(s.transitionDuration) && s.transitionDuration > 0)) &&
+        (s.layerOrder === undefined ||
+          (Array.isArray(s.layerOrder) &&
+            new Set(s.layerOrder).size === s.layerOrder.length &&
+            s.layerOrder.every((id) => id === null || (typeof id === 'string' && id.length > 0)))) &&
         Array.isArray(s.marks) &&
         s.marks.every(
           (m) =>

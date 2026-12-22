@@ -101,6 +101,7 @@ try {
   const d = await pathData()
   assert.equal(d.split('M').length, 5)
   assert.ok(d.includes('960'))
+  await click('.contour-switch')
   await q('.drawing [data-handle="0"]').dragTo(q('.drawing'), { targetPosition: { x: 180, y: 126 } })
   assert.notEqual(d, await pathData())
   await key('Control+z')

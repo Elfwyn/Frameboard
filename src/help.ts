@@ -24,7 +24,7 @@ export function contextualHelp() {
       'gallery'
     )
   const editor = document.querySelector<HTMLElement>('.editor')
-  if (editor) return editor.dataset.helpScreen || 'editor'
+  if (editor) return hovered('.layer-panel [data-help]:hover') || editor.dataset.helpScreen || 'editor'
   return (
     hovered('.open-rhythm:hover, .asset-strips:hover, [data-help=rail]:hover') ||
     focus?.dataset.help ||

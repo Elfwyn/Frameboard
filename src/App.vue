@@ -328,6 +328,13 @@ function changeStart(i: number, e: Event) {
 function add(i: number, source?: Scene) {
   checkpoint()
   const s = source ? { ...clone(source), id: crypto.randomUUID() } : empty()
+  // Duplicated local marks may overlap the original span in the new scene.
+  for (const { layer } of s.marks) {
+    if (!layer?.orderId) continue
+    const old = layer.orderId
+    const id = (layer.orderId = crypto.randomUUID())
+    if (s.layerOrder) s.layerOrder = s.layerOrder.map((key) => (key === old ? id : key))
+  }
   scenes.value.splice(i, 0, s)
   nextTick(() => {
     const row = document.getElementById('row-' + s.id)

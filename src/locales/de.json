@@ -372,5 +372,11 @@
   "adjustImage": "Bild anpassen",
   "rotation": "Drehung",
   "mirrorX": "Horizontal spiegeln",
-  "mirrorY": "Vertikal spiegeln"
+  "mirrorY": "Vertikal spiegeln",
+  "editContour": "Kontur bearbeiten",
+  "moveCutout": "Motiv verschieben",
+  "newCutout": "Als neue Ebene freistellen",
+  "manualCutout": "Von Hand",
+  "selectedLayer": "Ausgewählte Ebene",
+  "dragCutout": "Ziehen zum Verschieben · Ecken ziehen für Größe"
 }
