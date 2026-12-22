@@ -310,10 +310,28 @@ try {
   await row('Lea').locator('.name button').click()
   await q('.motif-box').waitFor()
   assert.equal(await turn(-26, true), -30)
-  assert.equal(await turn(-165, true), 165)
   await key('Control+F1')
+  await q('.inline-look .degrees').waitFor()
+  assert.equal(await turn(-165, true), 165)
+  await key('Control+z')
+  assert.equal(await q('.inline-look .degrees').inputValue(), '-30')
+  await key('Control+y')
   const opacity = q('.inline-look .image-opacity')
   assert.equal(await q('.inline-look .degrees').inputValue(), '165')
+  const percent = q('.inline-look .scale-percent')
+  const initial = Number(await percent.inputValue())
+  await q('.drawing').hover()
+  await page.keyboard.down('Alt')
+  await page.mouse.wheel(0, 100)
+  await page.keyboard.up('Alt')
+  await page.waitForFunction(
+    (before) => document.querySelector('.inline-look .scale-percent').valueAsNumber < before,
+    initial,
+  )
+  await key('Control+z')
+  assert.equal(Number(await percent.inputValue()), initial)
+  await percent.fill('70')
+  await percent.press('Enter')
   await opacity.press('ArrowLeft')
   assert.equal(await opacity.inputValue(), '99')
   await key('Control+z')
@@ -323,7 +341,12 @@ try {
   await save()
   const updated = JSON.parse(await readFile(file, 'utf8'))
   const moved = updated.scenes[0].marks.find((m) => m.layer.image === 'person-7.png')
-  assert.ok(Math.abs(moved.points[0][0] - lea.points[0][0] + 100) < 2)
+  const centerX = (mark) => {
+    const xs = mark.points.map(([x]) => x)
+    return (Math.min(...xs) + Math.max(...xs)) / 2
+  }
+  assert.ok(Math.abs(centerX(moved) - centerX(lea) + 100) < 2)
+  assert.equal(moved.layer.placement.scale, 0.7)
   assert.equal(moved.layer.through, later.id)
   assert.equal(moved.layer.rotation, 165)
   assert.equal(moved.layer.opacity, 0.99)

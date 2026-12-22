@@ -1,8 +1,30 @@
 <script setup lang="ts">
 import { tr } from './i18n'
 import type { ImageLook } from './imageLook'
-defineProps<{ look?: ImageLook; inline?: boolean; disabled?: boolean }>()
-const emit = defineEmits<{ patch: [value: ImageLook] }>()
+const props = defineProps<{
+  look?: ImageLook
+  inline?: boolean
+  disabled?: boolean
+  size?: { percent: number; max: number }
+}>()
+const emit = defineEmits<{ patch: [value: ImageLook, scale?: number] }>()
+// A click on a slider track can emit input before focus. Group that first
+// change with the rest of the drag in editHistory.
+function focusRange({ target }: PointerEvent) {
+  if (target instanceof HTMLInputElement && target.type === 'range')
+    target.focus({ preventScroll: true })
+}
+function resize(e: Event) {
+  const input = e.target as HTMLInputElement
+  const size = props.size
+  if (!size) return
+  const value = input.valueAsNumber
+  const percent = Number.isFinite(value)
+    ? Math.max(5, Math.min(size.max, Math.round(value * 10) / 10))
+    : size.percent
+  if (percent !== size.percent) emit('patch', {}, percent / 100)
+  if (input.type === 'number') input.value = String(percent)
+}
 function angle(e: Event) {
   const input = e.target as HTMLInputElement
   if (!Number.isFinite(input.valueAsNumber)) return
@@ -15,7 +37,8 @@ function angle(e: Event) {
   <div
     data-help-panel="look"
     class="image-controls"
-    :class="{ 'inline-look': inline }"
+    :class="{ 'inline-look': inline, 'with-size': size }"
+    @pointerdown="focusRange"
     @keydown.enter.stop
     @keydown.space.stop
   >
@@ -61,6 +84,37 @@ function angle(e: Event) {
         />°
       </div>
     </div>
+    <div v-if="size" class="adjustment">
+      <label
+        >{{ tr('motifSize') }}
+        <input
+          class="image-scale"
+          type="range"
+          :disabled="disabled"
+          min="5"
+          :max="size.max"
+          step="0.1"
+          :value="size.percent"
+          :aria-valuetext="size.percent + ' %'"
+          @input="resize"
+        />
+      </label>
+      <div>
+        <input
+          class="scale-percent"
+          type="number"
+          :disabled="disabled"
+          min="5"
+          :max="size.max"
+          step="0.1"
+          :aria-label="tr('motifSize') + ' (%)'"
+          :value="size.percent"
+          @change="resize"
+          @keydown.enter="($event.target as HTMLInputElement).blur()"
+        />
+        %
+      </div>
+    </div>
     <div class="mirrors">
       <button
         v-for="axis of ['mirrorX', 'mirrorY'] as const"
@@ -82,12 +136,16 @@ function angle(e: Event) {
         :aria-label="tr('reset')"
         :title="tr('reset')"
         @click="
-          emit('patch', {
-            opacity: undefined,
-            rotation: undefined,
-            mirrorX: undefined,
-            mirrorY: undefined,
-          })
+          emit(
+            'patch',
+            {
+              opacity: undefined,
+              rotation: undefined,
+              mirrorX: undefined,
+              mirrorY: undefined,
+            },
+            size ? 1 : undefined,
+          )
         "
       >
         <q-icon name="restart_alt" /><span v-if="!inline">{{ tr('reset') }}</span>
@@ -126,7 +184,7 @@ function angle(e: Event) {
   accent-color: #20746a;
   cursor: ew-resize;
 }
-.adjustment input.degrees {
+.adjustment input[type='number'] {
   width: 66px;
   background: #fffef7;
   color: var(--pen);
@@ -173,7 +231,7 @@ function angle(e: Event) {
   }
 }
 
-/* Fit both controls in the existing ribbon height without shrinking the slider thumbs. */
+/* Keep the ribbon height stable as the selection changes. */
 .inline-look {
   container-type: normal;
   display: grid;
@@ -196,18 +254,34 @@ function angle(e: Event) {
   text-align: right;
   padding-right: 7px;
 }
-.inline-look .degrees {
+.inline-look .adjustment input[type='number'] {
   font: inherit;
   padding: 2px 3px;
   height: 24px;
 }
 .inline-look .mirrors {
   grid-column: 4;
-  grid-row: 1 / 3;
+  grid-row: 1 / -1;
   display: grid;
   grid-template-rows: repeat(2, 27px);
   gap: 2px;
   margin: 0;
+}
+.inline-look.with-size {
+  grid-template-rows: repeat(3, 21px);
+}
+.with-size .adjustment input[type='range'] {
+  height: 20px;
+}
+.with-size .adjustment > div {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.inline-look.with-size .adjustment input[type='number'] {
+  width: 61px;
+  height: 20px;
+  padding-block: 0;
 }
 .inline-look .mirrors button {
   padding: 3px 6px;

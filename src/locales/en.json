@@ -378,6 +378,7 @@
   "extendNext": "Extend into next scene",
   "dragSpan": "Drag up or down to resize the image track",
   "adjustImage": "Adjust image",
+  "motifSize": "Size",
   "rotation": "Rotation",
   "mirrorX": "Flip horizontally",
   "mirrorY": "Flip vertically",

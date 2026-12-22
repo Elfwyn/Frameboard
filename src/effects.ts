@@ -144,13 +144,22 @@ export function shapeBox(mark: LayerMark) {
     y = Math.min(...ys)
   return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }
 }
-// Move artwork with the contour. Moving a single vertex still edits the mask only.
+export function maxMotifScale(mark: LayerMark, { w, h } = shapeBox(mark)) {
+  const scale = mark.layer.placement?.scale ?? 1
+  return w && h ? Math.min(10, (scale * 1280) / w, (scale * 720) / h) : scale
+}
 export function sizeMotif(mark: LayerMark, factor: number) {
-  const { x, y, w, h } = shapeBox(mark)
+  setMotifScale(mark, (mark.layer.placement?.scale ?? 1) * factor)
+}
+// Move artwork with the contour. Moving a single vertex still edits the mask only.
+export function setMotifScale(mark: LayerMark, scale: number) {
+  const box = shapeBox(mark)
+  const { x, y, w, h } = box
   if (!w || !h) return
-  const { origin = [0, 0], scale = 1 } = mark.layer.placement || {}
-  const next = clamp(scale * factor, 0.05, Math.min(10, (scale * 1280) / w, (scale * 720) / h))
-  const ratio = next / scale
+  const { origin = [0, 0], scale: current = 1 } = mark.layer.placement || {}
+  const next = clamp(scale, 0.05, maxMotifScale(mark, box))
+  if (next === current) return
+  const ratio = next / current
   const dx = clamp(x + ((1 - ratio) * w) / 2, 0, 1280 - ratio * w) - ratio * x
   const dy = clamp(y + ((1 - ratio) * h) / 2, 0, 720 - ratio * h) - ratio * y
   const map = ([a, b]: Point): Point => [a * ratio + dx, b * ratio + dy]

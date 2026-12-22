@@ -635,7 +635,7 @@ page(
         ),
         (
             "Zurücksetzen",
-            "Der runde Pfeil setzt die vier Bildwerte zurück. Ein Reglerzug zählt als ein Schritt für „Rückgängig“. Im Bildeditor speichert „Fertig“ den Entwurf. „Abbrechen“ verwirft ihn.",
+            "Der runde Pfeil setzt alle angezeigten Bildwerte zurück. Ein Reglerzug zählt als ein Schritt für „Rückgängig“. Im Bildeditor speichert „Fertig“ den Entwurf. „Abbrechen“ verwirft ihn.",
         ),
     ),
     tip(
@@ -930,7 +930,7 @@ page(
     ),
     tip(
         "Lea drehen und skalieren",
-        "Ziehe am runden Pfeil, um Lea um ihre Mitte zu drehen. Halte Umschalt für 15°-Schritte. Die Größe änderst du an einer Ecke oder mit Alt + Mausrad. Mit P zeichnest du über die Figur.",
+        "Stelle „Größe“ im Menüband auf 75 % oder ziehe am Regler. 100 % ist die Ausgangsgröße. Ecken und Alt + Mausrad ändern denselben Wert. Drehe Lea am Pfeil, mit Umschalt in 15°-Schritten.",
         "wand",
     ),
 )

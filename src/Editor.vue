@@ -22,6 +22,8 @@ import LayerFields from './LayerFields.vue'
 import CueFields from './CueFields.vue'
 import {
   shapeBox,
+  maxMotifScale,
+  setMotifScale,
   sizeMotif,
   maskPoints,
   isLayer,
@@ -160,6 +162,25 @@ function patch(layer: LayerMark, change: Partial<Layer>) {
   Object.assign(layer.layer, change)
 }
 const selectedLevel = computed(() => activeLayer.value ?? sharedSelection.value)
+const selectedMotif = computed(() => {
+  const m = selectedLevel.value
+  return m?.type === 'mask' && m.layer.flip ? m : undefined
+})
+const motifSize = computed(() => {
+  const m = selectedMotif.value
+  if (!m) return
+  return {
+    percent: Math.round((m.layer.placement?.scale ?? 1) * 1000) / 10,
+    max: Math.round(maxMotifScale(m) * 1000) / 10,
+  }
+})
+function patchRibbon(look: ImageLook, scale?: number) {
+  const m = selectedLevel.value
+  if (!m || m.layer.locked) return
+  // Resetting the look and the scale together should take just one undo.
+  patch(m, look)
+  if (scale !== undefined && m === selectedMotif.value) setMotifScale(m, scale)
+}
 const levels = computed(() => panelRows(draft.value, layers.value, composition.value.strips[index]))
 function layerLabel(m: LayerMark) {
   return (
@@ -769,7 +790,7 @@ function finish(e: PointerEvent) {
   drag = null
   if (shared) {
     if (JSON.stringify(original) !== JSON.stringify(shared.m))
-      record({ scene: previous, linked: shared.before, focus: undefined })
+      record({ scene: previous, linked: shared.before, focus: ribbonFocus() })
     return
   }
   const m = mark.value
@@ -787,7 +808,9 @@ function finish(e: PointerEvent) {
     selected.value = -1
     return
   }
-  if (creating || JSON.stringify(m) !== JSON.stringify(original)) remember(previous)
+  if (creating) remember(previous)
+  else if (JSON.stringify(m) !== JSON.stringify(original))
+    record({ scene: previous, linked: clone(linked.value), focus: ribbonFocus() })
   if (creating && armed.value !== 'pen') {
     armed.value = undefined
     pendingImage.value = undefined
@@ -796,18 +819,13 @@ function finish(e: PointerEvent) {
 }
 function wheel(e: WheelEvent) {
   if (pointer !== undefined || editing.value || menuOpen.value) return
+  const motif = selectedMotif.value
   if (beforeCrop.value && draft.value.crop)
     draft.value.crop = zoomCrop(draft.value.crop, e, viewport.value!.getBoundingClientRect())
-  else if (
-    e.altKey &&
-    activeLayer.value?.type === 'mask' &&
-    activeLayer.value.layer.flip &&
-    !activeLayer.value.layer.locked &&
-    !activeLayer.value.layer.hidden
-  ) {
+  else if (e.altKey && motif && !motif.layer.locked && !motif.layer.hidden) {
     remember()
     sizeMotif(
-      activeLayer.value,
+      motif,
       Math.exp(-e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 500 : 1) * 0.0018),
     )
   } else zoom(e)
@@ -1057,8 +1075,9 @@ function save() {
         <ImageControls
           inline
           :look="selectedLevel.layer"
+          :size="motifSize"
           :disabled="selectedLevel.layer.locked"
-          @patch="patch(selectedLevel, $event)"
+          @patch="patchRibbon"
         />
         <hr />
         <Cmd
