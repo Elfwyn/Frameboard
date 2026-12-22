@@ -1107,7 +1107,7 @@
         "pair",
         [
           "Das ganze Motiv bewegen",
-          "Klicke auf den Ebenennamen, auch wenn die Figur verdeckt ist. Ziehe im grünen Rahmen zum Verschieben und an einer Ecke zum Skalieren. Alt + Mausrad ändert ebenfalls die Größe."
+          "Ziehe die Figur direkt im Bild. Wo sich Figuren überdecken, greifst du die vordere. Eine ganz verdeckte Figur wählst du in der Ebenenliste und ziehst sie im grünen Rahmen."
         ],
         [
           "Die Kante korrigieren",
@@ -1122,7 +1122,7 @@
     ],
     "tip": [
       "Wenn du mehrere Figuren kombinieren willst",
-      "Öffne „Drei am Gleis“. Wähle Lea und ziehe sie zur Bildmitte. Hole sie vor Emil und schiebe sie wieder dahinter. Mit R siehst du die Überlappung ohne Hilfslinien.",
+      "Ziehe Lea in „Drei am Gleis“ zu Emil. Ändere ihre Größe an einer Rahmenecke oder mit Alt + Mausrad. Mit R siehst du die Vorschau. Mit P kannst du über die Figuren zeichnen.",
       "wand"
     ]
   },

@@ -16,6 +16,7 @@ const props = defineProps<{
   strips: Strip[]
   contour: boolean
   active?: LayerMark
+  shared?: LayerMark
   scene: Scene
   scenes: Scene[]
   gallery: Concept[]
@@ -41,17 +42,9 @@ function span(m: LayerMark) {
   const bar = strips.value.get(m)
   return bar && bar.last > bar.owner ? number(bar.owner) + '–' + number(bar.last) : ''
 }
-const sharedSelection = ref<LayerMark>()
 const linked = computed(() =>
-  sharedSelection.value && strips.value.has(sharedSelection.value) && !props.active
-    ? sharedSelection.value
-    : undefined,
+  props.shared && strips.value.has(props.shared) && !props.active ? props.shared : undefined,
 )
-function select(m: Level) {
-  sharedSelection.value = m && inherited(m) ? m : undefined
-  emit('select', m)
-}
-
 const current = computed(() => props.active ?? linked.value)
 const selectedIndex = computed(() => (current.value ? rows.value.indexOf(current.value) : -1))
 const sources = computed(() => {
@@ -99,7 +92,7 @@ function thumbnail(m: LayerMark) {
   return s ? sceneImage(s) : images[m.layer.image || '']
 }
 watch(
-  () => props.active,
+  current,
   async () => {
     await nextTick()
     if (moving.value === undefined)
@@ -126,7 +119,7 @@ function beginMove(e: PointerEvent, m: Level) {
   grip.setPointerCapture(e.pointerId)
   startY = e.clientY
   moving.value = m
-  select(m)
+  emit('select', m)
 }
 function move(e: PointerEvent) {
   if (moving.value === undefined || !list.value) return
@@ -173,7 +166,7 @@ function drop(e: PointerEvent) {
 }
 function show(m: LayerMark, e: MouseEvent) {
   if (m.layer.locked) return
-  select(m)
+  emit('select', m)
   properties.value?.show(e)
 }
 function action(m: LayerMark, a: 'travel' | 'delete' | 'upload' | 'wand') {
@@ -238,7 +231,7 @@ function action(m: LayerMark, a: 'travel' | 'delete' | 'upload' | 'wand') {
           above: i === target && i < dragIndex,
           moving: m === moving,
         }"
-        @click="select(m)"
+        @click="emit('select', m)"
         @contextmenu.prevent="m && show(m, $event)"
         @keydown.alt.up.stop.prevent="order(m, 1)"
         @keydown.alt.down.stop.prevent="order(m, -1)"

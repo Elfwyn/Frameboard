@@ -56,6 +56,27 @@ const editScenes = computed(() =>
   props.scenes.map((s, i) => (i === index ? draft.value : (linked.value[i] ?? s))),
 )
 const composition = computed(() => compose(editScenes.value))
+// Appending the inherited cutouts leaves local mark indices unchanged.
+// Only the owner's draft receives geometry edits, never a projected copy.
+const canvasMarks = computed(() => [
+  ...draft.value.marks,
+  ...composition.value.strips[index].flatMap(({ owner, mark }) =>
+    owner !== index && mark?.type === 'mask' && mark.layer.flip ? [mark] : [],
+  ),
+])
+const sharedSelection = ref<LayerMark>()
+const pick = computed(() => {
+  const indices = new Map(canvasMarks.value.map((m, i) => [m, i]))
+  const picks = new Map<LayerMark, number>()
+  for (const { mark, projected } of composition.value.strips[index]) {
+    if (!mark || !projected) continue
+    const id = indices.get(mark)
+    if (id !== undefined) picks.set(projected, id)
+  }
+  return picks
+})
+// A deliberate selection in the list can still reach a completely covered figure.
+const pinned = ref<LayerMark>()
 const panel = ref<HTMLElement>()
 let dimensions: ResizeObserver
 onMounted(() => {
@@ -110,6 +131,8 @@ function selectLayer(l: Level) {
   endText()
   choose()
   selected.value = l ? draft.value.marks.indexOf(l) : -1
+  if (l && selected.value < 0) sharedSelection.value = l
+  pinned.value = l ?? undefined
   selectOnly.value = true
 }
 function changeImage(value: ImageLook) {
@@ -315,6 +338,7 @@ const {
   (snapshot) => {
     draft.value = snapshot.scene
     linked.value = snapshot.linked
+    sharedSelection.value = undefined
     travelTarget.value = undefined
     selected.value = -1
   },
@@ -332,6 +356,8 @@ function undo(redo = false) {
 }
 function choose(type?: Tool) {
   pendingImage.value = undefined
+  pinned.value = undefined
+  sharedSelection.value = undefined
   contour.value = undefined
   menu.value?.hide()
   travelTarget.value = undefined
@@ -347,9 +373,9 @@ function toggleSelection() {
   armed.value = undefined
 }
 function hit(target: EventTarget | null) {
-  return target instanceof Element
-    ? Number(target.closest('[data-mark]')?.getAttribute('data-mark') ?? -1)
-    : -1
+  if (!(target instanceof Element)) return -1
+  const el = target.closest<SVGElement>('[data-mark],[data-pick]')
+  return Number(el?.dataset.mark ?? el?.dataset.pick ?? -1)
 }
 
 let menuAt: Point = [0, 0]
@@ -366,7 +392,7 @@ function context(event: Event) {
   menuScroll = window.scrollY
   menuAt = point('touches' in e ? e.touches[0] : e)
   selected.value = hit(e.target)
-  if (mark.value?.layer?.locked) selected.value = -1
+  if (selected.value >= draft.value.marks.length || mark.value?.layer?.locked) selected.value = -1
   armed.value = undefined
   menuOpen.value = true
 }
@@ -415,13 +441,21 @@ function endText(cancel = false) {
 }
 function doubleClick(e: MouseEvent) {
   selected.value = hit(document.elementFromPoint(e.clientX, e.clientY))
+  if (selected.value >= draft.value.marks.length) selected.value = -1
   if (mark.value?.type === 'text') editText(false)
 }
 
 // Shared windows live on a private copy of their first shot. Dragging one
 // must preserve the owner's timing and participate in the editor history.
 const windows = computed(() => {
-  if (!layersOpen.value || armed.value || mark.value || tracing.value) return []
+  if (
+    !layersOpen.value ||
+    armed.value ||
+    mark.value ||
+    sharedSelection.value?.type === 'mask' ||
+    tracing.value
+  )
+    return []
   return composition.value.strips[index].flatMap(({ mark: m, owner, last }) => {
     if (
       !m ||
@@ -475,20 +509,28 @@ function start(e: PointerEvent) {
     travelTarget.value = undefined
     return
   }
+  const idx = hit(target)
+  const targetMark = canvasMarks.value[idx]
   const window = windows.value[Number(target.getAttribute('data-window') ?? -1)]
-  if (window && !shortcut(e)) {
+  const shared =
+    window?.m ??
+    (idx >= draft.value.marks.length && targetMark && isLayer(targetMark) ? targetMark : undefined)
+  pinned.value = undefined
+  sharedSelection.value = undefined
+  if (!armed.value && targetMark?.layer?.locked) return
+  if (shared && !armed.value && !shortcut(e)) {
+    selected.value = -1
+    sharedSelection.value = shared
     drag = {
       at,
-      original: clone(window.m),
-      handle: '',
+      original: clone(shared),
+      handle: target.getAttribute('data-handle') || '',
       creating: false,
       previous: clone(draft.value),
-      shared: { m: window.m, before: clone(linked.value) },
+      shared: { m: shared, before: clone(linked.value) },
     }
     return
   }
-  const idx = hit(target)
-  if (!armed.value && draft.value.marks[idx]?.layer?.locked) return
   const type = pendingImage.value
     ? armed.value
     : shortcut(e) || armed.value || (idx < 0 && !selectOnly.value ? 'pen' : undefined)
@@ -619,6 +661,7 @@ function cancelDrag() {
   if (cropDrag) draft.value.crop = cropDrag.start
   cropDrag = undefined
   tracing.value = false
+  sharedSelection.value = undefined
   if (drag?.shared) linked.value = drag.shared.before
   else if (drag) draft.value = drag.previous
   if (pointer !== undefined && viewport.value?.hasPointerCapture(pointer))
@@ -746,7 +789,14 @@ function key(e: KeyboardEvent) {
   }
   if (e.key === 'Escape') {
     if (pointer !== undefined) cancelDrag()
-    else if (travelTarget.value || armed.value || mark.value || selectOnly.value) choose()
+    else if (
+      travelTarget.value ||
+      armed.value ||
+      mark.value ||
+      sharedSelection.value ||
+      selectOnly.value
+    )
+      choose()
     else if (scale.value > 1) reset()
     else emit('close')
     return
@@ -940,12 +990,18 @@ function save() {
           />
           <Overlay
             v-if="!beforeCrop"
-            :marks="draft.marks"
-            :selected="tracing ? -1 : selected"
+            :marks="canvasMarks"
+            :selected="tracing ? -1 : sharedSelection ? canvasMarks.indexOf(sharedSelection) : selected"
             :selecting="selectOnly"
+            :pinned="!!pinned && pinned === (activeLayer ?? sharedSelection)"
             :contour="!!activeLayer && contour === activeLayer"
           >
-            <LayerStack v-if="!tracing" :scene="composition.frames[index]" :scenes="editScenes" />
+            <LayerStack
+              v-if="!tracing"
+              :scene="composition.frames[index]"
+              :scenes="editScenes"
+              :pick="pick"
+            />
             <g v-for="(win, i) in windows" :key="i" :transform="win.transform">
               <rect
                 class="shared-window"
@@ -1302,6 +1358,7 @@ function save() {
         :layers="layers"
         :strips="composition.strips[index]"
         :active="activeLayer"
+        :shared="sharedSelection"
         :contour="!!activeLayer && contour === activeLayer"
         @contour="toggleContour"
         @extract="extract"
@@ -1415,7 +1472,7 @@ function save() {
           >{{ tr(activeLayer.type) }} · {{ tr('layerHelp') }}</span
         >
         <span v-else-if="selectOnly" class="selection-tip">
-          {{ mark ? tr('selected') : tr('selectHelp') }} · {{ tr('exitSelect') }}
+          {{ mark || sharedSelection ? tr('selected') : tr('selectHelp') }} · {{ tr('exitSelect') }}
         </span>
         <template v-else-if="scale > 1">{{ tr('viewHelp') }}</template>
         <template v-else>
@@ -1634,6 +1691,7 @@ footer {
 .drawing :deep(g[data-mark].selected-mark) {
   filter: drop-shadow(0 0 2px white) drop-shadow(0 0 4px #1872ef) !important;
 }
+.drawing:not(.creating, .grab, .moving) :deep(g[data-pick]),
 .drawing:not(.creating, .grab, .moving) :deep(g[data-mark]) {
   cursor: move;
 }

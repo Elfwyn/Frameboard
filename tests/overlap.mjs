@@ -163,10 +163,49 @@ try {
     )
   }
   await click('.frame')
+  // Pick by visible silhouette without opening the layer panel or switching tools.
+  assert.equal(await page.locator('.layers-open').count(), 0)
+  const canvas = await q('.drawing').boundingBox()
+  const point = (x, y) =>
+    page.mouse.move(canvas.x + (x * canvas.width) / 1280, canvas.y + (y * canvas.height) / 720, {
+      steps: 5,
+    })
+  const picked = async (x, y, id) => {
+    await point(x, y)
+    await page.mouse.down()
+    await q('.drawing .selected-mark[data-mark="' + id + '"]').waitFor()
+  }
+  await picked(426, 330, 1) // Mio, first press starts a drag
+  const origin = await q('.motif-box').boundingBox()
+  await point(326, 330)
+  await page.mouse.up()
+  assert.ok(
+    Math.abs((await q('.motif-box').boundingBox()).x - origin.x + (100 * canvas.width) / 1280) < 2,
+  )
+  await key('Control+z')
+  await picked(830, 260, 0) // Lea
+  await page.mouse.up()
+  await picked(740, 330, 2) // Emil covers Lea, even with Lea selected
+  await page.mouse.up()
+  await picked(755, 145, 0) // Lea through an empty part of Emil's bounding box
+  await page.mouse.up()
+  assert.equal(await page.locator('.drawing [data-kind=pen]').count(), 0)
+  await key('p')
+  await point(830, 260)
+  await page.mouse.down()
+  await point(830, 320)
+  await page.mouse.up()
+  assert.equal(await page.locator('.drawing [data-kind=pen]').count(), 1)
+  await click('.cancel-edit')
+  await click('.frame')
   await click('.layers-tab')
   await q('.scene-level .grip').dragTo(levels.first())
   await q('.drawing [data-artwork=base]').waitFor()
   assert.ok(await levels.first().evaluate((el) => el.classList.contains('scene-level')))
+  // Once the opaque scene is above the cutouts, they cannot intercept a click.
+  const visible = await q('.drawing').boundingBox()
+  await page.mouse.click(visible.x + visible.width / 2, visible.y + visible.height / 2)
+  assert.equal(await page.locator('.drawing .motif-box').count(), 0)
   await key('Control+z')
   await row('Mio').locator('.grip').dragTo(levels.last())
   assert.match(await levels.last().innerText(), /Mio/)
@@ -189,8 +228,43 @@ try {
   await click('.cancel-edit')
   await q('.editor').waitFor({ state: 'detached' })
   assert.deepEqual(await read(), saved)
+  // A cutout carried into a later scene still has just one editable original.
+  const more = JSON.parse(await readFile(file, 'utf8'))
+  const lea = more.scenes[0].marks.find((m) => m.layer.image === 'person-7.png')
+  const later = { ...more.scenes[0], id: 'later', marks: [], layerOrder: undefined }
+  more.scenes.push(later)
+  lea.layer.through = later.id
+  await writeFile(file, JSON.stringify(more))
+  await page.reload()
+  await page.locator('.scene').last().locator('.frame').click()
+  const second = await q('.drawing').boundingBox()
+  const moveShared = (dx) =>
+    page.mouse.move(
+      second.x + ((830 + dx) * second.width) / 1280,
+      second.y + (260 * second.height) / 720,
+      { steps: 5 },
+    )
+  await moveShared(0)
+  await page.mouse.down()
+  await moveShared(-100)
+  await page.mouse.up()
+  await q('.motif-box').waitFor()
+  await click('.layers-tab')
+  assert.match(await q('.inherited.current').innerText(), /Lea/)
+  await key('Control+z')
+  await key('Control+y')
+  await row('Lea').locator('.name button').click()
+  await q('.motif-box').waitFor()
+  await save()
+  const updated = JSON.parse(await readFile(file, 'utf8'))
+  const moved = updated.scenes[0].marks.find((m) => m.layer.image === 'person-7.png')
+  assert.ok(Math.abs(moved.points[0][0] - lea.points[0][0] + 100) < 2)
+  assert.equal(moved.layer.through, later.id)
+  assert.deepEqual(updated.scenes.at(-1).marks, [])
   assert.deepEqual(errors, [])
-  console.log('Overlapping cutouts, quick extraction, scale, contour, layer depth, reload and cancel OK')
+  console.log(
+    'Direct picking, dragging, pen override, overlapping cutouts, quick extraction, scale, contour, layer depth, reload and cancel OK',
+  )
 } catch (e) {
   await shot('overlap-fail')
   throw e

@@ -3,7 +3,13 @@ import { computed } from 'vue'
 import type { Mark } from './model'
 import { shapeBox, motifTransform, layerShape, isLayer, maskPoints } from './effects'
 import { bounds } from './motion'
-const props = defineProps<{ marks: Mark[]; selected?: number; contour?: boolean; selecting?: boolean }>()
+const props = defineProps<{
+  marks: Mark[]
+  selected?: number
+  pinned?: boolean
+  contour?: boolean
+  selecting?: boolean
+}>()
 const box = computed(() => {
   const m = props.marks[props.selected ?? -1]
   if (!m || !isLayer(m) || m.type !== 'mask' || !m.layer.flip || m.layer.locked || props.contour) return
@@ -29,7 +35,7 @@ const paintOrder = computed(() => {
   props.marks.forEach((m, i) => {
     if (!m.layer?.hidden) (m.type === 'pen' ? ink : guides).push(i)
   })
-  // The chosen motif owns its drag surface even underneath another cutout.
+  // Keep the selected handles above the artwork without covering other figures.
   const selected = props.selected ?? -1
   const i = guides.indexOf(selected)
   if (i >= 0 && props.marks[selected].layer) guides.push(...guides.splice(i, 1))
@@ -66,15 +72,21 @@ function head(m: Mark) {
             :d="layerShape(m)"
             fill-rule="evenodd"
             :fill="
-              (i === selected || selecting) && (m.type === 'pip' || (m.type === 'mask' && m.layer.flip))
+              i === selected && pinned && (m.type === 'pip' || (m.type === 'mask' && m.layer.flip))
                 ? 'transparent'
                 : 'none'
+            "
+            :pointer-events="
+              m.type === 'mask' && m.layer.flip && !contour && !(pinned && selected === i)
+                ? 'none'
+                : undefined
             "
             stroke="transparent"
             stroke-width="24"
           />
           <path
             v-if="!box || selected === i"
+            pointer-events="none"
             :d="layerShape(m)"
             :stroke-width="3"
             stroke-dasharray="14 7"
@@ -185,6 +197,7 @@ function head(m: Mark) {
         <template v-if="i === selected && box">
           <rect
             class="motif-box"
+            :pointer-events="pinned ? 'all' : 'stroke'"
             :x="box.x"
             :y="box.y"
             :width="box.width"

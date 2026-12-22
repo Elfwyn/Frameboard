@@ -3,11 +3,17 @@ import { depth } from './layerOrder'
 import { svgLook } from './imageLook'
 import { cropRect } from './crop'
 import { computed, useId } from 'vue'
-import { isLayer, layerShape, layerState } from './effects'
+import { isLayer, layerShape, layerState, type LayerMark } from './effects'
 import { images, sceneImage, type Scene } from './model'
 import { cameraTransform } from './motion'
 
-const props = defineProps<{ scene: Scene; scenes: Scene[]; time?: number; footage?: string[] }>()
+const props = defineProps<{
+  scene: Scene
+  scenes: Scene[]
+  time?: number
+  footage?: string[]
+  pick?: Map<LayerMark, number>
+}>()
 const prefix = 'layer-' + useId().replace(/[^a-zA-Z0-9_-]/g, '')
 const layers = computed(() =>
   props.scene.marks.filter(isLayer).map((mark, i) => {
@@ -20,6 +26,15 @@ const layers = computed(() =>
     const background = props.footage?.[i + 1] || (source ? sceneImage(source) : images[l.image || ''])
     return {
       ...state,
+      // Let the browser hit-test the composited artwork through its actual
+      // clip paths, transforms and stacking order. Only the editor supplies IDs.
+      pick:
+        !l.locked &&
+        state.alpha > 0 &&
+        art?.look?.opacity !== 0 &&
+        (mark.type === 'pip' || (mark.type === 'mask' && l.flip))
+          ? props.pick?.get(mark)
+          : undefined,
       // A picture-in-picture is a transformed window. Rotate its clip and wipe
       // along with the cropped image, keeping masks and split edges stationary.
       windowTransform:
@@ -69,6 +84,7 @@ const paint = computed(() => {
     <g
       v-if="!layer"
       data-artwork="base"
+      :pointer-events="pick && scene.look?.opacity !== 0 ? 'visiblePainted' : undefined"
       :style="{
         transform: time === undefined ? undefined : cameraTransform(scene, time),
         transformOrigin: '0 0',
@@ -108,6 +124,7 @@ const paint = computed(() => {
       </defs>
       <g
         v-if="layer.cutout && !inset"
+        :pointer-events="pick && layer.mark.layer.opacity !== 0 ? 'visiblePainted' : undefined"
         :opacity="layer.mark.layer.behind ? layer.mark.layer.opacity : undefined"
       >
         <g :transform="layer.mark.layer.behind ? svgLook(layer.mark.layer) : undefined">
@@ -137,7 +154,11 @@ const paint = computed(() => {
         :opacity="layer.alpha"
       >
         <g :clip-path="'url(#' + layer.id + '-wipe)'">
-          <g :clip-path="'url(#' + layer.id + ')'">
+          <g
+            :clip-path="'url(#' + layer.id + ')'"
+            :data-pick="layer.pick"
+            :pointer-events="layer.pick === undefined ? undefined : 'visiblePainted'"
+          >
             <image
               v-if="
                 layer.mark.type === 'pip' &&

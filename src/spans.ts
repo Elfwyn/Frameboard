@@ -6,6 +6,7 @@ export type Strip = {
   last: number
   slot: number
   mark?: LayerMark
+  projected?: LayerMark
   from: number
   to: number
   first: boolean
@@ -59,6 +60,7 @@ export function compose(scenes: Scene[]) {
           owner,
           last,
           mark,
+          projected: local,
           slot,
           image,
           from: Math.max(0, from),
