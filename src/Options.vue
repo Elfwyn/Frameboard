@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ribbonVisible, toggleRibbon } from './ribbon'
 import { isTauri } from '@tauri-apps/api/core'
 import { tr, languages, language, selectLanguage } from './i18n'
 import type { Column } from './columns'
@@ -24,6 +25,9 @@ const emit = defineEmits<{ action: [type: string] }>()
       ><q-icon :name="annotated ? 'o_visibility_off' : 'o_visibility'" />{{
         annotated ? tr('hideMarks') : tr('showMarks')
       }}</q-item
+    >
+    <q-item clickable v-close-popup @click="toggleRibbon"
+      ><q-icon name="view_compact" />{{ tr(ribbonVisible ? 'hideRibbon' : 'showRibbon') }}</q-item
     >
     <q-item clickable class="language-menu">
       <q-icon name="translate" />{{ tr('language') }}<q-space /><q-icon name="chevron_right" />

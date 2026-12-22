@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import Ribbon from './Ribbon.vue'
+import Cmd from './RibbonButton.vue'
+import { ribbonVisible } from './ribbon'
+
 import { computed, ref, shallowRef, onMounted, onUnmounted, watch } from 'vue'
 import { images, number, type Concept, type Scene } from './model'
 import { tr, errorText } from './i18n'
@@ -19,6 +23,7 @@ import {
 import VideoScrubber from './VideoScrubber.vue'
 const props = defineProps<{ items: Concept[]; scenes: Scene[]; busy: boolean }>()
 const emit = defineEmits<{
+  board: []
   import: [files: File[]]
   video: [opened: boolean]
   grab: [items: Concept[]]
@@ -103,6 +108,8 @@ function closeVideo() {
   library.value = undefined
   emit('video', false)
 }
+const chosenId = ref('')
+const chosen = computed(() => props.items.find((c) => c.id === chosenId.value) ?? props.items[0])
 const current = ref('')
 const index = computed(() => props.items.findIndex((c) => c.id === current.value))
 const open = computed(() => props.items[index.value])
@@ -141,6 +148,47 @@ onUnmounted(() => {
 })
 </script>
 <template>
+  <Ribbon v-if="ribbonVisible" :tabs="['gallery', 'picture']" :context="chosen?.title" v-slot="{ tab }">
+    <Cmd icon="arrow_back" :label="tr('board')" @click="emit('board')" />
+    <template v-if="tab === 'gallery'">
+      <Cmd
+        icon="add_photo_alternate"
+        :label="tr('addConcept')"
+        :disabled="busy"
+        @click="input?.click()"
+      />
+      <Cmd icon="movie" :label="tr('importVideo')" :disabled="busy || picking" @click="pick()" />
+      <Cmd icon="folder_open" :label="tr('folder')" :disabled="busy || picking" @click="pickFolder" />
+    </template>
+    <template v-if="chosen">
+      <hr />
+      <select
+        :value="chosen.id"
+        :aria-label="tr('picture')"
+        @change="chosenId = ($event.target as HTMLSelectElement).value"
+      >
+        <option v-for="(c, i) in items" :value="c.id" :key="c.id">
+          {{ number(i) }} · {{ c.title }}
+        </option>
+      </select>
+      <Cmd icon="zoom_in" :label="tr('preview')" @click="current = chosen.id" />
+      <Cmd icon="add" :label="tr('placeConcept')" @click="emit('place', chosen)" />
+      <Cmd icon="o_movie" :label="tr('replaceConcept')" :disabled="!scenes.length"
+        ><q-list
+          ><q-item
+            v-for="(s, n) in scenes"
+            :key="s.id"
+            clickable
+            v-close-popup
+            @click="emit('place', chosen, s)"
+            >{{ number(n) }} · {{ s.title || tr('untitled') }}</q-item
+          ></q-list
+        ></Cmd
+      >
+      <Cmd v-if="chosen.video" icon="movie" :label="tr('findVideoFrame')" @click="pick(chosen)" />
+      <Cmd icon="delete_outline" :label="tr('removeConcept')" @click="emit('remove', chosen)" />
+    </template>
+  </Ribbon>
   <input
     v-if="!desktop"
     ref="videoInput"
@@ -192,7 +240,23 @@ onUnmounted(() => {
       accept="image/png,image/jpeg,image/webp"
       @change="load(input?.files)"
     />
-    <article v-for="(item, i) in items" :key="item.id" class="concept">
+    <article
+      v-for="(item, i) in items"
+      :key="item.id"
+      class="concept"
+      :class="{ 'chosen-concept': ribbonVisible && item === chosen }"
+      @focusin="chosenId = item.id"
+      @pointerdown="chosenId = item.id"
+    >
+      <button
+        v-if="ribbonVisible"
+        class="choose-concept"
+        :title="tr('select')"
+        :aria-pressed="item === chosen"
+        @click="chosenId = item.id"
+      >
+        <q-icon :name="item === chosen ? 'check_circle' : 'radio_button_unchecked'" />
+      </button>
       <button class="sheet-image" @click="current = item.id">
         <span
           v-if="item.video"
@@ -220,7 +284,7 @@ onUnmounted(() => {
           @keydown.enter="!$event.isComposing && ($event.target as HTMLInputElement).blur()"
         />
       </div>
-      <q-menu context-menu touch-position>
+      <q-menu context-menu touch-position self="center start">
         <q-list>
           <q-item clickable v-close-popup @click="emit('place', item)"
             ><q-icon name="add" />{{ tr('placeConcept') }}</q-item
@@ -305,6 +369,25 @@ onUnmounted(() => {
   </section>
 </template>
 <style scoped>
+.concept {
+  position: relative;
+}
+.chosen-concept {
+  outline: 2px solid #17665e;
+  outline-offset: 2px;
+}
+.choose-concept {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  z-index: 1;
+  line-height: 1;
+  font-size: 23px;
+  background: white;
+  border-radius: 50%;
+  color: #17665e;
+}
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

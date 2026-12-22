@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import Ribbon from './Ribbon.vue'
+import Cmd from './RibbonButton.vue'
+import { ribbonVisible } from './ribbon'
+import RibbonToggle from './RibbonToggle.vue'
 import { tr, term, errorText } from './i18n'
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { useQuasar, type QMenu } from 'quasar'
@@ -121,6 +125,16 @@ const fileTarget = ref<LayerMark>()
 const layers = computed(() => draft.value.marks.filter(isLayer))
 const activeLayer = computed(() => (mark.value && isLayer(mark.value) ? mark.value : undefined))
 const contour = ref<LayerMark>()
+const icons = {
+  pen: 'edit',
+  arrow: 'trending_flat',
+  note: 'north_east',
+  start: 'filter_center_focus',
+  zoom: 'zoom_in',
+  mask: 'gesture',
+  split: 'vertical_split',
+  pip: 'picture_in_picture_alt',
+}
 function toggleContour() {
   contour.value = contour.value === activeLayer.value ? undefined : activeLayer.value
 }
@@ -145,8 +159,32 @@ function patch(layer: LayerMark, change: Partial<Layer>) {
   remember()
   Object.assign(layer.layer, change)
 }
+const selectedLevel = computed(() => activeLayer.value ?? sharedSelection.value)
+const levels = computed(() => panelRows(draft.value, layers.value, composition.value.strips[index]))
+function layerLabel(m: LayerMark) {
+  return (
+    m.layer.name ||
+    props.gallery.find((g) => g.image === m.layer.image)?.title ||
+    props.scenes.find((s) => s.id === m.layer.source)?.title ||
+    tr(m.type)
+  )
+}
+const orderActions = computed(() => {
+  const layer = selectedLevel.value
+  if (!layer || layer.layer.locked) return []
+  const rows = levels.value
+  const at = rows.indexOf(layer)
+  if (at < 0) return []
+  const back = at - rows.length + 1
+  return [
+    { label: 'bringToFront', icon: 'vertical_align_top', delta: at },
+    { label: 'forward', icon: 'arrow_upward', delta: Math.min(1, at) },
+    { label: 'backward', icon: 'arrow_downward', delta: Math.max(-1, back) },
+    { label: 'sendToBack', icon: 'vertical_align_bottom', delta: back },
+  ] as const
+})
 function order(layer: Level, delta: number) {
-  const rows = panelRows(draft.value, layers.value, composition.value.strips[index])
+  const rows = levels.value.slice()
   const at = rows.indexOf(layer)
   const to = at - delta
   if (layer?.layer.locked || at < 0 || !delta || to < 0 || to >= rows.length) return
@@ -391,8 +429,13 @@ function context(event: Event) {
   travelTarget.value = undefined
   menuScroll = window.scrollY
   menuAt = point('touches' in e ? e.touches[0] : e)
-  selected.value = hit(e.target)
-  if (selected.value >= draft.value.marks.length || mark.value?.layer?.locked) selected.value = -1
+  pinned.value = undefined
+  const idx = hit(e.target)
+  const target = canvasMarks.value[idx]
+  if (target && !target.layer?.locked) {
+    if (idx < draft.value.marks.length) selected.value = idx
+    else if (isLayer(target)) sharedSelection.value = target
+  }
   armed.value = undefined
   menuOpen.value = true
 }
@@ -410,6 +453,12 @@ const textStyle = computed(() => {
   }
 })
 let beforeText: Scene
+function ribbonText() {
+  choose()
+  const rect = viewport.value!.getBoundingClientRect()
+  menuAt = point({ clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 })
+  editText(true)
+}
 function editText(insert: boolean) {
   menu.value?.hide()
   beforeText = clone(draft.value)
@@ -762,13 +811,13 @@ function remove() {
   selected.value = -1
 }
 function key(e: KeyboardEvent) {
-  if (props.previewing || e.isComposing || e.defaultPrevented) return
+  if (props.previewing || e.isComposing || e.defaultPrevented || e.key === 'F1') return
   if (
     editing.value ||
     menuOpen.value ||
     (!wand.value &&
       document.querySelector(
-        '.q-menu .layer-fields,.q-menu .image-controls,.source-actions,.cutout-picker',
+        '.q-menu .layer-fields,.q-menu .image-controls,.source-actions,.cutout-picker,.ribbon-popup',
       )) ||
     (e.target as HTMLElement)?.matches('input,textarea')
   )
@@ -935,6 +984,13 @@ function setTransition(t: string) {
   remember()
   draft.value.transition = t
 }
+const ribbonTabs = computed<Parameters<typeof tr>[0][]>(() => {
+  if (wand.value) return ['wand']
+  if (beforeCrop.value) return ['cropImage']
+  const tabs: Parameters<typeof tr>[0][] = ['edit', 'drawDirection', 'picture', 'montage']
+  if (selectedLevel.value) tabs.unshift('selectedLayer')
+  return tabs
+})
 function save() {
   if (loading.value || pointer !== undefined) return
   endText()
@@ -951,6 +1007,334 @@ function save() {
 }
 </script>
 <template>
+  <Ribbon
+    v-if="ribbonVisible"
+    :tabs="ribbonTabs"
+    :selection="selectedLevel"
+    :context="
+      [number(index), draft.title, selectedLevel && layerLabel(selectedLevel)]
+        .filter(Boolean)
+        .join(' · ')
+    "
+    v-slot="{ tab }"
+  >
+    <template v-if="wand">
+      <Cmd
+        icon="undo"
+        :label="tr('undo')"
+        :disabled="!wandTool?.canUndo"
+        @click="wandTool?.undo(false)"
+      />
+      <Cmd
+        icon="redo"
+        :label="tr('redo')"
+        :disabled="!wandTool?.canRedo"
+        @click="wandTool?.undo(true)"
+      />
+      <Cmd icon="invert_colors" :label="tr('invertRegion')" @click="wandTool?.invert()" />
+      <Cmd icon="check" :label="tr('apply')" :disabled="!wandTool?.hasMask" @click="wandTool?.apply()" />
+      <Cmd icon="close" :label="tr('cancel')" @click="endWand()" />
+    </template>
+    <template v-else-if="beforeCrop">
+      <Cmd icon="crop" :label="tr('applyCrop')" @click="endCrop()" />
+      <Cmd icon="close" :label="tr('cancel')" @click="endCrop(true)" />
+    </template>
+    <template v-else>
+      <Cmd icon="undo" :label="tr('undo')" :disabled="!canUndo || loading" @click="undo()" />
+      <Cmd icon="redo" :label="tr('redo')" :disabled="!canRedo || loading" @click="undo(true)" />
+      <hr />
+      <template v-if="tab === 'selectedLayer' && selectedLevel">
+        <Cmd
+          v-for="a in orderActions"
+          :key="a.label"
+          :data-order="a.label"
+          :label="tr(a.label)"
+          :icon="a.icon"
+          :disabled="!a.delta"
+          @click="order(selectedLevel, a.delta)"
+        />
+        <hr />
+        <Cmd icon="layers" :label="tr('layers')">
+          <q-list class="ribbon-levels">
+            <q-item
+              v-for="(level, i) in levels"
+              :key="i"
+              :active="level === selectedLevel"
+              clickable
+              v-close-popup
+              @click="selectLayer(level)"
+            >
+              <q-icon
+                :name="
+                  !level
+                    ? 'image'
+                    : level.layer.hidden
+                      ? 'visibility_off'
+                      : level.layer.locked
+                        ? 'lock'
+                        : 'layers'
+                "
+              />
+              {{ level ? layerLabel(level) : tr('backgroundLayer') }}
+            </q-item>
+          </q-list>
+        </Cmd>
+        <Cmd icon="tune" :label="tr('adjustImage')" :disabled="selectedLevel.layer.locked">
+          <div class="cue-fields">
+            <label
+              >{{ tr('layerName')
+              }}<input
+                :value="layerLabel(selectedLevel)"
+                maxlength="120"
+                @keydown.enter="($event.target as HTMLInputElement).blur()"
+                @change="
+                  patch(selectedLevel, {
+                    name: ($event.target as HTMLInputElement).value.trim() || undefined,
+                  })
+                "
+            /></label>
+            <ImageControls :look="selectedLevel.layer" @patch="patch(selectedLevel, $event)" />
+          </div>
+        </Cmd>
+        <Cmd
+          v-for="l in activeLayer ? [activeLayer] : []"
+          :key="l.type"
+          icon="settings"
+          :label="tr('properties')"
+          :disabled="l.layer.locked"
+          ><LayerFields
+            :mark="l"
+            :scene="draft"
+            :scenes="scenes"
+            :gallery="gallery"
+            @patch="patch(l, $event)"
+            @order="order(l, $event)"
+            @remove="layerAction(l, 'delete')"
+            @travel="layerAction(l, 'travel')"
+            @wand="layerAction(l, 'wand')"
+            @upload="layerAction(l, 'upload')"
+          />
+        </Cmd>
+        <template v-if="activeLayer?.type === 'mask' && !activeLayer.layer.locked">
+          <Cmd
+            v-if="activeLayer.layer.flip"
+            icon="polyline"
+            :label="tr(contour === activeLayer ? 'moveCutout' : 'editContour')"
+            :active="contour === activeLayer"
+            @click="toggleContour"
+          />
+          <Cmd
+            icon="auto_fix_high"
+            :label="tr('refineMask')"
+            @click="layerAction(activeLayer, 'wand')"
+          />
+        </template>
+        <Cmd
+          :icon="selectedLevel.layer.hidden ? 'visibility' : 'visibility_off'"
+          :label="tr(selectedLevel.layer.hidden ? 'showLayer' : 'hideLayer')"
+          @click="patch(selectedLevel, { hidden: !selectedLevel.layer.hidden })"
+        />
+        <Cmd
+          :icon="selectedLevel.layer.locked ? 'lock_open' : 'lock'"
+          :label="tr(selectedLevel.layer.locked ? 'unlockLayer' : 'lockLayer')"
+          @click="patch(selectedLevel, { locked: !selectedLevel.layer.locked })"
+        />
+        <Cmd
+          v-if="activeLayer"
+          icon="delete_outline"
+          :label="tr('deleteSelection')"
+          :disabled="activeLayer.layer.locked"
+          @click="remove"
+        />
+      </template>
+      <template v-else-if="tab === 'edit'">
+        <Cmd
+          icon="near_me"
+          :label="tr(selectOnly ? 'endSelect' : 'select')"
+          :active="selectOnly"
+          @click="toggleSelection"
+        />
+        <Cmd icon="layers" :label="tr('layers')" :active="layersOpen" @click="toggleLayers" />
+        <Cmd icon="play_arrow" :label="tr('draftPreview')" @click="runPreview" />
+        <Cmd icon="fit_screen" :label="tr('resetView')" :disabled="scale === 1" @click="reset" />
+        <Cmd icon="o_gradient" :label="tr('transition')"
+          ><q-list
+            ><div class="cue-fields" data-help-panel="transition">
+              <label
+                >{{ tr('transitionTime') }} (s)
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0.01"
+                  :max="draft.duration"
+                  :value="+transitionTime(draft).toFixed(3)"
+                  @change="changeBlend"
+                />
+              </label>
+            </div>
+            <q-item
+              v-for="t in transitions"
+              :key="t"
+              clickable
+              v-close-popup="2"
+              @click="setTransition(t)"
+              >{{ term(t) }}<q-icon v-if="draft.transition === t" name="done" /></q-item></q-list
+        ></Cmd>
+        <Cmd
+          v-if="mark?.type === 'text'"
+          icon="title"
+          :label="tr('editText')"
+          @click="editText(false)"
+        />
+        <Cmd
+          icon="delete_outline"
+          :label="tr('deleteSelection')"
+          :disabled="!mark || mark.layer?.locked"
+          @click="remove"
+        />
+        <Cmd icon="o_menu_book" :label="tr('handbook')" @click="helpTopic = helpScreen" />
+        <Cmd icon="close" :label="tr('discard')" @click="emit('close')" />
+      </template>
+      <template v-else-if="tab === 'drawDirection'">
+        <Cmd
+          v-for="t in tools.filter((t) => t.shortcut)"
+          :key="t.type"
+          :icon="icons[t.type]"
+          :label="t.name"
+          :active="armed === t.type"
+          @click="choose(armed === t.type ? undefined : t.type)"
+        />
+        <Cmd icon="title" :label="tr('addText')" @click="ribbonText" />
+        <Cmd v-if="!selectedLevel" icon="palette" :label="tr(mark ? 'lineStyle' : 'penStyle')"
+          ><div class="q-pa-md">
+            <div class="row q-gutter-sm">
+              <button
+                v-for="c in palette"
+                :key="c"
+                class="swatch"
+                :title="c"
+                :class="{ chosen: c === (mark?.color || penColor) }"
+                :style="{ background: c }"
+                @click="recolor(c)"
+              />
+            </div>
+            <q-slider
+              class="q-mt-sm"
+              :model-value="mark?.width || stroke"
+              :min="2"
+              :max="16"
+              :step="1"
+              @change="resize"
+            />
+          </div>
+        </Cmd>
+        <Cmd
+          v-if="draft.marks.some((m) => ['arrow', 'start', 'zoom'].includes(m.type))"
+          icon="o_videocam"
+          :label="tr('cameraTiming')"
+          ><div class="cue-fields" data-help-panel="cue">
+            <CueFields
+              :cue="draft.cameraCue || {}"
+              :duration="draft.duration"
+              :pan="draft.marks.some((m) => m.type === 'arrow')"
+              @patch="patchCamera"
+            /></div
+        ></Cmd>
+      </template>
+      <template v-else-if="tab === 'picture'">
+        <Cmd
+          icon="image"
+          :label="tr(draft.image ? 'replaceImage' : 'loadImage')"
+          :disabled="loading"
+          @click="upload?.click()"
+        />
+        <Cmd icon="collections" :label="tr('gallery')" :disabled="!latest.length">
+          <q-list
+            ><q-item
+              v-for="item in latest"
+              :key="item.id"
+              clickable
+              v-close-popup
+              @click="pickImage(item.image)"
+              ><img :src="images[item.image]" width="64" height="40" style="object-fit: contain" />{{
+                item.title || tr('untitled')
+              }}</q-item
+            ></q-list
+          >
+        </Cmd>
+        <template v-if="draft.image">
+          <Cmd icon="tune" :label="tr('adjustImage')"
+            ><ImageControls class="cue-fields" :look="draft.look" @patch="changeImage"
+          /></Cmd>
+          <Cmd icon="crop" :label="tr('cropImage')" @click="setFraming('crop')" />
+          <Cmd icon="aspect_ratio" :label="tr('fillFrame')" @click="setFraming('fill')" />
+          <Cmd
+            icon="fit_screen"
+            :label="tr('fitImage')"
+            :disabled="!draft.crop"
+            @click="setFraming('fit')"
+          />
+          <Cmd icon="filter_b_and_w" :label="tr('filters')" :disabled="loading"
+            ><q-list
+              ><q-item
+                v-for="filter in filters"
+                :key="filter"
+                clickable
+                v-close-popup
+                @click="setFilter(filter)"
+                >{{ tr(filter)
+                }}<q-icon
+                  v-if="(draft.filter || 'originalImage') === filter"
+                  name="done" /></q-item></q-list
+          ></Cmd>
+          <Cmd icon="hide_image" :label="tr('removeImage')" @click="removeImage" />
+        </template>
+      </template>
+      <template v-else>
+        <Cmd icon="layers" :label="tr('layers')" :active="layersOpen" @click="toggleLayers" />
+        <Cmd icon="auto_fix_high" :label="tr('wand')" :disabled="!draft.image" @click="startWand()" />
+        <Cmd
+          v-for="t in montageTools"
+          :key="t.type"
+          :icon="icons[t.type]"
+          :label="t.name"
+          :active="armed === t.type"
+          @click="choose(t.type)"
+        />
+        <Cmd icon="content_cut" :label="tr('traceSource')" :disabled="!latest.length && !draft.image">
+          <q-list class="cutout-picker"
+            ><div
+              v-for="item in [
+                ...(draft.image ? [{ image: draft.image, title: tr('backgroundLayer') }] : []),
+                ...latest,
+              ]"
+              :key="item.image + item.title"
+              class="cutout-choice"
+            >
+              <img :src="images[item.image]" alt="" />
+              <strong>{{ item.title }}</strong>
+              <div>
+                <button v-close-popup @click="extract(item.image, 'wand')">{{ tr('wand') }}</button>
+                <button v-close-popup @click="extract(item.image, 'mask')">
+                  {{ tr('manualCutout') }}
+                </button>
+                <button
+                  v-for="t in montageTools.filter((t) => t.type !== 'mask')"
+                  :key="t.type"
+                  v-close-popup
+                  @click="insertSource(t.type, item.image)"
+                >
+                  {{ t.name }}
+                </button>
+              </div>
+            </div></q-list
+          >
+        </Cmd>
+      </template>
+      <hr />
+      <Cmd icon="done" :label="tr('done')" :disabled="loading" @click="save" />
+    </template>
+  </Ribbon>
   <section
     class="editor"
     :data-help-screen="helpScreen"
@@ -1073,8 +1457,11 @@ function save() {
       <q-menu
         v-if="!wand"
         ref="menu"
+        class="editor-menu"
+        max-height="calc(100dvh - 16px)"
         context-menu
         touch-position
+        self="center start"
         no-refocus
         @before-show="context"
         @before-hide="closeMenu"
@@ -1088,6 +1475,19 @@ function save() {
           >
         </q-list>
         <q-list v-else>
+          <template v-if="selectedLevel && orderActions.length">
+            <q-item
+              v-for="action in orderActions"
+              :key="action.label"
+              :data-order="action.label"
+              clickable
+              :disable="!action.delta"
+              @click="order(selectedLevel, action.delta)"
+            >
+              <q-icon :name="action.icon" />{{ tr(action.label) }}
+            </q-item>
+            <q-separator />
+          </template>
           <q-item clickable @click="toggleSelection">
             <q-icon name="near_me" />{{ selectOnly ? tr('endSelect') : tr('select') }} <q-space /><small
               >V</small
@@ -1223,7 +1623,7 @@ function save() {
           <q-item clickable v-close-popup @click="runPreview"
             ><q-icon name="play_arrow" />{{ tr('draftPreview') }}<q-space /><small>R</small></q-item
           >
-          <q-item v-if="!activeLayer" clickable
+          <q-item v-if="!selectedLevel" clickable
             ><q-icon name="o_palette" />{{ mark ? tr('lineStyle') : tr('penStyle') }}<q-space /><q-icon
               name="chevron_right"
             />
@@ -1419,7 +1819,7 @@ function save() {
           <q-icon v-if="item.image === draft.image" class="selected" name="done" />
         </button>
       </div>
-      <q-menu ref="sourceMenu" no-parent-event touch-position no-refocus>
+      <q-menu ref="sourceMenu" no-parent-event touch-position self="center start" no-refocus>
         <q-list class="source-actions">
           <q-item
             clickable
@@ -1454,6 +1854,7 @@ function save() {
       </q-menu>
     </aside>
     <footer v-if="wand" class="wand-footer">
+      <RibbonToggle />
       <span class="wand-readout"
         ><q-icon name="auto_fix_high" /> {{ tr('tolerance') }} {{ wandTool?.tolerance }}</span
       >
@@ -1472,6 +1873,7 @@ function save() {
       </button>
     </footer>
     <footer v-else>
+      <RibbonToggle />
       <span v-if="!beforeCrop" class="caption">{{ scene.title || tr('newScene') }}</span>
       <span v-if="scale > 1" class="scale">{{ Math.round(scale * 100) }} %</span>
       <div class="legend">
@@ -1574,7 +1976,10 @@ function save() {
 }
 .drawing,
 footer {
-  width: min(98%, max(380px, (100dvh - min(var(--row-height, 25dvh), 38dvh) - 87px) * 16 / 9));
+  width: min(
+    98%,
+    max(380px, (100dvh - var(--ribbon-height) - min(var(--row-height, 25dvh), 38dvh) - 87px) * 16 / 9)
+  );
   margin: auto;
 }
 .editor:has(.gallery-drawer) .drawing {

@@ -361,7 +361,7 @@ function action(m: LayerMark, a: 'travel' | 'delete' | 'upload' | 'wand') {
         <small v-if="!contour">{{ tr('dragCutout') }}</small>
       </template>
     </div>
-    <q-menu ref="properties" no-parent-event touch-position no-refocus>
+    <q-menu ref="properties" no-parent-event touch-position self="center start" no-refocus>
       <div v-if="linked && !linked.layer.locked" class="cue-fields shared-properties">
         <strong>{{ label(linked) }}</strong>
         <span class="shared-notice"
@@ -472,46 +472,6 @@ header {
 }
 .level-tools small {
   line-height: 1.35;
-}
-.cutout-picker {
-  width: min(360px, 92vw);
-  max-height: 56vh;
-  overflow: auto;
-  font-size: 13px;
-  padding: 8px;
-  background: var(--paper);
-}
-.cutout-picker > strong {
-  display: block;
-  padding: 6px;
-  position: sticky;
-  top: -8px;
-  background: var(--paper);
-  z-index: 1;
-}
-.cutout-choice {
-  display: grid;
-  grid-template-columns: 58px minmax(0, 1fr);
-  gap: 3px 8px;
-  padding: 7px 2px;
-  border-top: 1px solid #47474130;
-}
-.cutout-choice img {
-  width: 58px;
-  height: 53px;
-  object-fit: contain;
-  grid-row: span 2;
-  background: #fff;
-}
-.cutout-choice strong {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.cutout-choice div {
-  display: flex;
-  flex-wrap: wrap;
-  color: #145d57;
 }
 .stack {
   flex: 1;

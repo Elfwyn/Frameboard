@@ -7,6 +7,7 @@ import { stamp, seconds } from './time'
 import { useTransport } from './transport'
 import SceneThumb from './SceneThumb.vue'
 
+const emit = defineEmits<{ jump: [index: number] }>()
 const props = defineProps<{ scenes: Scene[] }>()
 const { timing, seek, playing, index: soundIndex } = useTransport()
 const count = computed(() => props.scenes.length)
@@ -106,6 +107,7 @@ function jump(i: number) {
   i = bound(i)
   const el = row(i)
   if (!el) return
+  emit('jump', i)
   target.value = current.value = i
   if (!visible(i)) center(i)
   seek(timing.value.shots[i].start)
@@ -326,7 +328,7 @@ onUnmounted(() => {
 <style scoped>
 .scene-rail {
   position: fixed;
-  inset: 0 0 0 auto;
+  inset: var(--ribbon-height) 0 0 auto;
   z-index: 7;
   width: var(--rail-width);
   display: flex;

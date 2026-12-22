@@ -90,7 +90,7 @@ watch(helpTopic, async (topic, previous) => {
 // Capture before the editor, player and video scrubber. None of their shortcuts
 // should run when the corresponding tool is underneath the open handbook.
 function key(e: KeyboardEvent) {
-  const f1 = e.key === 'F1' || e.code === 'F1'
+  const f1 = !e.ctrlKey && !e.metaKey && (e.key === 'F1' || e.code === 'F1')
   if (!helpTopic.value && !f1) return
   e.stopImmediatePropagation()
   if (f1 || e.key === 'Escape') {

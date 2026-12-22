@@ -289,6 +289,15 @@ try {
       second.y + (260 * second.height) / 720,
       { steps: 5 },
     )
+  // Reorder only the projection on this row via the visible inherited figure.
+  await moveShared(0)
+  await page.mouse.down({ button: 'right' })
+  await page.mouse.up({ button: 'right' })
+  await click('.editor-menu [data-order=sendToBack]')
+  await q('.drawing [data-artwork=base]').waitFor()
+  await q('.editor-menu').waitFor({ state: 'detached' })
+  await key('Control+z')
+  await q('.drawing [data-artwork=base]').waitFor({ state: 'detached' })
   await moveShared(0)
   await page.mouse.down()
   await moveShared(-100)

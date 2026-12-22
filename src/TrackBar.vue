@@ -78,7 +78,7 @@ function release() {
 <style scoped>
 .trackbar {
   position: sticky;
-  top: 0;
+  top: var(--ribbon-height);
   z-index: 6;
   display: flex;
   align-items: center;

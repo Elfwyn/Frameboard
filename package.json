@@ -11,6 +11,7 @@
     "desktop": "tauri dev",
     "test": "node tests/smoke.mjs",
     "format": "prettier --write src tests vite.config.ts",
+    "test:ribbon": "node tests/ribbon.mjs",
     "test:editor": "node tests/editorHistory.mjs",
     "test:rail": "node tests/sceneRail.mjs",
     "test:spans": "node tests/spans.mjs",

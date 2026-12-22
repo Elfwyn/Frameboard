@@ -66,7 +66,7 @@ page(
     ),
     wide(
         "Beim ersten Öffnen",
-        "Das Beispiel „Storyboard 01“ enthält vier Szenen mit zusammen 18 Sekunden. Ein bereits genutztes Benutzerprofil öffnet den letzten Arbeitsstand. Wähle oben links „Frameboard“ und dann „Sprache“, falls die Menüs auf Englisch, Französisch oder Japanisch erscheinen. Die Sprache gilt auf diesem Gerät für alle Boards.",
+        "„Storyboard 01“ enthält vier Szenen mit zusammen 18 Sekunden. Später öffnet sich dein letzter Stand. Unter „Frameboard“ findest du „Sprache“ und „Menüband einblenden“. Strg + F1 schaltet das Menüband ein und aus. Die App merkt sich beides auf diesem Gerät.",
     ),
     rows(
         (
@@ -115,7 +115,7 @@ page(
     pair(
         (
             "Szenenmenü öffnen",
-            "Klicke links auf die rote 01. Das Menü enthält Befehle für die ganze Zeile. Schließe es mit einem Klick neben das Menü. Ein Klick in die Skizze würde den Bildeditor öffnen.",
+            "Klicke auf die rote 01. Das Menü enthält Befehle für die ganze Zeile. Im Menüband wählst du die Zielszene im Reiter „Szene“. Ihre Nummer ist farbig hinterlegt.",
         ),
         (
             "Eine Anweisung ändern",
@@ -523,7 +523,7 @@ chapter("Bild und Kamera")
 page(
     "editor",
     "Zeichnen und korrigieren",
-    "Klicke ins Szenenbild. Oben bleibt die gespeicherte Zeile stehen. Darunter bearbeitest du deinen Entwurf. Ein Rechtsklick öffnet die Werkzeuge.",
+    "Klicke ins Szenenbild. Werkzeuge findest du per Rechtsklick oder im Menüband. Bei einer Figur erscheint der Reiter „Ausgewählte Ebene“.",
     fig(
         "entwurf",
         142,
@@ -789,7 +789,7 @@ page(
     pair(
         (
             "Vorn und hinten",
-            "Ziehe den Punktgriff links auf die Zielzeile. Die grüne Linie zeigt den neuen Platz. Auch das Szenenbild lässt sich sortieren. Alternativ nutze Alt + ↑ oder ↓. Die Reihenfolge gilt nur in dieser Szene.",
+            "Ziehe den Punktgriff auf die Zielzeile oder nutze Alt + ↑ oder ↓. Ein Rechtsklick auf die Figur verschiebt sie um eine Ebene oder ganz nach vorne oder hinten. Die Reihenfolge gilt nur in dieser Szene.",
         ),
         (
             "Geteilte Ebene",
@@ -816,7 +816,7 @@ page(
     ),
     tip(
         "Eine Ebene über mehrere Schnitte",
-        "Prüfe mit R, welche Ebene sich bewegt. Willst du das Fenster über mehrere Schnitte fortführen, lege den Bereich auf dem Blatt fest.",
+        "„Ganz nach hinten“ kann die Figur hinter das Szenenbild legen. Über „Ebenen“ holst du sie zurück. Um das Motiv über mehrere Schnitte zu zeigen, lege den Bereich auf dem Blatt fest.",
         "spans",
     ),
 )
@@ -921,7 +921,7 @@ page(
         ),
         (
             "Die Kante korrigieren",
-            "„Kontur bearbeiten“ zeigt einzelne Punkte. Ziehe diese an die Bildkante. „Motiv verschieben“ zeigt wieder den Rahmen mit Drehgriff. Über die Pfeile in der Liste holst du die Figur nach vorn oder hinten.",
+            "„Kontur bearbeiten“ zeigt einzelne Punkte. Ziehe sie an die Bildkante. „Motiv verschieben“ zeigt den Drehgriff. Im Menüband erreichst du weitere Befehle mit den seitlichen Pfeilen oder dem Mausrad.",
         ),
     ),
     wide(

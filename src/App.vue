@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import Ribbon from './Ribbon.vue'
+import Cmd from './RibbonButton.vue'
+import { ribbonVisible, toggleRibbon } from './ribbon'
+import RibbonToggle from './RibbonToggle.vue'
 import { Channel, invoke, isTauri } from '@tauri-apps/api/core'
 import ImageDialog from './ImageDialog.vue'
 import SceneRail from './SceneRail.vue'
@@ -9,7 +13,7 @@ import { compose, resizeStrip, type Strip } from './spans'
 import type { LayerMark } from './effects'
 import { cutPlan } from './cutPlan'
 import { imageStyle } from './imageLook'
-import { tr, term, errorText } from './i18n'
+import { tr, term, errorText, languages, language, selectLanguage } from './i18n'
 import { computed, ref, shallowRef, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useQuasar, type QMenu } from 'quasar'
 import {
@@ -51,6 +55,7 @@ import Editor from './Editor.vue'
 import Player from './Player.vue'
 function openEditor(scene: Scene) {
   transport.pause()
+  chosenId.value = scene.id
   editor.value = clone(scene)
   nextTick(() => {
     const row = document.getElementById('row-' + scene.id)
@@ -174,6 +179,18 @@ const {
   keepLocal,
 } = useWorkspace(busy)
 const scenes = computed(() => board.value.scenes)
+const chosenId = ref('')
+const chosenIndex = computed(() =>
+  Math.max(
+    0,
+    scenes.value.findIndex((s) => s.id === chosenId.value),
+  ),
+)
+const chosen = computed(() => scenes.value[chosenIndex.value])
+function chooseRow(id: string) {
+  chosenId.value = id
+  document.getElementById('row-' + id)?.scrollIntoView({ block: 'center', inline: 'nearest' })
+}
 const previewScenes = shallowRef<Scene[]>()
 function previewDraft(index: number, rows: Scene[]) {
   previewScenes.value = rows
@@ -335,6 +352,7 @@ function add(i: number, source?: Scene) {
     const id = (layer.orderId = crypto.randomUUID())
     if (s.layerOrder) s.layerOrder = s.layerOrder.map((key) => (key === old ? id : key))
   }
+  chosenId.value = s.id
   scenes.value.splice(i, 0, s)
   nextTick(() => {
     const row = document.getElementById('row-' + s.id)
@@ -436,6 +454,7 @@ function move(i: number, to: number) {
   if (i < 0 || i === to || to < 0 || to >= scenes.value.length) return
   checkpoint()
   scenes.value.splice(to, 0, scenes.value.splice(i, 1)[0])
+  if (ribbonVisible.value) chosenId.value = scenes.value[to].id
 }
 function confirm(title: string, message: string, label: string, action: () => void) {
   $q.dialog({
@@ -643,6 +662,17 @@ function option(command: string) {
   }
 }
 function key(e: KeyboardEvent) {
+  if (
+    (e.ctrlKey || e.metaKey) &&
+    e.key === 'F1' &&
+    play.value === undefined &&
+    !videoOpen.value &&
+    !document.querySelector('.q-dialog')
+  ) {
+    e.preventDefault()
+    if (!e.repeat) toggleRibbon()
+    return
+  }
   if (adjusting.value !== undefined || asset.value || rhythmOpen.value || e.isComposing) return
   if (
     !galleryOpen.value &&
@@ -671,9 +701,174 @@ onMounted(() => window.addEventListener('keydown', key))
 onUnmounted(() => window.removeEventListener('keydown', key))
 </script>
 <template>
-  <div :class="{ 'with-rail': hasRail }" @focusin="focus" @focusout="focus">
+  <div class="ribbon-space" :class="{ 'with-rail': hasRail }" @focusin="focus" @focusout="focus">
     <Handbook @open="transport.pause()" />
     <header :inert="!!editor || rhythmOpen">
+      <Ribbon
+        v-if="ready && ribbonVisible && !editor && !galleryOpen && !rhythmOpen"
+        :tabs="['board', 'scene', 'picture', 'track', 'project']"
+        :context="chosen ? number(chosenIndex) + ' · ' + chosen.title : board.title"
+        v-slot="{ tab }"
+      >
+        <template v-if="tab === 'board'">
+          <Cmd icon="undo" :label="tr('undo')" :disabled="!past.length" @click="undo()" />
+          <Cmd icon="redo" :label="tr('redo')" :disabled="!future.length" @click="undo(true)" />
+          <hr />
+          <Cmd icon="add" :label="tr('newScene')" @click="option('add')" />
+          <Cmd icon="o_edit" :label="tr('editSketch')" :disabled="!chosen" @click="openEditor(chosen)" />
+          <Cmd icon="o_collections" :label="tr('gallery')" @click="toggleGallery" />
+          <Cmd
+            icon="play_arrow"
+            :label="tr('preview')"
+            :disabled="!chosen || trackLoading"
+            @click="preview"
+          />
+          <hr />
+          <Cmd icon="view_column" :label="tr('columns')"><ColumnMenu v-model="shown" /></Cmd>
+          <Cmd
+            icon="visibility"
+            :label="tr(annotated ? 'hideMarks' : 'showMarks')"
+            @click="annotated = !annotated"
+          />
+          <Cmd
+            v-if="composition.spanning"
+            icon="view_week"
+            :label="tr('imageTracks')"
+            :active="showStrips"
+            @click="toggleStrips"
+          />
+          <Cmd icon="o_menu_book" :label="tr('handbook')" @click="option('handbook')" />
+        </template>
+        <template v-else-if="tab === 'project'">
+          <Cmd icon="note_add" :label="tr('newBoard')" @click="option('new')" />
+          <Cmd icon="folder_open" :label="tr('openProject')" @click="option('open')" />
+          <Cmd icon="file_download" :label="tr('exportProject')" @click="option('json')" />
+          <hr />
+          <Cmd icon="picture_as_pdf" :label="tr('pdf')" @click="option('pdf')" />
+          <Cmd v-if="isTauri()" icon="content_cut" :label="tr('clipExport')" @click="option('clips')" />
+          <Cmd icon="translate" :label="tr('language')"
+            ><q-list
+              ><q-item
+                v-for="(label, code) in languages"
+                :key="code"
+                clickable
+                v-close-popup
+                @click="selectLanguage(code)"
+                >{{ label }} <q-icon v-if="language === code" name="done" /></q-item></q-list
+          ></Cmd>
+          <Cmd icon="o_menu_book" :label="tr('handbook')" @click="option('handbook')" />
+        </template>
+        <template v-else-if="tab === 'track'">
+          <Cmd
+            icon="library_music"
+            :label="tr(board.track ? 'replaceTrack' : 'loadTrack')"
+            @click="option('audio')"
+          />
+          <template v-if="board.track">
+            <Cmd icon="visibility" :label="tr('showTrack')" @click="revealTrack" />
+            <hr />
+            <Cmd
+              :icon="playing ? 'pause' : 'play_arrow'"
+              :label="tr(playing ? 'pauseMusic' : 'playMusic')"
+              :disabled="trackLoading"
+              @click="transport.toggle()"
+            />
+            <Cmd icon="skip_previous" :label="tr('rewind')" @click="transport.seek(0)" />
+            <Cmd
+              icon="graphic_eq"
+              :label="tr('rhythm')"
+              :disabled="trackLoading || trackLength < 0.03"
+              @click="rhythmOpen = true"
+            />
+            <hr />
+            <Cmd icon="delete_outline" :label="tr('removeTrack')" @click="removeTrack" />
+          </template>
+        </template>
+        <template v-else-if="chosen">
+          <select
+            :value="chosen.id"
+            :aria-label="tr('scene')"
+            @change="chooseRow(($event.target as HTMLSelectElement).value)"
+          >
+            <option v-for="(s, i) in scenes" :key="s.id" :value="s.id">
+              {{ number(i) }} · {{ s.title || tr('untitled') }}
+            </option>
+          </select>
+          <Cmd icon="o_edit" :label="tr('editSketch')" @click="openEditor(chosen)" />
+          <template v-if="tab === 'scene'">
+            <Cmd icon="play_arrow" :label="tr('playFrom')" @click="play = chosenIndex" />
+            <Cmd icon="o_gradient" :label="tr('transition')"
+              ><q-list
+                ><q-item
+                  v-for="t in transitions"
+                  :key="t"
+                  clickable
+                  v-close-popup
+                  @click="edit(chosen, 'transition', t)"
+                  >{{ term(t) }}<q-icon v-if="chosen.transition === t" name="done" /></q-item></q-list
+            ></Cmd>
+            <hr />
+            <Cmd icon="vertical_align_top" :label="tr('insertBefore')" @click="add(chosenIndex)" />
+            <Cmd icon="vertical_align_bottom" :label="tr('insertAfter')" @click="add(chosenIndex + 1)" />
+            <Cmd icon="content_copy" :label="tr('duplicate')" @click="add(chosenIndex + 1, chosen)" />
+            <Cmd
+              icon="arrow_upward"
+              :label="tr('up')"
+              :disabled="chosenIndex === 0"
+              @click="move(chosenIndex, chosenIndex - 1)"
+            />
+            <Cmd
+              icon="arrow_downward"
+              :label="tr('down')"
+              :disabled="chosenIndex === scenes.length - 1"
+              @click="move(chosenIndex, chosenIndex + 1)"
+            />
+            <Cmd icon="delete_outline" :label="tr('deleteScene')" @click="remove(chosen)" />
+          </template>
+          <template v-else>
+            <Cmd
+              icon="tune"
+              :label="tr('adjustImage')"
+              :disabled="!chosen.image"
+              @click="adjustImage(chosenIndex)"
+            />
+            <Cmd
+              icon="view_week"
+              :label="tr('imageTracks')"
+              :disabled="!composition.strips[chosenIndex].length"
+            >
+              <q-list
+                ><StripMenu
+                  :bars="composition.strips[chosenIndex]"
+                  :count="scenes.length"
+                  :scene-id="chosen.id"
+                  @resize="resizeBar"
+                  @edit="selectStrip($event, chosenIndex)"
+              /></q-list>
+            </Cmd>
+            <Cmd
+              icon="o_collections"
+              :label="tr('collect')"
+              @click="collectScene(chosen, chosenIndex)"
+            />
+            <Cmd icon="o_photo_library" :label="tr('useConcept')" :disabled="!board.gallery?.length">
+              <q-list
+                ><q-item
+                  v-for="c in board.gallery"
+                  :key="c.id"
+                  clickable
+                  v-close-popup
+                  @click="placeConcept(c, chosen)"
+                  ><img :src="images[c.image]" width="64" height="40" style="object-fit: contain" />{{
+                    c.title || tr('untitled')
+                  }}</q-item
+                ></q-list
+              >
+            </Cmd>
+          </template>
+        </template>
+        <Cmd v-else icon="add" :label="tr('newScene')" @click="option('add')" />
+      </Ribbon>
       <div class="topbar">
         <q-menu context-menu touch-position v-if="ready"><ColumnMenu v-model="shown" /></q-menu>
         <q-btn
@@ -749,6 +944,7 @@ onUnmounted(() => window.removeEventListener('keydown', key))
           :disable="!scenes.length || trackLoading"
           @click="preview"
         />
+        <RibbonToggle />
         <q-btn round flat icon="more_horiz" :aria-label="tr('more')" :disable="!ready">
           <q-menu
             ><Options
@@ -806,7 +1002,7 @@ onUnmounted(() => window.removeEventListener('keydown', key))
             <span>{{ tr('format') }} <b>16:9</b></span>
           </div>
           <div class="stamp">{{ tr(galleryOpen ? 'gallery' : 'board') }}</div>
-          <q-menu context-menu touch-position
+          <q-menu context-menu touch-position self="center start"
             ><Options
               v-model:shown="shown"
               v-model:annotated="annotated"
@@ -816,6 +1012,7 @@ onUnmounted(() => window.removeEventListener('keydown', key))
           /></q-menu>
         </section>
         <Gallery
+          @board="toggleGallery"
           v-if="galleryOpen"
           :items="board.gallery || []"
           :scenes="scenes"
@@ -875,7 +1072,7 @@ onUnmounted(() => window.removeEventListener('keydown', key))
                 <template v-else>{{ tr(key) }}</template>
               </div>
               <div class="time-head">{{ tr('duration') }}</div>
-              <q-menu context-menu touch-position>
+              <q-menu context-menu touch-position self="center start">
                 <ColumnMenu v-model="shown" :current="currentColumn" />
               </q-menu>
             </div>
@@ -898,11 +1095,14 @@ onUnmounted(() => window.removeEventListener('keydown', key))
               <article
                 :inert="!!editor"
                 class="grid scene"
+                @pointerdown.capture="chosenId = s.id"
+                @focusin="chosenId = s.id"
                 :data-index="i"
                 @contextmenu.capture="stripContext"
                 @touchstart.passive="stripContext"
                 :id="'row-' + s.id"
                 :class="{
+                  'ribbon-chosen': ribbonVisible && !editor && chosen === s,
                   'strip-target': selection && i >= selection.start && i <= selection.end,
                   editing: editor?.id === s.id,
                   over: over === i && drag !== i,
@@ -1123,6 +1323,7 @@ onUnmounted(() => window.removeEventListener('keydown', key))
                 <q-menu
                   context-menu
                   touch-position
+                  self="center start"
                   :ref="
                     (el) => {
                       if (el) menus.set(s.id, el as QMenu)
@@ -1270,6 +1471,7 @@ onUnmounted(() => window.removeEventListener('keydown', key))
       v-if="
         hasRail && !editor && !rhythmOpen && play === undefined && !videoOpen && !asset && !helpTopic
       "
+      @jump="chosenId = scenes[$event].id"
       :scenes="composition.frames"
     />
     <ImageDialog
