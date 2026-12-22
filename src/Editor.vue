@@ -366,23 +366,32 @@ function shortcut(e: KeyboardEvent | PointerEvent): Tool | undefined {
   if (e.altKey) return 'note'
   if (e.shiftKey) return 'arrow'
 }
+// Keep controls bound to the same layer after undo, even in a later scene.
+// Store the index in its owning scene, not the combined canvas order.
+function ribbonFocus() {
+  const m = selectedLevel.value
+  if (!ribbonVisible.value || !m) return
+  const owner = owners.find((i) => linked.value[i].marks.includes(m)) ?? index
+  return { owner, position: editScenes.value[owner].marks.indexOf(m) }
+}
 const {
   remember: record,
   step,
   canUndo,
   canRedo,
 } = editHistory(
-  () => clone({ scene: draft.value, linked: linked.value }),
-  (snapshot) => {
-    draft.value = snapshot.scene
-    linked.value = snapshot.linked
-    sharedSelection.value = undefined
+  () => clone({ scene: draft.value, linked: linked.value, focus: ribbonFocus() }),
+  ({ scene, linked: shared, focus }) => {
+    draft.value = scene
+    linked.value = shared
+    const layer = focus && linked.value[focus.owner]?.marks[focus.position]
+    sharedSelection.value = layer && isLayer(layer) ? layer : undefined
     travelTarget.value = undefined
-    selected.value = -1
+    selected.value = focus?.owner === index ? focus.position : -1
   },
 )
 function remember(previous?: Scene) {
-  record(previous ? { scene: previous, linked: clone(linked.value) } : undefined)
+  record(previous ? { scene: previous, linked: clone(linked.value), focus: undefined } : undefined)
 }
 function undo(redo = false) {
   if (loading.value || pointer !== undefined) return
@@ -760,7 +769,7 @@ function finish(e: PointerEvent) {
   drag = null
   if (shared) {
     if (JSON.stringify(original) !== JSON.stringify(shared.m))
-      record({ scene: previous, linked: shared.before })
+      record({ scene: previous, linked: shared.before, focus: undefined })
     return
   }
   const m = mark.value
@@ -812,6 +821,7 @@ function remove() {
 }
 function key(e: KeyboardEvent) {
   if (props.previewing || e.isComposing || e.defaultPrevented || e.key === 'F1') return
+  if ((e.target as HTMLElement)?.matches('.inline-look input[type=range]') && historyKey(e, undo)) return
   if (
     editing.value ||
     menuOpen.value ||
@@ -1044,6 +1054,13 @@ function save() {
       <Cmd icon="redo" :label="tr('redo')" :disabled="!canRedo || loading" @click="undo(true)" />
       <hr />
       <template v-if="tab === 'selectedLayer' && selectedLevel">
+        <ImageControls
+          inline
+          :look="selectedLevel.layer"
+          :disabled="selectedLevel.layer.locked"
+          @patch="patch(selectedLevel, $event)"
+        />
+        <hr />
         <Cmd
           v-for="a in orderActions"
           :key="a.label"
@@ -1056,6 +1073,21 @@ function save() {
         <hr />
         <Cmd icon="layers" :label="tr('layers')">
           <q-list class="ribbon-levels">
+            <div class="cue-fields" v-if="!selectedLevel.layer.locked">
+              <label
+                >{{ tr('layerName')
+                }}<input
+                  :value="layerLabel(selectedLevel)"
+                  maxlength="120"
+                  @keydown.enter="($event.target as HTMLInputElement).blur()"
+                  @change="
+                    patch(selectedLevel, {
+                      name: ($event.target as HTMLInputElement).value.trim() || undefined,
+                    })
+                  "
+              /></label>
+            </div>
+
             <q-item
               v-for="(level, i) in levels"
               :key="i"
@@ -1078,23 +1110,6 @@ function save() {
               {{ level ? layerLabel(level) : tr('backgroundLayer') }}
             </q-item>
           </q-list>
-        </Cmd>
-        <Cmd icon="tune" :label="tr('adjustImage')" :disabled="selectedLevel.layer.locked">
-          <div class="cue-fields">
-            <label
-              >{{ tr('layerName')
-              }}<input
-                :value="layerLabel(selectedLevel)"
-                maxlength="120"
-                @keydown.enter="($event.target as HTMLInputElement).blur()"
-                @change="
-                  patch(selectedLevel, {
-                    name: ($event.target as HTMLInputElement).value.trim() || undefined,
-                  })
-                "
-            /></label>
-            <ImageControls :look="selectedLevel.layer" @patch="patch(selectedLevel, $event)" />
-          </div>
         </Cmd>
         <Cmd
           v-for="l in activeLayer ? [activeLayer] : []"

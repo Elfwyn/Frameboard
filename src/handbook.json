@@ -721,7 +721,7 @@
         [
           [
             "Das Bild wählen",
-            "Rechtsklick auf das große Bild der Zeile 02 → „Bild anpassen“. Im Editor öffnest du die Regler über die Szenenbildzeile in „Ebenen“. Für den durchgehenden Bahnsteig wählst du die verknüpfte Ebene."
+            "Klicke im Bildeditor auf das Gesicht. Im Menüband (Strg + F1) siehst du Deckkraft, Drehung und beide Spiegelknöpfe. Für den Bahnsteig wählst du die verknüpfte Ebene."
           ],
           [
             "Das Fenster drehen",
@@ -737,11 +737,11 @@
         ],
         [
           "Spiegeln",
-          "Der erste Schalter tauscht links und rechts, der zweite oben und unten. Vergleiche die Blickrichtung mit der nächsten Szene. Prüfe Schrift und Schilder vor dem Übernehmen."
+          "Im Menüband tauscht der obere Knopf links und rechts, der untere oben und unten. Grün zeigt eine aktive Spiegelung. Klicke erneut, um sie aufzuheben."
         ],
         [
           "Zurücksetzen",
-          "Setzt die Bildwerte auf die Ausgangswerte zurück. Mit den Pfeilen nimmst du einzelne Schritte zurück oder wiederholst sie. „Abbrechen“ verwirft den Versuch. „Übernehmen“ speichert ihn auf dem Blatt."
+          "Der runde Pfeil setzt die vier Bildwerte zurück. Ein Reglerzug zählt als ein Schritt für „Rückgängig“. Im Bildeditor speichert „Fertig“ den Entwurf. „Abbrechen“ verwirft ihn."
         ]
       ]
     ],

@@ -19,7 +19,7 @@ Den Ordner vollständig entpacken. Unter Windows x64 `Frameboard.exe` öffnen, u
 **Strg + F1** oder **Frameboard → Menüband einblenden** zeigt die Werkzeuge oben am Fenster. Beim ersten Start ist das Band eingeklappt. Mit dem Pfeil rechts oben blendest du es wieder aus. Die Einstellung bleibt auf diesem Gerät gespeichert. Mit den seitlichen Pfeilen oder dem Mausrad erreichst du weitere Befehle in schmalen Fenstern.
 
 - Im Storyboard bestimmt ein Klick in eine Zeile oder auf die Szenenvorschau die Zielszene. Ihre Nummer ist farbig hinterlegt. Die Reiter „Szene“ und „Bild“ haben auch eine direkte Szenenauswahl. Unter „Musikspur“ öffnest du die Rhythmusansicht, unter „Projekt“ findest du Datei- und Exportbefehle.
-- Im Bildeditor wechseln die Befehle mit der Auswahl. Klicke eine Figur an, um ihre Reihenfolge, Darstellung oder Maske zu bearbeiten. „Bildmontage“ bietet die Quellen für Freistellungen. Zauberstab und Zuschnitt zeigen eigene Werkzeuge, solange du sie benutzt.
+- Im Bildeditor wechseln die Befehle mit der Auswahl. Klicke eine Figur an. Unter „Ausgewählte Ebene“ regelst du direkt die Deckkraft und die Drehung. Der obere Spiegelknopf tauscht links und rechts, der untere oben und unten. Der runde Pfeil setzt die vier Werte zurück. Unter „Ebenen“ kannst du die Figur umbenennen. „Bildmontage“ bietet die Quellen für Freistellungen. Zauberstab und Zuschnitt zeigen eigene Werkzeuge, solange du sie benutzt.
 - In der Galerie wählst du mit dem Kreis an der Kachel ein Motiv aus. In der Rhythmusansicht wechselst du zwischen Wiedergabe, Taktmarken und Szenenschnitt.
 
 ## Auf dem Blatt arbeiten

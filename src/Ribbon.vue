@@ -28,7 +28,7 @@ onMounted(() => {
 })
 onUnmounted(() => resize.disconnect())
 watch([() => props.tabs[0], () => props.selection], ([value]) => (tab.value = value))
-watch(tab, async () => {
+watch([tab, () => props.selection], async () => {
   await nextTick()
   row.value?.scrollTo(0, 0)
 })
