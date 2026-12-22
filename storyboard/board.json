@@ -1,0 +1,139 @@
+{
+  "title": "Der letzte Zug",
+  "scenes": [
+    {
+      "id": "bahnsteig",
+      "image": "bahnsteig-clean.webp",
+      "title": "Am Bahnsteig",
+      "action": "Mika steht allein am Bahnsteig. Der Wind zupft an ihrer Jacke. In der Ferne liegt die Stadt.",
+      "shot": "Totale",
+      "camera": "Schwenk rechts",
+      "sound": "Wind und Zikaden",
+      "dialogue": "",
+      "duration": 5,
+      "marks": [
+        {
+          "type": "arrow",
+          "color": "#e53e36",
+          "width": 6,
+          "a": [
+            94,
+            120
+          ],
+          "b": [
+            370,
+            120
+          ]
+        }
+      ],
+      "transition": "Schnitt",
+      "direction": "Langsam von den Gleisen zu Mika schwenken.",
+      "acting": "Die Schultern hängen leicht. Ihr Blick folgt den Schienen.",
+      "mood": "Einsame, gespannte Ruhe",
+      "lighting": "Warmes Gegenlicht, lange Schatten",
+      "effects": "Flirrende Luft über den Gleisen",
+      "music": "Noch keine Musik."
+    },
+    {
+      "id": "blick",
+      "image": "blick-clean.webp",
+      "title": "Ein Blick nach oben",
+      "action": "Sie hebt den Blick. Ein paar Haarsträhnen wehen ihr ins Gesicht.",
+      "shot": "Nahaufnahme",
+      "camera": "Zoom ein",
+      "sound": "Rascheln der Jacke",
+      "dialogue": "„Noch ist es nicht zu spät.“",
+      "duration": 4,
+      "marks": [
+        {
+          "type": "zoom",
+          "color": "#e53e36",
+          "width": 4,
+          "a": [
+            492,
+            62
+          ],
+          "b": [
+            864,
+            271
+          ]
+        }
+      ],
+      "transition": "Überblendung",
+      "direction": "Auf ihr Auge zoomen. Den Blick kurz halten.",
+      "acting": "Sie hebt das Kinn und holt tief Luft.",
+      "mood": "Ein Moment der Hoffnung",
+      "lighting": "Weiches Streiflicht im Gesicht",
+      "effects": "Ein kurzer Lichtreflex im Auge",
+      "music": "Einzelne, helle Klaviertöne"
+    },
+    {
+      "id": "ticket",
+      "image": "ticket-clean.webp",
+      "title": "Das Ticket",
+      "action": "Ihre Finger schließen sich fester um die Fahrkarte. Das Papier knickt an einer Ecke.",
+      "shot": "Detail",
+      "camera": "Schwenk abwärts",
+      "sound": "Leises Papierknistern",
+      "dialogue": "",
+      "duration": 3,
+      "marks": [
+        {
+          "type": "arrow",
+          "color": "#e53e36",
+          "width": 6,
+          "a": [
+            320,
+            160
+          ],
+          "b": [
+            320,
+            425
+          ]
+        }
+      ],
+      "transition": "Schnitt",
+      "direction": "Der Bewegung ihrer Hand folgen.",
+      "acting": "Ihr Daumen drückt eine Falte ins Ticket.",
+      "mood": "Anspannung",
+      "lighting": "Harter Kontrast zwischen Papier und Jacke",
+      "effects": "Hintergrund in Unschärfe",
+      "music": "Eine tiefe Streichernote"
+    },
+    {
+      "id": "einfahrt",
+      "image": "einfahrt-clean.webp",
+      "title": "Die Einfahrt",
+      "action": "Der Zug fährt ein. Mika tritt einen Schritt zurück, als der Fahrtwind ihre Jacke aufbläht.",
+      "shot": "Halbtotale",
+      "camera": "Statisch",
+      "sound": "Quietschende Bremsen",
+      "dialogue": "",
+      "duration": 6,
+      "marks": [
+        {
+          "type": "text",
+          "color": "#e53e36",
+          "width": 4,
+          "a": [
+            60,
+            160
+          ],
+          "b": [
+            60,
+            160
+          ],
+          "text": "FX · Fahrtwind"
+        }
+      ],
+      "transition": "Schwarzblende",
+      "direction": "Kamera in leichter Untersicht ruhig halten.",
+      "acting": "Sie weicht zurück und hält die Tasche fest.",
+      "mood": "Entschlossenheit",
+      "lighting": "Kühles Licht im Schatten des Zuges",
+      "effects": "Fahrtwind und Bewegungsunschärfe",
+      "music": "Klavier und Streicher schwellen an."
+    }
+  ],
+  "offset": 0
+}

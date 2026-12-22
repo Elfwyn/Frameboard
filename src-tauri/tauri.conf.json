@@ -1,0 +1,24 @@
+{
+  "$schema":"https://schema.tauri.app/config/2",
+  "productName": "Frameboard",
+  "version": "0.1.0",
+  "identifier": "de.amv.frameboard",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{
+      "title": "Frameboard · AMV Konzept",
+      "width": 1380,
+      "height": 940,
+      "minWidth": 640,
+      "minHeight": 480,
+      "dragDropEnabled": false
+    }],
+    "security": {"csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src ipc: http://ipc.localhost 'self'"}
+  },
+  "bundle": {"active":false,"icon":["icons/icon.png","icons/icon.ico"]}
+}

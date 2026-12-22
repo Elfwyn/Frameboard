@@ -1,0 +1,165 @@
+{
+  "title": "Storyboard 01",
+  "scenes": [
+    {
+      "id": "bahnsteig",
+      "image": "bahnsteig-clean.webp",
+      "title": "Totale",
+      "action": "Die Umgebung füllt das Bild. Die Figur steht im rechten Drittel.",
+      "shot": "Totale",
+      "camera": "Schwenk rechts",
+      "sound": "Wind und Zikaden",
+      "dialogue": "",
+      "duration": 5,
+      "marks": [
+        {
+          "type": "arrow",
+          "color": "#e53e36",
+          "width": 6,
+          "a": [
+            94,
+            120
+          ],
+          "b": [
+            370,
+            120
+          ]
+        }
+      ],
+      "transition": "Schnitt",
+      "direction": "Langsam nach rechts schwenken.",
+      "acting": "Position halten.",
+      "mood": "Ruhig",
+      "lighting": "Warmes Gegenlicht, lange Schatten",
+      "effects": "Leichtes Flimmern in der Ferne",
+      "music": "Noch keine Musik.",
+      "lyrics": ""
+    },
+    {
+      "id": "blick",
+      "image": "blick-clean.webp",
+      "title": "Nahaufnahme",
+      "action": "Die Augen liegen im oberen Drittel. In Blickrichtung bleibt Platz.",
+      "shot": "Nahaufnahme",
+      "camera": "Zoom ein",
+      "sound": "Rascheln der Jacke",
+      "dialogue": "",
+      "duration": 4,
+      "marks": [
+        {
+          "type": "zoom",
+          "color": "#e53e36",
+          "width": 4,
+          "a": [
+            492,
+            62
+          ],
+          "b": [
+            864,
+            271
+          ]
+        }
+      ],
+      "transition": "Überblendung",
+      "direction": "Auf das Auge zoomen. Kurz halten.",
+      "acting": "Blick leicht anheben.",
+      "mood": "Konzentriert",
+      "lighting": "Weiches Streiflicht im Gesicht",
+      "effects": "Kurzer Lichtreflex",
+      "music": "Einzelne, helle Klaviertöne",
+      "lyrics": ""
+    },
+    {
+      "id": "ticket",
+      "image": "ticket-clean.webp",
+      "title": "Detail",
+      "action": "Die Hand füllt den Ausschnitt. Die Umgebung bleibt unscharf.",
+      "shot": "Detail",
+      "camera": "Schwenk abwärts",
+      "sound": "Leises Papierknistern",
+      "dialogue": "",
+      "duration": 3,
+      "marks": [
+        {
+          "type": "arrow",
+          "color": "#e53e36",
+          "width": 6,
+          "a": [
+            320,
+            160
+          ],
+          "b": [
+            320,
+            425
+          ]
+        }
+      ],
+      "transition": "Schnitt",
+      "direction": "Der Hand nach unten folgen.",
+      "acting": "Finger langsam schließen.",
+      "mood": "Angespannt",
+      "lighting": "Harter Kontrast zwischen Papier und Jacke",
+      "effects": "Geringe Schärfentiefe",
+      "music": "Eine tiefe Streichernote",
+      "lyrics": ""
+    },
+    {
+      "id": "einfahrt",
+      "image": "einfahrt-clean.webp",
+      "title": "Halbtotale",
+      "action": "Die Bewegung im Hintergrund setzt links ein. Der Vordergrund bleibt ruhig.",
+      "shot": "Halbtotale",
+      "camera": "Statisch",
+      "sound": "Quietschende Bremsen",
+      "dialogue": "",
+      "duration": 6,
+      "marks": [
+        {
+          "type": "text",
+          "color": "#e53e36",
+          "width": 4,
+          "a": [
+            60,
+            160
+          ],
+          "b": [
+            60,
+            160
+          ],
+          "text": "FX · Unschärfe"
+        }
+      ],
+      "transition": "Schwarzblende",
+      "direction": "Kamera ruhig halten.",
+      "acting": "Gewicht leicht verlagern.",
+      "mood": "Dynamisch",
+      "lighting": "Kühles Streiflicht",
+      "effects": "Bewegungsunschärfe",
+      "music": "Klavier und Streicher schwellen an.",
+      "lyrics": ""
+    }
+  ],
+  "offset": 0,
+  "gallery": [
+    {
+      "id": "example-bahnsteig",
+      "image": "bahnsteig-clean.webp",
+      "title": "Totale"
+    },
+    {
+      "id": "example-blick",
+      "image": "blick-clean.webp",
+      "title": "Nahaufnahme"
+    },
+    {
+      "id": "example-ticket",
+      "image": "ticket-clean.webp",
+      "title": "Detail"
+    },
+    {
+      "id": "example-einfahrt",
+      "image": "einfahrt-clean.webp",
+      "title": "Halbtotale"
+    }
+  ]
+}

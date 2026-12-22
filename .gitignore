@@ -1,0 +1,21 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+storyboard/.lock
+storyboard/*.tmp
+*.log
+test-results/
+
+/output/
+/tmp/pdfs/
+
+# Keep personal board media separate from the included drawings.
+/storyboard/audio/
+/storyboard/images/*
+!/storyboard/images/bahnsteig-clean.webp
+!/storyboard/images/blick-clean.webp
+!/storyboard/images/einfahrt-clean.webp
+!/storyboard/images/ticket-clean.webp
+*.frameboard.json
+__pycache__/
