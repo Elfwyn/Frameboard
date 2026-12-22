@@ -21,6 +21,8 @@ media="$PWD/tools/release/build-media.sh"
 
 ## Beispiele, Handbuch und App
 
+Das Handbuch ist nach Ansichten geordnet. Jedes Kapitel beginnt mit dem Aufbau und der Grundbedienung. Die folgenden Seiten beschreiben zuerst zentrale Funktionen, dann Detailoptionen. Jede Seite ist ohne vorangegangene Übung verständlich.
+
 Wenn sich die Bedienung ändert, aktualisiere im selben Arbeitsschritt die Anleitung im passenden Kapitel, die betroffenen Abbildungen und das Stichwortregister. Prüfe in der App, ob F1 von der geänderten Funktion zur richtigen Seite führt.
 
 Die App liest die lokale Fassung aus `src/handbook.json` und `public/handbook/`. Beide sind eingecheckt, damit ein normaler Build die Hilfe ohne Python einbindet. Bei Änderungen des Handbuchs erzeugt `manual.py` diese Dateien zusammen mit dem PDF vor dem App-Build. Die Zuordnung von F1 zu den Seitenschlüsseln erfolgt in `src/help.ts` und den jeweiligen Komponenten.

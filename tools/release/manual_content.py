@@ -25,10 +25,6 @@ def aside(name, w, h, *blocks, crop=None):
     return ("aside", name, w, h, crop, blocks)
 
 
-def pair(a, b):
-    return ("pair", a, b)
-
-
 def wide(title, text):
     return ("wide", title, text)
 
@@ -49,278 +45,108 @@ def tip(title, text, key=None):
     return title, text, key
 
 
-chapter("Einstieg")
+chapter("Storyboard-Ansicht")
 page(
-    "start",
-    "Frameboard starten",
-    "Das ZIP enthält die Desktop-App, die Videowerkzeuge und einen Ordner mit Übungen. Wähle die Ausgabe für dein Betriebssystem und entpacke das vollständige Archiv.",
-    pair(
-        (
-            "Windows 10 oder 11",
-            "Öffne den entpackten Ordner „Frameboard“ und starte Frameboard.exe. Lass WebView2Loader.dll und den Ordner „tools“ daneben liegen. Falls WebView2 fehlt, findest du den Microsoft-Link in der README.",
-        ),
-        (
-            "Linux auf x86-64",
-            "Öffne im Ordner „Frameboard“ ein Terminal. Gib sh Start.sh ein und drücke Enter. Der Starter setzt die Ausführungsrechte und prüft Bibliotheken. Für fehlende Pakete enthält die README Befehle je Distribution.",
-        ),
-    ),
-    wide(
-        "Beim ersten Öffnen",
-        "„Storyboard 01“ enthält vier Szenen mit zusammen 18 Sekunden. Später öffnet sich dein letzter Stand. Unter „Frameboard“ findest du „Sprache“ und „Menüband einblenden“. Strg + F1 schaltet das Menüband ein und aus. Die App merkt sich beides auf diesem Gerät.",
+    "scenes",
+    "Storyboard und Szenenzeilen",
+    "Das Storyboard zeigt den Film von oben nach unten. Jede Zeile steht für eine Szene. Die Reihenfolge und die Dauer der Zeilen bestimmen die Schnittzeiten.",
+    fig(
+        [("blatt", (0, 0, 1, 0.62))], 212,
+        "1  Szenenmenü      2  Regiehinweise      3  Dauer      4  Vorschau",
+        points=[(0.052, 0.434), (0.621, 0.575), (0.846, 0.434), (0.853, 0.112)],
     ),
     rows(
         (
-            "Storyboard 01",
-            "Vier Szenen zum Schreiben, Verschieben und Anpassen von Kamerafahrten. Die Datei endet wie alle Projekte auf .frameboard.json.",
+            "Szenenzeile",
+            "Ein Klick in die Zeile wählt die Szene für das Menüband. Die farbig hinterlegte Nummer kennzeichnet die Auswahl. Die rote Nummer öffnet das Szenenmenü.",
         ),
         (
-            "Zehn Ebenen",
-            "Zehn transparente Zeichnungen vor einem gemeinsamen Hintergrund. Hier übst du Sortierung, Sichtbarkeit und Bewegung.",
+            "Szenenbild",
+            "Ein Klick öffnet den Bildeditor. Das Kontextmenü am Bild enthält Befehle für die Bildquelle, den Ausschnitt und die Erweiterung in benachbarte Szenen.",
         ),
         (
-            "Vier Frames",
-            "Zwei Masken und zwei Bildfenster in einer Szene. Für die Videovorschau brauchst du zusätzlich den Probefilm.",
+            "Text und Zeit",
+            "Titel und Anweisungen sind direkt auf dem Blatt editierbar. Die Zeitmarke im Bild bezeichnet den Anfang, die Spalte „Dauer“ die Länge der Einstellung.",
         ),
         (
-            "Probefilm.mkv",
-            "Die gezeichneten Einstellungen haben Kapitelmarken. Damit kannst du einen Frame gezielt wiederfinden und als Clip exportieren.",
-        ),
-        (
-            "Taktspur.mp3",
-            "Synthetische Schläge mit 120 BPM. In „Am Gleis im Takt“ hörst du sie mit fünf Marken und vier Einstellungen.",
+            "Rechter Rand",
+            "Die Miniaturen dienen als Sprungziele. Bei langen Storyboards ergänzt ein schmaler Streifen die Übersicht über die gesamte Szenenfolge.",
         ),
     ),
     links(
-        ("Den ersten Schnitt in „Storyboard 01“ versetzen", "tour"),
-        ("„Am Gleis im Takt“ nachbauen und zwei Fassungen vergleichen", "study"),
+        ("Szenen einfügen, verschieben und entfernen", "sceneMenu"),
+        ("Startzeiten, Dauer und schwarzer Vorlauf", "times"),
     ),
     tip(
-        "Vor dem Wechsel zu einem Beispiel",
-        "Sichere deine aktuelle Arbeit mit „Projekt exportieren“. „Projekt öffnen“ ersetzt den aktiven Stand. Die Beispielprojekte liegen im Ordner „Beispiele“ im entpackten Paket.",
-        "save",
+        "Ansichten und Menüband",
+        "„Konzeptgalerie“ öffnet die Bildsammlung. „Rhythmus“ öffnet bei geladener Musik die große Wellenform. Strg + F1 blendet das Menüband mit den Befehlen der aktiven Ansicht ein oder aus.",
+        "interface",
     ),
 )
 
 page(
-    "tour",
-    "Der erste Durchlauf",
-    "Öffne „Storyboard 01“. In dieser Übung änderst du eine Anweisung und die Länge der ersten Einstellung. Anschließend prüfst du, wie sich der Schnitt verschoben hat.",
+    "sceneMenu",
+    "Szenenmenü und Reihenfolge",
+    "Das Szenenmenü gilt für die gesamte Zeile. Es öffnet sich über die rote Nummer, per Rechtsklick in die Zeile oder durch langes Drücken.",
     fig(
-        "blatt",
-        212,
-        "Die vier Punkte zeigen, wo du die Szene auswählst, beschreibst, kürzt und abspielst.",
-        (0, 0, 1, 0.62),
-        [(0.052, 0.434), (0.621, 0.575), (0.846, 0.434), (0.853, 0.112)],
-    ),
-    pair(
-        (
-            "Szenenmenü öffnen",
-            "Klicke auf die rote 01. Das Menü enthält Befehle für die ganze Zeile. Im Menüband wählst du die Zielszene im Reiter „Szene“. Ihre Nummer ist farbig hinterlegt.",
-        ),
-        (
-            "Eine Anweisung ändern",
-            "Klicke unter „Regie“ in den Text der ersten Zeile. Schreibe „Kurz halten, dann schwenken“. Klicke neben das Feld. Dieser Satz ist eine Notiz. Die Fahrt steuerst du später im Bildeditor.",
-        ),
-    ),
-    pair(
-        (
-            "Schnitt vorziehen",
-            "Ändere in der Spalte „Dauer“ den Wert der ersten Szene von 5 auf 4 Sekunden. Bestätige die Eingabe. Die Zeitmarke oben links in der zweiten Skizze springt von 5,00 auf 4,00 Sekunden.",
-        ),
-        (
-            "Ergebnis prüfen",
-            "Klicke oben auf „Vorschau“. Pausiere mit der Leertaste kurz nach Sekunde vier. Du solltest die zweite Einstellung sehen. Mit Esc kehrst du zurück. Oben steht jetzt eine Gesamtlänge von 17 Sekunden.",
-        ),
-    ),
-    tip(
-        "Wieder zum Ausgangspunkt",
-        "Klicke außerhalb eines Textfelds und drücke Strg + Z, um die letzte Änderung zurückzunehmen. Die erste Szene dauert danach wieder fünf Sekunden. Prüfe den Wert direkt auf dem Blatt.",
-        "times",
-    ),
-)
-
-page(
-    "save",
-    "Projekte sicher wechseln",
-    "Das Blatt speichert Änderungen automatisch. Im Bildeditor bleibt deine Arbeit bis „Fertig“ ein Entwurf. Sichere vor dem Projektwechsel eine eigene Datei.",
-    wide(
-        "Eine Fassung sichern",
-        "Schließe die Bildbearbeitung mit „Fertig“ ab. Warte oben auf „Gespeichert“. Öffne „Frameboard“ und wähle „Projekt exportieren“. Gib der Kopie einen aussagekräftigen Namen wie „Montage_03.frameboard.json“. Bewahre für größere Änderungen die vorherige Fassung auf.",
+        [("blatt", (0, 0.176, 1, 0.675))], 171,
+        "Die rote Nummer gehört zur ganzen Szene. Die Zeitmarke in der Skizze bestimmt ihren Beginn.",
     ),
     rows(
         (
-            "Projekt exportieren",
-            "Sichert das Board samt Bildern, Galerie, Zeitliste, Regiezeichen, Ebenen, Spalten, Musik und Taktmarken. Videomarken verweisen auf externe Dateien.",
+            "Einfügen",
+            "„Darüber einfügen“ und „Darunter einfügen“ beziehen sich auf die gewählte Zeile. „Szene hinzufügen“ hängt eine leere Szene an das Ende des Storyboards.",
         ),
         (
-            "Projekt öffnen",
-            "Wähle die gewünschte Projektdatei und bestätige den Wechsel. Du bearbeitest danach den aktiven Stand. Exportiere spätere Änderungen wieder als Datei.",
+            "Duplizieren",
+            "Die Kopie lässt sich unabhängig bearbeiten. Für ein Motiv, das durch mehrere Szenen hindurch sichtbar bleibt, eignet sich eine gemeinsame Bildspur.",
         ),
         (
-            "Neues Storyboard",
-            "Bestätige den Wechsel erst nach der Sicherung. Du erhältst eine leere Szene. Klicke auf den Titel des Boards, um es zu benennen.",
+            "Verschieben",
+            "Die rote Nummer lässt sich an eine neue Position ziehen. „Nach oben“ und „Nach unten“ versetzen die Szene jeweils um eine Zeile. Frameboard berechnet Nummern und Startzeiten neu.",
         ),
         (
-            "Rückgängig",
-            "Strg + Z nimmt auf dem Blatt die letzte Änderung zurück. Strg + Umschalt + Z wiederholt sie. Innerhalb eines Textfelds gelten dessen Bearbeitungsbefehle.",
-        ),
-    ),
-    pair(
-        (
-            "Stand prüfen",
-            "Vergleiche nach dem Öffnen den Titel, die Szenenzahl und die Gesamtlänge. Öffne eine Szene mit Ebenen. Prüfe auch die Musikspur, falls sie zum Projekt gehört.",
+            "Ab hier abspielen",
+            "Die Vorschau beginnt am Anfang der gewählten Szene. Für die Beurteilung des eingehenden Übergangs ist die vorherige Zeile der passende Startpunkt.",
         ),
         (
-            "Konflikt auflösen",
-            "Bei einer gleichzeitigen Änderung wählst du „Datei laden“ für die externe Fassung oder „Meine Fassung speichern“ für deinen Entwurf. Die andere Version bleibt zunächst über „Rückgängig“ erreichbar.",
+            "Szene löschen",
+            "Entfernt die Einstellung. Bei verknüpften Ebenen zeigt die Rückfrage, welche Bildspuren betroffen sind. Strg + Z macht Änderungen auf dem Blatt rückgängig.",
         ),
     ),
     wide(
-        "Wo deine Arbeit liegt",
-        "In der entpackten Desktop-Ausgabe liegt der aktive Stand im persönlichen Datenordner. Die README nennt den genauen Pfad für dein Betriebssystem. Ein erneutes Entpacken der App lädt deshalb beim Start wieder deinen bisherigen Stand. Wähle zum Zurücksetzen auf das Übungsprojekt nach einer Sicherung „Projekt öffnen“ und „Storyboard 01.frameboard.json“.",
+        "Was zur Szene gehört",
+        "Bild, Anweisungen, Lyrics, Dauer und ausgehender Übergang wechseln mit der Zeile ihre Position. Taktmarken behalten ihre Zeit in der Musik.",
     ),
     tip(
-        "Arbeit im Team",
-        "Verteile Projektkopien mit eindeutigen Versionsnamen. Videos bleiben separat. Wer nur Anweisungen lesen soll, erhält ein Storyboard-PDF. Die Checkliste für die Übergabe findest du auf der verlinkten Seite.",
-        "share",
-    ),
-)
-
-chapter("Storyboard")
-page(
-    "scenes",
-    "Szenen anlegen und ordnen",
-    "Eine Zeile entspricht einer Einstellung mit eigener Dauer. Trenne zwei Einstellungen, sobald sich Blickwinkel, Schnittzeit oder Kamerabewegung unabhängig ändern sollen.",
-    fig(
-        "blatt",
-        171,
-        "Die rote Nummer gehört zur ganzen Szene. Die kleine Marke in der Skizze bestimmt ihren Beginn.",
-        (0, 0.176, 1, 0.675),
-    ),
-    pair(
-        (
-            "Einfügestelle wählen",
-            "Klicke auf eine rote Nummer oder mit rechts in die Zeile. Wähle „Darüber einfügen“ oder „Darunter einfügen“. Am Ende des Blatts fügt „Szene hinzufügen“ eine weitere Zeile an.",
-        ),
-        (
-            "Variante anlegen",
-            "Wähle „Duplizieren“ für eine unabhängig bearbeitbare Kopie. Soll ein Bild über mehrere Schnitte hinweg dasselbe bleiben, erweitere es per Rechtsklick in die Nachbarzeile.",
-        ),
-    ),
-    pair(
-        (
-            "Reihenfolge ändern",
-            "Ziehe die rote Nummer an die gewünschte Stelle. Für einzelne Schritte verwende „Nach oben“ oder „Nach unten“. Die Nummern und Startzeiten ergeben sich aus der neuen Reihenfolge.",
-        ),
-        (
-            "Prüfen und löschen",
-            "Spiele die Folge ab der vorigen Zeile über „Ab hier abspielen“. Entferne überzählige Einstellungen mit „Szene löschen“. Lies vor dem Bestätigen den Hinweis zu verknüpften Ebenen.",
-        ),
-    ),
-    wide(
-        "Was beim Verschieben mitwandert",
-        "Bild, Anweisungen, Lyrics und Dauer gehören zur Szene. Auch der ausgehende Übergang bleibt an dieser Zeile. Prüfe nach dem Verschieben beide Schnittstellen. Die Musikspur läuft weiterhin ab Zeit null.",
-    ),
-    tip(
-        "Wenn eine Szene als Bildquelle dient",
-        "Beim Löschen einer Quellszene können Ebenen in anderen Szenen wegfallen. Wähle dort zuvor eine andere Bildquelle oder sichere das benötigte Bild in der Galerie.",
-        "layers",
-    ),
-)
-
-page(
-    "rail",
-    "Zu einer Szene springen",
-    "Die Szenenübersicht am rechten Rand zeigt deinen Film in Leserichtung. Nutze das Motiv, die Nummer oder die Position im Film, um eine Stelle wiederzufinden.",
-    aside(
-        "leiste",
-        233,
-        294,
-        (
-            "Ein Motiv wiederfinden",
-            "Fahre über die Miniaturen am rechten Rand. In der Vergrößerung siehst du die Komposition, Nummer, Titel, Start und Dauer. Prüfe bei ähnlichen Bildern die Zeit.",
-        ),
-        (
-            "Den Einsatz ansteuern",
-            "Klicke auf die Miniatur. Das Blatt springt zur Szene und setzt die geladene Musik an ihren Anfang. Mit der Leertaste hörst du den Einsatz.",
-        ),
-        (
-            "Eine Nummer kennen",
-            "Klicke oben auf die Nummer, gib die Szene ein und bestätige mit Enter. So kannst du direkt einer Schnittnotiz folgen.",
-        ),
-        crop=(0.61, 0, 1, 1),
-    ),
-    rows(
-        (
-            "Lange Projekte",
-            "Ganz rechts bildet ein schmaler Streifen den ganzen Film ab. Klicke ins letzte Drittel oder ziehe dort entlang. Blättere danach mit dem Mausrad über den Miniaturen Szene für Szene weiter.",
-        ),
-        (
-            "Tastatur",
-            "In der Übersicht wählst du mit Pfeiltasten oder Bild auf und ab eine Vorschau. Pos1 und Ende führen an die Ränder. Enter springt zur gewählten Zeile.",
-        ),
-        (
-            "Auf dem Blatt",
-            "Die rote Nummer öffnet das Szenenmenü. Ein Klick ins große Szenenbild öffnet den Editor. Dort kannst du auch verdeckte Motive einzeln auswählen.",
-        ),
-    ),
-    tip(
-        "Gleiches Bild in mehreren Zeilen",
-        "Bei einem gemeinsamen Hintergrund erkennst du den Schnitt oft nur am kleinen Bild im Bild. Die farbigen Balken auf dem Blatt zeigen dir, woher die Bilder kommen und wie lange sie bleiben.",
+        "Gemeinsame Motive",
+        "Eine durchgehende Bildspur verbindet mehrere Zeilen. Beim Umsortieren kann sich ändern, welche Szenen innerhalb der Spur liegen.",
         "spans",
     ),
 )
 
 page(
-    "notes",
-    "Spalten und Regiehinweise",
-    "Mit der Spaltenauswahl richtest du das Blatt für den aktuellen Arbeitsschritt ein. Frameboard merkt sich die Auswahl für jedes Storyboard, auch beim Projekttransfer.",
-    aside(
-        "spalten",
-        132,
-        319,
-        (
-            "Die Ansicht einrichten",
-            "Klicke mit rechts auf einen Spaltentitel oder öffne „Frameboard“ und „Spalten“. Mit den Häkchen schaltest du einzelne Bereiche um. „Zurücksetzen“ zeigt Handlung, Regie und Ton. Deine Einträge bleiben beim Ausblenden erhalten.",
-        ),
-        (
-            "Direkt ins Blatt schreiben",
-            "Klicke auf einen Titel oder in ein Textfeld. Bei längeren Anweisungen wächst die Zeile mit. Wähle die Einstellungsgröße im Regiefeld. Die Bezeichnung „Nahaufnahme“ beschreibt den geplanten Ausschnitt. Für einen sichtbaren Zoom brauchst du einen Kamerarahmen.",
-        ),
-        (
-            "Ton aufteilen",
-            "Musiknotizen und Dialog lassen sich aus dem Tonfeld in eigene Spalten verschieben. Die Musikspur zeigt die Audiodatei als Wellenform. In „Lyrics“ steht die Textzeile zum jeweiligen Abschnitt.",
-        ),
-    ),
+    "times",
+    "Startzeit und Dauer",
+    "Die Zeitmarke im Bild zählt ab Projektbeginn. Szenen folgen lückenlos aufeinander. Ein neuer Start verändert die Dauer der vorherigen Szene.",
     rows(
         (
-            "Handlung und Regie",
-            "Schreibe zuerst, was im Bild geschieht. Ergänze daneben Blickrichtung, Bildaufbau und Zeitpunkt des Schnitts.",
+            "Dauer",
+            "Bestimmt die Länge der aktuellen Szene. Ihr Anfang bleibt gleich. Alle folgenden Szenen beginnen entsprechend früher oder später.",
         ),
         (
-            "Mimik & Verhalten",
-            "Gib der Bewegung einen klaren Anfang und ein Ende, etwa „Blick hebt sich beim zweiten Schlag, Hände bleiben ruhig“.",
+            "Erste Startzeit",
+            "0,00 bedeutet sofortiger Bildbeginn. Ein positiver Wert erzeugt schwarzen Vorlauf. Die Musik setzt bereits bei Projektzeit null ein.",
         ),
         (
-            "Stimmung und Licht",
-            "Beschreibe Atmosphäre und Beleuchtung getrennt. „Unruhig“ gibt die Stimmung vor. „Kühles Seitenlicht“ beschreibt ihre Umsetzung.",
+            "Weitere Startzeiten",
+            "Ein neuer Start muss nach dem vorigen liegen. Die vorherige Szene wird kürzer oder länger. Die Länge der gewählten Szene bleibt erhalten.",
         ),
         (
-            "Effekte und Ton",
-            "Notiere etwa „kurzer Lichtblitz beim Schnitt“ oder „Geräusch klingt aus“. Text allein erzeugt weder einen Effekt noch eine Tonspur.",
+            "Zahlenformat",
+            "3,48 und 00:03.48 entsprechen 3,48 Sekunden. Die Auflösung beträgt eine Hundertstelsekunde. Eine Szene kann 0,01 bis 86.400 Sekunden dauern.",
         ),
     ),
-    tip(
-        "Für die Besprechung",
-        "Ausgeblendete Spalten bleiben im Projekt. Auch das Storyboard-PDF enthält ausgefüllte Hinweise aus solchen Spalten. Prüfe vor dem Weitergeben den Inhalt der exportierten Seiten.",
-        "share",
-    ),
-)
-
-page(
-    "times",
-    "Startzeiten und Szenendauer",
-    "Die Zeitmarke oben links in der Skizze zählt ab Projektbeginn. Rechts steht die Länge der Szene. Beide Werte hängen zusammen, weil die Einstellungen lückenlos aufeinanderfolgen.",
     diagram(
         "Beispiel mit drei Szenen und einem vorgezogenen Schnitt",
         [
@@ -350,910 +176,436 @@ page(
             (1, "12 s"),
         ],
     ),
-    pair(
-        (
-            "Einen Start festlegen",
-            "Klicke in die Zeitmarke der zweiten Szene. Trage 4,00 ein und bestätige. Dadurch wird die erste Szene eine Sekunde kürzer. Die zweite bleibt vier Sekunden lang. Szene 03 beginnt jetzt bei Sekunde acht.",
-        ),
-        (
-            "Den nächsten Schnitt halten",
-            "Soll Szene 03 weiterhin bei neun Sekunden einsetzen, verlängere Szene 02 auf fünf Sekunden. Alternativ trägst du bei Szene 03 wieder 9,00 als Start ein. Prüfe die Gesamtlänge.",
-        ),
-    ),
-    rows(
-        (
-            "Erste Zeitmarke",
-            "0,00 startet sofort. Ein Wert von 2,00 lässt das Bild zwei Sekunden schwarz. Eine geladene Musikspur beginnt bereits im Vorlauf.",
-        ),
-        (
-            "Weitere Zeitmarken",
-            "Jeder Start muss nach dem vorigen liegen. Eine Änderung passt die Dauer der Vorgängerszene an und verschiebt die Folgezeitpunkte.",
-        ),
-        (
-            "Eingabe",
-            "3,48 und 00:03.48 bezeichnen denselben Zeitpunkt in Sekunden. Das Board rechnet in Hundertsteln. Die Dauer liegt zwischen 0,01 und 86.400 Sekunden.",
-        ),
-        (
-            "Zeitfenster in der Szene",
-            "Kamera und lokale Ebenen zählen ab Szenenbeginn. Geteilte Ebenen zählen ab der ersten Zeile ihres Bereichs. Eine geänderte Dauer verschiebt die Einsätze proportional.",
-        ),
+    wide(
+        "Auswirkung auf spätere Schnitte",
+        "Im Diagramm wandert der Beginn von Szene 02 von Sekunde 5 auf 4. Szene 03 beginnt dadurch bei 8. Soll sie bei 9 bleiben, muss Szene 02 fünf Sekunden dauern.",
     ),
     wide(
-        "Einen Schnitt auf einen Takt legen",
-        "Für einen einzelnen Einsatz kannst du den Start von Szene 03 direkt auf 8,50 Sekunden setzen. Beginnt Szene 02 bei 4,00, dauert sie jetzt 4,50 Sekunden. Für mehrere Einsätze öffne „Rhythmus“ und setze mit M deine Taktmarken.",
+        "Zeit innerhalb einer Szene",
+        "Kamerafahrten und lokale Ebenen beziehen sich auf die Szenendauer. Gemeinsame Ebenen beziehen sich auf die ganze Bildspur. Bei einer Längenänderung verschieben sich die Einsätze proportional.",
     ),
     tip(
-        "Zwei Uhren beim Videoschnitt",
-        "Die Marke im Quellvideo legt fest, welches Bild erscheint. Die Startzeit der Szene legt fest, wann es im Storyboard erscheint. Wenn du eine Szene verschiebst, bleibt ihre Quelle erhalten.",
+        "Projektzeit und Quellzeit",
+        "Die Videomarke bestimmt das erste Bild aus der Quelldatei. Die Startzeit bestimmt seinen Einsatz im Storyboard. Ein Verschieben der Szene lässt die Videomarke unverändert.",
         "mark",
     ),
 )
 
-chapter("Galerie und Videoimport")
 page(
-    "gallery",
-    "Bilder sammeln und einsetzen",
-    "Die Konzeptgalerie gehört zum geöffneten Board. Dort sammelst du Varianten, benennst Bildquellen und entscheidest erst beim Einsetzen, welche Rolle ein Bild übernehmen soll.",
-    fig(
-        "galerie",
-        215,
-        "Vier Kacheln bilden eine Reihe. Unter den Bildern liegen die Bereiche für Bild- und Videoimport.",
-        (0, 0.17, 1, 0.801),
-    ),
-    pair(
+    "notes",
+    "Spalten und Textfelder",
+    "Die Spalten bestimmen, welche Angaben neben den Bildern sichtbar sind. Die Auswahl gehört zum Storyboard und bleibt beim Projekttransfer erhalten.",
+    aside(
+        "spalten", 132, 319,
         (
-            "Bestand aufbauen",
-            "Öffne oben „Konzeptgalerie“. Ziehe Bilder in den Ablagebereich oder wähle „Bilder hinzufügen“. Die App akzeptiert PNG, JPEG und WebP bis 20 MB je Bild. Für transparente Motive eignet sich PNG.",
+            "Spaltenauswahl",
+            "Rechtsklick auf einen Spaltentitel oder „Frameboard“ → „Spalten“ öffnet die Auswahl. Häkchen schalten einzelne Spalten ein und aus. „Zurücksetzen“ stellt Handlung, Regie und Ton wieder her.",
         ),
         (
-            "Vergleichen und benennen",
-            "Klicke auf eine Kachel für die Großansicht. Ändere den Titel direkt unter dem Bild. Verwende etwa „Detail links“ und „Detail rechts“, damit du die Varianten im Quellenmenü unterscheiden kannst.",
+            "Texteingabe",
+            "Titel und Textfelder lassen sich direkt anklicken. Die Zeilenhöhe passt sich längeren Texten an. Innerhalb des Felds beziehen sich die üblichen Tastenkürzel auf den Text.",
+        ),
+        (
+            "Ton und Lyrics",
+            "Musiknotizen und Dialog können im Tonfeld oder in eigenen Spalten stehen. „Lyrics“ enthält den Text zur jeweiligen Szene. Die Musikspur zeigt die Wellenform der geladenen Datei.",
         ),
     ),
     rows(
         (
-            "Neue Szene",
-            "Rechtsklick auf die Kachel und „Als neue Szene einfügen“. Die neue Zeile erscheint am Ende des Boards und übernimmt den Bildtitel.",
+            "Handlung und Regie",
+            "Handlung beschreibt das sichtbare Geschehen. Regie enthält unter anderem Einstellungsgröße, Blickrichtung und Bildaufbau.",
         ),
         (
-            "Hintergrund wechseln",
-            "Wähle „In Szene einsetzen“ und die Zielszene. Im Bildeditor genügt ein Klick auf die Kachel in der gelben Galerielasche. Vorhandene Ebenen bleiben erhalten.",
+            "Figuren und Licht",
+            "„Mimik & Verhalten“ erfasst Gesten und Gesichtsausdruck. „Stimmung“ beschreibt die Atmosphäre, „Licht“ die Beleuchtung.",
         ),
         (
-            "Eine Ebene ergänzen",
-            "Öffne im Editor die Galerielasche und klicke mit rechts auf ein Bild. Wähle beispielsweise „Bild im Bild“ und ziehe das gewünschte Fenster auf.",
-        ),
-        (
-            "Montage festhalten",
-            "„In Galerie übernehmen“ im Szenenmenü speichert das sichtbare Motiv mit Freihandlinien und Ebenen als ein Standbild ohne Regiezeichen.",
+            "Effekte und Ton",
+            "Einträge dienen als Produktionshinweise. Die Vorschau spielt die geladene Musik und zeigt die im Bildeditor angelegten Bewegungen.",
         ),
     ),
     tip(
-        "Eine Kachel entfernen",
-        "„Aus Galerie entfernen“ räumt die Sammlung auf. Bilder in vorhandenen Szenen bleiben erhalten. Mit „Aus Galerie wählen“ im Szenenmenü kannst du ein vorhandenes Bild direkt einsetzen.",
+        "Ausgeblendete Spalten",
+        "Ausblenden erhält die vorhandenen Einträge. Das Storyboard-PDF enthält auch ausgefüllte Hinweise aus ausgeblendeten Spalten.",
+        "share",
+    ),
+)
+
+page(
+    "rail",
+    "Szenenübersicht am rechten Rand",
+    "Die Miniaturen am rechten Rand verbinden die Navigation mit einer Vorschau der Bildkomposition. Die Übersicht folgt der Reihenfolge auf dem Blatt.",
+    aside(
+        "leiste", 233, 294,
+        (
+            "Vorschau",
+            "Unter dem Mauszeiger vergrößert sich die Miniatur. Die Vorschau zeigt Motiv, Nummer, Titel, Beginn und Dauer. Bei ähnlichen Motiven unterscheiden sich die Einträge oft nur in der Zeitangabe.",
+        ),
+        (
+            "Sprungziel",
+            "Ein Klick auf die Miniatur bringt die Zeile ins Blickfeld und setzt die geladene Musik an den Szenenanfang. Die Leertaste startet die Wiedergabe.",
+        ),
+        (
+            "Szenennummer",
+            "Das Zahlenfeld oben erlaubt einen direkten Sprung. Die Eingabetaste bestätigt die Szenennummer.",
+        ),
+        crop=(0.61, 0, 1, 1),
+    ),
+    rows(
+        (
+            "Lange Storyboards",
+            "Bei vielen Szenen bildet ein zusätzlicher Streifen ganz rechts die gesamte Folge ab. Ein Klick oder Ziehen auf diesem Streifen wechselt den sichtbaren Bereich.",
+        ),
+        (
+            "Mausrad",
+            "Über den Miniaturen blättert das Mausrad durch die Szenen. Das erleichtert die Feinauswahl nach einem größeren Sprung.",
+        ),
+        (
+            "Tastatur",
+            "Pfeiltasten und Bild auf oder ab wechseln die Vorschau. Pos1 und Ende führen an die Ränder. Die Eingabetaste springt zur ausgewählten Zeile.",
+        ),
+    ),
+    tip(
+        "Wiederkehrende Bilder",
+        "Bei einem durchgehenden Hintergrund kann nur das kleine Bildfenster wechseln. Die Balken der Spalte „Bildspuren“ zeigen die Dauer jedes beteiligten Bildes.",
+        "spans",
+    ),
+)
+
+page(
+    "spans",
+    "Bildspuren über mehrere Szenen",
+    "Eine Bildspur hält ein Motiv über mehrere Schnitte hinweg sichtbar. Die Spalte „Bildspuren“ erscheint, sobald sich mindestens eine Ebene über mehrere Zeilen erstreckt.",
+    aside(
+        "spuren", 203, 266,
+        (
+            "Balken lesen",
+            "Ein durchgehender Farbbalken steht für dieselbe Ebene. Kurze Balken bezeichnen Bilder einzelner Szenen. Die Spalte lässt sich über den Spaltenkopf ausblenden.",
+        ),
+        (
+            "Bereich festlegen",
+            "„In die nächste Szene erweitern“ oder „In die vorige Szene erweitern“ im Kontextmenü des Bilds erzeugt die Verbindung. Ziehen am Balken verlängert oder verkürzt den Bereich. Esc verwirft den Zug.",
+        ),
+        crop=(0.023, 0.137, 0.365, 0.797),
+    ),
+    rows(
+        (
+            "Eigenschaften",
+            "Ein Klick auf den Balken öffnet den Dialog. „Bildquelle“, „Bis einschließlich Szene“ und die Position bestimmen den gemeinsamen Bereich. Bis zu drei Vorschaubilder zeigen das Ergebnis.",
+        ),
+        (
+            "Bild im Bild",
+            "Bei „Szenen im Fenster, Bildquelle als Hintergrund“ bleibt die Quelle groß. Ohne diese Option bleibt die gemeinsame Quelle im kleinen Fenster vor wechselnden Szenenbildern.",
+        ),
+        (
+            "Änderungen",
+            "Die erste Zeile der Spur enthält die gemeinsame Ebene. Änderungen an der Quelle gelten im gesamten Bereich. Neu eingefügte Zeilen zwischen Anfang und Ende gehören zur Spur.",
+        ),
+        (
+            "Entfernen",
+            "Der Papierkorb entfernt die gesamte Ebene. Sobald alle Ebenen nur noch eine Szene umfassen, verschwindet die Spalte wieder.",
+        ),
+    ),
+    tip(
+        "Verknüpfte Ebene im Bildeditor",
+        "Das Kettensymbol kennzeichnet eine gemeinsame Ebene. Bei offener Ebenenliste lässt sich ihr Fenster auch in einer Folgeszene verschieben. „Skizze bearbeiten“ führt zur ersten Szene.",
+        "manage",
+    ),
+)
+
+chapter("Galerie-Ansicht")
+page(
+    "gallery",
+    "Konzeptgalerie und Bildauswahl",
+    "„Konzeptgalerie“ wechselt vom Storyboard zur Bildsammlung des aktiven Projekts. Kacheln enthalten importierte Bilder, Videoframes oder Standbilder aus Szenen.",
+    fig(
+        [("galerie", (0, 0.17, 1, 0.801))], 215,
+        "Die Galerie ordnet Bilder in Viererreihen an. Jede Kachel hat einen eigenen Titel.",
+    ),
+    rows(
+        (
+            "Hinzufügen",
+            "„Bilder hinzufügen“, Ziehen in die Ablagefläche oder Einfügen aus der Zwischenablage übernimmt Bilder. Unterstützt werden PNG, JPEG und WebP bis 20 MB je Datei.",
+        ),
+        (
+            "Auswahl",
+            "Der Kreis an der Kachel wählt das Motiv für das Menüband. Der Titel unter dem Bild ist direkt editierbar und erleichtert die spätere Auswahl als Quelle.",
+        ),
+        (
+            "Großansicht",
+            "Ein Klick aufs Bild öffnet die Vergrößerung. Die Pfeiltasten wechseln das Motiv. Esc oder ein weiterer Klick schließt die Ansicht.",
+        ),
+        (
+            "Verwendung",
+            "Per Rechtsklick hängt „Als neue Szene einfügen“ eine Zeile an. „In Szene einsetzen“ ersetzt das Szenenbild der gewählten Zeile. Notizen und Ebenen bleiben erhalten.",
+        ),
+        (
+            "Entfernen",
+            "„Aus Galerie entfernen“ löscht die Kachel aus der Sammlung. Bereits eingesetzte Bilder bleiben im Storyboard.",
+        ),
+    ),
+    tip(
+        "Galerielasche im Bildeditor",
+        "Die gelbe Lasche zeigt die neuesten Bilder oben. Ein Klick wechselt das Szenenbild. Der Rechtsklick bietet eine neue Ebene, etwa ein Bild im Bild oder eine Freistellung.",
         "layers",
     ),
 )
 
 page(
     "import",
-    "Videos und Kapitel öffnen",
-    "Öffne die Konzeptgalerie und wähle eine einzelne Videodatei oder einen Ordner mit mehreren Titeln. Zum Üben eignet sich „Probefilm.mkv“ aus dem Beispielordner.",
+    "Videoimport und Titelauswahl",
+    "Die Videoansicht öffnet sich über „Video importieren“ in der Konzeptgalerie. Sie zeigt die Quelle, den Filmstreifen und die Zeitachse der ausgewählten Datei.",
     fig(
-        "video",
-        262,
-        "Das Kapitelmenü oben und die kleinen Dreiecke auf der Zeitleiste springen zu denselben Marken.",
-        "fit",
+        [("video", "fit")], 262,
+        "Kapitelmenü und Dreiecke auf der Zeitleiste verweisen auf dieselben Kapitelanfänge.",
     ),
-    pair(
+    rows(
         (
-            "Datei oder Ordner wählen",
-            "„Video importieren“ öffnet eine Datei. Über das Ordnersymbol daneben wählst du einen ganzen Ordner, etwa mit exportierten MKV-Dateien. Verwende für ein Netzlaufwerk den eingebundenen Ordner im Dateisystem.",
+            "Einzeldatei",
+            "Das große Vorschaubild und der Filmstreifen erscheinen, sobald die benötigten Bildzeiten vorliegen. Das erste Einlesen kann bei großen Dateien auf einem Netzlaufwerk länger dauern.",
         ),
         (
-            "Titel finden",
-            "Bei mehreren Videos filterst du nach Dateiname oder Unterordner. Öffne den gewünschten Titel. Über das Ordnersymbol oben links kehrst du zur Liste zurück. Bei nur einer Datei öffnet sich direkt die Videoansicht.",
-        ),
-    ),
-    pair(
-        (
-            "Bildzeiten einlesen",
-            "Die App liest die Zeitpunkte der Einzelbilder ein. Bei großen Dateien auf einem Netzlaufwerk kann das dauern. Warte, bis das große Bild und der Filmstreifen sichtbar sind.",
+            "Ordner",
+            "Das Ordnersymbol öffnet eine Sammlung. Bei mehreren Videos filtert die Suche nach Dateinamen oder Unterordner. Das Ordnersymbol oben links führt zurück zur Titelliste.",
         ),
         (
-            "Ein Kapitel ansteuern",
-            "Wähle oben eine Kapitelnummer mit Titel und Startzeit. Der Sprung führt zum ersten Bild ab dieser Marke. Bild auf und Bild ab wechseln das Kapitel. Ohne eingebettete Kapitel nutzt du die Zeitleiste.",
+            "Kapitel",
+            "Die Auswahl zeigt Nummer, Titel und Startzeit. Ein Klick springt zum ersten Bild ab der Marke. Bild auf und Bild ab wechseln das Kapitel. Beim Spulen folgt die Anzeige dem aktuellen Kapitel.",
+        ),
+        (
+            "Ohne Kapitel",
+            "Zeitleiste, Filmstreifen und Eingabefelder bleiben auch bei Quellen ohne eingebettete Kapitel verfügbar.",
         ),
     ),
     tip(
-        "Eine Datei vom Medienserver verwenden",
-        "Frameboard liest die Videodatei über einen lokalen oder eingebundenen Pfad. Eine Adresse aus der Plex-Oberfläche genügt dafür nicht. Prüfe bei einem leeren Ordner denselben Pfad im Dateimanager.",
+        "Netzlaufwerke",
+        "Frameboard liest Dateien über das Dateisystem. Für Medien auf einem NAS muss die Freigabe als Ordner erreichbar sein. Eine Adresse der Medienserver-Webseite genügt dafür nicht.",
         "errors",
     ),
 )
 
 page(
     "mark",
-    "Einzelbilder genau markieren",
-    "Bestimme zuerst die Einstellung und dann den exakten ersten Frame. Eine übernommene Marke kann später zugleich als Standbild, als Videostart und als Schnittpunkt dienen.",
+    "Einzelbilder und Videomarken",
+    "Eine Videomarke verbindet ein Standbild in der Galerie mit der Position im Original. Die Videoansicht verwendet die tatsächlichen Bildzeiten der Quelle.",
     fig(
-        "video",
-        96,
-        "Im Probefilm entspricht Bild 126 dem Zeitpunkt 00:00:05.000. Das erste Bild einer Datei zählt als 1.",
-        (0, 0.717, 1, 1),
+        [("video", (0, 0.717, 1, 1))], 96,
+        "Zeitleiste und Filmstreifen. Die Bildzählung beginnt bei 1, die Zeitmessung bei 0.",
     ),
     rows(
         (
-            "Grob navigieren",
-            "Klicke auf die Zeitleiste oder ziehe den Abspielkopf. Ein Klick auf eine Miniatur im Filmstreifen wählt dieses Bild.",
+            "Position",
+            "Klick oder Ziehen auf der Zeitleiste hält die Wiedergabe an und versetzt den Abspielkopf. Ein Klick auf eine Miniatur wählt das zugehörige Bild.",
         ),
         (
-            "Kurz abspielen",
-            "Drücke K oder klicke auf das große Bild. Die Wiedergabe beginnt mit dem verfügbaren Quellton. K hält sie wieder an.",
+            "Wiedergabe",
+            "K oder ein Klick auf das große Bild startet und pausiert die Quelle mit der ersten verfügbaren Tonspur. Die Musik des Storyboards bleibt unberührt.",
         ),
         (
-            "Fein korrigieren",
-            "Mausrad oder Pfeiltasten links und rechts wechseln ein Bild. Mit Umschalt springst du zehn Bilder. Ein Schritt hält die laufende Wiedergabe an.",
+            "Einzelbild",
+            "Mausrad oder Pfeiltasten links und rechts wechseln ein Bild. Mit Umschalt beträgt der Schritt zehn Bilder. Pos1 und Ende springen an die Ränder.",
         ),
         (
-            "Direkt anspringen",
-            "Gib Zeit oder Bildnummer ein und bestätige mit Enter. Pos1 zeigt das erste, Ende das letzte Bild.",
-        ),
-        (
-            "Bild sichern",
-            "Drücke die Leertaste oder wähle „In Galerie übernehmen“. Das PNG behält die Originalauflösung. Die Videoansicht bleibt für weitere Aufnahmen geöffnet.",
+            "Direkteingabe",
+            "Zeit oder Bildnummer und Eingabetaste führen zur angegebenen Position. Bei variabler Bildrate können benachbarte Bilder unterschiedlich lange dauern.",
         ),
     ),
     aside(
-        "video-karte",
-        172,
-        152,
+        "video-karte", 172, 152,
         (
-            "Eine Marke wiederfinden",
-            "Schließe den Import mit Esc. Die Filmklappe kennzeichnet eine Videokachel. Zeige darauf, um Quelle, Bildnummer, Zeit und gegebenenfalls Kapitel zu lesen. Wähle per Rechtsklick „Im Quellvideo finden …“ und öffne das Original. Prüfe Bildnummer und Ausschnitt. Das Umbenennen der Kachel ändert die gespeicherten Angaben nicht.",
+            "In Galerie übernehmen",
+            "Leertaste oder die gleichnamige Schaltfläche speichert das aktuelle Bild als PNG in Originalauflösung. Das Video bleibt für weitere Aufnahmen geöffnet. Esc führt zur Galerie zurück.",
         ),
     ),
     tip(
-        "Wichtig bei unterschiedlichen Bildraten",
-        "Frameboard verwendet die Bildzeiten der Quelle. Berechne die Marke bei variabler Bildrate nicht aus einer angenommenen Anzahl von Bildern pro Sekunde. Bewahre die unveränderte Videodatei auf.",
-        "originals",
-    ),
-)
-chapter("Bild und Kamera")
-page(
-    "editor",
-    "Zeichnen und korrigieren",
-    "Klicke ins Szenenbild. Werkzeuge findest du per Rechtsklick oder im Menüband. Bei einer Figur erscheint der Reiter „Ausgewählte Ebene“.",
-    fig(
-        "entwurf",
-        142,
-        "Unten rechts liegen die beiden Verlaufspfeile, „Abbrechen“ und „Fertig“.",
-        (0, 0.54, 1, 1),
-    ),
-    pair(
-        (
-            "Einen Strich zeichnen",
-            "Ziehe auf einer freien Fläche. Mit P zeichnest du auch über vorhandene Striche hinweg. Drücke erneut P für die normale Bedienung. Über „Stiftfarbe & Stärke“ wählst du den Stift. Bei ausgewähltem Strich ändert „Farbe & Stärke“ die vorhandene Linie.",
-        ),
-        (
-            "Einen Hinweis eintragen",
-            "Klicke mit rechts an die gewünschte Stelle und wähle „Text einfügen“. Schreibe direkt im Bild. Enter übernimmt, Esc verwirft den Text. Ein Doppelklick öffnet ihn erneut. Freihandlinien sind im Film sichtbar, Hinweistext bleibt auf dem Blatt.",
-        ),
-    ),
-    pair(
-        (
-            "Einen Strich entfernen",
-            "Drücke V für „Auswählen“. Klicke genau auf den Strich oder den Rahmenrand. Entf löscht die Auswahl. Mit Strg + Z holst du sie zurück. V beendet den Auswahlmodus.",
-        ),
-        (
-            "Genau arbeiten",
-            "Zoome mit dem Mausrad am Mauszeiger. Halte die Leertaste beim Ziehen oder ziehe mit der mittleren Maustaste, um die Ansicht zu verschieben. Mit 0 siehst du die ganze Zeichenfläche wieder.",
-        ),
-    ),
-    wide(
-        "Den Entwurf abschließen",
-        "R spielt den Entwurf ab. Esc kehrt aus der Vorschau zurück. Mit den Pfeilen unten gehst du einzelne Schritte zurück oder vor. „Fertig“ oder Strg + S übernimmt den Entwurf. „Abbrechen“ verwirft alle Änderungen seit dem Öffnen, auch an geteilten Ebenen.",
-    ),
-    tip(
-        "Was macht Esc im Editor?",
-        "Esc beendet zuerst den aktiven Schritt, löst die Auswahl oder setzt den Arbeitszoom zurück. Ohne aktiven Schritt schließt Esc den Editor und verwirft den Entwurf. Enter bestätigt etwa einen Text oder Zuschnitt.",
-        "crop",
-    ),
-)
-
-page(
-    "crop",
-    "Bildausschnitt und Filter",
-    "Du kannst dasselbe Bild je Szene anders zuschneiden. Die Vorlage in der Galerie bleibt erhalten. Setze zuerst den Ausschnitt und lege dann die Kamerafahrt fest.",
-    fig(
-        [("bahnsteig-clean", None), ("kanten", None)],
-        143,
-        "Links die Ausgangsskizze, rechts die Kantenzeichnung. Der rote Regiepfeil behält seine Farbe.",
-    ),
-    pair(
-        (
-            "Ein Bild einsetzen",
-            "Ziehe eine Bilddatei in den Editor, füge sie mit Strg + V ein oder nutze die Galerielasche. Das zuletzt hinzugefügte Bild steht dort oben. Ein Linksklick ersetzt das Szenenbild und schließt die Lasche.",
-        ),
-        (
-            "Ränder entfernen",
-            "Klicke mit rechts auf das Bild und wähle „Rahmen ausfüllen“. Die App füllt den Rahmen mittig aus. Dabei können Teile oben und unten oder an beiden Seiten entfallen. Prüfe, ob das Motiv vollständig im Bild bleibt.",
-        ),
-    ),
-    pair(
-        (
-            "Den Ausschnitt verschieben",
-            "Wähle „Bild zuschneiden“. Drehe das Mausrad über der Stelle, die du vergrößern möchtest. Ziehe das Bild an die richtige Position. Enter übernimmt den Ausschnitt, Esc stellt den vorherigen wieder her.",
-        ),
-        (
-            "Die Darstellung wechseln",
-            "Öffne „Filter“. „Graustufen“ entfernt die Farbe, „Kantenzeichnung“ betont Konturen. „Original“ hebt den Filter auf. Der Ausschnitt bleibt beim Wechsel erhalten. Bestätige mit „Fertig“.",
-        ),
-    ),
-    rows(
-        (
-            "Ganzes Bild einpassen",
-            "Stellt das vollständige Bild wieder her. Bei einem anderen Seitenverhältnis als 16:9 können freie Ränder entstehen.",
-        ),
-        (
-            "Bild ersetzen",
-            "Ein anderes Hintergrundbild startet ohne den bisherigen Zuschnitt und Filter. Vorhandene Regiezeichen und Ebenen bleiben an ihren Positionen.",
-        ),
-    ),
-    tip(
-        "Für den echten Schnitt",
-        "Der Filter verändert die Zeichnung auf dem Board. „Originalvideos“ zeigt die Quelle in Farbe. Auch exportierte Originalclips behalten ihr Ausgangsbild. Plane Farbkorrektur und Zuschnitt im Schnittprogramm.",
-        "originals",
-    ),
-)
-
-page(
-    "look",
-    "Bilder drehen und mischen",
-    "Öffne „Am Gleis im Takt“. In Szene 02 liegt ein Gesicht über dem Bahnsteig. Probiere aus, wie sich beide Bilder mischen, wenn du die Deckkraft veränderst.",
-    aside(
-        "bildwerte",
-        220,
-        237,
-        (
-            "Das Bild wählen",
-            "Klicke mit rechts auf das Szenenbild und wähle „Bild anpassen“. Im Bildeditor erreichst du die Regler auch im Menüband (Strg + F1). Klicke dazu auf das Motiv.",
-        ),
-        (
-            "Werte eingeben",
-            "Ziehe am Regler oder klicke ins Zahlenfeld daneben. Gib bei „Deckkraft“ 34,5 ein und drücke die Eingabetaste. Mit Tab übernimmst du den Wert ebenfalls. Stelle „Drehung“ auf −8°. Das Fenster dreht sich um seine Mitte.",
-        ),
-    ),
-    fig(
-        "bildregler", 92,
-        "Im Menüband der ausgewählten Figur kannst du zusätzlich die Größe in Prozent eingeben.",
-    ),
-    rows(
-        (
-            "Deckkraft",
-            "Bei 34,5 % scheinen die Gleise durch das Gesicht. Bei 0 % verschwindet es. Mit 100 % siehst du das Motiv in seiner ursprünglichen Deckkraft.",
-        ),
-        (
-            "Spiegeln",
-            "Im Menüband vertauscht der obere Knopf links und rechts, der untere oben und unten. Grün zeigt eine aktive Spiegelung.",
-        ),
-        (
-            "Zurücksetzen",
-            "Der runde Pfeil setzt alle angezeigten Werte zurück. Willst du nur die letzte Eingabe oder einen Reglerzug zurücknehmen, drücke Strg + Z.",
-        ),
-    ),
-    tip(
-        "Bleibt der Bahnsteig unverändert?",
-        "„Szenenbild“ ändert hier nur das Gesicht. Am Kettensymbol änderst du den Hintergrund für alle verknüpften Szenen. Im Dialog speicherst du mit „Übernehmen“, im Bildeditor mit „Fertig“.",
-        "manage",
-    ),
-)
-
-page(
-    "camera",
-    "Schwenk, Zoom und Hinweise",
-    "Halte die jeweilige Taste schon beim Ansetzen der Maus gedrückt. Die gleichen Werkzeuge findest du unter „Zeichnen & Regie“. Prüfe die Bewegung mit R.",
-    fig(
-        "kamera",
-        198,
-        "Grün gestrichelt markiert den Start, Grün durchgezogen das Ziel. Der blaue Pfeil ist eine Notiz.",
-        "fit",
-    ),
-    rows(
-        (
-            "Umschalt + Ziehen",
-            "Zeichnet einen roten Schwenkpfeil. Die Kamera folgt der Pfeilrichtung. Bei automatischer Vergrößerung wächst die Strecke mit der Pfeillänge bis zur Begrenzung.",
-        ),
-        (
-            "Strg + Ziehen",
-            "Zeichnet den grünen Zielrahmen. Ohne Startrahmen fährt die Kamera vom Gesamtbild zum Ziel. Ein kleinerer Rahmen vergrößert den Ausschnitt stärker.",
-        ),
-        (
-            "Strg + Umschalt + Ziehen",
-            "Legt den gestrichelten Startrahmen an. Ohne Ziel fährt die Kamera zum Gesamtbild zurück. Zwei gleich große Rahmen an verschiedenen Orten ergeben eine Fahrt ohne Zoom.",
-        ),
-        (
-            "Alt + Ziehen",
-            "Zeichnet einen blauen Hinweispfeil. Ergänze einen Text, etwa „Licht von rechts“. Beide Hinweise bleiben in der Filmvorschau unsichtbar.",
-        ),
-    ),
-    wide(
-        "Den Bildweg korrigieren",
-        "Klicke auf eine Rahmenkante und verschiebe den Rahmen. Ziehe an den Griffen für die Größe. Lass am Ziel genug Raum für die nächste Bewegung. Spiele die Fahrt nochmals ab und prüfe besonders die Bildränder am Anfang und Ende.",
-    ),
-    tip(
-        "Ein Kameraweg pro Szene",
-        "Ein Schwenk ersetzt die Kamerarahmen und umgekehrt. Für eine kombinierte Fahrt zeichnest du Start und Ziel in unterschiedlichen Größen. Für mehrere Richtungswechsel teile die Einstellung in Szenen.",
-        "cue",
-    ),
-)
-
-page(
-    "cue",
-    "Kamerafahrten zeitlich steuern",
-    "Zeichne zuerst einen Schwenk oder Kamerarahmen. Erst dann erscheint im Kontextmenü „Kamerafahrt & Timing“. Hier bestimmst du, wann die Kamera losfährt und wie sie anhält.",
-    aside(
-        "timing",
-        195,
-        133,
-        (
-            "Ein Zeitfenster festlegen",
-            "„Von“ und „Bis“ zählen ab Anfang der Szene in Sekunden. Gib bei fünf Sekunden Dauer zunächst 1 und 4 ein. Die Kamera hält die erste Sekunde still, fährt drei Sekunden und hält dann das Ziel. „Bewegung umkehren“ vertauscht die Laufrichtung.",
-        ),
-    ),
-    diagram(
-        "Beispiel für eine fünf Sekunden lange Einstellung",
-        [
-            (
-                "Kamera",
-                [(0, 0.2, "Halten", 3), (0.2, 0.8, "Fahrt", 0), (0.8, 1, "Halten", 3)],
-            )
-        ],
-        [(0, "0 s"), (0.2, "1 s"), (0.8, "4 s"), (1, "5 s")],
-    ),
-    rows(
-        (
-            "Sanft",
-            "Die Fahrt beginnt langsam, wird in der Mitte schneller und bremst wieder ab. Das passt zu einem Motiv, das am Ende zur Ruhe kommt.",
-        ),
-        (
-            "Linear",
-            "Gleichmäßige Bewegung über das gesamte Zeitfenster. Nutze sie, wenn der Bildweg einem regelmäßigen Takt folgen soll.",
-        ),
-        (
-            "Beschleunigen",
-            "Die Kamera beginnt langsam und wird bis zum Ende schneller. Prüfe, ob der anschließende Schnitt den Schwung auffängt.",
-        ),
-        (
-            "Abbremsen",
-            "Die Kamera beginnt schnell und nähert sich dem Ziel langsam. Damit kannst du eine schnelle Bewegung auf einem Detail auslaufen lassen.",
-        ),
-    ),
-    wide(
-        "Einen Schwenk an zwei Punkten ausrichten",
-        "Wähle bei „Pfeilpunkte als Bildmitte“ zum Beispiel 2×. Der Pfeilanfang und die Spitze bestimmen jetzt die gewünschten Bildmitten. Am Rand begrenzt die App den Weg, damit kein leerer Bereich erscheint. „Automatisch“ berechnet den Ausschnitt wieder aus dem Pfeil.",
-    ),
-    tip(
-        "Welches Element soll sich bewegen?",
-        "Die Szenenkamera bewegt das Szenenbild und seine Freihandlinien. Montageebenen haben eigene Bewegungen. Soll nur eine Figur vor einem ruhenden Hintergrund wandern, gib ihrer Ebene einen eigenen Bewegungspfeil.",
-        "move",
-    ),
-)
-
-chapter("Ebenen und Montage")
-page(
-    "layers",
-    "Eine Montage aufbauen",
-    "Die Ebenenliste zählt das Szenenbild und die zusätzlichen Bilder. Du kannst dieselbe Einstellung groß als Hintergrund oder klein vor einem gemeinsamen Motiv zeigen.",
-    fig(
-        "ebenen",
-        231,
-        "Die Liste rechts zeigt die Reihenfolge von vorn nach hinten. Hier liegt das Szenenbild unten.",
-    ),
-    pair(
-        (
-            "Die Grundlage festlegen",
-            "Öffne die Skizze und wähle über die gelbe Lasche das gewünschte Szenenbild. Lege den Hintergrund und seinen Zuschnitt fest, bevor du die weiteren Bilder darauf ausrichtest.",
-        ),
-        (
-            "Das zweite Bild einsetzen",
-            "Klicke in der Galerielasche mit rechts auf ein anderes Bild. Wähle „Bild im Bild“ und ziehe ein Rechteck auf. Die gewählte Quelle erscheint im Fenster. Ein einfacher Linksklick hätte den Hintergrund ersetzt.",
-        ),
-    ),
-    rows(
-        (
-            "Splitscreen",
-            "Eine Linie trennt zwei Bildflächen. Wähle diese Form für parallele Einstellungen, die sich eine gemeinsame Kante teilen.",
-        ),
-        (
-            "Bild im Bild",
-            "Ein rechteckiges oder elliptisches Fenster liegt über dem Bild. Eine transparente PNG eignet sich auch für eine frei stehende Figur.",
-        ),
-        (
-            "Freistellung",
-            "Eine Kontur bestimmt, welche Teile eines Motivs sichtbar bleiben. Du kannst sie nachzeichnen oder mit dem Zauberstab ermitteln.",
-        ),
-    ),
-    tip(
-        "Auch ohne vorherige Bildauswahl",
-        "Klicke rechts unter der Galerie auf „Ebenen“ und dann auf das Plus. Wähle die Form, zeichne sie und prüfe danach die vorgeschlagene Bildquelle in den Eigenschaften.",
-        "manage",
-    ),
-)
-
-page(
-    "manage",
-    "Die Ebenenliste bedienen",
-    "In „Am Gleis im Takt“ hat Szene 01 eine Ebene. Öffne Szene 02 und klicke auf „Ebenen“. Jetzt siehst du zwei Einträge. Die vorderste Ebene steht oben.",
-    fig(
-        "geteilt",
-        214,
-        "Oben steht die Nahaufnahme im Fenster. Die Kette bei „Totale“ verbindet die Szenen 01 bis 03.",
-    ),
-    pair(
-        (
-            "Vorn und hinten",
-            "Ziehe den Punktgriff auf die Zielzeile oder nutze Alt + ↑ oder ↓. Ein Rechtsklick auf die Figur verschiebt sie um eine Ebene oder ganz nach vorne oder hinten. Die Reihenfolge gilt nur in dieser Szene.",
-        ),
-        (
-            "Geteilte Ebene",
-            "Die Kette zeigt den gemeinsamen Bereich. Ziehe das gestrichelte Bildfenster direkt in einer Folgeszene. Seine Position, Deckkraft der verknüpften Ebene und Sichtbarkeit gelten für den ganzen Bereich.",
-        ),
-    ),
-    rows(
-        (
-            "Miniatur",
-            "Öffnet die Eigenschaften. Doppelklick auf den Namen oder F2 benennt die Ebene um. Enter bestätigt.",
-        ),
-        (
-            "Auge",
-            "Blendet eine Ebene aus. Sie bleibt in der Liste, liefert ausgeblendet aber keinen Videoclip.",
-        ),
-        (
-            "Schloss",
-            "Blockiert Bearbeitung, eigenes Verschieben in der Liste und Löschen. Die Sichtbarkeit lässt sich weiterhin umschalten.",
-        ),
-        (
-            "Auswahl löschen",
-            "Entf entfernt eine entsperrte lokale Einfügung. Strg + Z holt sie zurück.",
-        ),
-    ),
-    tip(
-        "Eine Ebene über mehrere Schnitte",
-        "„Ganz nach hinten“ kann die Figur hinter das Szenenbild legen. Über „Ebenen“ holst du sie zurück. Um das Motiv über mehrere Schnitte zu zeigen, lege den Bereich auf dem Blatt fest.",
-        "spans",
-    ),
-)
-
-page(
-    "windows",
-    "Splitscreen und Bild im Bild",
-    "Baue eine geteilte Einstellung und lege ein kleines Detail darüber. Dafür brauchst du ein Szenenbild und zwei weitere Motive aus der Galerie oder aus anderen Szenen.",
-    fig(
-        "montage",
-        233,
-        "Die schräge Linie trennt die beiden Hauptbilder. Das kleine Fenster links unten ist eine eigene Ebene.",
-        (0, 0.185, 1, 0.989),
-    ),
-    pair(
-        (
-            "Die Fläche teilen",
-            "Wähle in der Galerielasche per Rechtsklick „Splitscreen“. Ziehe eine Linie durch die Szene. Ihre Verlängerung teilt den gesamten Rahmen. Ziehe die Endpunkte für die Neigung. „Seiten tauschen“ wechselt die belegte Hälfte.",
-        ),
-        (
-            "Den Bildteil wählen",
-            "Öffne die Miniatur. „Originalposition“ zeigt im Splitscreen den entsprechenden Teil der ursprünglichen Bildfläche. „Mittig ausfüllen“ füllt den Teilbereich. Wähle bei Bedarf links, rechts, oben oder unten als Ausrichtung.",
-        ),
-    ),
-    pair(
-        (
-            "Ein Detail darüberlegen",
-            "Wähle per Rechtsklick auf das dritte Motiv „Bild im Bild“. Ziehe ein Fenster über die gewünschte Stelle. Ziehe am Rand, um es zu verschieben, oder an den Eckpunkten, um die Größe zu ändern.",
-        ),
-        (
-            "Die Form kontrollieren",
-            "Wähle unter „Bildausschnitt“ die Seite, die sichtbar bleiben soll. „Elliptischer Ausschnitt“ rundet das Bildfenster ab. Prüfe die Überlappung in der Vorschau. Die violetten Bearbeitungslinien verschwinden dort.",
-        ),
-    ),
-    tip(
-        "Eine andere Szene als Quelle",
-        "Wähle sie unter „Bildquelle“. Bild und Freihandlinien werden übernommen. Für Fenster und Splitscreen ist auch „Kamera der Quelle übernehmen“ verfügbar. Für eine komplette verschachtelte Montage nutze ein Galerie-Standbild.",
-        "gallery",
-    ),
-)
-
-page(
-    "spans",
-    "Ein Bild über mehrere Szenen",
-    "Ein Bahnsteig bleibt stehen, während Gesicht und Fahrkarte im Takt wechseln. Dafür genügt eine gemeinsame Bildspur. Probiere es an einer Kopie von „Storyboard 01“.",
-    aside(
-        "spuren",
-        203,
-        266,
-        (
-            "Den Anfang setzen",
-            "Rechtsklick auf Bild 01 → „In die nächste Szene erweitern“. Das Bild bleibt groß. Bild 02 erscheint im Fenster. In Gegenrichtung wählst du „In die vorige Szene erweitern“. Erst jetzt erscheint die Spalte „Bildspuren“.",
-        ),
-        (
-            "Das Ende ziehen",
-            "Ziehe den gemeinsamen Balken in Zeile 03. Ziehe sein erstes oder letztes Stück nach innen, um die Spur zu kürzen. Esc bricht das Ziehen ab.",
-        ),
-        (
-            "Die Spalte lesen",
-            "Ein Balken reicht über alle drei Zeilen. Die kurzen Balken stehen für die wechselnden Bilder. Im Spaltenkopf kannst du die Anzeige ausblenden.",
-        ),
-        crop=(0.023, 0.137, 0.365, 0.797),
-    ),
-    rows(
-        (
-            "Quelle und Ziel",
-            "Klicke auf den Balken oder wähle per Rechtsklick „Bild im Bild hinzufügen“. Stelle „Bildquelle“, „Bis einschließlich Szene“ und die Ecke ein. Bis zu drei Vorschaubilder zeigen das Ergebnis.",
-        ),
-        (
-            "Groß oder klein",
-            "Mit „Szenen im Fenster, Bildquelle als Hintergrund“ bleibt die Quelle groß. Schalte die Option aus, um die gemeinsame Quelle klein vor wechselnden Bildern zu zeigen. Bestätige mit „Übernehmen“.",
-        ),
-        (
-            "Bereich ändern",
-            "Die erste Szene speichert die Ebene einmal. Eine dazwischen eingefügte Szene gehört dazu. Der Papierkorb im Dialog entfernt die ganze Ebene. Ohne mehrzeilige Ebene verschwindet die Spalte.",
-        ),
-    ),
-    tip(
-        "Wo läuft die Bewegung?",
-        "Ziehe das kleine Bild bei offener Ebenenliste in Szene 02. Die Zahl am Rahmen zeigt, welche Szenen mitziehen. „Skizze bearbeiten“ führt zur ersten Szene. Dort stellst du den Ablauf über die gesamte Spurdauer ein.",
-        "move",
-    ),
-)
-
-page(
-    "mask",
-    "Motive von Hand freistellen",
-    "Eine Maske ist eine geschlossene Kontur. Entscheide vor dem Zeichnen, ob du ein Motiv hinzufügen oder den Hintergrund des vorhandenen Motivs austauschen möchtest.",
-    fig(
-        "arranged", 204,
-        "„Drei am Gleis“ mit drei freigestellten Figuren. Am runden Pfeil über Leas Rahmen drehst du sie.",
-        (0.035,0.30,0.97,0.88),
-    ),
-    wide(
-        "Weg A  ·  Ein Motiv als eigene Ebene hinzufügen",
-        "Klicke unter „Ebenen“ auf „Motiv freistellen“. Wähle neben dem Szenenbild, einer ausgewählten Bildquelle oder einer Galeriekachel „Von Hand“. Umfahre die Figur mit gedrückter linker Maustaste. Beim Loslassen schließt sich die Kontur.",
-    ),
-    pair(
-        (
-            "Das ganze Motiv bewegen",
-            "Ziehe die Figur direkt im Bild. Wo sich Figuren überdecken, greifst du die vordere. Eine ganz verdeckte Figur wählst du in der Ebenenliste und ziehst sie im grünen Rahmen.",
-        ),
-        (
-            "Die Kante korrigieren",
-            "„Kontur bearbeiten“ zeigt einzelne Punkte. Ziehe sie an die Bildkante. „Motiv verschieben“ zeigt den Drehgriff. Im Menüband erreichst du weitere Befehle mit den seitlichen Pfeilen oder dem Mausrad.",
-        ),
-    ),
-    wide(
-        "Weg B  ·  Das Szenenmotiv behalten",
-        "Wähle am Plus „Freistellung“ und umrande den Teil des Szenenbilds, der bleiben soll. Lass „Motiv aus der Quelle“ aus. Wähle einen neuen Hintergrund. Dieser kann andere Ebenen verdecken.",
-    ),
-    tip(
-        "Lea drehen und skalieren",
-        "Gib bei „Größe“ 75 ein und drücke die Eingabetaste. 100 % stellt Leas Ausgangsgröße wieder her. Regler, Eckgriffe und Alt + Mausrad ändern denselben Wert. Halte beim Drehen Umschalt für 15°-Schritte.",
-        "wand",
-    ),
-)
-
-page(
-    "wand",
-    "Mit dem Zauberstab freistellen",
-    "Wähle „Ebenen“ → „Motiv freistellen“ → „Zauberstab“ neben deiner Quelle. So entsteht eine neue Ebene. Eine vorhandene Maske öffnest du mit „Maske nachbearbeiten“.",
-    fig(
-        [
-            ("zauberstab", (0.24, 0.02, 0.76, 0.9)),
-            ("zauberstab", (0.41, 0.049, 0.61, 0.387)),
-        ],
-        227,
-        "Links die markierte Fläche, rechts die feinen Kanten im Detail. Die rote Linie zeigt die Auswahlgrenze.",
-    ),
-    pair(
-        (
-            "Die erste Fläche wählen",
-            "Bei transparenten Bildern ist die sichtbare Form bereits ausgewählt. Prüfe den Rand. Ein Klick ersetzt die Auswahl durch eine zusammenhängende Fläche mit ähnlicher Farbe.",
-        ),
-        (
-            "Die Toleranz einstellen",
-            "Halte beim Klicken die Maustaste gedrückt. Ziehe nach rechts, um weitere Farbtöne einzuschließen. Ziehe nach links, sobald die rote Linie über die Motivkante hinausläuft. Lass erst los, wenn die grobe Form stimmt.",
-        ),
-    ),
-    pair(
-        (
-            "Fehlende Teile ergänzen",
-            "Halte Umschalt und male über fehlende Stellen. Mit Alt entfernst du Überstände oder öffnest Lücken. Ändere die Pinselgröße mit der gehaltenen Taste und dem Mausrad. Strg + Z nimmt die letzte Korrektur zurück.",
-        ),
-        (
-            "Die Kontur übernehmen",
-            "Enter übernimmt die Maske. Ziehe am Rahmen, um das Motiv zu platzieren. „Kontur bearbeiten“ zeigt die Punkte. Esc verwirft die laufende Zauberstabauswahl.",
-        ),
-    ),
-    tip(
-        "Wenn das Motiv viele Farben hat",
-        "Klicke bei gleichmäßigem Hintergrund zuerst in die freie Fläche und drücke I zum Umkehren. Entferne mit Alt eingeschlossene Hintergrundreste, etwa zwischen Arm und Körper. Prüfe die Kanten mit R.",
-        "move",
-    ),
-)
-
-page(
-    "move",
-    "Ebenen zeitlich animieren",
-    "Öffne die Miniatur eines Bildfensters in einer viersekündigen Szene. Bei einer geteilten Ebene zählt die gesamte Spurdauer. Die Fahrt läuft über Schnitte hinweg weiter.",
-    aside(
-        "ebene",
-        153,
-        326,
-        (
-            "Sichtbarkeit begrenzen",
-            "Trage bei „Von“ 1 und bei „Bis“ 3 ein. Das Fenster erscheint eine Sekunde nach Szenenbeginn und verschwindet nach der dritten Sekunde. Gib bei „Deckkraft“ 60 ein, damit die Ebene darunter durchscheint.",
-        ),
-        (
-            "Einblendung wählen",
-            "„Sofort“ zeigt das Fenster direkt. „Einblenden“ erhöht die Deckkraft im ersten Viertel der sichtbaren Zeit. „Ein- und ausblenden“ nutzt auch das letzte Viertel. „Aufwischen“ gibt das Bild von links frei. „Aufspringen“ vergrößert es beim Einblenden.",
-        ),
-        (
-            "Einen Weg zeichnen",
-            "Wähle „Bewegungspfeil zeichnen“ und ziehe im Bild nach rechts. Die Ebene wandert um die Länge des Pfeils. Sein Anfang muss nicht auf der Figur liegen. Die Bewegungskurve steuert das Tempo. „Bewegung entfernen“ löscht nur den Weg.",
-        ),
-        crop=(0, 0.24, 1, 0.84),
-    ),
-    diagram(
-        "Beispiel mit „Ein- und ausblenden“ und einer Bewegung",
-        [
-            (
-                "Sichtbarkeit",
-                [
-                    (0.25, 0.375, "Ein", 1),
-                    (0.375, 0.625, "Sichtbar", 0),
-                    (0.625, 0.75, "Aus", 1),
-                ],
-            ),
-            ("Bewegung", [(0.25, 0.75, "Weg von links nach rechts", 3)]),
-        ],
-        [(0, "0 s"), (0.25, "1 s"), (0.5, "2 s"), (0.75, "3 s"), (1, "4 s")],
-    ),
-    wide(
-        "Das Ergebnis kontrollieren",
-        "Drücke R. Bei Sekunde zwei sollte das Fenster sichtbar und bei einer linearen Fahrt auf halbem Weg sein. „Bewegung umkehren“ kehrt den Weg um. Das Video in der Ebene spielt dabei weiter vorwärts.",
-    ),
-    tip(
-        "Wenn sich die Szenendauer ändert",
-        "Verdoppelst du die Dauer von vier auf acht Sekunden, liegt das Zeitfenster anschließend bei zwei bis sechs Sekunden. Prüfe die Einsätze nach einer Längenänderung erneut zur Musik.",
-        "music",
-    ),
-)
-
-page(
-    "ten",
-    "Übung mit zehn Zeichnungen",
-    "Öffne nach einer Sicherung „Zehn Ebenen.frameboard.json“. Die Liste zählt elf Bilder. Vor dem Hintergrund bewegen sich zehn transparente Figuren zeitversetzt.",
-    fig(
-        "gruppe",
-        222,
-        "Das Ergebnis ohne Bearbeitungsrahmen. Jede Figur lässt sich über die Ebenenliste einzeln ändern.",
-        (0, 0.214, 1, 0.975),
-    ),
-    diagram(
-        "So ist die Beispieldatei aufgebaut",
-        [
-            ("Hintere vier", [(0, 1, "Einblenden", 3)]),
-            ("Mittlere drei", [(0.125, 1, "Aufwischen", 1)]),
-            ("Vordere drei", [(0.25, 1, "Einblenden  ·  zwei mit Bewegungspfeil", 0)]),
-        ],
-        [(0, "0 s"), (0.125, "1 s"), (0.25, "2 s"), (1, "8 s")],
-    ),
-    pair(
-        (
-            "Ebenen zuordnen",
-            "Öffne die Skizze und die Ebenenliste. Schalte bei den obersten drei Zeilen nacheinander das Auge aus und wieder ein. Ziehe eine dieser Zeilen probeweise zwei Plätze nach unten. Prüfe die Überdeckung und drücke Strg + Z.",
-        ),
-        (
-            "Einen Einsatz versetzen",
-            "Wähle die zweite Zeile von oben. Prüfe den Bewegungspfeil. Öffne die Miniatur und ändere „Von“ von 2 auf 3 Sekunden. Lass „Bis“ bei 8. Spiele mit R ab. Eine Figur beginnt jetzt eine Sekunde später und hat weniger Zeit für denselben Weg.",
-        ),
-    ),
-    tip(
-        "Kontrollfrage",
-        "Stehen beim Bearbeiten schon alle zehn Figuren im Bild? Das ist die gemeinsame Arbeitsansicht. Erst in der Vorschau siehst du die zeitliche Staffelung. Speichere deine Variante unter einem eigenen Projektnamen.",
-        "preview",
+        "Filmklappe an der Kachel",
+        "Der Hinweis zeigt Dateiname, Bildnummer, Zeit und gegebenenfalls Kapitel und Unterordner. Die Angaben bleiben auch nach einer Umbenennung der Kachel erhalten.",
+        "four",
     ),
 )
 
 page(
     "four",
-    "Übung mit vier Videoframes",
-    "Öffne „Vier Frames.frameboard.json“. Vier Marken desselben Videos bilden mit dem Szenenbild fünf Ebenen. Prüfe, wie die Motive innerhalb von vier Sekunden wechseln.",
+    "Videoquellen im Projekt",
+    "Einzelbilder gehören zum Projekt. Videodateien bleiben extern. Jede Ebene kann auf eine andere Stelle oder einen anderen Film verweisen.",
     fig(
-        "vier-frames",
-        232,
-        "Zwei ausgeschnittene Motive liegen links und mittig. Rechts teilen sich zwei Fenster die Bildfläche.",
+        [("vier-frames", None)], 232,
+        "Zwei Freistellungen und zwei Bildfenster verwenden vier eigenständige Videomarken.",
     ),
     rows(
         (
-            "Frame 26 und 226",
-            "Die beiden Freistellungen bestimmen die sichtbaren Umrisse. Blende die oberen Fenster kurz aus. Wähle ein freigestelltes Motiv, verschiebe es und ändere seine Größe mit Alt und Mausrad.",
+            "Quelle finden",
+            "„Im Quellvideo finden …“ im Kontextmenü einer Videokachel öffnet die Dateiauswahl. Frameboard vergleicht Dateiname und Größe und springt im Original zur gespeicherten Bildnummer.",
         ),
         (
-            "Frame 126 und 301",
-            "Die beiden Fenster nutzen rechteckige Ausschnitte. Blende sie wieder ein, wähle das obere Fenster und verschiebe seine Unterkante über einen Eckpunkt. Prüfe die gemeinsame Kante.",
+            "Standbild",
+            "Die Galerie und das Storyboard verwenden die gespeicherte Zeichnung oder Aufnahme. Auch ohne Zugriff auf das Video lassen sich Bildausschnitt und Platzierung bearbeiten.",
         ),
         (
-            "Zeitlich staffeln",
-            "Öffne die Miniatur eines Bildfensters. Wähle „Von“ 1, „Bis“ 4 und „Einblenden“. Das andere Fenster soll ab Beginn sichtbar bleiben. Prüfe die erste Sekunde mit R.",
+            "Originalwiedergabe",
+            "In der Filmvorschau startet der Quellclip an der Marke. Jede sichtbare Videoebene besitzt ihren eigenen Einsatz und folgt ihrem Zeitfenster.",
         ),
-    ),
-    wide(
-        "Mit eigenen Aufnahmen wiederholen",
-        "Übernimm vier Frames aus einem oder mehreren Videos in die Galerie. Verwende für die ersten beiden Kacheln „Motiv freistellen“ oder „Zauberstab“. Wähle für die anderen „Bild im Bild“. Gib jeder Ebene einen Namen, der Quelle und Position unterscheidet. Kontrolliere die vier Filmklappen in der Liste.",
+        (
+            "Schnittexport",
+            "Die Schnittliste führt getrennte Verwendungen einer Quelle einzeln auf. Auch mehrere Ausschnitte desselben Films können eigene Ausgabedateien erzeugen.",
+        ),
     ),
     tip(
-        "Originale prüfen",
-        "Schalte in der Vorschau „Originalvideos“ ein und wähle bei Nachfrage „Probefilm.mkv“. Die Kapitel dieses Übungsfilms bestehen aus stehenden Zeichnungen. Für einen Bewegungstest eignen sich eigene Filmaufnahmen.",
+        "Weitergabe",
+        "Die Projektdatei enthält die Standbilder und die Verweise auf die Originale. Für bewegte Vorschau und Clipausgabe müssen die unveränderten Videos zusätzlich verfügbar sein.",
         "originals",
     ),
 )
-chapter("Musik, Schnitt und Vorschau")
-page(
-    "music",
-    "Schnitte zur Musik setzen",
-    "Öffne „Frameboard“ und „Musikspur laden …“. Wähle zum Üben die Taktspur aus dem Beispielordner. Die erste Musikspur blendet die Spalten „Musikspur“ und „Lyrics“ ein.",
-    fig(
-        "musik",
-        203,
-        "Bei 6,46 Sekunden steht die rote Linie in Szene 02. Oben siehst du die Position im gesamten Stück.",
-        (0.05, 0.18, 0.95, 0.72),
-    ),
-    pair(
-        (
-            "Die zwei Skalen lesen",
-            "Der Regler oben zählt gleichmäßig durch das Stück. In jeder Zeile läuft die Zeit von oben nach unten. Die halbe Höhe bedeutet bei einer Viersekundenszene zwei Sekunden, bei einer kurzen Szene von 0,40 Sekunden nur 0,20 Sekunden.",
-        ),
-        (
-            "Einen Einsatz suchen",
-            "Klicke oder ziehe in der Wellenform. Ein Doppelklick spielt ab dieser Stelle. Bei fokussierter Musikspalte springen Pfeil auf und ab um je 0,05 Sekunden zurück oder vor. Mit Enter hörst du den Einsatz.",
-        ),
-    ),
-    pair(
-        (
-            "Vom Blatt zum Rhythmus",
-            "Für einen einzelnen Schnitt trägst du die gehörte Zeit als Beginn der nächsten Szene ein. Für eine ganze Folge öffne „Rhythmus“ neben dem Regler. Setze dort erst Marken. Die Bilder bleiben dabei an ihren bisherigen Stellen.",
-        ),
-        (
-            "Den Text zuordnen",
-            "Schreibe den passenden Abschnitt unter „Lyrics“ in dieselbe Zeile. Der Text bleibt bei der Szene. Prüfe ihn nach jedem Umsortieren erneut. Ein Klick auf den Spurnamen blendet Musikspur und Lyrics wieder ein.",
-        ),
-    ),
-    tip(
-        "Tondateien wechseln",
-        "Über das Menü neben der Spur kannst du sie ersetzen, entfernen oder zum Anfang springen. Es gibt eine durchgehende Spur. Möglich sind MP3, M4A, AAC, FLAC, WAV, Ogg Vorbis, Opus, AIFF und WMA bis 70 MB.",
-        "errors",
-    ),
-)
 
+chapter("Audio-Marker-Ansicht")
 page(
     "rhythm",
-    "Taktmarken nach Gehör setzen",
-    "Öffne „Rhythmus“ neben der geladenen Musikspur. Oben siehst du das ganze Lied. Darunter liegen der vergrößerte Ausschnitt und die Szenen zur selben Zeit.",
+    "Wellenform und Taktmarken",
+    "„Rhythmus“ neben der geladenen Musikspur öffnet die Audio-Marker-Ansicht. Oben steht die Übersicht des Lieds, darunter der vergrößerte Ausschnitt mit den zugehörigen Szenen.",
     fig(
-        "rhythmus",
-        229,
-        "Die ausgewählte Marke steht bei 4,50 Sekunden. Darunter beginnt die Nahaufnahme.",
-        (0, 0.12, 1, 0.90),
-    ),
-    pair(
-        (
-            "Eine Stelle suchen",
-            "Zoome mit dem Mausrad am Zeiger. Ziehe mit der linken Taste auf freier Fläche oder in der Übersicht, um den Ausschnitt zu verschieben. Auch Umschalt + Mausrad verschiebt ihn. „Ganzes Lied“ zeigt wieder alles.",
-        ),
-        (
-            "Den Einsatz markieren",
-            "Ein Rechtsklick setzt den Abspielkopf. Starte mit der Leertaste. Drücke M auf dem gehörten Einsatz. In der Pause setzt M die Marke am Mauszeiger über der Welle, außerhalb am Abspielkopf.",
-        ),
+        [("rhythmus", (0, 0.12, 1, 0.9))], 229,
+        "Wellenform und Szenenzeile teilen dieselbe Zeitachse. Eine Marke kann auch mitten in einer Szene liegen.",
     ),
     rows(
         (
-            "R zum Probehören",
-            "Zeige auf die Marke und drücke R. Du hörst je 0,75 Sekunden davor und danach. Außerhalb der Welle gilt zuerst die ausgewählte Marke, sonst der Abspielkopf.",
+            "Zoom und Ausschnitt",
+            "Das Mausrad zoomt am Zeiger. Ziehen mit links auf freier Fläche, Ziehen in der Übersicht oder Umschalt + Mausrad verschiebt den Ausschnitt. „Ganzes Lied“ zeigt die gesamte Spur.",
         ),
         (
-            "Fein einstellen",
-            "Klicke auf eine Marke und ziehe sie. Mit ← und → verschiebst du die Auswahl um 0,01 Sekunden, mit Umschalt um 0,10. Ohne Auswahl bewegst du den Abspielkopf. Entf löscht die gewählte Marke.",
+            "Abspielkopf",
+            "Rechtsklick setzt die Hörposition. Die Leertaste startet oder pausiert. Das Verschieben der Ansicht erzeugt keine Marke.",
+        ),
+        (
+            "M · Marke setzen",
+            "Während der Wiedergabe gilt die gehörte Position. In der Pause gilt die Mausposition über der Welle, außerhalb der Welle der Abspielkopf.",
+        ),
+        (
+            "Marke verschieben",
+            "Ein Klick wählt eine vorhandene Marke. Ziehen versetzt sie. Esc bricht den Zug ab. Entf oder Rücktaste entfernt die Auswahl aus der Markenliste.",
+        ),
+        (
+            "R · Probehören",
+            "Spielt den Bereich von 0,75 Sekunden vor bis 0,75 Sekunden nach der Zeigerposition. Außerhalb der Welle gilt die Auswahl, sonst der Abspielkopf.",
         ),
     ),
     tip(
-        "Schlag oder Akkord?",
-        "Höre die Stelle einmal vor und einmal nach dem Akzent. Ein Schlag kann die Bewegung abschließen, der neue Akkord einen Blick eröffnen. Die größte Spitze in der Welle ist nur ein Hinweis.",
-        "beats",
-    ),
-)
-
-page(
-    "beats",
-    "Vorschläge im Takt prüfen",
-    "Die Taktspur hat 120 Schläge pro Minute. Ein Schlag dauert eine halbe Sekunde. Höre zuerst den Puls, dann entscheide, welche Schläge einen Bildwechsel tragen.",
-    fig(
-        "vorschlag",
-        177,
-        "Gestrichelte Linien sind Vorschläge. Unten wählst du Tempo, Abstand und Bezugspunkt.",
-        (0, 0.48, 1, 1),
-    ),
-    pair(
-        (
-            "Tempo und Abstand",
-            "Klicke auf „Rhythmus vorschlagen“. Prüfe die Schätzung oder gib das Tempo in BPM ein. Wähle jeden Schlag oder jeden zweiten, vierten oder achten. Bei 120 BPM und jedem vierten Schlag liegen zwei Sekunden dazwischen.",
-        ),
-        (
-            "Den Bezugspunkt setzen",
-            "Wähle eine sichere Marke und klicke auf „An Auswahl ausrichten“. Mit 4,50 Sekunden als Bezug liegen die nächsten Sollpunkte bei 6,50 und 8,50. „Automatisch ausrichten“ löst den Bezug wieder.",
-        ),
-    ),
-    rows(
-        (
-            "Eine Stelle behalten",
-            "Die Vorschläge orientieren sich an nahen Pegelanstiegen. Höre mit R hinein. Für einen einzelnen Treffer pausiere, zeige auf die Linie und drücke M.",
-        ),
-        (
-            "Mehrere übernehmen",
-            "„Nur an Schnitten“ beschränkt die Auswahl auf passende bestehende Wechsel. Prüfe die Anzahl vor „Marken übernehmen“. Deine eigenen Marken bleiben erhalten. Die Szenen ändern sich erst im nächsten Schritt.",
-        ),
-        (
-            "Tempowechsel",
-            "Höre auch weiter hinten im Stück. Wandert der Puls aus dem Raster, setze die wichtigen Akzente von Hand. Lass bei einer gehaltenen Stimme bewusst Schläge frei.",
-        ),
-    ),
-    tip(
-        "Eine Marke darf ohne Schnitt bleiben",
-        "Für ein langes Schlüsselbild können Marken als Hörhilfe stehen bleiben. Richte vorhandene Schnitte aus. Wenn du dagegen alle Szenen teilst, entstehen auch an diesen Stellen Bildgrenzen.",
+        "Feinkorrektur",
+        "Pfeil links und rechts bewegen die Auswahl um 0,01 Sekunden, mit Umschalt um 0,10 Sekunden. Ohne ausgewählte Marke bewegen sie den Abspielkopf. Ein Schnittbefehl überträgt das Timing auf das Board.",
         "cuts",
     ),
 )
 
 page(
-    "cuts",
-    "Was soll sich am Schnitt ändern?",
-    "Exportiere zuerst eine Kopie deines Boards. Unten in „Rhythmus“ stehen drei Befehle. Wähle nach dem, was von deiner bisherigen Arbeit erhalten bleiben soll.",
+    "music",
+    "Musikspur und Lyrics",
+    "„Musikspur laden …“ im Menü „Frameboard“ oder Ziehen aufs Blatt fügt die Musik hinzu. Beim ersten Laden erscheinen die Spalten „Musikspur“ und „Lyrics“ im Storyboard.",
     fig(
-        "schnitte",
-        103,
-        "Vier Szenen und fünf Marken. Zwei Marken liegen noch innerhalb der letzten Einstellung.",
-        (0, 0.68, 1, 1),
-    ),
-    wide(
-        "Die Bildfolge stimmt schon → Schnitte ausrichten",
-        "Verschiebt vorhandene innere Schnitte zur nächsten geeigneten Marke in höchstens 0,50 Sekunden Entfernung. Szenenzahl und Gesamtlänge bleiben gleich. Ein weiter entfernter Schnitt bleibt stehen. So kannst du lange Einstellungen über mehrere Schläge halten.",
-    ),
-    wide(
-        "Das Bild soll einen weiteren Einsatz bekommen → Szenen teilen",
-        "Jede Marke innerhalb einer Szene erzeugt eine neue Grenze. Ein vorhandener Schnitt zählt kein zweites Mal. Bild und Notizen bleiben erhalten. Lyrics und Dialog stehen im ersten Teil, der bisherige Übergang am Ende. Prüfe nun die neuen Zeilen und ersetze bei Bedarf das Bild.",
-    ),
-    wide(
-        "Du beginnst mit einer leeren Bildfolge → Neue Szenen",
-        "Ersetzt nach Bestätigung sämtliche bisherigen Szenen samt Texten und Vorlauf. Die leeren Abschnitte reichen vom Liedanfang über alle Marken bis zum Liedende. Musik, Marken und Galerie bleiben erhalten. Fünf Marken ergeben sechs leere Szenen.",
+        [("musik", (0.05, 0.18, 0.95, 0.72))], 203,
+        "Der obere Regler zeigt die Liedposition. Die rote Linie im Blatt markiert dieselbe Zeit innerhalb der Szene.",
     ),
     rows(
         (
-            "Vor dem Bestätigen",
-            "Vergleiche die angezeigte Anzahl mit deinem Plan. Soll nur eine weitere Einstellung entstehen, prüfe, ob noch andere Marken mitten in Szenen liegen.",
+            "Zeitdarstellung",
+            "Oben läuft die Zeit gleichmäßig über das gesamte Stück. In jeder Zeile läuft sie von oben nach unten. Die halbe Zeilenhöhe entspricht der halben Dauer dieser Szene.",
         ),
         (
-            "Danach",
-            "Starte vor dem ersten geänderten Schnitt. Prüfe Bildanschluss, Text und Übergang. Strg + Z nimmt die Änderung zurück. „Alle Marken löschen“ lässt die geschnittenen Szenen bestehen.",
+            "Wiedergabe im Blatt",
+            "Klick oder Ziehen in der Wellenform setzt die Position. Doppelklick spielt ab dort. Bei fokussierter Musikspalte versetzen Pfeil auf und ab die Position um 0,05 Sekunden. Enter startet die Wiedergabe.",
+        ),
+        (
+            "Lyrics",
+            "Die Textzeile gehört zur jeweiligen Szene und wandert beim Umsortieren mit. Ein Klick auf den Spurnamen blendet Musikspur und Lyrics wieder ein.",
+        ),
+        (
+            "Spurmenü",
+            "Das Menü neben dem Spurnamen enthält Sprung zum Anfang, Ersetzen und Entfernen. Eine neue Audiodatei beginnt ohne die Marken der vorherigen Spur.",
         ),
     ),
     tip(
-        "Die Musik wechseln",
-        "Beim Export bleiben die Taktmarken mit der Musik im Projekt. Mit einer neuen Spur beginnst du ohne Marken. Bewahre die alte Fassung für den Vergleich auf.",
+        "Dateiformate",
+        "Unterstützt werden MP3, M4A, AAC, FLAC, WAV, Ogg Vorbis, Opus, AIFF und WMA bis 70 MB. Beim Projektexport bleiben Musik und zugehörige Marken zusammen.",
+        "save",
+    ),
+)
+
+page(
+    "beats",
+    "Tempo und Rhythmusvorschläge",
+    "„Rhythmus vorschlagen“ berechnet mögliche Einsätze aus Tempo, Abstand und Bezugspunkt. Die Vorschläge lassen sich anhören und einzeln oder gesammelt als Marken übernehmen.",
+    fig(
+        [("vorschlag", (0, 0.48, 1, 1))], 177,
+        "Die gestrichelten Linien sind unverbindliche Vorschläge. Die Einstellungen stehen unter der Wellenform.",
+    ),
+    rows(
+        (
+            "Tempo in BPM",
+            "BPM bezeichnet Schläge pro Minute. Das geschätzte Tempo ist editierbar. Bei 120 BPM dauert ein Schlag eine halbe Sekunde.",
+        ),
+        (
+            "Abstand",
+            "Zur Wahl stehen jeder Schlag sowie jeder zweite, vierte oder achte Schlag. Bei 120 BPM und jedem vierten Schlag liegen zwei Sekunden zwischen den Rasterpunkten.",
+        ),
+        (
+            "Bezugspunkt",
+            "„An Auswahl ausrichten“ verwendet die ausgewählte Marke als Ausgangspunkt. „Automatisch ausrichten“ löst diese Bindung. Nahe Pegelanstiege können die Position leicht verschieben.",
+        ),
+        (
+            "Einzelne Marke",
+            "R spielt die Umgebung der Linie. Bei pausierter Wiedergabe übernimmt M den Einsatz unter dem Mauszeiger.",
+        ),
+        (
+            "Mehrere Marken",
+            "„Nur an Schnitten“ beschränkt die Vorschläge auf vorhandene Wechsel. „Marken übernehmen“ ergänzt die angezeigte Auswahl. Manuell gesetzte Marken bleiben erhalten.",
+        ),
+    ),
+    tip(
+        "Tempoänderungen und leise Akzente",
+        "Ein festes Raster kann bei Tempowechseln abweichen. Ein Akkordwechsel muss keine deutliche Pegelspitze erzeugen. Für solche Einsätze stehen manuelle Marken und Probehören zur Verfügung.",
+        "rhythm",
+    ),
+)
+
+page(
+    "cuts",
+    "Schnittbefehle für Taktmarken",
+    "Die drei Schnittbefehle unterscheiden sich darin, ob sie vorhandene Grenzen verschieben, weitere Grenzen einfügen oder die gesamte Szenenfolge ersetzen.",
+    fig(
+        [("schnitte", (0, 0.68, 1, 1))], 103,
+        "Die unteren Befehle zeigen die Auswirkungen für die aktuelle Kombination von Szenen und Marken.",
+    ),
+    wide(
+        "Schnitte ausrichten",
+        "Verschiebt vorhandene innere Schnitte zur nächsten geeigneten Marke in höchstens 0,50 Sekunden Entfernung. Szenenzahl und Gesamtlänge bleiben gleich. Weiter entfernte Schnitte behalten ihre Position.",
+    ),
+    wide(
+        "Szenen teilen",
+        "Jede Marke im Inneren einer Szene erzeugt eine Grenze. Vorhandene Grenzen bleiben einfach. Die Teile behalten Bild und Notizen. Lyrics und Dialog bleiben im ersten Teil, der ausgehende Übergang im letzten.",
+    ),
+    wide(
+        "Neue Szenen",
+        "Ersetzt nach Bestätigung alle Szenen samt Texten und schwarzem Vorlauf. Die neuen leeren Szenen reichen vom Anfang des Lieds über die Marken bis zum Ende. Fünf innere Marken ergeben sechs Szenen. Musik, Marken und Galerie bleiben erhalten.",
+    ),
+    rows(
+        (
+            "Rückgängig",
+            "Strg + Z nimmt die letzte Änderung zurück. Vor einem vollständigen Neuaufbau sichert „Projekt exportieren“ eine unabhängige Fassung.",
+        ),
+        (
+            "Marken löschen",
+            "„Alle Marken löschen“ entfernt die Markierungen. Bereits geänderte Szenen und Schnittzeiten bleiben bestehen.",
+        ),
+    ),
+    tip(
+        "Lange Einstellungen",
+        "„Schnitte ausrichten“ erlaubt Marken innerhalb einer durchgehenden Einstellung. „Szenen teilen“ setzt auch an diesen Marken Bildgrenzen.",
         "study",
     ),
 )
 
 page(
     "study",
-    "Übung „Am Gleis im Takt“",
-    "Wann soll der Zug das Bild füllen? Vergleiche die fertige Datei „Am Gleis im Takt.frameboard.json“ mit deiner eigenen Fassung aus „Storyboard 01“.",
+    "Schnittzeiten und Bilddauer",
+    "Eine Taktmarke bezeichnet einen Zeitpunkt im Lied, eine Szenengrenze einen Wechsel auf dem Blatt. Die Dauer einer Bildspur kann mehrere dieser Grenzen überspannen.",
     diagram(
         "18 Sekunden, fünf Marken und drei Bildwechsel",
         [
@@ -1281,40 +633,552 @@ page(
             (1, "18 s"),
         ],
     ),
-    pair(
+    rows(
         (
-            "Die Einsätze finden",
-            "Lade in „Storyboard 01“ die Taktspur.mp3. Wähle „Schnitt“ und entferne für ruhige Bilder die Kamerazeichen. Setze in „Rhythmus“ mit M Marken bei 4,50 / 8,50 / 12 / 14 / 16 Sekunden. Prüfe jede davon mit R.",
+            "Akzente ohne Schnitt",
+            "Im Diagramm wechseln die Einstellungen bei 4,5, 8,5 und 12 Sekunden. Die Akzente bei 14 und 16 Sekunden liegen in der sechs Sekunden langen Schlusseinstellung.",
         ),
         (
-            "Die Bilder einpassen",
-            "Wähle „Schnitte ausrichten“. Aus 5 und 9 werden 4,50 und 8,50 Sekunden. Bei 12 stimmt der Einsatz schon. Die vier Szenen dauern jetzt 4,50 / 4 / 3,50 / 6 Sekunden.",
+            "Durchgehendes Bild",
+            "Der gemeinsame Hintergrund bleibt über zwölf Sekunden sichtbar. Nur die Motive des kleinen Fensters wechseln an den beiden inneren Schnitten.",
         ),
     ),
     aside(
-        "bereich",
-        222,
-        181,
+        "bereich", 222, 181,
         (
-            "Die Bilder verbinden",
-            "Erweitere 01 in die nächste Szene. Klicke auf den Balken und wähle 03 als Ende. Lass die Szenen im Fenster laufen. Mit „Übernehmen“ bleibt der Bahnsteig zwölf Sekunden stehen.",
+            "Bildfenster",
+            "„Szenen im Fenster, Bildquelle als Hintergrund“ lässt die Szenenbilder vor einem gemeinsamen Hintergrund wechseln. Bei deaktivierter Option bleibt die gemeinsame Quelle im Fenster.",
         ),
         (
-            "Den Schluss halten",
-            "Bei 12 füllt der Zug das Bild. Höre die Schläge bei 14 und 16. Lass dieses eine Bild bis zum Ende stehen, damit der Blick Zeit zum Ankommen hat.",
+            "Zeitbereich",
+            "„Bis einschließlich Szene“ bestimmt die letzte Zeile der Bildspur. Die Vorschau im Dialog zeigt die Zusammensetzung für mehrere Szenen.",
         ),
     ),
     tip(
-        "Zwei Fassungen vergleichen",
-        "„Szenen teilen“ erzeugt jetzt zwei weitere Zeilen. Setze dort andere Bilder ein und vergleiche mit dem gehaltenen Schluss. Welche Variante erzählt deutlicher, dass der Zug endlich da ist?",
-        "transition",
+        "Längenänderung",
+        "Bei einer Änderung der Szenendauer bewegt sich der Bildwechsel auf der Zeitachse. Die Taktmarke bleibt bei ihrer Liedposition. Die gemeinsame Ebene übernimmt die neue Gesamtdauer der beteiligten Zeilen.",
+        "spans",
+    ),
+)
+
+chapter("Bildeditor")
+page(
+    "editor",
+    "Arbeitsfläche und Entwurf",
+    "Ein Klick ins Szenenbild öffnet den Bildeditor. Die Arbeitsfläche zeigt das Szenenbild, die sichtbaren Ebenen und die Regiezeichen. Änderungen bleiben bis zur Bestätigung im Entwurf.",
+    fig(
+        [("entwurf", (0, 0.54, 1, 1))], 142,
+        "Unten rechts liegen die beiden Verlaufspfeile, „Abbrechen“ und „Fertig“.",
+    ),
+    rows(
+        (
+            "Auswahl",
+            "Ein Klick auf eine Figur, eine Linie oder einen Rahmen wählt das Element. V schaltet den Auswahlmodus um. Entf löscht die entsperrte Auswahl.",
+        ),
+        (
+            "Werkzeuge",
+            "Der Rechtsklick öffnet das Menü am Motiv. Das Menüband wechselt mit der Auswahl. Die Laschen rechts öffnen die Galerie und die Ebenenliste.",
+        ),
+        (
+            "Ansicht",
+            "Das Mausrad zoomt am Zeiger. Ziehen mit gedrückter Leertaste oder mittlerer Maustaste verschiebt die Arbeitsfläche. 0 zeigt wieder die ganze Fläche. Dieser Zoom bleibt auf den Editor beschränkt.",
+        ),
+        (
+            "Vorschau",
+            "R spielt den aktuellen Entwurf mit seinen Bewegungen und Übergängen ab. Esc schließt die Vorschau und kehrt zum Entwurf zurück.",
+        ),
+        (
+            "Verlauf",
+            "Die beiden Pfeile unten nehmen einzelne Änderungen zurück oder stellen sie wieder her. Der Entwurf hat einen eigenen Verlauf.",
+        ),
+        (
+            "Abschluss",
+            "„Fertig“ oder Strg + S übernimmt lokale und szenenübergreifende Änderungen zusammen. „Abbrechen“ verwirft den Entwurf seit dem Öffnen.",
+        ),
+    ),
+    tip(
+        "Esc im Editor",
+        "Esc beendet zunächst das aktive Werkzeug oder löst die Auswahl. Es kann auch den Arbeitszoom zurücksetzen. Ohne aktiven Bearbeitungsschritt schließt Esc den Editor und verwirft den Entwurf.",
+        "keys",
+    ),
+)
+
+page(
+    "look",
+    "Deckkraft, Drehung und Größe",
+    "Die Bildwerte gelten für das ausgewählte Motiv. Im Menüband stehen die Regler unter „Ausgewählte Ebene“. Am Szenenbild öffnet ein Rechtsklick „Bild anpassen“.",
+    aside(
+        "bildwerte", 220, 237,
+        (
+            "Eingabe und Vorschau",
+            "Ziehen am Regler aktualisiert die Vorschau. Das Zahlenfeld daneben erlaubt eine Nachkommastelle. Die Eingabetaste oder Tab übernimmt den Wert. „Übernehmen“ schließt den Bilddialog, „Fertig“ speichert im Editor.",
+        ),
+        (
+            "Deckkraft",
+            "0 % macht die Ebene unsichtbar. Bei 100 % bleibt die ursprüngliche Transparenz der Bilddatei erhalten. Bei 34,5 % ist die dahinterliegende Ebene durch das Motiv hindurch sichtbar.",
+        ),
+    ),
+    fig(
+        [("bildregler", None)], 92,
+        "Menüband einer freigestellten Figur. Die beiden Spiegelknöpfe rechts zeigen die aktive Achse in Grün.",
+    ),
+    rows(
+        (
+            "Drehung",
+            "Der Winkel von −180° bis 180° dreht das Bild um seine Mitte. Der runde Griff am grünen Auswahlrahmen dreht die Figur direkt im Bild.",
+        ),
+        (
+            "Größe",
+            "Bei freigestellten Figuren stehen 100 % für die Ausgangsgröße. Prozentfeld, Regler, Eckgriffe und Alt + Mausrad ändern denselben Wert. Die Kontur begrenzt die Vergrößerung.",
+        ),
+        (
+            "Spiegeln",
+            "Der obere Knopf vertauscht links und rechts, der untere oben und unten. Beide Richtungen lassen sich unabhängig schalten.",
+        ),
+    ),
+    tip(
+        "Zurücksetzen",
+        "Der runde Pfeil im Menüband setzt alle angezeigten Werte zusammen zurück. Strg + Z nimmt die letzte Eingabe oder einen ganzen Reglerzug zurück. Bei einer Bildspur gilt die Änderung für den gesamten Bereich.",
+        "spans",
+    ),
+)
+
+page(
+    "crop",
+    "Bildquelle, Zuschnitt und Filter",
+    "Der Zuschnitt bestimmt den sichtbaren Ausschnitt des Szenenbilds. Er bleibt in der Szene gespeichert. Die ursprüngliche Galerievorlage bleibt erhalten.",
+    fig(
+        [("bahnsteig-clean", None), ("kanten", None)], 143,
+        "Links die Ausgangsskizze, rechts die Kantenzeichnung. Der rote Regiepfeil behält seine Farbe.",
+    ),
+    rows(
+        (
+            "Bild einsetzen",
+            "Eine Bilddatei lässt sich in den Editor ziehen oder über Strg + V einfügen. In der Galerielasche ersetzt ein Linksklick auf eine Kachel das Szenenbild.",
+        ),
+        (
+            "Rahmen ausfüllen",
+            "Der mittige Ausschnitt füllt die gesamte Fläche. Je nach Seitenverhältnis entfallen Bildteile an den Seiten oder oben und unten.",
+        ),
+        (
+            "Bild zuschneiden",
+            "Das Mausrad vergrößert oder verkleinert um die Zeigerposition. Ziehen verschiebt den Ausschnitt. Die Eingabetaste übernimmt die Änderung, Esc stellt den vorherigen Ausschnitt wieder her.",
+        ),
+        (
+            "Ganzes Bild einpassen",
+            "Zeigt die Vorlage vollständig. Weicht ihr Seitenverhältnis von 16:9 ab, können freie Ränder entstehen.",
+        ),
+        (
+            "Filter",
+            "„Graustufen“ entfernt die Farbe, „Kantenzeichnung“ betont Konturen. „Original“ hebt den Filter auf. Der Ausschnitt bleibt beim Filterwechsel erhalten.",
+        ),
+    ),
+    wide(
+        "Wechsel der Bildquelle",
+        "Ein neues Szenenbild startet ohne den bisherigen Zuschnitt und Filter. Vorhandene Regiezeichen und zusätzliche Ebenen bleiben an ihren Positionen.",
+    ),
+    tip(
+        "Videomaterial",
+        "Der Filter wirkt auf das Standbild im Storyboard. In der Originalvideovorschau und im exportierten Quellclip bleibt die Aufnahme in ihrer ursprünglichen Darstellung.",
+        "originals",
+    ),
+)
+
+page(
+    "camera",
+    "Zeichnen und Kamerazeichen",
+    "„Zeichnen & Regie“ enthält Freihandwerkzeuge, Hinweise und Kamerazeichen. Bei der Mausbedienung bestimmt die schon beim Ansetzen gedrückte Taste das Werkzeug.",
+    fig(
+        [("kamera", "fit")], 198,
+        "Grün gestrichelt markiert den Start, Grün durchgezogen das Ziel. Der blaue Pfeil ist eine Notiz.",
+    ),
+    rows(
+        (
+            "Freihand und P",
+            "Ziehen auf freier Fläche zeichnet. P schaltet den Stift auch über vorhandenen Elementen ein. „Stiftfarbe & Stärke“ betrifft neue Linien, „Farbe & Stärke“ die Auswahl. Freihandlinien sind im Film sichtbar.",
+        ),
+        (
+            "Hinweise",
+            "Alt + Ziehen erzeugt einen blauen Hinweispfeil. „Text einfügen“ öffnet ein Textfeld. Doppelklick bearbeitet es erneut. Text und Hinweispfeile bleiben in der Filmvorschau unsichtbar.",
+        ),
+        (
+            "Umschalt + Ziehen",
+            "Der rote Schwenkpfeil bestimmt die Fahrtrichtung. Bei automatischer Vergrößerung beeinflusst seine Länge die Strecke.",
+        ),
+        (
+            "Strg + Ziehen",
+            "Der durchgezogene Zielrahmen legt den Endausschnitt fest. Ohne Startrahmen beginnt die Fahrt am Gesamtbild.",
+        ),
+        (
+            "Strg + Umschalt",
+            "Ziehen mit beiden Tasten erzeugt den gestrichelten Startrahmen. Ohne Zielrahmen endet die Fahrt am Gesamtbild. Gleich große Rahmen an verschiedenen Orten ergeben eine Fahrt ohne Zoom.",
+        ),
+    ),
+    tip(
+        "Ein Kameraweg je Szene",
+        "Ein Schwenk ersetzt die Kamerarahmen und umgekehrt. Ziehen an der Rahmenkante ändert die Position, an den Griffen die Größe. Anfang und Ende der Bewegung lassen sich zeitlich begrenzen.",
+        "cue",
+    ),
+)
+
+page(
+    "cue",
+    "Kamerafahrt und Timing",
+    "Bei einem Schwenkpfeil oder Kamerarahmen erscheint „Kamerafahrt & Timing“ im Kontextmenü. Die Werte steuern den zeitlichen Ablauf der Bewegung.",
+    aside(
+        "timing", 195, 133,
+        (
+            "Zeitfenster",
+            "„Von“ und „Bis“ zählen Sekunden ab Szenenbeginn. Vor dem Einsatz hält die Kamera den Startausschnitt, nach dem Ende das Ziel. „Bewegung umkehren“ vertauscht die Richtung.",
+        ),
+    ),
+    diagram(
+        "Beispiel für eine fünf Sekunden lange Einstellung",
+        [
+            (
+                "Kamera",
+                [(0, 0.2, "Halten", 3), (0.2, 0.8, "Fahrt", 0), (0.8, 1, "Halten", 3)],
+            )
+        ],
+        [(0, "0 s"), (0.2, "1 s"), (0.8, "4 s"), (1, "5 s")],
+    ),
+    rows(
+        (
+            "Sanft",
+            "Die Kamera startet langsam, erreicht in der Mitte die höchste Geschwindigkeit und bremst zum Ende hin ab.",
+        ),
+        (
+            "Linear",
+            "Gleichmäßige Geschwindigkeit über das gesamte Zeitfenster.",
+        ),
+        (
+            "Beschleunigen",
+            "Die Kamera beginnt langsam und wird bis zum Ende schneller.",
+        ),
+        (
+            "Abbremsen",
+            "Die Kamera beginnt schnell und nähert sich dem Ziel langsam.",
+        ),
+    ),
+    wide(
+        "Schwenk mit fester Vergrößerung",
+        "Bei „Pfeilpunkte als Bildmitte“ bestimmen Anfang und Spitze des Pfeils die Bildmitten. Die Vergrößerung bleibt fest. Am Rand begrenzt Frameboard die Fahrt auf das verfügbare Bild.",
+    ),
+    tip(
+        "Kamera und Ebenen",
+        "Die Szenenkamera bewegt das Szenenbild und seine Freihandlinien. Eine Figur vor einem ruhenden Hintergrund erhält einen Bewegungspfeil auf ihrer eigenen Ebene.",
+        "move",
+    ),
+)
+
+chapter("Ebenen und Montage")
+page(
+    "layers",
+    "Aufbau einer Bildmontage",
+    "Die Lasche „Ebenen“ rechts im Bildeditor zeigt das Szenenbild und alle weiteren Bildebenen der Szene, einschließlich verknüpfter Bildspuren.",
+    fig(
+        [("ebenen", None)], 231,
+        "Die Liste zeigt die Reihenfolge von vorn nach hinten. Die oberste sichtbare Ebene liegt über allen anderen.",
+    ),
+    rows(
+        (
+            "Neue Ebene",
+            "Das Plus in der Ebenenliste öffnet die Auswahl der Formen. Ein Rechtsklick auf eine Galeriekachel im Editor legt die Bildquelle vorab fest. Ein Linksklick auf die Kachel ersetzt das Szenenbild.",
+        ),
+        (
+            "Bild im Bild",
+            "Ein rechteckiges oder elliptisches Fenster zeigt ein zweites Motiv über dem Szenenbild.",
+        ),
+        (
+            "Splitscreen",
+            "Eine frei ausgerichtete Trennlinie teilt die Fläche zwischen zwei Bildern auf.",
+        ),
+        (
+            "Freistellung",
+            "Die Kontur bestimmt die sichtbare Form. Sie kann von Hand oder mit dem Zauberstab entstehen. Eine freigestellte Figur lässt sich direkt im Bild bewegen.",
+        ),
+    ),
+    links(
+        ("Reihenfolge, Sichtbarkeit und Sperre", "manage"),
+        ("Gemeinsame Bildspuren im Storyboard", "spans"),
+    ),
+    tip(
+        "Eigenschaften",
+        "Ein Klick auf die Ebenenminiatur öffnet Bildquelle, Ausschnitt und Zeitsteuerung. Für Deckkraft, Drehung, Spiegelung und Figurengröße bietet das Menüband direkten Zugriff.",
+        "look",
+    ),
+)
+
+page(
+    "manage",
+    "Ebenenliste und Reihenfolge",
+    "Die vorderste Ebene steht oben. Ein Klick im Bild erfasst die vordere Figur. Verdeckte Ebenen bleiben über ihren Namen in der Liste erreichbar.",
+    fig(
+        [("geteilt", None)], 214,
+        "Das Kettensymbol kennzeichnet eine verknüpfte Ebene und nennt den Bereich der gemeinsamen Bildspur.",
+    ),
+    rows(
+        (
+            "Auswahl und Name",
+            "Ein Klick auf den Namen wählt die Ebene. Doppelklick oder F2 öffnet die Umbenennung. Die Eingabetaste bestätigt, Esc bricht ab. Die Miniatur öffnet die Eigenschaften.",
+        ),
+        (
+            "Sortieren",
+            "Ziehen am Punktgriff versetzt die Ebene an die grüne Linie. Alt + Pfeil auf oder ab verschiebt sie um einen Platz. Kontextmenü und Menüband bieten auch „Ganz nach vorne“ und „Ganz nach hinten“.",
+        ),
+        (
+            "Auge",
+            "Schaltet die Sichtbarkeit. Eine ausgeblendete Ebene bleibt in der Liste und liefert keinen Videoclip.",
+        ),
+        (
+            "Schloss",
+            "Schützt die Ebene vor Änderungen, Verschieben in der Liste und Löschen. Das Auge bleibt bedienbar.",
+        ),
+        (
+            "Entfernen",
+            "Entf entfernt eine entsperrte lokale Einfügung. Eine hinter dem Szenenbild liegende Figur lässt sich über die Liste wieder nach vorn holen.",
+        ),
+    ),
+    tip(
+        "Geltungsbereich",
+        "Die Reihenfolge gilt für die aktuelle Szene. Position, Deckkraft und Sichtbarkeit einer verknüpften Ebene gelten für alle Zeilen ihres Bereichs. Der gestrichelte Rahmen lässt sich auch in Folgeszenen verschieben.",
+        "spans",
+    ),
+)
+
+page(
+    "windows",
+    "Bild im Bild und Splitscreen",
+    "Ein Bildfenster begrenzt die eingeblendete Quelle auf eine Fläche. Ein Splitscreen teilt das Bild entlang einer Geraden. Beide Formen haben eigene Eigenschaften in der Ebenenliste.",
+    fig(
+        [("montage", (0, 0.185, 1, 0.989))], 233,
+        "Die schräge Linie trennt die beiden Hauptbilder. Das kleine Fenster links unten ist eine eigene Ebene.",
+    ),
+    rows(
+        (
+            "Bildfenster",
+            "Ziehen legt das Rechteck fest. Am Rand lässt es sich verschieben, an den Ecken vergrößern oder verkleinern. „Elliptischer Ausschnitt“ rundet den sichtbaren Bereich ab.",
+        ),
+        (
+            "Trennlinie",
+            "Die Verlängerung der gezeichneten Linie teilt die gesamte Bildfläche. Die Endpunkte bestimmen die Neigung. „Seiten tauschen“ wechselt die belegte Hälfte.",
+        ),
+        (
+            "Bildausschnitt",
+            "„Originalposition“ zeigt im Splitscreen den entsprechenden Teil der ursprünglichen Bildfläche. „Mittig ausfüllen“ füllt den Bereich. Weitere Ausrichtungen bevorzugen links, rechts, oben oder unten.",
+        ),
+        (
+            "Szenenquelle",
+            "Eine andere Szene liefert ihr Bild samt Freihandlinien. „Kamera der Quelle übernehmen“ bezieht deren Kamerabewegung ein.",
+        ),
+    ),
+    tip(
+        "Eine vollständige Montage als Bildquelle",
+        "„In Galerie übernehmen“ im Szenenmenü fasst die sichtbare Montage und die Freihandlinien zu einem Standbild zusammen. Regiezeichen bleiben außen vor. Die neue Kachel lässt sich als Bildquelle verwenden.",
+        "gallery",
+    ),
+)
+
+page(
+    "mask",
+    "Freistellung und Auswahlrahmen",
+    "Eine geschlossene Kontur trennt ein Motiv vom übrigen Bild. „Motiv freistellen“ übernimmt das Motiv aus der gewählten Quelle als eigene Ebene.",
+    fig(
+        [("arranged", (0.035, 0.3, 0.97, 0.88))], 204,
+        "Der grüne Rahmen gehört zur ausgewählten Figur. Der runde Griff dreht sie um ihre Mitte.",
+    ),
+    rows(
+        (
+            "Von Hand",
+            "Unter „Ebenen“ → „Motiv freistellen“ stehen Szenenbild, Bildquelle und Galerie zur Verfügung. „Von Hand“ zeichnet mit gedrückter linker Maustaste. Beim Loslassen schließt sich die Kontur.",
+        ),
+        (
+            "Verschieben",
+            "Ziehen direkt auf der Figur bewegt Motiv und Kontur zusammen. Bei einer verdeckten Figur ermöglicht die Auswahl über die Liste das Ziehen im grünen Rahmen.",
+        ),
+        (
+            "Größe und Drehung",
+            "Eckgriffe und Alt + Mausrad skalieren die Figur. Das Prozentfeld „Größe“ bezieht sich auf die Ausgangsgröße. Umschalt lässt den Drehgriff in Schritten von 15° einrasten.",
+        ),
+        (
+            "Kontur bearbeiten",
+            "Einzelne Punkte verändern die Maskenkante. „Motiv verschieben“ wechselt zurück zum Auswahlrahmen. „Maske nachbearbeiten“ öffnet den Zauberstab.",
+        ),
+    ),
+    wide(
+        "Hintergrund austauschen",
+        "Bei „Freistellung“ am Plus bleibt mit deaktiviertem „Motiv aus der Quelle“ der umrandete Teil des Szenenbilds sichtbar. Die neue Quelle füllt den Bereich außerhalb der Kontur.",
+    ),
+    tip(
+        "Flächen nach Farbe auswählen",
+        "Der Zauberstab erkennt zusammenhängende Farbflächen. Er erlaubt auch getrennte Inseln und Aussparungen innerhalb des Motivs.",
+        "wand",
+    ),
+)
+
+page(
+    "wand",
+    "Zauberstab und Maskenkorrektur",
+    "„Zauberstab“ neben einer Quelle legt eine neue Freistellung an. „Maske nachbearbeiten“ öffnet die Kontur einer vorhandenen Ebene.",
+    fig(
+        [("zauberstab", (0.24, 0.02, 0.76, 0.9)), ("zauberstab", (0.41, 0.049, 0.61, 0.387))], 227,
+        "Links die markierte Fläche, rechts die feinen Kanten im Detail. Die rote Linie zeigt die Auswahlgrenze.",
+    ),
+    rows(
+        (
+            "Auswahl",
+            "Ein Klick wählt eine zusammenhängende Fläche ähnlicher Farbe und ersetzt die bisherige Auswahl. Bei transparenten Bildern ist die sichtbare Form anfangs ausgewählt.",
+        ),
+        (
+            "Toleranz",
+            "Ziehen mit gedrückter Maustaste nach rechts schließt weitere Farbtöne ein. Ziehen nach links grenzt die Auswahl ein.",
+        ),
+        (
+            "I · Umkehren",
+            "Vertauscht ausgewählte und freie Flächen. Bei einem vielfarbigen Motiv vor einfarbigem Hintergrund lässt sich so der Hintergrund als Ausgangsfläche verwenden.",
+        ),
+        (
+            "Pinsel",
+            "Umschalt + Malen ergänzt fehlende Teile. Alt + Malen entfernt Überstände oder öffnet Lücken. Das Mausrad mit derselben Taste ändert die Pinselgröße.",
+        ),
+        (
+            "Übernehmen",
+            "Strg + Z nimmt die letzte Korrektur zurück. Die Eingabetaste übernimmt die Maske in den Entwurf. Esc verwirft die laufende Auswahl.",
+        ),
+    ),
+    tip(
+        "Kontur und Motiv",
+        "Nach der Übernahme verschiebt der grüne Rahmen die ganze Figur. „Kontur bearbeiten“ verändert die Form der Maske, während das Bild an seiner Position bleibt.",
+        "mask",
+    ),
+)
+
+page(
+    "move",
+    "Zeitfenster und Ebenenbewegung",
+    "Die Ebeneneigenschaften bestimmen den sichtbaren Zeitraum und die Bewegung einer Einfügung. Bei gemeinsamen Ebenen zählt die Zeit ab Beginn der ersten beteiligten Szene.",
+    aside(
+        "ebene", 153, 326,
+        (
+            "Von und Bis",
+            "Die Werte geben Sekunden an. Außerhalb des Zeitfensters ist die Ebene unsichtbar. Innerhalb des Fensters bestimmt „Deckkraft“ die maximale Sichtbarkeit.",
+        ),
+        (
+            "Einblendung",
+            "„Sofort“ zeigt die Ebene direkt. „Einblenden“ erhöht die Deckkraft im ersten Viertel. „Ein- und ausblenden“ nutzt zusätzlich das letzte Viertel. „Aufwischen“ legt das Bild von links frei.",
+        ),
+        (
+            "Bewegungspfeil",
+            "„Bewegungspfeil zeichnen“ legt die Verschiebung fest. Richtung und Länge des Pfeils bestimmen den Weg. Der Anfang darf außerhalb der Figur liegen. „Bewegung entfernen“ löscht nur den Weg.",
+        ),
+        crop=(0, 0.24, 1, 0.84),
+    ),
+    diagram(
+        "Beispiel mit „Ein- und ausblenden“ und einer Bewegung",
+        [
+            (
+                "Sichtbarkeit",
+                [
+                    (0.25, 0.375, "Ein", 1),
+                    (0.375, 0.625, "Sichtbar", 0),
+                    (0.625, 0.75, "Aus", 1),
+                ],
+            ),
+            ("Bewegung", [(0.25, 0.75, "Weg von links nach rechts", 3)]),
+        ],
+        [(0, "0 s"), (0.25, "1 s"), (0.5, "2 s"), (0.75, "3 s"), (1, "4 s")],
+    ),
+    wide(
+        "Geschwindigkeit und Richtung",
+        "Die Bewegungskurve verteilt die Strecke über das Zeitfenster. „Bewegung umkehren“ kehrt die Richtung des Wegs um. Das Video in der Ebene läuft weiterhin vorwärts.",
+    ),
+    tip(
+        "Änderung der Dauer",
+        "Die Zeitfenster passen sich proportional an. Verdoppelt sich die Szenendauer von vier auf acht Sekunden, liegt das abgebildete Zeitfenster anschließend zwischen Sekunde zwei und sechs.",
+        "times",
+    ),
+)
+
+page(
+    "ten",
+    "Überlagerung und gestaffelte Einsätze",
+    "Die räumliche Reihenfolge und der zeitliche Einsatz einer Ebene sind voneinander unabhängig. Im Editor stehen alle eingeblendeten Motive gemeinsam zur Bearbeitung bereit.",
+    fig(
+        [("gruppe", (0, 0.214, 1, 0.975))], 222,
+        "Die Figuren haben eigene Konturen, Positionen und Zeitfenster. Überdeckungen folgen der Ebenenliste.",
+    ),
+    diagram(
+        "Einsatzzeiten überlagerter Motive",
+        [
+            ("Hintere vier", [(0, 1, "Einblenden", 3)]),
+            ("Mittlere drei", [(0.125, 1, "Aufwischen", 1)]),
+            ("Vordere drei", [(0.25, 1, "Einblenden  ·  zwei mit Bewegungspfeil", 0)]),
+        ],
+        [(0, "0 s"), (0.125, "1 s"), (0.25, "2 s"), (1, "8 s")],
+    ),
+    rows(
+        (
+            "Überdeckung",
+            "Die vorderen Motive verdecken die hinteren nur innerhalb ihrer sichtbaren Flächen. Transparente Bereiche lassen tiefer liegende Ebenen durchscheinen.",
+        ),
+        (
+            "Zeitliche Staffelung",
+            "Im Diagramm erscheinen die hinteren Motive ab Sekunde null. Weitere Ebenen setzen nach einer und nach zwei Sekunden ein. Bei gleichbleibendem Endpunkt verkürzt ein späterer Beginn die Bewegung.",
+        ),
+    ),
+    tip(
+        "Arbeitsansicht und Wiedergabe",
+        "Die Arbeitsansicht dient der Platzierung. Erst die Vorschau mit R zeigt, welche Motive zu einem bestimmten Zeitpunkt erscheinen und wie sich ihre Bewegungen überlagern.",
+        "preview",
+    ),
+)
+
+chapter("Filmvorschau")
+page(
+    "preview",
+    "Wiedergabe und Navigation",
+    "Die Filmvorschau zeigt die Szene zur vorgesehenen Zeit mit Kamerafahrten, Ebenen und Übergängen. Bei geladener Musik läuft die Spur synchron zum Bild.",
+    fig(
+        [("player", (0.0, 0.32, 1, 1))], 233,
+        "Die Schaltflächen unten wechseln die Szene. Der rote Regler steuert die Abspielposition.",
+    ),
+    rows(
+        (
+            "Startposition",
+            "„Vorschau“ beginnt am Anfang oder bei geladener Musik an der aktuellen Position. „Ab hier abspielen“ im Szenenmenü beginnt mit der betreffenden Einstellung.",
+        ),
+        (
+            "Entwurf",
+            "R im Bildeditor spielt den aktuellen Bearbeitungsstand vor dem Speichern. Esc führt aus der Vorschau zurück zum Entwurf.",
+        ),
+        (
+            "Wiedergabe",
+            "Leertaste oder Klick ins Bild pausiert und startet. Der Zeitregler springt an eine beliebige Stelle. Die Pfeiltasten links und rechts wechseln die Szene.",
+        ),
+        (
+            "Vollbild",
+            "Die Schaltfläche unten rechts wechselt in die Vollbildansicht. Esc führt zurück zur Bearbeitung.",
+        ),
+        (
+            "Filminhalt",
+            "Freihandlinien und sichtbare Ebenen erscheinen im Film. Regiepfeile, Hinweistext, Dialog und Lyrics dienen als Produktionsnotizen.",
+        ),
+    ),
+    tip(
+        "Laufzeit",
+        "Die Vorschau endet mit dem letzten Bild. Ist die Musik kürzer, läuft das Bild stumm weiter. „Noch ohne Szene“ bezeichnet Musik nach dem Ende des Boards. Die Vorschau erzeugt keine Videodatei.",
+        "share",
     ),
 )
 
 page(
     "transition",
-    "Übergänge zwischen Szenen",
-    "Der Übergang gehört zur ausgehenden Szene. Er findet in deren letzten Sekunden statt. Die nächste Startmarke und die Gesamtlänge des Storyboards bleiben unverändert.",
+    "Szenenübergänge und Blendendauer",
+    "Ein Übergang gehört zur ausgehenden Szene und läuft in ihren letzten Sekunden. Die Startzeit der folgenden Szene und die Gesamtlänge des Storyboards bleiben gleich.",
+    wide(
+        "Position und Länge",
+        "Der Name unter der Szenendauer öffnet die Übergangsauswahl. Im Bildeditor legt „Übergang“ → „Blendendauer“ die Länge in Sekunden fest. Die ausgehende Szene begrenzt die maximale Dauer.",
+    ),
     diagram(
         "Vier Sekunden Bild A mit 0,80 Sekunden Überblendung zu Bild B",
         [
@@ -1323,28 +1187,18 @@ page(
         ],
         [(0, "0 s"), (0.64, "3,20 s"), (0.8, "4 s"), (1, "5 s")],
     ),
-    pair(
-        (
-            "Einen Übergang wählen",
-            "Klicke rechts unter der Szenendauer auf „Schnitt“ oder den aktuellen Übergang. Wähle „Überblendung“. Nimm für diese Übung eine Szene, auf die eine weitere Einstellung folgt.",
-        ),
-        (
-            "Die Länge bestimmen",
-            "Öffne die ausgehende Skizze. Klicke mit rechts und wähle „Übergang“. Stelle „Blendendauer“ auf 0,80 Sekunden. Die Dauer ist auf die Länge der ausgehenden Szene begrenzt. Bestätige mit „Fertig“.",
-        ),
-    ),
     rows(
         (
             "Schnitt",
-            "Am Szenenende wechselt das Bild sofort. Der Export plant für diese Grenze keine zusätzliche Reserve ein.",
+            "Das Bild wechselt sofort am Ende der Szene. Für diese Grenze entstehen beim Export keine zusätzlichen Reserven.",
         ),
         (
             "Überblendung",
-            "Das Folgebild wird allmählich sichtbar. Prüfe bei überlagerten Gesichtern, ob die Konturen während des Wechsels lesbar bleiben.",
+            "Das Folgebild wird allmählich sichtbar. Bei einer Dauer von 0,80 Sekunden und einem Ende bei Sekunde 4 beginnt die Mischung bei 3,20 Sekunden. Bei 3,60 Sekunden sind beide Bilder gleich stark beteiligt.",
         ),
         (
             "Schwarz oder Weiß",
-            "Das Bild blendet zur gewählten Farbe und von dort zur nächsten Einstellung. In der letzten Szene bleibt die Farbe am Ende stehen.",
+            "Die Bilder wechseln über die gewählte Farbe. Bei der letzten Szene bleibt die Farbe am Ende stehen.",
         ),
         (
             "Wischen und Iris",
@@ -1352,196 +1206,220 @@ page(
         ),
         (
             "Schieben",
-            "Beide Bilder verschieben sich gemeinsam nach links oder rechts. Prüfe, wie die Richtung mit einer laufenden Kamerafahrt zusammenwirkt.",
+            "Beide Bilder verschieben sich gemeinsam nach links oder rechts.",
         ),
     ),
     wide(
-        "Den Übergang im Takt prüfen",
-        "Für eine Überblendung, die bei Sekunde vier enden soll, muss die Marke der nächsten Szene bei vier Sekunden liegen. Spiele ab Sekunde drei. Bei 3,60 Sekunden sind beide Bilder gleich stark beteiligt. Falls dort der musikalische Akzent liegt, lass die Marke unverändert.",
+        "Bezug zum Takt",
+        "Die Zeitmarke der folgenden Szene bezeichnet das Ende der Blende. Die Mitte einer gleichmäßigen Überblendung liegt eine halbe Blendendauer davor.",
     ),
     tip(
-        "Einblendung, Übergang und Reserve",
-        "Die Einblendung einer Ebene betrifft nur dieses Motiv. Der Szenenübergang wechselt das gesamte Bild. Die Schnittreserve ist zusätzliches Originalmaterial für die spätere Bearbeitung.",
+        "Übergang und Einblendung",
+        "Der Szenenübergang betrifft das ganze Bild. Die Einblendung einer Ebene betrifft nur das betreffende Motiv. Für Übergänge enthält der Schnittexport nach Möglichkeit zusätzliches Quellmaterial.",
         "handles",
     ),
 )
 
 page(
-    "preview",
-    "Die Filmvorschau prüfen",
-    "Nutze die Vorschau für drei getrennte Durchläufe. Prüfe zuerst die Schnittfolge, dann die Bewegungen und zum Schluss die Einsätze zur Musik.",
-    fig(
-        "player",
-        233,
-        "Links unten steuerst du den Szenenwechsel. Der rote Regler setzt die Abspielposition.",
-        (0.0, 0.32, 1, 1),
-    ),
-    pair(
-        (
-            "An der richtigen Stelle starten",
-            "„Vorschau“ startet am Anfang oder bei geladener Musik an der aktuellen Position. Mit „Ab hier abspielen“ im Szenenmenü steigst du bei einer bestimmten Einstellung ein. Im Bildeditor startet R den Entwurf, bevor du ihn auf das Blatt übernimmst.",
-        ),
-        (
-            "Eine Bewegung prüfen",
-            "Klicke auf das Bild oder drücke die Leertaste für Pause. Ziehe den Regler vor den Beginn einer Fahrt. Prüfe beim erneuten Abspielen, ob sich das richtige Motiv bewegt und ob das Ziel lange genug stehen bleibt.",
-        ),
-    ),
-    pair(
-        (
-            "Den Schnitt wiederholen",
-            "Die Pfeiltasten links und rechts springen zur vorherigen oder nächsten Szene. Für eine Blende beginne in der ausgehenden Szene. Unten rechts wechselst du in die Vollbildansicht.",
-        ),
-        (
-            "Zur Bearbeitung zurückkehren",
-            "Mit Esc schließt du die Vorschau. Korrigiere im Editor entweder die Kamerafahrt oder die betroffene Ebene. Spiele denselben Abschnitt nochmals ab und übernimm danach den Entwurf mit „Fertig“.",
-        ),
-    ),
-    tip(
-        "Was die Vorschau zeigt",
-        "Freihandlinien und sichtbare Ebenen erscheinen im Film. Regiepfeile, Hinweistext, Dialog und Lyrics dienen der Planung. Die Vorschau erzeugt keine gerenderte Videodatei.",
-        "originals",
-    ),
-)
-
-page(
     "originals",
-    "Originalvideos synchron prüfen",
-    "Sobald eine sichtbare Bildquelle eine Videomarke besitzt, erscheint oben in der Vorschau „Originalvideos“. Damit spielst du die Sequenzen gemeinsam ab.",
+    "Vorschau mit Originalvideos",
+    "„Originalvideos“ erscheint, wenn eine sichtbare Quelle eine Videomarke besitzt. Der Schalter ersetzt die entsprechenden Standbilder durch die bewegten Originalausschnitte.",
     fig(
-        "originale",
-        231,
-        "Der gelbe Schalter aktiviert die Videowiedergabe für das Szenenbild und alle sichtbaren Videoebenen.",
-        (0.0, 0, 1, 0.65),
-    ),
-    pair(
-        (
-            "Quellen verbinden",
-            "Wähle bei Nachfrage die ursprüngliche Datei. Beim Einschalten startet die aktuelle Szene neu. Die App lädt Bilddaten nach und hält bei Bedarf die Wiedergabe kurz an, damit die Ebenen zusammenbleiben.",
-        ),
-        (
-            "Die Einsätze vergleichen",
-            "Das Szenenbild startet an seiner Marke. Eine Ebene mit „Von“ 1,50 beginnt erst 1,50 Sekunden nach Szenenbeginn mit ihrem markierten Bild. Bei einer Überblendung kann davor Quellmaterial als Vorlauf erscheinen.",
-        ),
+        [("originale", (0.0, 0, 1, 0.65))], 231,
+        "Der gelbe Schalter aktiviert die Videowiedergabe für das Szenenbild und die sichtbaren Videoebenen.",
     ),
     rows(
         (
+            "Verbindung",
+            "Beim Einschalten beginnt die aktuelle Szene erneut. Fehlende Originaldateien lassen sich zuordnen. Beim Nachladen kann der Player kurz anhalten, um die Ebenen synchron zu halten.",
+        ),
+        (
+            "Einsatz",
+            "Das Szenenbild startet an seiner Videomarke. Eine Ebene mit „Von“ 1,50 zeigt ihr markiertes Bild erst 1,50 Sekunden nach Szenenbeginn. Eine Überblendung kann davor Quellmaterial zeigen.",
+        ),
+        (
             "Bild und Ton",
-            "Die Videos laufen in reduzierter Vorschauauflösung und Originalfarbe. Du hörst die Musikspur des Boards. Der Originalton lässt sich einzeln im Videoimport prüfen.",
+            "Die Vorschau nutzt eine reduzierte Auflösung und die Originalfarben. Hörbar ist die Musik des Boards. Der Quellton ist im Videoimport verfügbar.",
         ),
         (
-            "Maske und Bewegung",
-            "Die Maske folgt dem geplanten Bewegungspfeil. Bewegt sich die Person aus der Kontur, teile die Einstellung für eine weitere Maske oder plane eine Motivverfolgung im Schnittprogramm.",
+            "Masken",
+            "Eine Maske folgt dem geplanten Bewegungspfeil. Verlässt die Person im Video die Kontur, kann eine weitere Szene eine eigene Maske für die neue Position enthalten.",
         ),
         (
-            "„Standbild“",
-            "Fehlt die Quelle, bleibt das Galeriebild sichtbar. Endet das Video zu früh, hält die Vorschau das letzte verfügbare Bild. Prüfe Dateiname, Einsatz und verbleibende Länge.",
+            "Standbild",
+            "Fehlt die Quelle, bleibt das Galeriebild sichtbar. Endet das Video vorzeitig, hält die Vorschau das letzte verfügbare Bild.",
         ),
     ),
     tip(
-        "Vor dem Export",
-        "Prüfe besonders den Moment, in dem eine Ebene später einsetzt. Notiere diesen Versatz für den Schnitt. Der Export liefert pro sichtbarer Videoebene Material für die ganze Szene.",
+        "Clipdauer",
+        "Der Export enthält für jede sichtbare Videoebene das Material für die ganze Szene. Den geplanten späteren Einsatz einer Ebene dokumentiert das Storyboard-PDF.",
         "clips",
     ),
 )
 
-chapter("Ausgabe und Schnitt")
+chapter("Projekte und Export")
 page(
-    "share",
-    "PDF und Projekt weitergeben",
-    "Lege vor der Übergabe fest, wer das Board lesen, bearbeiten oder schneiden soll. Die drei Ausgaben enthalten unterschiedliche Informationen und erfüllen verschiedene Aufgaben.",
+    "start",
+    "Arbeitsbereich und Projektdateien",
+    "Frameboard verwaltet ein aktives Storyboard pro Arbeitsbereich. Beim Start erscheint der zuletzt gespeicherte Stand. Eine exportierte Projektdatei hält eine eigene Fassung fest.",
+    wide(
+        "Projektmenü",
+        "„Frameboard“ enthält die Befehle für neue und bestehende Storyboards, Sicherung und Ausgabe. Im Menüband stehen die Dateibefehle unter „Projekt“. Ein Klick auf den Titel des Boards ändert den Projektnamen.",
+    ),
     rows(
         (
-            "Zur Besprechung",
-            "„Storyboard als PDF“ enthält Bilder und Anweisungen. Es lässt sich ohne Frameboard lesen und drucken.",
+            "Aktives Board",
+            "Die Desktop-App speichert den aktuellen Stand im persönlichen Datenordner. Die README im entpackten Paket nennt den Pfad für das jeweilige Betriebssystem. Ein erneutes Entpacken der App erhält diesen Stand.",
         ),
         (
-            "Zum Weiterarbeiten",
-            "„Projekt exportieren“ erzeugt die bearbeitbare Projektkopie. Bilder und geladene Musik sind eingebettet. Gib benötigte Originalvideos separat weiter.",
+            "Projektdatei",
+            "Eine Datei mit der Endung .frameboard.json enthält die Szenen, die Galerie, gespeicherte Bildquellen, Musik und Marken. Originalvideos bleiben externe Dateien.",
         ),
         (
-            "Für den Videoschnitt",
-            "„Videoclips für den Schnitt exportieren“ schreibt Originalausschnitte und eine Schnittliste. Lege das Storyboard-PDF für die Gestaltung dazu.",
+            "Neues Storyboard",
+            "Ersetzt das aktive Board nach Bestätigung durch eine leere Szene. Der vorherige Stand lässt sich über eine zuvor exportierte Projektdatei öffnen.",
+        ),
+        (
+            "Beispieldateien",
+            "Der Ordner „Beispiele“ enthält eigenständige Boards, eine Taktspur und einen Probefilm. Für sie gelten dieselben Regeln beim Projektwechsel wie für eigene Dateien.",
         ),
     ),
-    pair(
+    links(
+        ("Automatisches Speichern und Projektwechsel", "save"),
+        ("Ausgabeformate und Storyboard-PDF", "share"),
+        ("Originalclips und Schnittliste", "clips"),
+    ),
+    tip(
+        "Programmstart",
+        "Unter Windows startet Frameboard.exe im vollständig entpackten Ordner. Unter Linux startet sh Start.sh die Anwendung und prüft die benötigten Bibliotheken. Der Ordner „tools“ enthält die Videowerkzeuge.",
+        "errors",
+    ),
+)
+
+page(
+    "save",
+    "Speichern und Projektwechsel",
+    "Die App speichert das aktive Board automatisch. „Projekt exportieren“ sichert eine Fassung. „Projekt öffnen“ ersetzt den aktiven Stand.",
+    rows(
         (
-            "Das Blatt vorbereiten",
-            "Schließe den Editor, prüfe die Reihenfolge und blende alle benötigten Ebenen ein. Wähle unter „Frameboard“ je nach Zweck „Regiezeichen ausblenden“ oder „Regiezeichen einblenden“. Freihandlinien bleiben sichtbar.",
+            "Speicherstatus",
+            "„Gespeichert“ bestätigt die automatische Speicherung auf dem Blatt. Im Bildeditor bleiben Änderungen bis „Fertig“ oder Strg + S im Entwurf. „Abbrechen“ verwirft den Entwurf.",
         ),
         (
-            "Das PDF kontrollieren",
-            "Wähle „Storyboard als PDF“ und öffne das Ergebnis. Jede Szene beginnt auf einer neuen Seite. Prüfe das Bild, den Kameravermerk, die Ebenenzeiten und alle ausgefüllten Notizen. Längere Texte können auf Folgeseiten stehen.",
+            "Projekt exportieren",
+            "Schreibt den aktuellen Stand in eine separate Datei. Darin enthalten sind auch ausgeblendete Spalten, Bildspuren, Texte, Regiezeichen, Musik und Taktmarken.",
+        ),
+        (
+            "Projekt öffnen",
+            "Liest eine Projektdatei nach Bestätigung in den Arbeitsbereich ein. Spätere Änderungen fließen in das aktive Board. Eine neue Dateifassung entsteht durch erneutes Exportieren.",
+        ),
+        (
+            "Rückgängig",
+            "Strg + Z nimmt die letzte Änderung zurück. Strg + Umschalt + Z wiederholt sie. Im Textfeld betrifft der Verlauf die Texteingabe, im Bildeditor den Entwurf.",
+        ),
+        (
+            "Konflikte",
+            "„Datei laden“ übernimmt den extern geänderten Stand. „Meine Fassung speichern“ schreibt die eigene Version. Die jeweils andere Fassung bleibt zunächst über „Rückgängig“ erreichbar.",
         ),
     ),
     wide(
-        "Eine bearbeitbare Übergabe testen",
-        "Exportiere eine eindeutig benannte Projektkopie. Prüfe auf dem Zielrechner zuerst, ob dort noch ein Board gesichert werden muss. Öffne anschließend die Kopie. Vergleiche Szenenzahl und Laufzeit, spiele die Musik an und verbinde bei Bedarf die Videodateien über „Originalvideos“. Die Dateinamen und Inhalte der Originale müssen unverändert bleiben.",
+        "Vor einem Wechsel",
+        "Eine eigene Exportdatei sichert den bisherigen Stand vor „Projekt öffnen“ oder „Neues Storyboard“. Eindeutige Versionsnamen erleichtern die Zuordnung mehrerer Fassungen desselben Boards.",
     ),
-    links(
-        ("Welche Dateien brauchen Kolleginnen und Kollegen zum Start?", "start"),
-        ("Wie sichere ich eine Fassung vor dem Projektwechsel?", "save"),
-        ("Wie exportiere ich Schnittmaterial aus den Originalen?", "clips"),
+    wide(
+        "Übertragung auf ein anderes Gerät",
+        "Titel, Szenenzahl und Gesamtlänge helfen bei der Zuordnung. Für die Filmvorschau mit Originalvideos und die Ausgabe von Clips müssen die Quelldateien am Ziel erreichbar sein.",
     ),
     tip(
-        "Ausgeblendete Notizen mitprüfen",
-        "Das PDF enthält auch ausgefüllte Felder, deren Spalten du ausgeblendet hast. Die Projektkopie umfasst zudem die Galerie. Prüfe bei beiden Ausgaben, welche Inhalte du weitergeben möchtest.",
+        "Externe Quellen",
+        "Die Kachel mit Filmklappe enthält ein Standbild und Angaben zur Quelldatei. Die Zuordnung zum Original lässt sich am Zielrechner erneuern.",
+        "four",
+    ),
+)
+
+page(
+    "share",
+    "Ausgabeformate und Storyboard-PDF",
+    "Die Ausgabe richtet sich nach dem Verwendungszweck. Das Projektmenü bietet eine lesbare Szenenübersicht, eine bearbeitbare Projektkopie und Videomaterial für den Schnitt.",
+    rows(
+        (
+            "Storyboard als PDF",
+            "Enthält Szenenbilder und Anweisungen. Jede Szene beginnt auf einer eigenen Seite. Längere Texte können auf Folgeseiten stehen. Zum Lesen und Drucken genügt ein PDF-Programm.",
+        ),
+        (
+            "Projekt exportieren",
+            "Sichert die bearbeitbare Fassung mit Bildern, Galerie und Musik. Das Projekt lässt sich in Frameboard erneut öffnen.",
+        ),
+        (
+            "Videoclips",
+            "„Videoclips für den Schnitt exportieren“ legt die Originalausschnitte und eine Schnittliste ab. Das Storyboard-PDF ergänzt die gestalterischen Vorgaben.",
+        ),
+    ),
+    wide(
+        "Regiezeichen und Bildinhalt",
+        "„Regiezeichen ausblenden“ und „Regiezeichen einblenden“ im Menü „Frameboard“ steuern die Darstellung der Planungshinweise. Freihandlinien bleiben sichtbar. Die Ebenenliste bestimmt, welche Bildteile eingeblendet sind.",
+    ),
+    wide(
+        "Angaben pro Szene",
+        "Das PDF dokumentiert unter anderem Kameravermerke, Ebenenzeiten und ausgefüllte Notizen. Die Sprache der Beschriftungen folgt der Oberflächensprache. Eigene Texte bleiben im Original erhalten.",
+    ),
+    links(
+        ("Bearbeitbare Projektkopie", "save"),
+        ("Clipdateien nach Szene und Quelle", "clips"),
+        ("Feldnamen und Statuswerte der Schnittliste", "csv"),
+    ),
+    tip(
+        "Umfang der Weitergabe",
+        "Das PDF enthält auch ausgefüllte Textfelder aus ausgeblendeten Spalten. Die Projektkopie enthält darüber hinaus die gesamte Galerie, einschließlich ungenutzter Bilder.",
         "notes",
     ),
 )
 
 page(
     "clips",
-    "Originalclips exportieren",
-    "Die Desktop-App legt für jede Szene einen nummerierten Ordner an. Für das Szenenbild und jede sichtbare Ebene mit Videomarke erhältst du jeweils einen eigenen Clip.",
-    pair(
-        (
-            "Quellen prüfen",
-            "Öffne die Vorschau mit „Originalvideos“. Prüfe, ob die richtigen Dateien ab ihren Marken laufen. Blende nicht benötigte Ebenen mit dem Auge aus. Eine Ebene mit null Prozent Deckkraft wird ebenfalls übersprungen.",
-        ),
-        (
-            "Zielordner wählen",
-            "Öffne „Frameboard“ und wähle „Videoclips für den Schnitt exportieren“. Gib einen Zielordner mit genügend freiem Platz an. Jeder Durchlauf erhält einen neuen Projektordner. ProRes-Dateien können sehr groß werden.",
-        ),
-    ),
-    pair(
-        (
-            "Dateien zuordnen",
-            "Fehlt eine Verknüpfung, wähle die angeforderte Originaldatei. Frameboard prüft Name, Größe, Bildnummer und Zeitstempel. Ein Abbruch im Suchfenster überspringt diese Quelle. Der restliche Export kann weiterlaufen.",
-        ),
-        (
-            "Den Bericht lesen",
-            "Vergleiche die Zahl geschriebener Clips mit den erwarteten Quellen. Prüfe in „Schnittliste.csv“ alle Zeilen mit einem Status außer „ok“. Bei einem abgebrochenen Durchlauf bleiben fertige Clips erhalten.",
-        ),
+    "Videoclips für den Schnitt",
+    "Die Desktop-App schreibt pro Szene einen nummerierten Ordner. Für das Szenenbild und jede sichtbare Ebene mit Videomarke entsteht jeweils ein eigener Clip.",
+    wide(
+        "Exportziel",
+        "„Frameboard“ → „Videoclips für den Schnitt exportieren“ öffnet die Ordnerauswahl. Jeder Durchlauf erhält einen neuen Projektordner. Vorhandene Exporte bleiben erhalten. ProRes-Dateien benötigen viel Speicherplatz.",
     ),
     rows(
         (
-            "0001 - Vier Frames",
-            "Der Ordnername beginnt mit der vierstelligen Szenennummer. Die Beispielszene liefert vier Dateien, wenn alle vier Ebenen aktiv und die Originale verfügbar sind.",
+            "Quellen",
+            "Die Filmklappe kennzeichnet eine Videomarke. Ausgeblendete Ebenen und Ebenen mit 0 % Deckkraft werden übersprungen.",
         ),
         (
-            "0001_01_mask-1.mov",
-            "Die erste Datei dieser Szene stammt aus der ersten Maskenebene. „main“ bezeichnet das Szenenbild, „pip“ ein Bildfenster, „split“ eine Teilfläche.",
+            "Zuordnung",
+            "Bei einer fehlenden Verbindung fragt die App nach dem Original. Sie prüft Name, Größe, Bildnummer und Zeitstempel. Ein Abbruch im Suchfenster überspringt diese Quelle.",
+        ),
+        (
+            "Ordner und Rollen",
+            "Die ersten vier Ziffern bezeichnen die Szene. Im Dateinamen steht „main“ für das Szenenbild, „pip“ für ein Bildfenster, „mask“ für eine Maske und „split“ für eine Teilfläche.",
         ),
         (
             "Bild und Ton",
-            "Die MOV-Dateien enthalten ProRes 422 mit den Bildzeiten der Quelle. Falls Ton vorhanden ist, wird die erste Tonspur als PCM mit 48 kHz und 24 Bit übernommen.",
+            "MOV-Dateien enthalten ProRes 422 mit den Bildzeiten der Quelle. Die erste verfügbare Tonspur wird als PCM mit 48 kHz und 24 Bit übernommen.",
         ),
         (
             "Schnittliste.csv",
-            "Die Liste im Projektordner verknüpft Szene, Bildquelle, Dateiname und Zeitwerte. Szenen ohne Videomarke erhalten einen leeren Ordner und einen Eintrag.",
+            "Verbindet Szene, Quelle, Dateiname und Zeitwerte. Szenen ohne Videomarke erhalten einen leeren Ordner und einen Eintrag in der Liste.",
         ),
     ),
+    wide(
+        "Bericht und Abbruch",
+        "Der Bericht nennt die Zahl geschriebener Clips. Abweichungen stehen in der Spalte „Status“. Bei einem abgebrochenen Durchlauf bleiben bereits fertiggestellte Clips erhalten.",
+    ),
     tip(
-        "Die Komposition bleibt eine Schnittanweisung",
-        "Zuschnitt, Drehung, Deckkraft, Masken, Übergänge, Bewegung und Musik werden im Schnittprogramm aufgebaut. Jeder Clip enthält das Quellbild über die Szenenlänge zuzüglich verfügbarer Reserven.",
+        "Umfang eines Clips",
+        "Das Material umfasst die ganze Szene plus verfügbare Reserven. Zuschnitt, Deckkraft, Masken, Übergänge, Bewegung und Musik sind Vorgaben für die Montage im Schnittprogramm.",
         "handles",
     ),
 )
 
 page(
     "handles",
-    "Schnittreserven berechnen",
-    "Die Videomarke bezeichnet den ersten vorgesehenen Frame. Für eine Blende legt Frameboard zusätzliches Material vor und hinter dem geplanten Ausschnitt ab.",
+    "Schnittreserven und Nutzbereich",
+    "Die Videomarke bezeichnet den ersten vorgesehenen Frame. Für Übergänge enthält der Clip möglichst auch Material vor und nach dem geplanten Ausschnitt.",
     diagram(
         "Beispiel mit einer Marke bei 10,00 Sekunden im Quellvideo",
         [
@@ -1558,207 +1436,244 @@ page(
     ),
     rows(
         (
-            "Vorlauf  ·  0,80 s",
-            "Die vorherige Szene endet mit einer Überblendung von 0,80 Sekunden. Das Quellmaterial beginnt rechnerisch bei 10,00 minus 0,80, also bei 9,20 Sekunden.",
+            "Vorlauf",
+            "Die vorangehende Blende bestimmt die gewünschte Reserve am Anfang. Im Diagramm beginnt die Datei bei 10,00 minus 0,80 Sekunden, also bei Quellzeit 9,20.",
         ),
         (
-            "Nutzbereich  ·  3,00 s",
-            "Die Szene dauert drei Sekunden. Ihr markiertes Bild bei 10,00 Sekunden liegt in der MOV-Datei bei 0,80 Sekunden. Das geplante Ende im Clip liegt bei 3,80 Sekunden.",
+            "Nutzbereich",
+            "Bei drei Sekunden Szenendauer liegt die Marke in der MOV-Datei bei 0,80 Sekunden. Der Nutzbereich endet bei Clipzeit 3,80 Sekunden. Das Bild an der Endgrenze gehört bereits zum Nachlauf.",
         ),
         (
-            "Nachlauf  ·  0,50 s",
-            "Der nächste Übergang dauert eine halbe Sekunde. Das Quellmaterial reicht bis 13,50 Sekunden. Mit beiden Reserven ergibt das 4,30 Sekunden Material.",
+            "Nachlauf",
+            "Die ausgehende Blende bestimmt die Reserve am Ende. Im Diagramm endet das zusätzliche Material eine halbe Sekunde nach dem geplanten Ende, bei Quellzeit 13,50.",
+        ),
+        (
+            "Harter Schnitt",
+            "Ohne Blende entsteht an dieser Grenze keine zusätzliche Reserve.",
         ),
     ),
     wide(
-        "Warum die Datei etwas länger sein kann",
-        "Bei einem Übergang zwischen zwei Szenen erhält jeder betroffene Clip die volle Übergangsdauer auf seiner Seite der Grenze. Die App erweitert die äußeren Schnittgrenzen auf ganze Quellbilder. Bei einem harten Schnitt entfällt die Reserve an dieser Grenze. Verwende für den tatsächlichen Einstieg den Wert „ClipIn_s“ aus der Liste.",
+        "Bildgenaue Grenzen",
+        "Frameboard berücksichtigt die einzelnen Bildzeiten der Quelle und rundet die äußeren Grenzen auf verfügbare Quellbilder. Die tatsächliche Reserve kann daher vom angeforderten Wert abweichen.",
     ),
     wide(
-        "Eine später einsetzende Ebene platzieren",
-        "Beginnt eine Szene auf der Schnittzeitleiste bei 20,00 Sekunden und eine Ebene darin bei „Von“ 1,50, setze das markierte Bild dieser Ebene bei 21,50 Sekunden. Kürze auf das geplante „Bis“. Die Schnittliste nennt den Start der gesamten Szene. Das Zeitfenster der Ebene entnimmst du dem Storyboard-PDF.",
+        "Versetzte Einsätze",
+        "Auch bei später eingeblendeten Ebenen umfasst der Nutzbereich die Szenendauer. Das Zeitfenster der Ebene steht im Storyboard-PDF.",
     ),
     tip(
-        "Wenn der Anfang oder das Ende fehlt",
-        "Eine frühe Marke kann weniger Vorlauf liefern als gewünscht. Am Dateiende kann sogar der Nutzbereich zu kurz sein. Prüfe „Head_s“, „Tail_s“ und „Status“, bevor du eine Blende anlegst.",
+        "Begrenzte Quelle",
+        "Nahe dem Dateianfang fehlt eventuell Vorlauf. Am Dateiende kann sogar der Nutzbereich zu kurz sein. Die Felder „Head_s“, „Tail_s“ und „Status“ zeigen die verfügbaren Reserven und Abweichungen.",
         "csv",
     ),
 )
 
 page(
     "csv",
-    "Die Schnittliste auswerten",
-    "Öffne „Schnittliste.csv“ mit Semikolon als Feldtrenner und Punkt als Dezimalzeichen. Eine Szene mit mehreren Videoquellen belegt mehrere Zeilen. Zeiten sind in Sekunden angegeben.",
+    "Schnittliste und Statuswerte",
+    "„Schnittliste.csv“ verwendet Semikolon als Feldtrenner und Punkt als Dezimalzeichen. Zeitangaben stehen in Sekunden. Mehrere Quellen derselben Szene belegen eigene Zeilen.",
     rows(
         (
             "Scene, Title, Role",
-            "Szenennummer, Titel und Funktion der Quelle. Ordne im Schnittprogramm zuerst die Zeilen derselben Szene zusammen.",
+            "Szenennummer, Titel und Funktion der Quelle innerhalb der Szene.",
         ),
         (
-            "TimelineStart_s, Duration_s",
-            "Geplanter Szenenbeginn und Szenendauer im Board. Der Zeitpunkt einzelner Ebeneneinsätze steht im Storyboard-PDF.",
+            "TimelineStart_s",
+            "Beginn der Szene im Board. „Duration_s“ gibt ihre Dauer an. Die Zeitfenster einzelner Ebenen stehen im Storyboard-PDF.",
         ),
         (
             "Source, SourceMark_s",
-            "Dateiname des Originals und Zeit der ausgewählten Marke darin. „SourceFrame_1based“ zählt die Bilder ab 1.",
+            "Name der Originaldatei und Quellzeit der Marke. „SourceFrame_1based“ zählt die Bilder ab 1.",
         ),
         (
             "File, InFrame_0based",
-            "Pfad zur MOV-Datei und Position des markierten Bilds darin. Hier beginnt die Zählung mit 0. Die Zahl ist um den Vorlauf versetzt.",
+            "Pfad zur MOV-Datei und Nummer des markierten Bilds darin. Die Bildzählung im Clip beginnt bei 0 und berücksichtigt den Vorlauf.",
         ),
         (
             "ClipIn_s, ClipOut_s",
-            "Anfang und Ende des Nutzbereichs in der MOV-Datei. Das Ende ist exklusiv. Das Bild genau am Endzeitpunkt gehört nicht mehr zum Nutzbereich.",
+            "Anfang und exklusives Ende des Nutzbereichs in der MOV-Datei. Der In-Punkt entspricht dem geplanten Einsatz.",
         ),
         (
             "Head_s, Tail_s",
-            "Tatsächlich vorhandener Vorlauf und Nachlauf. Vergleiche beide mit den angeforderten Werten „HeadRequested_s“ und „TailRequested_s“.",
+            "Vorhandener Vorlauf und Nachlauf. Die angeforderten Werte stehen in „HeadRequested_s“ und „TailRequested_s“.",
         ),
     ),
     wide(
-        "Im Schnittprogramm anlegen",
-        "Importiere die MOV-Dateien nach Szenenordnern, etwa in DaVinci Resolve. Richte das Bild bei „ClipIn_s“ auf den vorgesehenen Einsatz aus. Prüfe das erste verwendete Bild mit der Galeriekachel und vergleiche die Laufzeit. Achte besonders bei variabler Bildrate darauf, dass der Schnitt die Bildzeiten wie geplant interpretiert.",
+        "Status der Ausgabe",
+        "„ok“ bestätigt den Clip mit den angeforderten Reserven. Weitere Statuswerte kennzeichnen begrenzte oder fehlende Quellen.",
     ),
     rows(
+        ("short_head, short_tail", "Vorlauf oder Nachlauf ist kürzer als angefordert."),
+        ("short_source", "Die Aufnahme endet vor dem geplanten Szenenende."),
+        ("no_video_source", "Die Szene enthält keine verwendbare Videomarke."),
         (
-            "ok",
-            "Clip und angeforderte Reserven sind vorhanden. Prüfe anschließend die zeitliche Anordnung der Ebenen.",
-        ),
-        (
-            "short_head, short_tail",
-            "Vorlauf oder Nachlauf ist kürzer als geplant. Verkürze die Blende oder wähle eine Marke mit mehr Reserve.",
-        ),
-        (
-            "short_source",
-            "Die Aufnahme endet vor dem geplanten Szenenende. Kürze die Einstellung oder verwende einen früheren Einstieg.",
-        ),
-        (
-            "no_video_source",
-            "Die Szene enthält keine verwendbare Videomarke. Setze bei Bedarf eine Kachel mit Filmklappe ein und exportiere erneut.",
+            "source_skipped",
+            "Die Dateiauswahl für diese Quelle wurde abgebrochen.",
         ),
     ),
     tip(
-        "Wenn eine Quelle übersprungen wurde",
-        "„source_skipped“ weist auf eine ausgelassene Dateiauswahl hin. Bei „frame_time_mismatch“ passt die Bildzeit nicht zur Marke. Suche die ursprüngliche Datei und kontrolliere das Bild im Videoimport.",
+        "frame_time_mismatch",
+        "Der Zeitstempel passt nicht zur gespeicherten Bildnummer. Über „Im Quellvideo finden …“ lässt sich die Marke mit der ursprünglichen Datei vergleichen.",
         "mark",
     ),
 )
-chapter("Nachschlagen")
+
+chapter("Bedienung und Hilfe")
+page(
+    "interface",
+    "Menüband, Sprache und Hilfe",
+    "Die allgemeinen Einstellungen stehen unter „Frameboard“. Das optionale Menüband zeigt Befehle der aktiven Ansicht. Kontextmenüs beziehen sich auf das angeklickte Element.",
+    rows(
+        (
+            "Menüband",
+            "„Menüband einblenden“ oder Strg + F1 schaltet das Band ein. Der Pfeil oben rechts klappt es ein. Bei wenig Platz verschieben seitliche Pfeile oder das Mausrad den sichtbaren Ausschnitt.",
+        ),
+        (
+            "Ziel der Befehle",
+            "Im Storyboard markiert die farbige Szenennummer das Ziel, in der Galerie der Kreis an der Kachel. Im Editor wechselt das Menüband mit der ausgewählten Ebene oder dem aktiven Werkzeug.",
+        ),
+        (
+            "Sprache",
+            "Deutsch, Englisch, Französisch und Japanisch stehen zur Wahl. Sprache und Sichtbarkeit des Menübands gelten auf diesem Gerät für alle Projekte. Eigene Texte bleiben unverändert.",
+        ),
+        (
+            "Handbuch",
+            "„Frameboard“ → „Handbuch“ öffnet den Inhalt. F1 führt aus der aktiven Ansicht zum passenden Thema. F1 oder Esc schließt die Hilfe. Eine unterbrochene Wiedergabe bleibt pausiert.",
+        ),
+        (
+            "Suche",
+            "Strg + F aktiviert das Suchfeld. Begriffe oder Seitenzahlen führen direkt zum Abschnitt. Die Eingabetaste öffnet den ersten Treffer.",
+        ),
+        (
+            "Navigation",
+            "Pfeil links und rechts wechseln die Seite. Der Zurück-Pfeil führt zum zuletzt besuchten Thema. Das Register enthält Direktverweise nach Stichwort.",
+        ),
+    ),
+    links(
+        ("Tasten nach aktivem Werkzeug", "keys"),
+        ("Häufige Ursachen und Abhilfe", "errors"),
+        ("Alphabetisches Stichwortregister", "index"),
+    ),
+    tip(
+        "Offline verfügbar",
+        "Die deutschsprachige Hilfe und die PDF-Ausgabe verwenden dieselben Themen, Abbildungen und Seitenzahlen. Verweise im Inhaltsverzeichnis und Register sind anklickbar.",
+        "scenes",
+    ),
+)
+
 page(
     "keys",
     "Tastatur und Maus",
-    "„Frameboard → Handbuch“ öffnet die Übersicht. F1 führt aus dem aktuellen Werkzeug zum passenden Abschnitt. Esc schließt die Hilfe. Kürzel gelten je nach aktivem Bereich.",
+    "Die aktive Ansicht bestimmt die Wirkung eines Kürzels. In Textfeldern gelten die üblichen Bearbeitungsbefehle.",
     rows(
         (
+            "F1 / Strg + F1",
+            "Kontexthilfe öffnen oder schließen / Menüband umschalten.",
+        ),
+        (
             "Strg + Z",
-            "Zurück. Strg + Umschalt + Z geht vor, im Editor auch Strg + Y.",
+            "Rückgängig. Strg + Umschalt + Z wiederholt eine Änderung. Im Editor funktioniert dafür auch Strg + Y.",
         ),
         (
-            "V oder P",
-            "Im Editor schaltet V die Auswahl ein und aus. P aktiviert oder beendet den Freihandstift zum Überzeichnen vorhandener Linien.",
-        ),
-        (
-            "M / R im Rhythmus",
-            "M setzt die Marke. R spielt kurz um den Zeiger. Ziehen verschiebt die Ansicht oder Marke. Rechtsklick setzt die Position.",
-        ),
-        ("Entf", "Auswahl löschen, etwa eine Taktmarke oder eine entsperrte Ebene."),
-        (
-            "Leertaste + Ziehen",
-            "Arbeitsansicht verschieben. Auch die mittlere Maustaste funktioniert. Das Mausrad zoomt am Zeiger. 0 zeigt das ganze Bild.",
-        ),
-        (
-            "Umschalt / Alt",
-            "Beim Zeichnen mit Umschalt schwenken, mit Alt einen Hinweis setzen. Beim Zauberstab mit Umschalt hinzufügen oder mit Alt entfernen.",
-        ),
-        (
-            "Strg + Ziehen",
-            "Zielrahmen für einen Zoom setzen. Strg + Umschalt beim Ziehen legt den Startrahmen fest.",
-        ),
-        (
-            "F2 / Alt + Pfeiltaste",
-            "Bei fokussiertem Ebenennamen mit F2 umbenennen. In der Zeile mit Alt plus Pfeil auf oder ab die Reihenfolge ändern.",
-        ),
-        (
-            "I / Alt + Mausrad",
-            "I kehrt die Zauberstabauswahl um. Alt + Mausrad ändert im Zauberstab die Pinselgröße, bei aktivem Quellmotiv dessen Größe.",
-        ),
-        (
-            "Enter",
-            "Text, Zuschnitt oder Zauberstab bestätigen. In der Szenenübersicht zur gewählten Nummer springen.",
-        ),
-        (
-            "R / Esc",
-            "Im Editor spielt R den Entwurf ab. Esc kehrt aus der Vorschau zurück. „Fertig“ oder Strg + S übernimmt, „Abbrechen“ verwirft.",
-        ),
-        (
-            "K / Leertaste",
-            "Im Videoimport mit K abspielen oder pausieren. Leertaste übernimmt das aktuelle Einzelbild. Auf dem Musikboard und im Player startet oder pausiert sie.",
+            "Leertaste",
+            "Musik oder Vorschau starten und pausieren. Im Videoimport das Einzelbild in die Galerie übernehmen. K spielt dort das Video ab.",
         ),
         (
             "Pfeil links / rechts",
-            "In „Rhythmus“ 0,01 s, mit Umschalt 0,10 s. Im Videoimport ein oder zehn Bilder. Im Player die Szene wechseln.",
+            "Im Player Szene wechseln, im Videoimport ein Bild, bei „Rhythmus“ 0,01 Sekunden. Umschalt verzehnfacht Bild- und Zeitschritte.",
+        ),
+        (
+            "M / R",
+            "In „Rhythmus“ setzt M eine Marke. R spielt die Umgebung an. Im Editor startet R die Entwurfsvorschau.",
+        ),
+        (
+            "V / P / Entf",
+            "Im Editor Auswahlmodus oder Freihandstift umschalten. Entf löscht die Auswahl, auch bei Taktmarken.",
+        ),
+        (
+            "Mausrad / 0",
+            "Im Editor am Zeiger zoomen, mit 0 zurücksetzen. Leertaste + Ziehen oder mittlere Maustaste verschiebt die Arbeitsansicht.",
+        ),
+        (
+            "Strg + Ziehen",
+            "Zielrahmen setzen. Strg + Umschalt setzt den Startrahmen. Umschalt allein zeichnet einen Schwenk, Alt einen Hinweispfeil.",
+        ),
+        (
+            "F2 / Alt + Pfeiltaste",
+            "Ebenennamen ändern / Ebene mit Pfeil auf oder ab verschieben.",
+        ),
+        (
+            "I / Pinsel",
+            "I kehrt die Zauberstabauswahl um. Umschalt ergänzt, Alt entfernt. Das Mausrad mit derselben Taste ändert die Pinselgröße.",
+        ),
+        (
+            "Alt + Mausrad",
+            "Im Bildeditor die ausgewählte freigestellte Figur skalieren.",
+        ),
+        (
+            "Eingabetaste",
+            "Zahlenwert, Text, Zuschnitt oder Zauberstabauswahl bestätigen.",
         ),
     ),
     tip(
-        "Wenn eine Taste unerwartet reagiert",
-        "Verlasse das Textfeld. Esc kann im Editor den Entwurf verwerfen. „Fertig“ speichert ihn.",
+        "Esc und Strg + S",
+        "Esc beendet das aktive Werkzeug oder die Vorschau und kann im Editor den Entwurf verwerfen. Strg + S übernimmt den Entwurf wie „Fertig“.",
         "editor",
     ),
 )
 
 page(
     "errors",
-    "Fehler gezielt eingrenzen",
-    "Verändere jeweils nur eine Einstellung und spiele dieselbe Stelle erneut ab. So lässt sich unterscheiden, ob die Ursache in der Quelle oder in der Szene liegt.",
+    "Fehler nach Symptomen",
+    "Die Tabelle ordnet typische Beobachtungen dem zuständigen Bereich zu. Bei Exportproblemen nennt zusätzlich die Spalte „Status“ der Schnittliste die betroffene Quelle.",
     rows(
         (
             "Marke ohne Schnitt",
-            "M markiert nur. Zum Ausrichten darf die Marke höchstens 0,50 Sekunden entfernt sein. „Szenen teilen“ erzeugt neue Grenzen.",
+            "M setzt eine Marke. „Schnitte ausrichten“ verschiebt nur Grenzen in maximal 0,50 Sekunden Entfernung. „Szenen teilen“ erzeugt neue Grenzen.",
         ),
         (
-            "Bild hat freie Ränder",
-            "Wähle „Rahmen ausfüllen“ im Editor. Schiebe danach mit „Bild zuschneiden“ das Motiv zurück in den sichtbaren Bereich.",
+            "Freie Bildränder",
+            "„Rahmen ausfüllen“ füllt den Rahmen mittig aus. „Bild zuschneiden“ erlaubt eine abweichende Position.",
         ),
         (
-            "Falsches Bild ersetzt",
-            "Strg + Z holt das Bild zurück. Füge eine Ebene per Rechtsklick auf die Galeriekachel ein.",
+            "Szenenbild ersetzt",
+            "Strg + Z holt den vorherigen Stand zurück. Ein Rechtsklick auf die Galeriekachel im Editor erzeugt eine zusätzliche Ebene.",
         ),
         (
-            "Ebene fehlt im Film",
-            "Prüfe Auge, Deckkraft und Zeitfenster. Bei einer Kette gilt der Bereich ab der ersten Szene. Prüfe am Balken die Endszene.",
+            "Ebene fehlt",
+            "Auge, Deckkraft, Reihenfolge und Zeitfenster bestimmen die Sichtbarkeit. Bei einer Bildspur zählt der Zeitraum ab der ersten Zeile.",
         ),
         (
             "Kontur reagiert nicht",
-            "Löse das Schloss. Wähle die Zeile und dann „Kontur bearbeiten“. Mit „Motiv verschieben“ kehrst du zum Rahmen zurück.",
+            "Das Schloss blockiert Änderungen. „Kontur bearbeiten“ zeigt Punkte, „Motiv verschieben“ den Auswahlrahmen.",
         ),
         (
             "Auswahl läuft aus",
-            "Verringere die Toleranz mit einer Bewegung nach links. Versuche die umgekehrte Auswahl über I oder zeichne die schwierige Kontur von Hand.",
+            "Ziehen nach links verringert die Toleranz des Zauberstabs. I kehrt die Auswahl um. Alternativ lässt sich die Kontur von Hand zeichnen.",
         ),
         (
-            "Ordner wirkt leer",
-            "Öffne denselben Pfad im Dateimanager. Prüfe, ob die Freigabe verbunden ist. Wähle den Ordner mit den tatsächlichen Videodateien und lösche einen aktiven Suchfilter.",
+            "Videoordner leer",
+            "Die Freigabe muss im Dateimanager erreichbar sein. Ein Suchfilter kann die Titel ausblenden.",
         ),
         (
-            "Kein Kapitelmenü",
-            "Prüfe mit „Probefilm.mkv“, ob die Auswahl erscheint. Nur Dateien mit eingebetteten Kapitelmarken bieten Kapitelsprünge.",
+            "Kapitelmenü fehlt",
+            "Nur Dateien mit eingebetteten Kapiteln bieten Kapitelsprünge.",
         ),
         (
             "Nur ein Standbild",
-            "Prüfe die Filmklappe der Bildquelle, dann „Originalvideos“. Verbinde das unveränderte Video. Im Probefilm zeigen längere Abschnitte dieselbe Zeichnung.",
+            "Die Quelle benötigt eine Videomarke und ein verbundenes Original. „Originalvideos“ aktiviert die Wiedergabe der Quellclips.",
         ),
         (
-            "Musik bleibt stumm",
-            "Prüfe Spur und Position. Endet die Musik vor der letzten Szene, läuft das Bild stumm weiter. Teste die Taktspur. Bei einem Ladefehler prüfe Dateigröße und Länge.",
+            "Musik verstummt",
+            "Endet die Musik vor der letzten Szene, läuft das Bild stumm weiter. Bei Ladefehlern sind Dateigröße und Länge relevant.",
         ),
         (
             "Export ohne Clip",
-            "Prüfe zuerst die Spalte „Status“ in der Schnittliste. Ein normal geladenes PNG hat keine Videomarke. Verwende den Frame direkt aus dem Videoimport.",
+            "Eine Bilddatei ohne Videomarke liefert keinen Clip. Der Status in der Schnittliste unterscheidet fehlende und übersprungene Quellen.",
         ),
     ),
     tip(
-        "Wenn die App nicht startet",
-        "Entpacke das ZIP vollständig in einen lokalen Ordner. Prüfe unter Windows die WebView2-Dateien und unter Linux die Ausgabe von sh Start.sh. Die README nennt die benötigten Bibliotheken.",
+        "Startprobleme",
+        "Das vollständige ZIP gehört in einen lokalen Ordner. Unter Windows benötigt die App WebView2, unter Linux nennt die Ausgabe von sh Start.sh fehlende Bibliotheken. Die README enthält Installationshinweise.",
         "start",
     ),
 )
@@ -1766,72 +1681,75 @@ page(
 page(
     "index",
     "Stichwortregister",
-    "Klicke auf ein Stichwort für den ersten Treffer oder direkt auf die gewünschte Seitenzahl. Die zweite Fundstelle führt häufig zu einer Übung oder einer weiterführenden Erklärung.",
+    "Jedes Stichwort führt zur ersten Fundstelle. Die Seitenzahlen rechts verweisen direkt auf das jeweilige Thema, auch wenn ein Begriff in mehreren Ansichten vorkommt.",
     (
         "register",
         [
-            ("Abbrechen", ["editor", "look"]),
-            ("Abspielen", ["preview", "originals"]),
-            ("Am Gleis im Takt", ["study"]),
-            ("Auswahl", ["editor", "wand"]),
+            ("Abbrechen", ["editor", "save"]),
+            ("Abspielkopf", ["rhythm", "preview"]),
+            ("Audio-Marker", ["rhythm", "beats"]),
+            ("Auswahl", ["editor", "manage"]),
             ("Bewegungspfeil", ["move", "ten"]),
             ("Bild im Bild", ["windows", "spans"]),
             ("Bildausschnitt", ["crop", "windows"]),
             ("Bildnummer", ["mark", "csv"]),
-            ("Bildquelle", ["layers", "windows"]),
+            ("Bildquelle", ["layers", "four"]),
             ("Bildspuren", ["spans", "study"]),
             ("Blendendauer", ["transition", "handles"]),
             ("BPM", ["beats"]),
             ("Deckkraft", ["look", "move"]),
             ("Dialog", ["notes"]),
             ("Drehung", ["look", "mask"]),
-            ("Ebenenliste", ["manage", "ten"]),
+            ("Ebenenliste", ["manage", "layers"]),
             ("Einblendung", ["move", "transition"]),
             ("Einzelbild", ["mark", "four"]),
             ("Export", ["share", "clips"]),
             ("Filter", ["crop"]),
-            ("Filmklappe", ["mark", "four"]),
+            ("Filmklappe", ["four", "mark"]),
             ("Freistellung", ["mask", "wand"]),
             ("Galerie", ["gallery", "layers"]),
-            ("Größe einer Figur", ["mask", "look"]),
+            ("Größe einer Figur", ["look", "mask"]),
             ("Hintergrund", ["crop", "mask"]),
             ("Kamerafahrt", ["camera", "cue"]),
             ("Kapitel", ["import", "mark"]),
-        ],
-        [
             ("Konturpunkte", ["mask", "wand"]),
             ("Lyrics", ["music", "notes"]),
+        ],
+        [
             ("Maske", ["mask", "originals"]),
-            ("Menüband", ["start", "look"]),
-            ("Musikspur", ["music", "errors"]),
+            ("Menüband", ["interface", "look"]),
+            ("Musikspur", ["music", "rhythm"]),
             ("Originalvideos", ["originals", "clips"]),
             ("PDF", ["share"]),
-            ("Projektwechsel", ["save", "share"]),
+            ("Projektwechsel", ["save", "start"]),
             ("Regiezeichen", ["camera", "share"]),
             ("Rhythmus", ["rhythm", "beats"]),
-            ("Rückgängig", ["save", "keys"]),
+            ("Rückgängig", ["editor", "save"]),
             ("Schnitte ausrichten", ["cuts", "study"]),
-            ("Schnittliste", ["csv", "handles"]),
+            ("Schnittliste", ["csv", "clips"]),
             ("Schnittreserve", ["handles", "clips"]),
             ("Schwenk", ["camera", "cue"]),
             ("Spalten", ["notes", "music"]),
+            ("Speichern", ["save", "editor"]),
             ("Spiegeln", ["look"]),
             ("Splitscreen", ["windows"]),
-            ("Sprache", ["start"]),
+            ("Sprache", ["interface"]),
             ("Startzeit", ["times", "music"]),
             ("Szenen teilen", ["cuts"]),
             ("Szenenübersicht", ["rail"]),
             ("Taktmarken", ["rhythm", "cuts"]),
             ("Tastenkürzel", ["keys"]),
+            ("Übergänge", ["transition", "handles"]),
             ("Videomarke", ["mark", "originals"]),
-            ("Zauberstab", ["wand", "errors"]),
+            ("Vorschau", ["preview", "originals"]),
+            ("Zauberstab", ["wand", "mask"]),
             ("Zeitfenster", ["move", "cue"]),
             ("Zoom", ["camera", "crop"]),
         ],
     ),
     tip(
-        "Zum Einstieg",
-        "Der erste Durchlauf zeigt dir den Weg von der ersten Anweisung bis zur Schnittkontrolle.",
-        "tour",
+        "Kontexthilfe",
+        "F1 öffnet die Hilfe zur aktiven Ansicht. Strg + F sucht direkt nach einem Begriff oder einer Seite.",
+        "interface",
     ),
 )

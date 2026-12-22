@@ -10,54 +10,31 @@ noch Rust. FFmpeg und FFprobe sind bereits enthalten.
 
 {startup}
 
-2   IN FÜNF MINUTEN AUSPROBIEREN
+2   ANSICHTEN UND HANDBUCH
 -------------------------------------------------------------
-Beim ersten Start öffnet sich ein Übungsprojekt mit vier Szenen.
+„Frameboard“ → „Handbuch“ öffnet das Nachschlagewerk in der App.
+F1 zeigt das Thema zum aktiven Werkzeug. Über „Themen im Kapitel“
+sind alle Funktionen des aktuellen Bereichs direkt erreichbar.
+Der Kapitelname führt zur Übersicht. Strg + F sucht nach Begriffen
+oder Seitenzahlen. Esc schließt die Hilfe.
 
-  • Klicke oben auf „Vorschau“, um die 18 Sekunden anzusehen.
-    Mit Esc kommst du zurück. Klicke direkt in die Texte zum Ändern.
-  • Klicke auf eine Zeichnung. Fahre rechts über die gelbe Lasche
-    und wähle ein Galeriebild. Der Rechtsklick öffnet das Menü
-    für Zuschnitt, Filter und Regiezeichen. R zeigt den Entwurf.
-    „Fertig“ übernimmt ihn, „Abbrechen“ verwirft ihn.
-  • Lade über das Menü „Frameboard“ die Taktspur.mp3 aus Beispiele.
-    Öffne „Rhythmus“. Zoome mit dem Mausrad, ziehe mit links und setze
-    mit rechts die Abspielposition. M setzt eine Marke. R spielt
-    kurz um den Zeiger. „Schnitte ausrichten“ passt die Bildfolge an.
-  • Öffne in der Konzeptgalerie den Videoimport und wähle
-    Beispiele/Probefilm.mkv. K startet und pausiert die Wiedergabe.
-    Das Mausrad wechselt Einzelbilder. Mit der Leertaste übernimmst
-    du das aktuelle Bild. Setze es dann über die Lasche in eine Szene.
-  • Für den Schnittexport brauchst du ein solches Videobild und die
-    zugehörige Originaldatei. Das Startprojekt enthält Zeichnungen.
-    Wähle im Menü „Frameboard“ den Export der Videoclips und einen
-    freien Zielordner. Die ProRes-Dateien können viel Platz belegen.
+Die deutsche Hilfe und das PDF funktionieren offline. Im PDF öffnen
+das Inhaltsverzeichnis auf Seite 2 und das Register auf Seite 42
+die verlinkten Themen. Die Kopfzeile führt zum Kapitelanfang.
 
-Über „Frameboard“ und „Handbuch“ öffnest du die Anleitung direkt
-in der App. F1 führt zum aktiven Werkzeug. Mit Strg + F suchst du
-nach Begriffen oder Seitenzahlen. Die Pfeiltasten links und rechts
-blättern im Lesebereich. Esc kehrt zur Arbeit zurück. Die Wiedergabe
-bleibt dabei pausiert. Das deutsche Handbuch funktioniert offline.
+  Seiten  3 bis  8   Storyboard-Ansicht und Bildspuren
+  Seiten  9 bis 12   Galerie-Ansicht und Videoimport
+  Seiten 13 bis 17   Audio-Marker, Musikspur und Schnittbefehle
+  Seiten 18 bis 22   Bildeditor, Bildwerte und Kamera
+  Seiten 23 bis 29   Ebenen, Freistellung und Montage
+  Seiten 30 bis 32   Filmvorschau, Übergänge und Originalvideos
+  Seiten 33 bis 38   Projektverwaltung, PDF und Schnittexport
+  Seiten 39 bis 42   Menüband, Tastenkürzel, Fehlerhilfe und Register
 
-Im Frameboard-Handbuch.pdf führen das Inhaltsverzeichnis auf Seite 2
-und das Stichwortregister auf Seite 41 direkt zum passenden Abschnitt.
-
-  Seiten  3 bis  5   Start, erste Übung und Projektwechsel
-  Seiten  6 bis  9   Szenenübersicht, Spalten und Zeitmarken
-  Seiten 10 bis 12   Galerie, Videoimport und Einzelbilder
-  Seiten 13 bis 17   Entwurf, Bildwerte und Kamerafahrten
-  Seiten 18 bis 26   Ebenen, gemeinsame Bildspuren, Masken und Animation
-  Seiten 27 bis 34   Musik, Rhythmus, Schnitte und Vorschau
-  Seiten 35 bis 38   Weitergabe, Originalclips und Schnittliste
-  Seiten 39 bis 41   Tastenkürzel, Fehlerhilfe und Register
-
-Öffne „Drei am Gleis“ aus dem Ordner „Beispiele“. Auf Seite 22 siehst
-du, wie du die Figuren verschiebst und ihre Reihenfolge änderst.
-Im selben Ordner liegen „Zehn Ebenen“ und „Vier Frames“ für die
-Übungen auf Seite 25 und 26. Verbinde „Vier Frames“ bei Bedarf mit
-„Probefilm.mkv“ aus demselben Ordner. „Am Gleis im Takt“ auf Seite 31
-zeigt, wie ein Hintergrund über drei Szenen stehen bleibt. Öffne
-Szene 02 und verändere die Deckkraft des kleinen Bildes wie auf Seite 15.
+Im Ordner „Beispiele“ liegen eigenständige Projekte. „Drei am Gleis“
+und „Zehn Ebenen“ enthalten freigestellte Figuren, „Am Gleis im Takt“
+enthält Musik und Marken. Zu „Vier Frames“ gehört „Probefilm.mkv“.
+Beim Öffnen einer Beispieldatei wird das aktive Board ersetzt.
 
 3   SPEICHERN UND WEITERGEBEN
 -------------------------------------------------------------

@@ -37,7 +37,7 @@ for key, path in [
 fonts.registerFont(TTFont("K", str(tmp / "Kalam.ttf")))
 W, H = A4
 c = canvas.Canvas(str(dest), pagesize=A4, pageCompression=1, lang="de-DE")
-c.setTitle("Frameboard  |  Das illustrierte Handbuch")
+c.setTitle("Frameboard  |  Nachschlagewerk")
 c.showOutline()
 c.setAuthor("Frameboard")
 c.setSubject("Storyboard, Kamera, Bildmontage und Schnittvorbereitung")
@@ -153,7 +153,7 @@ txt(L, 40, "HANDBUCH     /     WINDOWS  +  LINUX", 10, "M", slate)
 txt(R, 40, "AUSGABE  0.1.0", 10, "M", red, "right")
 line(L, 54, R, 54, ink, 1)
 txt(L - 3, 136, "Frameboard", 68, "H")
-txt(L + 1, 174, "Vom ersten Bild zur Schnittvorbereitung", 23, "K", red)
+txt(L + 1, 174, "Ansichten und Werkzeuge", 23, "K", red)
 pic("bahnsteig-clean", L, 210, width)
 line(L + 55, 272, L + 143, 272, red, 2)
 line(L + 143, 272, L + 130, 265, red, 2)
@@ -169,11 +169,11 @@ for i, (name, tag) in enumerate(
     x = L + i * (width + 6) / 3
     pic(name, x, 507, (width - 12) / 3)
     txt(x, 620, tag, 8.7, "M", slate)
-txt(L, 675, "Das illustrierte Handbuch", 24, "B")
+txt(L, 675, "Nachschlagewerk", 24, "B")
 par(
     L,
     703,
-    "Vom ersten Bild zum Schnitt im Takt. Plane Kamerafahrten, verbinde Szenen mit Bildspuren und prüfe deine Montage zur Musik.",
+    "Storyboard, Galerie, Audio-Marker und Bildeditor. Jedes Kapitel beginnt mit der Bedienung des Bereichs und führt zu den einzelnen Funktionen.",
     width - 16,
     13,
     18,
@@ -216,6 +216,7 @@ def header(title, intro, chapter=None):
     line(L, 43, R, 43, ink, 0.8)
     if chapter is not None:
         rect(W - 9, 48 + chapter * 86, 9, 83, accent)
+        jump(chapters[chapter][1][0][0], L, 17, width - 55, 24)
     txt(L, 83, title, 27, "H", maxw=width)
     par(L, 108, intro, width, 12.2, 16.3, "R", slate, limit=127)
 
@@ -240,7 +241,7 @@ c.bookmarkPage("p2")
 c.addOutlineEntry("Inhalt", "p2")
 header(
     "Inhalt",
-    "Klicke auf eine Überschrift, um direkt zum Abschnitt zu springen. Die Fußzeile jeder Seite führt zum Inhalt, zum Stichwortregister und zu den Nachbarseiten.",
+    "Die Kapitel sind nach Arbeitsbereichen geordnet. Ein Klick auf eine Überschrift öffnet das Thema. Die Kopfzeile führt zur ersten Seite des Kapitels.",
 )
 for column in range(2):
     y = 153
@@ -281,8 +282,6 @@ def measure(text, w, size=11.4, lead=15.4):
 
 def block_height(item):
     kind, *a = item
-    if kind == "pair":
-        return 21 + max(measure(text, 222) for title, text in a)
     if kind == "wide":
         return 22 + measure(a[1], width)
     if kind == "rows":
@@ -300,20 +299,12 @@ def block_height(item):
     if kind == "cross":
         return len(a) * 28 + 23
     if kind == "register":
-        return 20 * max(map(len, a))
+        return 19 * max(map(len, a))
     raise ValueError(kind)
 
 
 def render(item, y):
-    global step
     kind, *a = item
-    if kind == "pair":
-        for col, (title, text) in enumerate(a):
-            x = L + col * 269
-            step += 1
-            dot(x + 9, y + 8, step)
-            txt(x + 25, y + 12, title, 13.2, "B", maxw=223)
-            par(x + 25, y + 32, text, 222, 11.4, 15.4)
     if kind == "wide":
         title, text = a
         txt(L, y + 12, title, 14.2, "B", accent, maxw=width)
@@ -389,11 +380,11 @@ def render(item, y):
         for j, items in enumerate(a):
             x = L + 269 * j
             for i, (tag, keys) in enumerate(items):
-                py = y + 20 * i
+                py = y + 19 * i
                 if i % 2 == 0:
-                    rect(x, py, 248, 20, pale)
+                    rect(x, py, 248, 19, pale)
                 txt(x + 6, py + 14, tag, 11.1, "B", maxw=185)
-                jump(keys[0], x, py, 185, 20)
+                jump(keys[0], x, py, 185, 19)
                 for k, key in enumerate(reversed(keys)):
                     tx = x + 241 - k * 25
                     txt(
@@ -405,7 +396,7 @@ def render(item, y):
                         accent,
                         "right",
                     )
-                    jump(key, tx - 18, py, 22, 20)
+                    jump(key, tx - 18, py, 22, 19)
     if kind == "cross":
         txt(L, y + 12, "Direkt zum passenden Abschnitt", 13, "B", accent)
         for j, (tag, key) in enumerate(a):
@@ -430,7 +421,6 @@ for n, (ch, item) in enumerate(pages, 3):
     gap = (end - y - sum(map(block_height, blocks))) / len(blocks)
     if gap < 8:
         raise ValueError((n, "Zu wenig Platz", gap))
-    step = 0
     content = []
     pictures = []
     for b in blocks:

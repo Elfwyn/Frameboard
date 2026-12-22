@@ -7,7 +7,6 @@ import manuscript from './handbook.json?raw'
 type Paragraph = [title: string, body: string]
 type Strip = [label: string, parts: [number, number, string, number][]]
 type Block =
-  | ['pair', Paragraph, Paragraph]
   | ['wide', string, string]
   | ['rows' | 'cross', ...Paragraph[]]
   | ['register', [string, string[]][], [string, string[]][]]
@@ -24,7 +23,10 @@ type Page = {
   tip: [string, string, string | null]
 }
 const pages: Page[] = JSON.parse(manuscript)
-const chapters = [...new Set(pages.map((p) => p.chapter))]
+const chapters = [...new Set(pages.map((p) => p.chapter))].map((title) => ({
+  title,
+  topics: pages.filter((page) => page.chapter === title),
+}))
 const byId = new Map(pages.map((p) => [p.key, p]))
 const palette = ['#295eb8', '#116649', '#b6372e', '#435671', '#795081']
 const emit = defineEmits<{ open: [] }>()
@@ -33,27 +35,53 @@ const body = ref<HTMLElement>()
 const input = ref<HTMLInputElement>()
 const query = ref('')
 const current = computed(() => byId.get(helpTopic.value))
+const chapter = computed(() => chapters.find((c) => c.title === current.value?.chapter))
 const history = ref<string[]>([])
-const words = (value: string) => value.toLocaleLowerCase('de').replaceAll('ß', 'ss')
-const search = pages.map((p) =>
-  words(
+const words = (value: string) =>
+  value.toLocaleLowerCase('de').replaceAll('ß', 'ss').replace(/[-–]+/g, ' ')
+// The index points to the relevant articles, including terms absent from their titles.
+const keywords = new Map<string, string[]>()
+for (const block of byId.get('index')!.blocks) {
+  if (block[0] !== 'register') continue
+  for (const [label, targets] of [...block[1], ...block[2]]) keywords.set(words(label), targets)
+}
+const search = pages.map((p) => ({
+  page: p,
+  title: words(p.title),
+  text: words(
     [
       p.title,
       p.chapter,
       p.intro,
-      ...p.blocks.flat(Infinity).filter((t) => typeof t === 'string' && !t.endsWith('.webp')),
-      ...p.tip,
+      ...p.blocks.flatMap((b) => {
+        if (b[0] === 'register') return []
+        if (b[0] === 'cross') return b.slice(1).map((row) => row[0])
+        if (b[0] === 'figure') return [b[2]]
+        if (b[0] === 'aside') return b[2].flat()
+        return b
+          .slice(1)
+          .flat(Infinity)
+          .filter((v) => typeof v === 'string')
+      }),
+      p.tip[0],
+      p.tip[1],
     ].join(' '),
   ),
-)
+}))
 const results = computed(() => {
   const term = words(query.value.trim())
   if (/^\d+$/.test(term)) return pages.filter((p) => p.page === Number(term))
   const terms = term.split(/\s+/)
-  const inTitle = (p: Page) => Number(terms.every((t) => words(p.title).includes(t)))
-  return pages
-    .filter((_, i) => terms.every((t) => search[i].includes(t)))
-    .sort((a, b) => inTitle(b) - inTitle(a))
+  const direct = keywords.get(term) ?? []
+  const matches = (text: string) => terms.every((t) => text.includes(t))
+  const ranked = search.filter((entry) => matches(entry.text) || direct.includes(entry.page.key))
+  function score({ page, title }: (typeof search)[number]) {
+    const at = direct.indexOf(page.key)
+    if (at >= 0) return 100 - at
+    if (term === words(page.chapter)) return 3
+    return matches(title) ? 2 : 1
+  }
+  return ranked.sort((a, b) => score(b) - score(a)).map((entry) => entry.page)
 })
 watch(query, () => body.value?.scrollTo(0, 0))
 function go(key?: string, remember = true) {
@@ -107,7 +135,7 @@ function key(e: KeyboardEvent) {
       e.preventDefault()
       go(results.value[0]?.key)
     }
-  } else if (['ArrowRight', 'ArrowLeft'].includes(e.key)) {
+  } else if (!(e.target instanceof HTMLSelectElement) && ['ArrowRight', 'ArrowLeft'].includes(e.key)) {
     e.preventDefault()
     turn(e.key === 'ArrowRight' ? 1 : -1)
   }
@@ -191,30 +219,43 @@ onUnmounted(() => {
             <div class="eyebrow">{{ results.length }} Treffer</div>
             <p v-if="!results.length">{{ tr('noMatches') }}</p>
             <button v-for="p in results" :key="p.key" @click="go(p.key)">
-              <b>{{ p.page }} · {{ p.title }}</b
+              <small>{{ p.chapter }}</small><b>{{ p.page }} · {{ p.title }}</b
               ><span>{{ p.intro }}</span>
             </button>
           </article>
-          <article v-else-if="!current">
+          <article v-else-if="!current" class="directory">
             <div class="eyebrow">Frameboard &nbsp; / &nbsp; 0.1.0</div>
-            <h1>Inhalt</h1>
+            <h1>Nachschlagewerk</h1>
             <div class="toc">
-              <div v-for="(chapter, i) in chapters" :key="chapter">
-                <h2>{{ String(i + 1).padStart(2, '0') }} &nbsp; {{ chapter }}</h2>
-                <button
-                  v-for="p in pages.filter((p) => p.chapter === chapter)"
-                  :key="p.key"
-                  @click="go(p.key)"
-                >
+              <div v-for="(section, i) in chapters" :key="section.title">
+                <h2>{{ String(i + 1).padStart(2, '0') }} &nbsp; {{ section.title }}</h2>
+                <button v-for="p in section.topics" :key="p.key" @click="go(p.key)">
                   {{ p.title }}<small>{{ p.page }}</small>
                 </button>
               </div>
             </div>
           </article>
           <article v-else :key="current.key">
-            <div class="eyebrow">
-              <button @click="go('contents')">Inhalt</button> &nbsp; / &nbsp; {{ current.chapter }}
-            </div>
+            <nav v-if="chapter" class="eyebrow chapter-nav" aria-label="Kapitelnavigation">
+              <button @click="go('contents')">Inhalt</button> /
+              <button class="chapter-home" @click="go(chapter.topics[0].key)">
+                {{ chapter.title }}
+              </button>
+              <select
+                aria-label="Themen im Kapitel"
+                @change="go(($event.target as HTMLSelectElement).value)"
+              >
+                <option disabled selected value="">Themen im Kapitel</option>
+                <option
+                  v-for="p in chapter.topics"
+                  :key="p.key"
+                  :value="p.key"
+                  :disabled="p.key === current.key"
+                >
+                  {{ p.page }} · {{ p.title }}
+                </option>
+              </select>
+            </nav>
             <h1>{{ current.title }}</h1>
             <p class="lead">{{ current.intro }}</p>
             <template v-for="(b, i) in current.blocks" :key="i">
@@ -237,12 +278,6 @@ onUnmounted(() => {
                     <h2>{{ title }}</h2>
                     <p>{{ text }}</p>
                   </div>
-                </div>
-              </div>
-              <div v-else-if="b[0] === 'pair'" class="steps">
-                <div v-for="[title, text] in [b[1], b[2]]" :key="title">
-                  <h2>{{ title }}</h2>
-                  <p>{{ text }}</p>
                 </div>
               </div>
               <div v-else-if="b[0] === 'wide'">
@@ -416,7 +451,6 @@ article {
     16px/1.58 'Inter Variable',
     sans-serif;
   letter-spacing: -0.01em;
-  counter-reset: step;
   overflow-wrap: anywhere;
 }
 article button {
@@ -480,8 +514,7 @@ p {
   max-height: 40dvh;
   object-fit: contain;
 }
-.pictures b,
-.steps h2:before {
+.pictures b {
   display: inline-grid;
   place-items: center;
   border-radius: 50%;
@@ -491,8 +524,6 @@ p {
   width: 24px;
   height: 24px;
   border: 1px solid white;
-}
-.pictures b {
   position: absolute;
   transform: translate(-50%, -50%);
 }
@@ -514,20 +545,6 @@ figcaption {
 }
 .illustrated p {
   margin-bottom: 15px;
-}
-.steps {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 26px;
-}
-.steps > div {
-  counter-increment: step;
-  padding-left: 34px;
-}
-.steps h2:before {
-  content: counter(step);
-  position: absolute;
-  margin-left: -34px;
 }
 table {
   width: 100%;
@@ -573,10 +590,10 @@ tr:nth-child(odd),
   color: #a5362b;
   border-bottom: 1px solid #bbb8ae;
   padding-bottom: 7px;
-  margin: 0 0 7px;
+  margin: 0 0 4px;
 }
 .toc > div {
-  padding-bottom: 20px;
+  padding-bottom: 11px;
 }
 .toc button,
 .register > div {
@@ -594,7 +611,12 @@ tr:nth-child(odd),
 .register button:first-child {
   margin-right: auto;
 }
+.directory {
+  padding-block: 22px;
+}
 .toc button {
+  line-height: 1.3;
+  padding-block: 2px;
   color: inherit;
   font-weight: 520;
 }
@@ -608,6 +630,31 @@ tr:nth-child(odd),
   width: 100%;
   padding: 12px 0;
   border-bottom: 1px solid #cfccbe;
+}
+.chapter-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.chapter-nav select {
+  max-width: 100%;
+  width: 168px;
+  margin-left: auto;
+  padding: 5px 8px;
+  border: 1px solid #ccc9be;
+  background: #fffdf7;
+  border-radius: 4px;
+  color: #285886;
+  font:
+    500 14px 'Inter Variable',
+    sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.results small {
+  display: block;
+  color: #9e332b;
 }
 .results span {
   display: block;
@@ -659,13 +706,12 @@ tr:nth-child(odd),
   .book-tools label {
     margin: 0 3px;
   }
+  .toc button {
+    padding-block: 6px;
+  }
   .toc,
   .register {
     columns: 1;
-  }
-  .steps {
-    grid-template-columns: 1fr;
-    gap: 18px;
   }
   .illustrated {
     gap: 15px;

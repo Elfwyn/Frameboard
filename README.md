@@ -2,17 +2,17 @@
 
 Ein vertikales Storyboard mit handschriftlichen Notizen und einer zeitgesteuerten Vorschau. Vier Skizzen bilden ein frei bearbeitbares Beispiel.
 
-[Illustriertes Handbuch (PDF, 41 Seiten)](docs/Frameboard-Handbuch.pdf) · [Übungsdateien (ZIP)](docs/Beispiele.zip) · [Desktop-Pakete bauen](tools/release/BUILD.md)
+[Nachschlagewerk (PDF, 42 Seiten)](docs/Frameboard-Handbuch.pdf) · [Beispieldateien (ZIP)](docs/Beispiele.zip) · [Desktop-Pakete bauen](tools/release/BUILD.md)
 
-**Einstieg mit Musik** — Sichere dein aktives Board. Entpacke die Übungen und öffne „Am Gleis im Takt.frameboard.json“. Auf Seite 31 vergleichst du drei Bildwechsel mit fünf Taktmarken. In Szene 02 kannst du das Gesicht drehen und den Bahnsteig durchscheinen lassen (Seite 15). Die Kette in der Ebenenliste verbindet die Szenen 01 bis 03 (Seite 19).
+**Handbuch nach Arbeitsbereichen** — Storyboard (S. 3–8), Galerie (S. 9–12), Audio-Marker (S. 13–17), Bildeditor (S. 18–22), Ebenen und Montage (S. 23–29), Filmvorschau (S. 30–32), Projekte und Export (S. 33–38) sowie Bedienung und Hilfe (S. 39–42). Jedes Thema lässt sich unabhängig von den Beispieldateien nachschlagen.
 
 ## Aus dem Desktop-ZIP starten
 
-Den Ordner vollständig entpacken. Unter Windows x64 `Frameboard.exe` öffnen, unter Linux x86-64 im entpackten Ordner `sh Start.sh` aufrufen. Die plattformspezifische `README.txt` nennt die Laufzeitbibliotheken. Die separaten Werkzeuge FFmpeg und FFprobe liegen in `tools/`. Das illustrierte Handbuch führt vom ersten Storyboard über Ebenen und Montage (Seiten 18 bis 26) bis zum Schnittexport (Seiten 36 bis 38). Inhaltsverzeichnis und Stichwortregister sind verlinkt. Vor dem Wechsel zu einem anderen Projekt das aktuelle Board als Projektdatei exportieren.
+Den Ordner vollständig entpacken. Unter Windows x64 `Frameboard.exe` öffnen, unter Linux x86-64 im entpackten Ordner `sh Start.sh` aufrufen. Die plattformspezifische `README.txt` nennt die Laufzeitbibliotheken. Die separaten Werkzeuge FFmpeg und FFprobe liegen in `tools/`. Im PDF führen Inhaltsverzeichnis und Stichwortregister direkt zum gesuchten Thema. Die Kopfzeile öffnet die erste Seite des jeweiligen Kapitels. Vor dem Wechsel zu einem anderen Projekt das aktuelle Board als Projektdatei exportieren.
 
 ## Hilfe in der App
 
-**Frameboard → Handbuch** öffnet die Übersicht. **F1** führt direkt zur passenden Seite, z. B. zur Startzeit im Zeitfeld, zur Ebenenliste oder zum Zauberstab. In „Rhythmus“ führt F1 an der Wellenform zur Markenbearbeitung, bei den Vorschlägen zur Tempoauswahl und über den Schnittbefehlen zu deren Auswirkungen. Im Bildeditor ist die Hilfe auch im Kontextmenü verfügbar. Die deutschsprachige Leseansicht mit Abbildungen und Register ist offline verfügbar. **Strg + F** sucht nach Begriffen oder PDF-Seitenzahlen. Im Lesebereich blätterst du mit Pfeil links und rechts. **Esc** schließt die Hilfe. Die Wiedergabe bleibt pausiert, bis du sie wieder startest.
+**Frameboard → Handbuch** öffnet die Übersicht. **Themen im Kapitel** wechselt direkt zwischen den Funktionen eines Bereichs. Der Kapitelname öffnet die zugehörige Übersichtsseite. **F1** führt direkt zur passenden Seite, z. B. zur Startzeit im Zeitfeld, zur Ebenenliste oder zum Zauberstab. In „Rhythmus“ führt F1 an der Wellenform zur Markenbearbeitung, bei den Vorschlägen zur Tempoauswahl und über den Schnittbefehlen zu deren Auswirkungen. Im Bildeditor ist die Hilfe auch im Kontextmenü verfügbar. Die deutschsprachige Leseansicht mit Abbildungen und Register ist offline verfügbar. **Strg + F** sucht nach Begriffen oder PDF-Seitenzahlen. Im Lesebereich blätterst du mit Pfeil links und rechts. **Esc** schließt die Hilfe. Die Wiedergabe bleibt pausiert, bis du sie wieder startest.
 
 ## Das Menüband nutzen
 

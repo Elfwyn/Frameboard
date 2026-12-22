@@ -1118,7 +1118,7 @@ onUnmounted(() => window.removeEventListener('keydown', key))
                   @dragend="drag = over = -1"
                 >
                   <button
-                    data-help="scenes"
+                    data-help="sceneMenu"
                     class="num"
                     :title="tr('sceneMenu')"
                     :aria-label="tr('sceneMenu') + ' ' + number(i)"
@@ -1331,7 +1331,7 @@ onUnmounted(() => window.removeEventListener('keydown', key))
                     }
                   "
                 >
-                  <q-list>
+                  <q-list class="scene-commands">
                     <q-item clickable v-close-popup @click="openEditor(s)"
                       ><q-icon name="o_edit" />{{ tr('editSketch') }}</q-item
                     >

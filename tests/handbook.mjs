@@ -51,12 +51,41 @@ try {
   await page.waitForTimeout(300)
   await shot('contents')
   assert.equal(await page.locator('.toc button').count(), manual.length)
+  assert.deepEqual(
+    await page
+      .locator('.toc h2')
+      .evaluateAll((items) => items.map((el) => el.innerText.replace(/^\d+\s+/, ''))),
+    [
+      'Storyboard-Ansicht',
+      'Galerie-Ansicht',
+      'Audio-Marker-Ansicht',
+      'Bildeditor',
+      'Ebenen und Montage',
+      'Filmvorschau',
+      'Projekte und Export',
+      'Bedienung und Hilfe',
+    ],
+  )
   await click('.toc button')
+  await q('.chapter-nav select').selectOption('spans')
+  await check('spans')
+  await click('.chapter-home')
+  await check('scenes')
   for (const [i, p] of manual.entries()) {
     if (i) await press('ArrowRight')
     await check(p.key)
     assert.equal(await q('.handbook h1').textContent(), p.title)
-    if (['times', 'move', 'tour', 'mask', 'index'].includes(p.key)) await shot(p.key)
+    if (['times', 'move', 'scenes', 'mask', 'index'].includes(p.key)) await shot(p.key)
+  }
+  for (const [term, target] of [
+    ['Audio Marker', 'rhythm'],
+    ['Größe einer Figur', 'look'],
+    ['Szenen teilen', 'cuts'],
+  ]) {
+    await press('Control+f')
+    await q('.book-tools input').fill(term)
+    await press('Enter')
+    await check(target)
   }
   await press('Control+f')
   await page.keyboard.type('Zauberstab')
@@ -79,6 +108,11 @@ try {
   await help('scenes')
   await q('.rail-tile').hover()
   await help('rail')
+  await click('.scene .num')
+  await q('.scene-commands').waitFor()
+  await help('sceneMenu')
+  await press('Escape')
+  await q('.scene-commands').waitFor({ state: 'detached' })
   await q('.frame').click({ button: 'right' })
   await click('.adjust-image')
   await q('.image-dialog').waitFor()

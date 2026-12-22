@@ -23,8 +23,11 @@ export function contextualHelp() {
       screen.dataset.helpScreen ||
       'gallery'
     )
+  const imageControls = document.querySelector('.image-controls:hover, .image-controls:focus-within')
+  if (imageControls) return 'look'
   const editor = document.querySelector<HTMLElement>('.editor')
   if (editor) return hovered('.layer-panel [data-help]:hover') || editor.dataset.helpScreen || 'editor'
+  if (document.querySelector('.q-menu .scene-commands')) return 'sceneMenu'
   return (
     hovered('.open-rhythm:hover, .asset-strips:hover, [data-help=rail]:hover') ||
     focus?.dataset.help ||
