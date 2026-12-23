@@ -1,12 +1,20 @@
-# Desktop-Pakete und Handbuch
+# Wie erstelle ich die Desktop-Pakete und das Handbuch?
 
-Die Skripte laufen vom Projektstamm aus auf einem x86-64-Linux-Baurechner. Alle Ausgaben unter `output/` und die Zwischenstände unter `tmp/pdfs/` bleiben außerhalb von Git. Die Projektdatei im Arbeitsverzeichnis ist keine Vorlage. Die vier Bilddateien des fest eingebauten Beispiels sind in `src-tauri/assets/example.json` referenziert.
+Führe die Befehle im Hauptordner des Projekts auf einem Linux-Rechner mit x86-64-Prozessor aus. Die Skripte schreiben die Ergebnisse nach `output/` und die Zwischendateien nach `tmp/pdfs/`. Beide Ordner bleiben lokal. Das mitgelieferte Beispiel verwendet die vier Bilder aus `src-tauri/assets/example.json`. Dein aktuelles Storyboard wird nicht als Vorlage verwendet.
 
-## Laufzeiten und Werkzeuge
+## Welche Werkzeuge brauche ich?
 
-Node.js, die Pakete aus `npm ci`, einen Playwright-Browser, Rust mit beiden Zielen, Tauri-Linux-Bibliotheken, GCC, LLVM-MinGW, NASM, GNU make und ein vollständiges FFmpeg mit libx264 für die Herstellung des Probefilms bereitstellen. Für den Windows-Build müssen die Werkzeuge mit Präfix `x86_64-w64-mingw32-` auf dem Suchpfad liegen.
+Richte zuerst die [Entwicklungsumgebung](../../README.md) ein. Installiere mit `npm ci` die JavaScript-Pakete und mit `npx playwright install chromium` den Testbrowser. Du kannst auch über die Umgebungsvariable `CHROMIUM` den Pfad zu einem vorhandenen Chromium angeben.
 
-Im Arbeitsordner `$B` die unveränderten Quellarchive `ffmpeg-8.1.4.tar.xz` und `zlib-1.3.1.tar.gz` ablegen. Das Skript prüft beide SHA-256-Werte. Die Lizenz von LLVM-MinGW muss unter `$B/mingw/LICENSE.TXT` liegen. Für die Hinweise zum Loader das zum eingesetzten webview2-com-sys passende NuGet-Paket Microsoft.Web.WebView2 (hier 1.0.3800.47) als `$B/webview.nupkg` bereitstellen. Die Bibliotheken und Werkzeuge gegen die älteste unterstützte glibc bauen und die benötigten Symbolversionen mit `readelf -V` überprüfen.
+Rust braucht die Ziele `x86_64-unknown-linux-gnu` und `x86_64-pc-windows-gnullvm`. Für die Medienwerkzeuge brauchst du außerdem GCC, LLVM-MinGW, NASM und GNU Make. Um den Probefilm zu erzeugen, brauchst du ein vollständiges FFmpeg mit dem Encoder libx264.
+
+## Wie bereite ich die Medienwerkzeuge vor?
+
+Lege das Arbeitsverzeichnis `$HOME/.cache/frameboard-build` an. Die Befehle unten verwenden dafür die Variable `B`. Lege die unveränderten Quellarchive `ffmpeg-8.1.4.tar.xz` und `zlib-1.3.1.tar.gz` dort ab. Das Skript prüft vor dem Entpacken die SHA-256-Prüfsummen.
+
+Entpacke LLVM-MinGW in den Unterordner `mingw`. Die Lizenz muss unter `mingw/LICENSE.TXT` liegen. Speichere das NuGet-Paket Microsoft.Web.WebView2 als `webview.nupkg` im Arbeitsverzeichnis. Die Version muss zu `webview2-com-sys` passen. Für diese Ausgabe verwenden wir 1.0.3800.47.
+
+Baue die Programme mit der ältesten glibc-Version, die du unterstützen möchtest. Prüfe anschließend mit `readelf -V`, welche Bibliotheksversionen die Programme tatsächlich benötigen.
 
 ```bash
 export B="$HOME/.cache/frameboard-build"
@@ -19,17 +27,19 @@ media="$PWD/tools/release/build-media.sh"
 (cd "$B" && bash "$media" linux && bash "$media" windows)
 ```
 
-## Beispiele, Handbuch und App
+## Wie halte ich das Handbuch und die Hilfe in der App aktuell?
 
-Das Handbuch ist nach Ansichten geordnet. Jedes Kapitel beginnt mit dem Aufbau und der Grundbedienung. Die folgenden Seiten beschreiben zuerst zentrale Funktionen, dann Detailoptionen. Jede Seite ist ohne vorangegangene Übung verständlich.
+Bearbeite die Texte in `tools/release/manual_content.py`. Formuliere jede Überschrift so, dass die Aufgabe auch im Inhaltsverzeichnis klar ist. Schreibe vollständige Sätze. Erkläre vor einem Schritt, der ein Projekt ersetzt, wie man es vorher sichert. Übernimm die Befehlsnamen aus der deutschen Oberfläche.
 
-Wenn sich die Bedienung ändert, aktualisiere im selben Arbeitsschritt die Anleitung im passenden Kapitel, die betroffenen Abbildungen und das Stichwortregister. Prüfe in der App, ob F1 von der geänderten Funktion zur richtigen Seite führt.
+Wenn sich die Bedienung ändert, aktualisiere auch die Abbildungen und das Stichwortregister. Behalte die internen Seitenschlüssel bei. Die Datei `src/help.ts` und die Komponenten verwenden diese Schlüssel, damit F1 die passende Seite öffnet.
 
-Die App liest die lokale Fassung aus `src/handbook.json` und `public/handbook/`. Beide sind eingecheckt, damit ein normaler Build die Hilfe ohne Python einbindet. Bei Änderungen des Handbuchs erzeugt `manual.py` diese Dateien zusammen mit dem PDF vor dem App-Build. Die Zuordnung von F1 zu den Seitenschlüsseln erfolgt in `src/help.ts` und den jeweiligen Komponenten.
+Das Skript `manual.py` erzeugt das PDF und die integrierte Hilfe aus demselben Manuskript. Es prüft, ob die Texte auf die Seiten passen. Die Dateien in `src/handbook.json` und `public/handbook/` gehören zum Quellcode. Deshalb kannst du die App mit der vorhandenen Hilfe auch ohne Python bauen.
 
-Das Manuskript steht in `manual_content.py`. Die Reihenfolge der Kapitel und Seiten bestimmt das Inhaltsverzeichnis, die Lesezeichen und die Seitenzahlen. Verwende für Verweise die stabilen Seitenschlüssel. Die Gestaltung in `manual.py` prüft die verfügbaren Textbreiten und Seitenhöhen. Nach einer Änderung der Gliederung die Seitenangaben beider READMEs abgleichen, alle Seiten als Bilder prüfen und die ZIPs mit dem aktuellen PDF neu packen.
+Für die Neuerstellung brauchst du Python mit ReportLab, Pillow und fontTools. Installiere Fira Sans in den Schnitten Regular, SemiBold und Bold sowie DejaVu Sans Mono. Über `MANUAL_FONTS` kannst du den Ordner mit den Schriftdateien festlegen. Das Paketskript erwartet die Lizenzen in `/usr/share/licenses/ttf-fira-sans/OFL.txt` und `/usr/share/licenses/ttf-dejavu/LICENSE`.
 
-Für das Handbuch werden Python mit ReportLab, Pillow und fontTools sowie Fira Sans (Regular, SemiBold, Bold) und DejaVu Sans Mono benötigt. Der Fontordner ist über `MANUAL_FONTS` einstellbar. Die Lizenzdateien der beiden Schriften erwartet das Paketskript unter `/usr/share/licenses/ttf-fira-sans/OFL.txt` und `/usr/share/licenses/ttf-dejavu/LICENSE`. Mit `CHROMIUM` kann ein lokaler Browser ausgewählt werden. Die Screenshots entstehen mit einem eigenen temporären Board.
+## Wie baue ich die Pakete für beide Systeme?
+
+Führe die folgenden Befehle in derselben Shell aus. Die Skripte erzeugen zuerst die Beispiele und die Bildschirmaufnahmen. Erstelle dann das Handbuch, bevor du die App baust. So enthalten beide Pakete dieselben Texte wie das PDF.
 
 ```bash
 node tools/release/ensemble.mjs
@@ -53,9 +63,12 @@ done
 cargo build --manifest-path src-tauri/Cargo.toml --locked --release --features tauri/custom-protocol
 cargo build --manifest-path src-tauri/Cargo.toml --locked --release --features tauri/custom-protocol --target x86_64-pc-windows-gnullvm
 python3 tools/release/package.py "$B"
-cp output/pdf/Frameboard-Handbuch.pdf docs/
 python3 tools/release/guide_examples.py
 (cd output/release && sha256sum -c SHA256SUMS)
 ```
 
-Beide Pakete in neue Verzeichnisse entpacken. Unter einem separaten Benutzerprofil Erststart, Speichern und Laden, das Beispiel mit zehn Ebenen, Videoimport und Schnittexport prüfen. Die Werkzeuge für Medien liegen als getrennte ausführbare Dateien neben der App in `tools/`. Die ZIPs enthalten die Quellen dieser Werkzeuge, Lizenzhinweise und die Bauanleitung. Die Windows-Ausgabe ist unsigniert.
+## Wie prüfe ich die fertige Ausgabe?
+
+Vergleiche die Seitenzahlen in den Begleittexten mit dem Handbuch. Prüfe jede PDF-Seite in der Druckansicht und teste, ob F1 in der App zum passenden Thema führt.
+
+Entpacke jedes ZIP in einen neuen Ordner auf dem jeweiligen Betriebssystem. Verwende ein eigenes Testprofil. Prüfe den ersten Start, das Speichern und Laden, das Beispiel mit zehn Ebenen, den Videoimport und den Export der Clips. Die Werkzeuge FFmpeg und FFprobe liegen in `tools/`. Die Pakete enthalten auch die Quelltexte dieser Werkzeuge, die Lizenzhinweise und die Bauanleitung. Die Windows-Ausgabe ist nicht digital signiert.

@@ -56,14 +56,14 @@ try {
       .locator('.toc h2')
       .evaluateAll((items) => items.map((el) => el.innerText.replace(/^\d+\s+/, ''))),
     [
-      'Storyboard-Ansicht',
-      'Galerie-Ansicht',
-      'Audio-Marker-Ansicht',
-      'Bildeditor',
-      'Ebenen und Montage',
-      'Filmvorschau',
-      'Projekte und Export',
-      'Bedienung und Hilfe',
+      'Wie plane ich die Szenen?',
+      'Wie sammle ich Bilder?',
+      'Wie passe ich Szenen an Musik an?',
+      'Wie bearbeite ich ein Bild?',
+      'Wie kombiniere ich Bilder?',
+      'Wie prüfe ich meinen Film?',
+      'Wie gebe ich ein Projekt weiter?',
+      'Wo finde ich Hilfe?',
     ],
   )
   await click('.toc button')
@@ -79,6 +79,7 @@ try {
   }
   for (const [term, target] of [
     ['Audio Marker', 'rhythm'],
+    ['Rechner wechseln', 'save'],
     ['Größe einer Figur', 'look'],
     ['Szenen teilen', 'cuts'],
   ]) {

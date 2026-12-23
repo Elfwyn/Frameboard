@@ -14,25 +14,28 @@ output = Path("output/release")
 output.mkdir(exist_ok=True, parents=True)
 version = json.loads(Path("package.json").read_text())["version"]
 
-WINDOWS = """Für Windows 10 oder 11 auf einem 64-Bit-PC.
-Starte Frameboard.exe per Doppelklick. WebView2Loader.dll muss
-daneben liegen. Falls die WebView2-Laufzeit fehlt, installiere
-die Evergreen Runtime von Microsoft und starte die App erneut.
-https://developer.microsoft.com/en-us/microsoft-edge/webview2/
+WINDOWS = """Du brauchst Windows 10 oder 11 auf einem 64-Bit-PC und die
+WebView2-Laufzeit. Öffne Frameboard.exe mit einem Doppelklick.
+Die Datei WebView2Loader.dll muss im selben Ordner liegen.
+Falls die Laufzeit fehlt, installiere die Evergreen Runtime von
+Microsoft und starte Frameboard erneut. Du findest sie unter
+https://developer.microsoft.com/en-us/microsoft-edge/webview2/.
 
-Diese Ausgabe ist nicht digital signiert. Beachte auf verwalteten
-Geräten die Freigabevorgaben deiner IT."""
-LINUX = """Für Linux auf x86-64 mit Kernel ab 6.1, glibc ab 2.35,
-GTK 3, WebKitGTK 4.1 und ALSA. Öffne im entpackten Ordner
-Frameboard ein Terminal und starte die App mit
+Die Windows-Ausgabe ist nicht digital signiert. Beachte auf
+verwalteten Geräten die Vorgaben deiner IT-Abteilung."""
+LINUX = """Du brauchst Linux auf einem x86-64-Rechner mit Kernel 6.1 oder
+neuer, glibc ab 2.35, GTK 3, WebKitGTK 4.1 und ALSA. Öffne im
+entpackten Ordner „Frameboard“ ein Terminal und führe den
+folgenden Befehl aus.
 
     sh Start.sh
 
 Das Skript stellt die Ausführungsrechte wieder her. Danach kannst
-du auch ./frameboard starten. Nutze ein Laufwerk, auf dem die
-Ausführung von Programmen erlaubt ist.
+du die App auch mit ./frameboard starten. Wähle einen Speicherort,
+an dem du Programme ausführen darfst.
 
-Falls Bibliotheken fehlen, installiere die passenden Pakete.
+Falls Bibliotheken fehlen, verwende den Befehl für dein System.
+
 Debian 12
     sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0 libasound2
 Ubuntu 24.04
@@ -96,7 +99,7 @@ def package(platform, target):
             startup=WINDOWS if windows else LINUX,
             workspace=r"%LOCALAPPDATA%\de.amv.frameboard\storyboard"
             if windows
-            else "~/.local/share/de.amv.frameboard/storyboard\n(bei gesetztem XDG_DATA_HOME unter diesem Datenordner).",
+            else "~/.local/share/de.amv.frameboard/storyboard\n\nWenn du XDG_DATA_HOME festgelegt hast, verwendet Frameboard\nstattdessen $XDG_DATA_HOME/de.amv.frameboard/storyboard.",
         )
     )
     with ZipFile(archive.with_suffix(".tmp"), "w") as z:

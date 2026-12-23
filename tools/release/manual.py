@@ -37,7 +37,7 @@ for key, path in [
 fonts.registerFont(TTFont("K", str(tmp / "Kalam.ttf")))
 W, H = A4
 c = canvas.Canvas(str(dest), pagesize=A4, pageCompression=1, lang="de-DE")
-c.setTitle("Frameboard  |  Nachschlagewerk")
+c.setTitle("Frameboard  |  Benutzerhandbuch")
 c.showOutline()
 c.setAuthor("Frameboard")
 c.setSubject("Storyboard, Kamera, Bildmontage und Schnittvorbereitung")
@@ -150,10 +150,10 @@ rect(0, 0, W, H, paper)
 c.bookmarkPage("p1")
 c.addOutlineEntry("Frameboard", "p1")
 txt(L, 40, "HANDBUCH     /     WINDOWS  +  LINUX", 10, "M", slate)
-txt(R, 40, "AUSGABE  0.1.0", 10, "M", red, "right")
+txt(R, 40, "AUSGABE  0.1.1", 10, "M", red, "right")
 line(L, 54, R, 54, ink, 1)
 txt(L - 3, 136, "Frameboard", 68, "H")
-txt(L + 1, 174, "Ansichten und Werkzeuge", 23, "K", red)
+txt(L + 1, 174, "So planst du deinen Film.", 23, "K", red)
 pic("bahnsteig-clean", L, 210, width)
 line(L + 55, 272, L + 143, 272, red, 2)
 line(L + 143, 272, L + 130, 265, red, 2)
@@ -169,11 +169,11 @@ for i, (name, tag) in enumerate(
     x = L + i * (width + 6) / 3
     pic(name, x, 507, (width - 12) / 3)
     txt(x, 620, tag, 8.7, "M", slate)
-txt(L, 675, "Nachschlagewerk", 24, "B")
+txt(L, 675, "Wie arbeitest du mit Frameboard?", 24, "B")
 par(
     L,
     703,
-    "Storyboard, Galerie, Audio-Marker und Bildeditor. Jedes Kapitel beginnt mit der Bedienung des Bereichs und führt zu den einzelnen Funktionen.",
+    "Wie wird aus deinen Skizzen ein Film? Dieses Handbuch zeigt dir, wie du Szenen planst, Bilder bearbeitest und die Bildwechsel auf deine Musik abstimmst.",
     width - 16,
     13,
     18,
@@ -223,7 +223,7 @@ def header(title, intro, chapter=None):
 
 def footer():
     line(L, 795, R, 795)
-    txt(L, 815, "FRAMEBOARD   /   0.1.0", 8.5, "M", slate)
+    txt(L, 815, "FRAMEBOARD   /   0.1.1", 8.5, "M", slate)
     for x, label, k in [
         (309, "INHALT", 2),
         (390, "REGISTER", numbers["index"]),
@@ -240,8 +240,8 @@ n = 2
 c.bookmarkPage("p2")
 c.addOutlineEntry("Inhalt", "p2")
 header(
-    "Inhalt",
-    "Die Kapitel sind nach Arbeitsbereichen geordnet. Ein Klick auf eine Überschrift öffnet das Thema. Die Kopfzeile führt zur ersten Seite des Kapitels.",
+    "Was möchtest du tun?",
+    "Klicke auf eine Frage, um die Antwort zu lesen. Über die Kopfzeile gelangst du zum Anfang des Kapitels. Das Stichwortregister findest du auf Seite 42.",
 )
 for column in range(2):
     y = 153
@@ -299,7 +299,7 @@ def block_height(item):
     if kind == "cross":
         return len(a) * 28 + 23
     if kind == "register":
-        return 19 * max(map(len, a))
+        return 18.5 * max(map(len, a))
     raise ValueError(kind)
 
 
@@ -380,11 +380,11 @@ def render(item, y):
         for j, items in enumerate(a):
             x = L + 269 * j
             for i, (tag, keys) in enumerate(items):
-                py = y + 19 * i
+                py = y + 18.5 * i
                 if i % 2 == 0:
-                    rect(x, py, 248, 19, pale)
+                    rect(x, py, 248, 18.5, pale)
                 txt(x + 6, py + 14, tag, 11.1, "B", maxw=185)
-                jump(keys[0], x, py, 185, 19)
+                jump(keys[0], x, py, 185, 18.5)
                 for k, key in enumerate(reversed(keys)):
                     tx = x + 241 - k * 25
                     txt(
@@ -396,9 +396,9 @@ def render(item, y):
                         accent,
                         "right",
                     )
-                    jump(key, tx - 18, py, 22, 19)
+                    jump(key, tx - 18, py, 22, 18.5)
     if kind == "cross":
-        txt(L, y + 12, "Direkt zum passenden Abschnitt", 13, "B", accent)
+        txt(L, y + 12, "Was möchtest du als Nächstes tun?", 13, "B", accent)
         for j, (tag, key) in enumerate(a):
             py = y + 23 + j * 28
             line(L, py, R, py)

@@ -224,8 +224,8 @@ onUnmounted(() => {
             </button>
           </article>
           <article v-else-if="!current" class="directory">
-            <div class="eyebrow">Frameboard &nbsp; / &nbsp; 0.1.0</div>
-            <h1>Nachschlagewerk</h1>
+            <div class="eyebrow">Frameboard &nbsp; / &nbsp; 0.1.1</div>
+            <h1>Was möchtest du tun?</h1>
             <div class="toc">
               <div v-for="(section, i) in chapters" :key="section.title">
                 <h2>{{ String(i + 1).padStart(2, '0') }} &nbsp; {{ section.title }}</h2>
