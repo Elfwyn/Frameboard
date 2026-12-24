@@ -582,7 +582,7 @@ onUnmounted(() => {
       </div>
       <div class="controls">
         <div class="bar">
-          <strong class="teal">{{ marks.length }} {{ tr('beatMarks') }}</strong>
+          <strong class="teal">{{ tr('beatMarks') }} · {{ marks.length }}</strong>
           <template v-if="selected !== undefined || drag">
             <q-btn dense flat icon="chevron_left" :aria-label="tr('earlier')" @click="nudge(-0.01)" />
             <span class="readout">{{ seconds(drag?.current ?? selected ?? 0) }} s</span>

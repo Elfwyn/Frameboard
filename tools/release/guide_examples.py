@@ -5,6 +5,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 # Never collect files from a user's active storyboard or glob the output folders.
 EXAMPLES = [
+    Path("tmp/pdfs/Beispiele/Bahnsteig.webp"),
+    Path("tmp/pdfs/Beispiele/Zug.webp"),
     Path("tmp/pdfs/Beispiele/Storyboard 01.frameboard.json"),
     Path("tmp/pdfs/Beispiele/Am Gleis im Takt.frameboard.json"),
     Path("tmp/pdfs/Drei am Gleis.frameboard.json"),

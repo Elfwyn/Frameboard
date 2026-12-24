@@ -51,7 +51,8 @@ paper = "#FFFDF7"
 pale = "#EDF1F5"
 rose = "#FCF0E7"
 white = "#FFFFFF"
-yellow = "#F9EBAF"
+tutorial = "#00665E"
+register_step = 16.3
 L = 39
 R = W - L
 width = R - L
@@ -150,7 +151,7 @@ rect(0, 0, W, H, paper)
 c.bookmarkPage("p1")
 c.addOutlineEntry("Frameboard", "p1")
 txt(L, 40, "HANDBUCH     /     WINDOWS  +  LINUX", 10, "M", slate)
-txt(R, 40, "AUSGABE  0.1.1", 10, "M", red, "right")
+txt(R, 40, "AUSGABE  0.1.2", 10, "M", red, "right")
 line(L, 54, R, 54, ink, 1)
 txt(L - 3, 136, "Frameboard", 68, "H")
 txt(L + 1, 174, "So planst du deinen Film.", 23, "K", red)
@@ -173,7 +174,7 @@ txt(L, 675, "Wie arbeitest du mit Frameboard?", 24, "B")
 par(
     L,
     703,
-    "Wie wird aus deinen Skizzen ein Film? Dieses Handbuch zeigt dir, wie du Szenen planst, Bilder bearbeitest und die Bildwechsel auf deine Musik abstimmst.",
+    "Mit Frameboard planst du Szenen und spielst sie mit Musik ab. Du kannst dein Storyboard als PDF oder Projektdatei weitergeben. Den fertigen Film erstellst du später in einem Schnittprogramm.",
     width - 16,
     13,
     18,
@@ -190,7 +191,7 @@ pages = [
 ]
 numbers = {item[0]: i for i, (_, item) in enumerate(pages, 3)}
 assert len(numbers) == len(pages)
-palette = [red, blue, green, "#79476E", "#226288", "#1C7167", "#9A4822", slate]
+palette = [red, blue, green, "#79476E", "#226288", "#1C7167", "#9A4822", tutorial, slate]
 
 
 def jump(key, x, y, w, h):
@@ -215,7 +216,8 @@ def header(title, intro, chapter=None):
     txt(R, 32, f"{n:02}", 12, "H", accent, "right")
     line(L, 43, R, 43, ink, 0.8)
     if chapter is not None:
-        rect(W - 9, 48 + chapter * 86, 9, 83, accent)
+        tab = 740 / len(chapters)
+        rect(W - 9, 48 + chapter * tab, 9, tab - 3, accent)
         jump(chapters[chapter][1][0][0], L, 17, width - 55, 24)
     txt(L, 83, title, 27, "H", maxw=width)
     par(L, 108, intro, width, 12.2, 16.3, "R", slate, limit=127)
@@ -223,7 +225,7 @@ def header(title, intro, chapter=None):
 
 def footer():
     line(L, 795, R, 795)
-    txt(L, 815, "FRAMEBOARD   /   0.1.1", 8.5, "M", slate)
+    txt(L, 815, "FRAMEBOARD   /   0.1.2", 8.5, "M", slate)
     for x, label, k in [
         (309, "INHALT", 2),
         (390, "REGISTER", numbers["index"]),
@@ -241,12 +243,20 @@ c.bookmarkPage("p2")
 c.addOutlineEntry("Inhalt", "p2")
 header(
     "Was möchtest du tun?",
-    "Klicke auf eine Frage, um die Antwort zu lesen. Über die Kopfzeile gelangst du zum Anfang des Kapitels. Das Stichwortregister findest du auf Seite 42.",
+    f"Klicke auf eine Frage oder suche im Register auf Seite {numbers['index']} nach einem Stichwort.",
 )
-for column in range(2):
-    y = 153
-    ids = range(column * 4, column * 4 + 4)
-    dy = (610 - 4 * 42) / sum(len(chapters[i][1]) for i in ids)
+for x, label, key in [
+    (L, "Wie starte ich Frameboard?", "start"),
+    (L + 269, "Wie übe ich mit zwei Bildern?", "firstSteps"),
+]:
+    rect(x, 129, 248, 32, "#E0F1E9")
+    txt(x + 8, 149, label, 11.6, "B", tutorial, maxw=198)
+    txt(x + 240, 149, f"{numbers[key]:02}  ›", 10.6, "M", tutorial, "right")
+    jump(key, x, 129, 248, 32)
+
+for column, ids in enumerate([range(4), range(4, len(chapters))]):
+    y = 174
+    dy = (615 - len(ids) * 37) / sum(len(chapters[i][1]) for i in ids)
     x = L + column * 269
     for i in ids:
         title, items = chapters[i]
@@ -268,7 +278,7 @@ for column in range(2):
             )
             jump(key, x, y, 248, dy)
             y += dy
-        y += 16
+        y += 11
 footer()
 
 
@@ -282,6 +292,8 @@ def measure(text, w, size=11.4, lead=15.4):
 
 def block_height(item):
     kind, *a = item
+    if kind == "steps":
+        return sum(33 + measure(body, width - 38) for _, body in a[1]) - 9
     if kind == "wide":
         return 22 + measure(a[1], width)
     if kind == "rows":
@@ -299,12 +311,18 @@ def block_height(item):
     if kind == "cross":
         return len(a) * 28 + 23
     if kind == "register":
-        return 18.5 * max(map(len, a))
+        return register_step * max(map(len, a))
     raise ValueError(kind)
 
 
 def render(item, y):
     kind, *a = item
+    if kind == "steps":
+        for num, (title, body) in enumerate(a[1], a[0]):
+            rect(L, y, 26, 22, tutorial)
+            txt(L + 13, y + 15, f"{num:02}", 10, "M", white, "center")
+            txt(L + 38, y + 14, title, 13.3, "B", tutorial, maxw=width - 38)
+            y = par(L + 38, y + 33, body, width - 38, 11.4, 15.4)
     if kind == "wide":
         title, text = a
         txt(L, y + 12, title, 14.2, "B", accent, maxw=width)
@@ -327,7 +345,8 @@ def render(item, y):
         dx = (width + 7) / len(names)
         for j, (name, crop) in enumerate(names):
             pic(name, L + dx * j, y, dx - 7, h, crop)
-        for j, (px, py) in enumerate(points):
+        for j, (px, py, tx, ty) in enumerate(points):
+            line(L + px * width, y + py * h, L + tx * width, y + ty * h, red, 1.15)
             dot(L + px * width, y + py * h, j + 1)
         txt(L, y + h + 15, caption, 10, "R", slate, maxw=width)
     if kind == "aside":
@@ -380,23 +399,23 @@ def render(item, y):
         for j, items in enumerate(a):
             x = L + 269 * j
             for i, (tag, keys) in enumerate(items):
-                py = y + 18.5 * i
+                py = y + register_step * i
                 if i % 2 == 0:
-                    rect(x, py, 248, 18.5, pale)
-                txt(x + 6, py + 14, tag, 11.1, "B", maxw=185)
-                jump(keys[0], x, py, 185, 18.5)
+                    rect(x, py, 248, register_step, pale)
+                txt(x + 6, py + 12, tag, 10.6, "B", maxw=185)
+                jump(keys[0], x, py, 185, register_step)
                 for k, key in enumerate(reversed(keys)):
                     tx = x + 241 - k * 25
                     txt(
                         tx,
-                        py + 14,
+                        py + 12,
                         str(numbers[key]).zfill(2),
                         10,
                         "M",
                         accent,
                         "right",
                     )
-                    jump(key, tx - 18, py, 22, 18.5)
+                    jump(key, tx - 18, py, 22, register_step)
     if kind == "cross":
         txt(L, y + 12, "Was möchtest du als Nächstes tun?", 13, "B", accent)
         for j, (tag, key) in enumerate(a):

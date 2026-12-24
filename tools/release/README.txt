@@ -20,12 +20,20 @@ Du kannst das Handbuch auch in der App lesen. Wenn du bei der
 Arbeit eine Frage hast, drücke F1. Frameboard öffnet die Hilfe
 zum aktuellen Werkzeug. Beide Fassungen sind offline verfügbar.
 
+Wie probiere ich Frameboard aus?
+---------------------------------------------------------------
+Auf den Seiten 39 bis 43 zeigen dir drei Tutorials, wie du mit
+zwei Bildern und Musik eine kurze Geschichte erzählst. Im Ordner
+„Beispiele“ findest du dafür die Dateien Bahnsteig.webp, Zug.webp
+und Taktspur.mp3.
+
 Was muss ich beachten, bevor ich ein Beispiel öffne?
 ---------------------------------------------------------------
 Wenn du ein Beispiel öffnest, ersetzt es dein aktuelles Storyboard.
 Sichere deshalb zuerst dein Projekt. Wähle im Menü „Frameboard“
 oder im Reiter „Projekt“ den Befehl „Projekt exportieren“.
-Öffne dann mit „Projekt öffnen“ eine Datei aus „Beispiele“.
+Wähle dann „Projekt öffnen“ und öffne im Ordner „Beispiele“
+eine Datei mit der Endung .frameboard.json.
 
 Wie sichere ich mein Projekt?
 ---------------------------------------------------------------

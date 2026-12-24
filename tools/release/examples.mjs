@@ -1,8 +1,10 @@
 import { execFileSync } from 'node:child_process'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 const out = 'tmp/pdfs/Beispiele'
 await mkdir(out, { recursive: true })
+await copyFile('storyboard/images/bahnsteig-clean.webp', path.join(out, 'Bahnsteig.webp'))
+await copyFile('storyboard/images/einfahrt-clean.webp', path.join(out, 'Zug.webp'))
 const board = JSON.parse(await readFile('src-tauri/assets/example.json', 'utf8'))
 const assets = {}
 let start = 0,

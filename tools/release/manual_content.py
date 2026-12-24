@@ -29,6 +29,10 @@ def wide(title, text):
     return ("wide", title, text)
 
 
+def steps(first, *items):
+    return ("steps", first, items)
+
+
 def rows(*items):
     return ("rows", *items)
 
@@ -53,7 +57,12 @@ page(
     fig(
         [("blatt", (0, 0, 1, 0.62))], 212,
         "Über die Nummer (1) öffnest du das Menü. Rechts findest du Regiehinweise (2), Dauer (3) und Vorschau (4).",
-        points=[(0.052, 0.434), (0.621, 0.575), (0.846, 0.434), (0.853, 0.112)],
+        points=[
+            (0.052, 0.63, 0.052, 0.49),
+            (0.618, 0.727, 0.618, 0.63),
+            (0.824, 0.653, 0.827, 0.45),
+            (0.832, 0.134, 0.832, 0.083),
+        ],
     ),
     rows(
         (
@@ -132,7 +141,7 @@ page(
     rows(
         (
             "Dauer",
-            "Gib ein, wie lange die Szene zu sehen sein soll. Ihr Anfang bleibt gleich. Verlängerst du die Szene, beginnen alle folgenden Szenen später.",
+            "Klicke in der Spalte „Dauer“ auf die Zahl. Gib die Länge in Sekunden ein und drücke die Eingabetaste. Der Anfang bleibt gleich. Verlängerst du die Szene, beginnen die folgenden Szenen später.",
         ),
         (
             "Erste Startzeit",
@@ -308,7 +317,7 @@ page(
     ),
     tip(
         "Woran erkenne ich eine gemeinsame Ebene?",
-        "In der Ebenenliste erkennst du gemeinsame Ebenen am Kettensymbol. Du kannst das Fenster auch in einer späteren Szene verschieben. Mit „Skizze bearbeiten“ gelangst du zur ersten Szene der Spur.",
+        "Unter dem Namen einer gemeinsamen Ebene steht der Bereich, etwa „01–03“ für die ersten drei Szenen. Du kannst ihr Fenster auch in einer späteren Szene verschieben. Mit „Skizze bearbeiten“ gelangst du zur ersten Szene der Spur.",
         "manage",
     ),
 )
@@ -320,7 +329,7 @@ page(
     "Öffne im Storyboard die „Konzeptgalerie“. Hier sammelst du Bilddateien, Einzelbilder aus Videos und fertige Szenen als Standbilder für dein Projekt.",
     fig(
         [("galerie", (0, 0.17, 1, 0.801))], 215,
-        "Die Galerie ordnet Bilder in Viererreihen an. Jede Kachel hat einen eigenen Titel.",
+        "Die Zahlen unter den Bildern geben ihre Reihenfolge in der Galerie an.",
     ),
     rows(
         (
@@ -337,7 +346,7 @@ page(
         ),
         (
             "Verwendung",
-            "Klicke mit der rechten Maustaste auf die Kachel. Mit „Als neue Szene einfügen“ hängst du eine Zeile an. Mit „In Szene einsetzen“ ersetzt du nur das Szenenbild. Notizen und Ebenen bleiben erhalten.",
+            "Klicke mit der rechten Maustaste auf die Kachel. Wähle „In Szene einsetzen“ und dann die Zielszene. Notizen und Ebenen bleiben erhalten. „Als neue Szene einfügen“ hängt eine Zeile an. Beide Befehle bringen dich zurück zum Storyboard.",
         ),
         (
             "Entfernen",
@@ -345,9 +354,9 @@ page(
         ),
     ),
     tip(
-        "Wie verwende ich die Galerie im Bildeditor?",
-        "Öffne die gelbe Lasche. Oben siehst du die neuesten Bilder. Klicke auf eine Kachel, um das Szenenbild zu ersetzen. Wenn du das Bild als zusätzliche Ebene verwenden möchtest, klicke mit der rechten Maustaste darauf.",
-        "layers",
+        "Wie vermeide ich eine leere erste Szene?",
+        "Ein neues Storyboard hat schon eine Zeile. Wähle für das erste Bild „In Szene einsetzen“ und dann „01 · Ohne Titel“. Öffne die Galerie erneut. Wähle erst beim zweiten Bild „Als neue Szene einfügen“.",
+        "firstPictures",
     ),
 )
 
@@ -461,9 +470,9 @@ chapter("Wie passe ich Szenen an Musik an?")
 page(
     "rhythm",
     "Wie setze ich Taktmarken?",
-    "Lade ein Lied und klicke neben der Musikspur auf „Rhythmus“. Oben siehst du das ganze Lied. Darunter kannst du einen Abschnitt vergrößern und einzelne Schläge markieren.",
+    "Wähle im Menü „Frameboard“ den Befehl „Musikspur laden …“ und öffne ein Lied. Klicke dann neben der Musikspur auf „Rhythmus“. Unten siehst du die Szenen zur Musik.",
     fig(
-        [("rhythmus", (0, 0.12, 1, 0.9))], 229,
+        [("rhythmus", (0, 0.12, 1, 0.9))], 180,
         "Die Wellenform zeigt die Musik über den Szenen. Du kannst auch mitten in einer Szene eine Marke setzen.",
     ),
     rows(
@@ -488,6 +497,7 @@ page(
             "Mit R hörst du je 0,75 Sekunden vor und nach der Stelle unter dem Mauszeiger. Liegt er außerhalb der Welle, hörst du die gewählte Marke oder die aktuelle Abspielposition.",
         ),
     ),
+    links(("Wie lade ich Musik und füge Liedtext ein?", "music")),
     tip(
         "Wie korrigiere ich eine Marke ganz genau?",
         "Wähle eine Marke aus. Mit der linken oder rechten Pfeiltaste verschiebst du sie um 0,01 Sekunden, mit Umschalt um 0,10 Sekunden. Ohne Auswahl änderst du die Abspielposition. Die Schnitte bleiben dabei unverändert.",
@@ -524,7 +534,6 @@ page(
     tip(
         "Welche Audiodateien kann ich laden?",
         "Du kannst Dateien bis 70 MB in den Formaten MP3, M4A, AAC, FLAC, WAV, Ogg Vorbis, Opus, AIFF und WMA laden. Auch die Länge ist begrenzt. Bei einer Stereoaufnahme mit 44,1 kHz sind es etwa 25 Minuten.",
-        "save",
     ),
 )
 
@@ -570,12 +579,12 @@ page(
     "Wie schneide ich im Takt?",
     "Eine Taktmarke allein verändert dein Storyboard noch nicht. Entscheide zuerst, ob du vorhandene Schnitte verschieben, Szenen teilen oder ganz neu beginnen möchtest.",
     fig(
-        [("schnitte", (0, 0.68, 1, 1))], 103,
-        "Unten siehst du vor dem Ausführen, wie sich jeder Befehl auf deine Szenen auswirkt.",
+        [("tutorial-cut", (0.024, 0.71, 0.976, 1))], 103,
+        "Die Marke liegt bei 3,50 Sekunden. Mit „Szenen teilen · 1“ würdest du einen zusätzlichen Schnitt einfügen.",
     ),
     wide(
         "Wie verschiebe ich vorhandene Schnitte?",
-        "Wähle „Schnitte ausrichten“. Frameboard verschiebt jeden Schnitt zur nächsten geeigneten Marke, wenn sie höchstens eine halbe Sekunde entfernt ist. Alle anderen Schnitte bleiben an ihrer Stelle. Die Zahl der Szenen und die Gesamtdauer bleiben gleich.",
+        "Wähle „Schnitte ausrichten“. Frameboard verschiebt vorhandene Schnitte um höchstens eine halbe Sekunde zur nächsten passenden Marke. Im Beispiel wandert der Schnitt von 3,00 auf 3,50 Sekunden. Die Zahl der Szenen und die Gesamtdauer bleiben gleich.",
     ),
     wide(
         "Wie füge ich neue Schnitte ein?",
@@ -596,9 +605,9 @@ page(
         ),
     ),
     tip(
-        "Wann bleibt eine Szene ungeteilt?",
-        "Wenn eine Figur über mehrere Schläge hinweg zu sehen sein soll, wähle „Schnitte ausrichten“. Mit „Szenen teilen“ würdest du auch an den Marken innerhalb der Szene schneiden.",
-        "study",
+        "Warum kann ich „Schnitte ausrichten“ nicht anklicken?",
+        "Der Befehl bleibt grau, wenn sich kein Schnitt verschieben würde. Vielleicht liegen die Marken bereits auf den Schnitten oder sie sind zu weit entfernt. Prüfe auch, ob du mindestens zwei Szenen hast.",
+        "cutExercise",
     ),
 )
 
@@ -739,14 +748,13 @@ page(
     tip(
         "Wie stelle ich die ursprünglichen Werte wieder her?",
         "Der runde Pfeil setzt alle angezeigten Werte zurück. Mit Strg + Z nimmst du die letzte Eingabe oder die ganze Bewegung des Reglers zurück. Bei einer Bildspur gilt die Änderung für alle beteiligten Szenen.",
-        "spans",
     ),
 )
 
 page(
     "crop",
     "Wie schneide ich ein Bild zu?",
-    "Klicke im Bildeditor mit der rechten Maustaste auf das Szenenbild. Wähle den Ausschnitt, der in der Szene zu sehen sein soll. Das Bild in der Galerie bleibt erhalten.",
+    "Klicke auf „Zeichnen oder Bild laden“ in einer leeren Szene. Klicke dann mit der rechten Maustaste auf die Zeichenfläche, wähle „Bild laden“ und öffne eine Bilddatei.",
     fig(
         [("bahnsteig-clean", None), ("kanten", None)], 143,
         "Links siehst du die Skizze und rechts die Kantenzeichnung. Der rote Regiepfeil behält seine Farbe.",
@@ -754,15 +762,15 @@ page(
     rows(
         (
             "Bild einsetzen",
-            "Ziehe eine Bilddatei in den Editor oder füge sie mit Strg + V ein. Ein Klick auf eine Kachel in der Galerie des Editors ersetzt das bisherige Szenenbild.",
+            "Du kannst die Datei auch in den Editor ziehen oder mit Strg + V einfügen. Über die gelbe Lasche öffnest du die Galerie. Ein Klick auf eine Kachel ersetzt das Szenenbild. Klicke zum Speichern auf „Fertig“.",
         ),
         (
             "Rahmen ausfüllen",
-            "Frameboard wählt den mittleren Ausschnitt so, dass er die ganze Fläche füllt. Dabei können links und rechts oder oben und unten Teile des Bildes wegfallen.",
+            "Klicke im Editor mit der rechten Maustaste auf das Bild. Wähle „Rahmen ausfüllen“, um es mittig einzupassen. Dabei können an den Rändern Bildteile wegfallen.",
         ),
         (
             "Bild zuschneiden",
-            "Vergrößere das Bild mit dem Mausrad und ziehe es an die gewünschte Stelle. Mit der Eingabetaste übernimmst du den Ausschnitt. Mit Esc stellst du den vorigen Ausschnitt wieder her.",
+            "Wähle per Rechtsklick „Bild zuschneiden“. Vergrößere das Bild mit dem Mausrad und ziehe es an die gewünschte Stelle. Bestätige mit der Eingabetaste oder brich mit Esc ab.",
         ),
         (
             "Ganzes Bild einpassen",
@@ -915,7 +923,7 @@ page(
     "Die oberste Ebene liegt ganz vorn. Wenn du im Bild auf zwei überlappende Figuren klickst, wählst du die vordere aus. Die hintere erreichst du über ihren Namen in der Liste.",
     fig(
         [("geteilt", None)], 214,
-        "Das Kettensymbol kennzeichnet eine verknüpfte Ebene und nennt den Bereich der gemeinsamen Bildspur.",
+        "„Hintergrund · 01–03“ unter „Totale“ zeigt, dass dieser Hintergrund in den Szenen 01 bis 03 zu sehen ist.",
     ),
     rows(
         (
@@ -1145,7 +1153,7 @@ page(
     rows(
         (
             "Startposition",
-            "Klicke auf „Vorschau“, um am Anfang oder an der aktuellen Stelle im Lied zu starten. Möchtest du mit einer bestimmten Szene beginnen, wähle in ihrem Menü „Ab hier abspielen“.",
+            "Wenn du im Lied eine Stelle innerhalb des Storyboards gewählt hast, beginnt „Vorschau“ dort. Sonst beginnt sie von vorn. Um sicher von vorn zu starten, klicke auf die rote 01 und wähle „Ab hier abspielen“.",
         ),
         (
             "Entwurf",
@@ -1261,7 +1269,7 @@ chapter("Wie gebe ich ein Projekt weiter?")
 page(
     "start",
     "Wie lege ich ein neues Storyboard an?",
-    "Wenn du Frameboard startest, siehst du das Storyboard, an dem du zuletzt gearbeitet hast. Sichere dieses Projekt, bevor du ein neues beginnst.",
+    "Beim ersten Start siehst du das Beispiel „Storyboard 01“ mit vier Szenen. Später öffnet Frameboard dein letztes Storyboard. Sichere es, bevor du ein neues anlegst.",
     wide(
         "Wo finde ich die Befehle für mein Projekt?",
         "Öffne im Storyboard oder in der Galerie den Reiter „Projekt“. Wenn das Menüband ausgeblendet ist, findest du die Befehle im Menü „Frameboard“. Klicke auf den Titel des Storyboards, um es umzubenennen.",
@@ -1269,7 +1277,7 @@ page(
     rows(
         (
             "Aktives Board",
-            "Frameboard speichert deine Arbeit in deinem persönlichen Datenordner. Die Datei README.txt im ZIP nennt den genauen Pfad. Wenn du die App erneut entpackst, bleibt dein Storyboard erhalten.",
+            "Warte vor dem Schließen, bis „Gespeichert“ erscheint. Beim nächsten Start am selben Rechner kannst du direkt weiterarbeiten. Du musst dafür keine exportierte Kopie öffnen.",
         ),
         (
             "Projektdatei",
@@ -1340,7 +1348,7 @@ page(
 page(
     "share",
     "Wie gebe ich mein Storyboard weiter?",
-    "Möchte jemand deine Szenen lesen, am Projekt weiterarbeiten oder die Videos schneiden? Davon hängt ab, welches Format du im Projektmenü wählst.",
+    "Du kannst ein PDF, das Projekt oder einzelne Videoclips weitergeben. Frameboard erzeugt aus der Vorschau keine fertige MP4-Datei. Den Film stellst du im Schnittprogramm fertig.",
     rows(
         (
             "Storyboard als PDF",
@@ -1513,7 +1521,134 @@ page(
     tip(
         "Was bedeutet „frame_time_mismatch“?",
         "Die gespeicherte Bildnummer und der Zeitpunkt passen nicht zusammen. Wähle „Im Quellvideo finden …“ und prüfe, ob du das richtige Originalvideo geöffnet hast.",
-        "mark",
+        "four",
+    ),
+)
+
+chapter("Probiere die Tutorials aus!")
+page(
+    "firstSteps",
+    "Wie starte ich mein erstes Projekt?",
+    "Im ersten Tutorial erzählst du mit zwei Bildern eine kleine Geschichte. Jemand wartet am Bahnsteig. Dann fährt der Zug ein. In sechs Sekunden siehst du beides und hörst Musik dazu.",
+    steps(
+        1,
+        ("Lege die drei Dateien bereit.", "Entpacke die ZIP-Datei für dein Betriebssystem vollständig. Öffne den Ordner „Beispiele“. Für die Übung brauchst du Bahnsteig.webp, Zug.webp und Taktspur.mp3. Du findest die drei Dateien auch im separaten Archiv Beispiele.zip."),
+        ("Starte Frameboard.", "Öffne unter Windows die Datei Frameboard.exe. Unter Linux öffnest du im entpackten Ordner „Frameboard“ ein Terminal und gibst sh Start.sh ein. Beim ersten Start siehst du das Beispiel „Storyboard 01“ mit vier Szenen."),
+    ),
+    steps(
+        3,
+        ("Sichere deine bisherige Arbeit.", "Wenn du schon ein eigenes Storyboard begonnen hast, öffne links oben „Frameboard“ und wähle „Projekt exportieren“. Speichere die Datei, bevor du fortfährst. Wenn du das Menüband siehst, findest du den Befehl im Reiter „Projekt“."),
+        ("Lege das Storyboard an.", "Wähle im Menü „Frameboard“ oder im Reiter „Projekt“ den Befehl „Neues Storyboard“ und bestätige mit „Neu anlegen“. Klicke oben auf „Ohne Titel“, schreibe „Am Bahnsteig“ und drücke die Eingabetaste."),
+    ),
+    fig(
+        [("tutorial-start", (0, 0, 1, 0.58))], 193,
+        "Nach Schritt 4 siehst du genau eine Szene. Das leere Bildfeld links ist für dein erstes Bild bestimmt.",
+    ),
+    tip(
+        "Warum steht dort schon eine 01?",
+        "Frameboard hat die erste Szene für dich angelegt. Lass die Zeile stehen. Im nächsten Schritt setzt du dort das Bild vom Bahnsteig ein.",
+        "firstPictures",
+    ),
+)
+
+page(
+    "firstPictures",
+    "Wie verteile ich die beiden Bilder?",
+    "Setze das erste Tutorial mit der leeren Szene 01 fort. Für das erste Bild verwendest du die vorhandene Zeile. Erst das zweite Bild braucht eine neue Zeile.",
+    steps(
+        5,
+        ("Öffne die beiden Bilder.", "Klicke oben auf „Konzeptgalerie“ und dann auf „Bilder hinzufügen“. Öffne Bahnsteig.webp aus dem Ordner „Beispiele“. Wiederhole den Vorgang mit Zug.webp. Jetzt siehst du beide Bilder in der Galerie."),
+        ("Fülle die erste Szene.", "Klicke mit der rechten Maustaste auf das Bild „Bahnsteig“ und wähle „In Szene einsetzen“. Klicke in der Liste auf „01 · Ohne Titel“. Frameboard kehrt zum Storyboard zurück. In der ersten Zeile siehst du nun die wartende Person."),
+    ),
+    fig(
+        [("tutorial-gallery", (0.04, 0.18, 0.75, 0.53))], 165,
+        "Die 01 im aufgeklappten Menü bezeichnet die Zielszene. Die Nummern unter den Bildern gehören zur Galerie.",
+    ),
+    steps(
+        7,
+        ("Füge den Zug als zweite Szene hinzu.", "Öffne die „Konzeptgalerie“ erneut. Klicke mit der rechten Maustaste auf „Zug“ und wähle diesmal „Als neue Szene einfügen“. Du siehst jetzt zwei ausgefüllte Zeilen im Storyboard."),
+        ("Prüfe die Dauer.", "Rechts unter „Dauer“ sollte in beiden Zeilen 3 s stehen. Um einen Wert zu ändern, klicke auf die Zahl, gib 3 ein und drücke die Eingabetaste. Oben steht jetzt bei „Länge“ der Wert 00:06."),
+    ),
+    tip(
+        "Siehst du drei Zeilen statt zwei?",
+        "Falls die erste Zeile leer ist und beide Bilder darunter stehen, klicke auf die rote 01. Wähle „Szene löschen“ und bestätige die Rückfrage. Prüfe danach, ob der Bahnsteig vor dem Zug erscheint.",
+        "firstPreview",
+    ),
+)
+
+page(
+    "firstPreview",
+    "Wie höre ich Musik zu den Bildern?",
+    "Zum Abschluss des ersten Tutorials fügst du eine Tonspur hinzu. Du prüfst, wann der Zug ins Bild kommt, und speicherst eine Kopie für die nächsten Übungen.",
+    steps(
+        9,
+        ("Lade die Tonspur.", "Öffne das Menü „Frameboard“ oder den Reiter „Musikspur“. Wähle „Musikspur laden …“ und öffne Taktspur.mp3 aus dem Ordner „Beispiele“. Über den Szenen erscheint ein Regler mit dem Dateinamen."),
+    ),
+    fig(
+        [("tutorial-two", (0.02, 0.16, 0.90, 0.695))], 203,
+        "Die Musikspur läuft durch beide Zeilen. Die zweite Szene beginnt nach drei Sekunden.",
+    ),
+    steps(
+        10,
+        ("Spiele die Geschichte von vorn ab.", "Klicke auf die rote 01 und wähle „Ab hier abspielen“. Du hörst gleichmäßige Schläge. Nach drei Sekunden wechselt das Bild vom Bahnsteig zum Zug. Mit Esc kehrst du zum Storyboard zurück."),
+        ("Speichere eine Kopie zum Weiterarbeiten.", "Wähle im Menü „Frameboard“ oder im Reiter „Projekt“ den Befehl „Projekt exportieren“. Speichere die Datei als Am Bahnsteig.frameboard.json. Die Kopie enthält beide Bilder und die Musik."),
+        ("Erstelle ein PDF zum Weitergeben.", "Wähle im selben Menü „Storyboard als PDF“ und öffne das gespeicherte PDF. Du siehst beide Szenen auf getrennten Seiten. Wer die Musik dazu hören möchte, braucht Frameboard und die Projektdatei."),
+    ),
+    tip(
+        "Warum bleiben zwölf Sekunden Musik übrig?",
+        "Die Tonspur dauert 18 Sekunden. Deine Vorschau endet nach sechs Sekunden mit dem letzten Bild. Der Hinweis „Noch ohne Szene“ zeigt, für wie viel Musik du weitere Bilder einplanen könntest.",
+        "cutExercise",
+    ),
+)
+
+page(
+    "cutExercise",
+    "Wie kommt der Zug einen Schlag später?",
+    "Im zweiten Tutorial verschiebst du den Schnitt von 3,00 auf 3,50 Sekunden. Arbeite mit „Am Bahnsteig“ aus dem ersten Tutorial weiter. Die Gesamtdauer bleibt bei sechs Sekunden.",
+    steps(
+        1,
+        ("Öffne die Musikspur in der Rhythmusansicht.", "Klicke neben Taktspur.mp3 auf „Rhythmus“. Lass die Musik angehalten. Unter der großen Wellenform siehst du die beiden Szenen. Die Grenze zwischen ihnen liegt bei drei Sekunden."),
+        ("Markiere den nächsten Schlag.", "Bewege den Mauszeiger in der großen Wellenform zur ersten Spitze rechts von dieser Grenze. Drücke M. Lies unten die Zeit der Marke ab. Mit den Pfeiltasten nach links oder rechts korrigierst du die Zeit in Schritten von 0,01 Sekunden, bis dort 3,50 s steht."),
+    ),
+    fig(
+        [("tutorial-cut", (0.024, 0.43, 0.976, 1))], 202,
+        "Die orange Linie markiert den nächsten Schlag nach dem Bildwechsel. Unten steht die Zeit der Marke.",
+    ),
+    steps(
+        3,
+        ("Verschiebe den vorhandenen Schnitt.", "Klicke unten auf „Schnitte ausrichten“ und bestätige mit „Schnitte ausrichten“. Mit „Szenen teilen“ würdest du eine dritte Szene erzeugen. Drücke Esc, um zum Storyboard zurückzukehren."),
+        ("Vergleiche das Ergebnis mit dem ersten Versuch.", "Die erste Szene dauert jetzt 3,5 Sekunden und die zweite 2,5 Sekunden. Klicke auf die rote 01 und wähle „Ab hier abspielen“. Der Zug erscheint einen Schlag später. Drücke Esc, um zur Bearbeitung zurückzukehren."),
+    ),
+    tip(
+        "Warum ist „Schnitte ausrichten“ grau?",
+        "Klicke auf die Marke und prüfe ihre Zeit. Bei 3,00 Sekunden liegt sie schon auf dem Schnitt. Bei 3,51 Sekunden ist sie zu weit entfernt. Stelle die Marke auf 3,50 Sekunden und versuche es erneut.",
+        "cameraExercise",
+    ),
+)
+
+page(
+    "cameraExercise",
+    "Wie fahre ich auf die Person zu?",
+    "Im dritten Tutorial lenkst du den Blick auf die wartende Person. Du brauchst die erste Szene aus „Am Bahnsteig“. Die Übung gelingt auch ohne die Änderung aus Tutorial 2.",
+    steps(
+        1,
+        ("Öffne den Bahnsteig im Bildeditor.", "Klicke in Szene 01 auf das Bild. Rechts steht die Person unter dem Dach. Die Kamera soll erst den ganzen Bahnsteig zeigen und dann auf den Kopf und den Oberkörper zufahren."),
+        ("Zeichne den Zielrahmen.", "Halte Strg gedrückt. Setze links oberhalb des Kopfes an und ziehe mit gedrückter linker Maustaste nach rechts unten. Lass zuerst die Maustaste und dann Strg los. Der grüne Rahmen zeigt den letzten Ausschnitt der Fahrt."),
+    ),
+    fig(
+        "tutorial-camera", 196,
+        "Am Ende der Fahrt füllt der grün umrandete Ausschnitt das Bild aus. Der Rahmen selbst bleibt unsichtbar.",
+        crop="fit",
+    ),
+    steps(
+        3,
+        ("Sieh dir die Bewegung an.", "Drücke R, um den Entwurf abzuspielen. Drücke während der Vorschau Esc, um in den Editor zurückzukehren. Fehlt ein Teil des Kopfes, ziehe den Rahmen am Rand nach oben. An den Ecken änderst du seine Größe."),
+        ("Übernimm die Fahrt.", "Klicke auf „Fertig“ und warte auf „Gespeichert“. Wähle bei Szene 01 „Ab hier abspielen“. Erst nähert sich die Kamera der Person, dann siehst du den Zug."),
+    ),
+    tip(
+        "Wie behältst du beide Fassungen?",
+        "Wähle wieder „Projekt exportieren“. Speichere die neue Datei als Am Bahnsteig mit Kamera.frameboard.json. Öffnest du später die erste Kopie, siehst du die ursprüngliche Szene ohne Kamerafahrt.",
+        "cue",
     ),
 )
 
@@ -1564,7 +1699,7 @@ page(
     tip(
         "Wie finde ich ein Thema im PDF wieder?",
         "Die Seitenzahlen in der App stimmen mit denen im PDF überein. Im PDF kannst du die Fragen im Inhaltsverzeichnis und die Begriffe im Register anklicken. Beide Fassungen kannst du offline lesen.",
-        "scenes",
+        "index",
     ),
 )
 
@@ -1699,6 +1834,7 @@ page(
             ("Auswahl", ["editor", "manage"]),
             ("Bewegungspfeil", ["move", "ten"]),
             ("Bild im Bild", ["windows", "spans"]),
+            ("Bild laden", ["crop", "firstPictures"]),
             ("Bildausschnitt", ["crop", "windows"]),
             ("Bildnummer", ["mark", "csv"]),
             ("Bildquelle", ["layers", "four"]),
@@ -1711,6 +1847,7 @@ page(
             ("Ebenenliste", ["manage", "layers"]),
             ("Einblendung", ["move", "transition"]),
             ("Einzelbild", ["mark", "four"]),
+            ("Erste Schritte", ["firstSteps", "firstPictures"]),
             ("Export", ["share", "clips"]),
             ("Filter", ["crop"]),
             ("Filmklappe", ["four", "mark"]),
@@ -1722,13 +1859,16 @@ page(
             ("Kapitel", ["import", "mark"]),
             ("Konturpunkte", ["mask", "wand"]),
             ("Lyrics", ["music", "notes"]),
-        ],
-        [
             ("Maske", ["mask", "originals"]),
             ("Menüband", ["interface", "look"]),
+        ],
+        [
+            ("MP4", ["share", "clips"]),
             ("Musikspur", ["music", "rhythm"]),
+            ("Neues Storyboard", ["start", "firstSteps"]),
             ("Originalvideos", ["originals", "clips"]),
             ("PDF", ["share"]),
+            ("Programm starten", ["firstSteps", "start"]),
             ("Projektwechsel", ["save", "start"]),
             ("Rechner wechseln", ["save", "four"]),
             ("Regiezeichen", ["camera", "share"]),
@@ -1748,6 +1888,7 @@ page(
             ("Szenenübersicht", ["rail"]),
             ("Taktmarken", ["rhythm", "cuts"]),
             ("Tastenkürzel", ["keys"]),
+            ("Tutorials", ["firstSteps", "cutExercise"]),
             ("Übergänge", ["transition", "handles"]),
             ("Videomarke", ["mark", "originals"]),
             ("Vorschau", ["preview", "originals"]),

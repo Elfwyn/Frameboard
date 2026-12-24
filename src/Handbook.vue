@@ -7,10 +7,11 @@ import manuscript from './handbook.json?raw'
 type Paragraph = [title: string, body: string]
 type Strip = [label: string, parts: [number, number, string, number][]]
 type Block =
+  | ['steps', number, Paragraph[]]
   | ['wide', string, string]
   | ['rows' | 'cross', ...Paragraph[]]
   | ['register', [string, string[]][], [string, string[]][]]
-  | ['figure', string[], string, [number, number][]]
+  | ['figure', string[], string, [number, number, number, number][]]
   | ['aside', string, Paragraph[]]
   | ['scheme', string, Strip[], [number, string][]]
 type Page = {
@@ -40,7 +41,17 @@ const history = ref<string[]>([])
 const words = (value: string) =>
   value.toLocaleLowerCase('de').replaceAll('ß', 'ss').replace(/[-–]+/g, ' ')
 // The index points to the relevant articles, including terms absent from their titles.
-const keywords = new Map<string, string[]>()
+const keywords = new Map<string, string[]>([
+  ['neues projekt', ['start', 'firstSteps']],
+  ['zeichnen oder bild laden', ['crop']],
+  ['bild einfügen', ['firstPictures', 'crop']],
+  ['musik laden', ['music']],
+  ['musikspur laden', ['music']],
+  ['speichern unter', ['save']],
+  ['film exportieren', ['share', 'clips']],
+  ['video exportieren', ['share', 'clips']],
+  ['tutorial', ['firstSteps', 'cutExercise', 'cameraExercise']],
+])
 for (const block of byId.get('index')!.blocks) {
   if (block[0] !== 'register') continue
   for (const [label, targets] of [...block[1], ...block[2]]) keywords.set(words(label), targets)
@@ -224,8 +235,16 @@ onUnmounted(() => {
             </button>
           </article>
           <article v-else-if="!current" class="directory">
-            <div class="eyebrow">Frameboard &nbsp; / &nbsp; 0.1.1</div>
+            <div class="eyebrow">Frameboard &nbsp; / &nbsp; 0.1.2</div>
             <h1>Was möchtest du tun?</h1>
+            <nav class="quick-start" aria-label="Erste Schritte">
+              <button @click="go('start')">
+                Wie starte ich Frameboard? <span>{{ byId.get('start')?.page }} ›</span>
+              </button>
+              <button @click="go('firstSteps')">
+                Wie übe ich mit zwei Bildern? <span>{{ byId.get('firstSteps')?.page }} ›</span>
+              </button>
+            </nav>
             <div class="toc">
               <div v-for="(section, i) in chapters" :key="section.title">
                 <h2>{{ String(i + 1).padStart(2, '0') }} &nbsp; {{ section.title }}</h2>
@@ -262,12 +281,15 @@ onUnmounted(() => {
               <figure v-if="b[0] === 'figure'">
                 <div class="pictures">
                   <img v-for="src in b[1]" :key="src" :src="'/handbook/' + src" :alt="b[2]" />
-                  <b
-                    v-for="([x, y], j) in b[3]"
-                    :key="j"
-                    :style="{ left: x * 100 + '%', top: y * 100 + '%' }"
-                    >{{ j + 1 }}</b
-                  >
+                  <svg v-if="b[3].length" viewBox="0 0 517 212" aria-hidden="true">
+                    <g v-for="([x, y, tx, ty], j) in b[3]" :key="j">
+                      <line :x1="x * 517" :y1="y * 212" :x2="tx * 517" :y2="ty * 212" stroke="#b6372e" />
+                      <circle :cx="x * 517" :cy="y * 212" r="9" fill="#b6372e" stroke="white" />
+                      <text :x="x * 517" :y="y * 212 + 3.5" text-anchor="middle" fill="white">
+                        {{ j + 1 }}
+                      </text>
+                    </g>
+                  </svg>
                 </div>
                 <figcaption>{{ b[2] }}</figcaption>
               </figure>
@@ -280,6 +302,13 @@ onUnmounted(() => {
                   </div>
                 </div>
               </div>
+              <ol v-else-if="b[0] === 'steps'" class="steps" :start="b[1]">
+                <li v-for="([title, text], j) in b[2]" :key="title">
+                  <span aria-hidden="true">{{ String(b[1] + j).padStart(2, '0') }}</span>
+                  <h2>{{ title }}</h2>
+                  <p>{{ text }}</p>
+                </li>
+              </ol>
               <div v-else-if="b[0] === 'wide'">
                 <h2>{{ b[1] }}</h2>
                 <p>{{ b[2] }}</p>
@@ -514,20 +543,60 @@ p {
   max-height: 40dvh;
   object-fit: contain;
 }
-.pictures b {
-  display: inline-grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #b6372e;
-  color: white;
-  font-size: 13px;
-  width: 24px;
-  height: 24px;
-  border: 1px solid white;
+.pictures svg {
   position: absolute;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 10px;
+  font-weight: 700;
+  pointer-events: none;
 }
-.pictures:has(b) img {
+.quick-start {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.quick-start button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: #e0f1e9;
+  color: #00665e;
+  padding: 10px 12px;
+  font-size: 15px;
+}
+.quick-start span {
+  white-space: nowrap;
+}
+.steps {
+  padding: 0;
+  list-style: none;
+  margin-block: 0 24px;
+}
+.steps li {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 18px;
+}
+.steps h2 {
+  color: #00665e;
+}
+.steps span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font:
+    600 14px/28px 'IBM Plex Mono',
+    monospace;
+  width: 34px;
+  text-align: center;
+  color: white;
+  background: #00665e;
+}
+.pictures:has(svg) img {
   max-height: none;
 }
 figcaption {

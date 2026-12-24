@@ -63,9 +63,17 @@ try {
       'Wie kombiniere ich Bilder?',
       'Wie prüfe ich meinen Film?',
       'Wie gebe ich ein Projekt weiter?',
+      'Probiere die Tutorials aus!',
       'Wo finde ich Hilfe?',
     ],
   )
+  await click('.quick-start button:last-child')
+  await check('firstSteps')
+  for (const target of ['firstPictures', 'firstPreview', 'cutExercise', 'cameraExercise']) {
+    await click('.hint button')
+    await check(target)
+  }
+  await click('.book-tools .home')
   await click('.toc button')
   await q('.chapter-nav select').selectOption('spans')
   await check('spans')
@@ -75,10 +83,22 @@ try {
     if (i) await press('ArrowRight')
     await check(p.key)
     assert.equal(await q('.handbook h1').textContent(), p.title)
-    if (['times', 'move', 'scenes', 'mask', 'index'].includes(p.key)) await shot(p.key)
+    const steps = p.blocks.filter((block) => block[0] === 'steps').flatMap((block) => block[2])
+    assert.equal(await page.locator('.steps li').count(), steps.length)
+    if (['times', 'move', 'scenes', 'mask', 'index', 'firstPictures'].includes(p.key)) await shot(p.key)
   }
   for (const [term, target] of [
     ['Audio Marker', 'rhythm'],
+    ['Erste Schritte', 'firstSteps'],
+    ['Neues Projekt', 'start'],
+    ['Neues Storyboard', 'start'],
+    ['Bild laden', 'crop'],
+    ['Zeichnen oder Bild laden', 'crop'],
+    ['Musikspur laden', 'music'],
+    ['Speichern unter', 'save'],
+    ['Tutorial', 'firstSteps'],
+    ['MP4', 'share'],
+    ['Video exportieren', 'share'],
     ['Rechner wechseln', 'save'],
     ['Größe einer Figur', 'look'],
     ['Szenen teilen', 'cuts'],

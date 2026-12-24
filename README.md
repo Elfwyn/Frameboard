@@ -9,7 +9,7 @@ Unter [Releases](https://github.com/Elfwyn/Frameboard/releases/latest) findest d
 - Für **Windows** brauchst du einen 64-Bit-PC mit Windows 10 oder 11 sowie die WebView2-Laufzeit von Microsoft. Die Windows-Ausgabe ist nicht digital signiert.
 - Für **Linux** brauchst du einen x86-64-Rechner mit Kernel 6.1 oder neuer, glibc ab 2.35, GTK 3, WebKitGTK 4.1 und ALSA.
 
-Beide Pakete enthalten FFmpeg und FFprobe. Alle Schriften und Symbole sind ebenfalls enthalten. Du kannst die App und das [deutsche Handbuch](docs/Frameboard-Handbuch.pdf) offline verwenden. Die [Beispielprojekte](docs/Beispiele.zip) sind auch separat verfügbar.
+Beide Pakete enthalten FFmpeg, FFprobe, alle Schriften und Symbole sowie das [deutsche Handbuch](docs/Frameboard-Handbuch.pdf). Du kannst Frameboard und das Handbuch offline verwenden. Die drei Tutorials in Kapitel 8 beginnen auf Seite 39. Die [Beispielprojekte und Übungsdateien](docs/Beispiele.zip) liegen beiden Paketen bei und sind auch separat verfügbar.
 
 ## Wie baue ich Frameboard aus dem Quellcode?
 

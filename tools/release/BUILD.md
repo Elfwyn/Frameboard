@@ -50,6 +50,7 @@ SHOTS=tmp/pdfs node tests/overlap.mjs
 SHOTS=tmp/pdfs node tests/ribbon.mjs
 SHOTS=tmp/pdfs node tests/frame-layers.mjs
 SHOTS=tmp/pdfs node tests/wand.mjs
+SHOTS=tmp/pdfs node tests/tutorials.mjs
 node tests/footage.mjs  # benötigt ein System-FFmpeg mit Testquellen
 python3 tools/release/manual.py
 cp output/pdf/Frameboard-Handbuch.pdf docs/Frameboard-Handbuch.pdf
