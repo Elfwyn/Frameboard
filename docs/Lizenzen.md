@@ -1,6 +1,10 @@
-# Drittanbieter und Quellcode für Frameboard 0.1.4
+# Drittanbieter und Quellcode für Frameboard 0.1.5
 
 [English](Third-party.md) · **Deutsch** · [Dokumentation](README.md)
+
+In beiden Paketen von 0.1.5 liegt die vollständige Beilage direkt unter `Frameboard/Lizenzen/`. Gib diesen Ordner mit dem Programm weiter. Darin findest du `Drittanbieter.txt`, die zugehörigen MPL-Quellarchive und ihre Prüfsummen in `MPL/` sowie die FFmpeg- und zlib-Quellen in `FFmpeg/`. Für 0.1.5 brauchst du keinen zusätzlichen Download.
+
+## Ältere Ausgabe 0.1.4
 
 **[Lizenzbeilage für Windows und Linux (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip)** · [SHA-256](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip.sha256) · [Programme 0.1.4](https://github.com/Elfwyn/Frameboard/releases/tag/v0.1.4)
 

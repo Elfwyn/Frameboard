@@ -8,7 +8,7 @@ Look under **Assets** for the ready-to-run packages. The **Source code** archive
 
 [English user guide (PDF)](docs/Frameboard-User-Guide.pdf) · [Handbuch auf Deutsch (PDF)](docs/Frameboard-Handbuch.pdf) · [Examples (ZIP)](docs/Beispiele.zip)
 
-**For distribution** · Keep the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip) with the application. [Third-party notices](docs/Third-party.md)
+**For distribution** · In 0.1.5 keep the complete `Lizenzen` folder including MPL sources with the application. Only the previous version needs the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Third-party notices](docs/Third-party.md)
 
 > **AI disclosure**
 >
@@ -23,7 +23,15 @@ Plan your film in a storyboard. Sketch scenes, capture stills from video and tim
 - **Windows** requires a 64-bit PC running Windows 10 or 11 and the Microsoft WebView2 Runtime. The Windows build is unsigned.
 - **Linux** requires an x86-64 computer with kernel 6.1 or later, glibc 2.35 or later, GTK 3, WebKitGTK 4.1 and ALSA.
 
-Both packages include FFmpeg, FFprobe, fonts, icons and the German handbook. The app and downloaded guides work offline. In version 0.1.4 the bundled `README.txt`, PDF and F1 help are in German. Download the [English guide](docs/Frameboard-User-Guide.pdf) separately. Start with the three tutorials in chapter 8 on page 39. The [example projects and practice files](docs/Beispiele.zip) also come with both packages. The guide uses the filenames from the **Beispiele** folder.
+Both packages include FFmpeg, FFprobe, fonts, icons and both PDF guides. The app and guides work offline. F1 opens German help. The package README includes an English quick start. Start with the three tutorials in chapter 8 on page 39. The [example projects and practice files](docs/Beispiele.zip) also come with both packages. The guide uses the filenames from the **Beispiele** folder.
+
+## How can an AI client edit the open storyboard?
+
+In the desktop app choose **Settings → Local API for AI tools → Read only**. Ask an AI client with local tool access under your account to read the [skill file](skills/frameboard/SKILL.md). Its example uses Python 3.9 or later without extra packages. Ask for the first three scenes and compare the answer with the window.
+
+Turn access off with the badge at the bottom. Choose **Edit** and try adding a scene to a practice project, setting its duration to five seconds and creating a camera move. Check the preview and ask the client to undo its last step. Table changes save immediately. Apply personal drafts yourself. [Direct file editing](docs/File-format.md) remains available.
+
+The API is off by default and independent of LAN sharing. Other programs under the same account can use it while enabled. Cloud clients may transmit content. Frameboard has no built-in language model and requires no provider account. [Setup, examples and API](API.md) · [User guide, chapter 10](docs/Frameboard-User-Guide.pdf#page=49)
 
 <a id="wie-zeichne-ich-mit-einem-tablet-im-lan"></a>
 
@@ -88,4 +96,4 @@ Media tests require FFmpeg with test sources and libx264. See [package.json](pac
 
 For LAN sharing, `npm run build` generates the browser editor in `dist-editor/`. Rust embeds it at compile time. Running `npm run desktop` also builds it on startup. Restart the desktop app after changing the browser editor. Vite alone does not provide LAN sharing.
 
-On Linux, run `npm run test:lan` after `npm run build` to test the built Tauri app with Chromium. The test needs a display and a private IPv4 address. It opens a temporary LAN port for a sample project and stops sharing at the end.
+On Linux, run `npm run test:lan` after `npm run build` to test the built Tauri app with Chromium. The test also runs the skill with Python 3.9+ against the local API. It needs a display and a private IPv4 address. It opens a temporary LAN port for a sample project and stops sharing at the end.

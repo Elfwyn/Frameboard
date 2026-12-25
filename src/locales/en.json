@@ -1,4 +1,11 @@
 {
+  "apiTitle": "Local API for AI tools",
+  "apiHint": "Open skills/frameboard/SKILL.md in an AI client with local tool access. While enabled, programs under your account can read drafts too. Edit saves scene changes immediately. Cloud services may receive content.",
+  "apiRead": "Read only",
+  "apiWrite": "Edit",
+  "apiStop": "Turn off API",
+  "apiError": "Could not start. Check whether another instance has the API enabled or the user profile is read-only.",
+  "apiHelp": "Guide and examples",
   "settings": "Settings",
   "lanPort": "LAN port",
   "lanPortDefault": "Default {port}",

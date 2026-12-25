@@ -8,7 +8,7 @@ Unter **Assets** findest du die fertigen Programme. Die Einträge **Source code*
 
 [Handbuch auf Deutsch (PDF)](docs/Frameboard-Handbuch.pdf) · [English user guide (PDF)](docs/Frameboard-User-Guide.pdf) · [Beispiele (ZIP)](docs/Beispiele.zip)
 
-**Zur Weitergabe** · Bewahre die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip) beim Programm auf. [Drittanbieterhinweise](docs/Lizenzen.md)
+**Zur Weitergabe** · Gib unter 0.1.5 den gesamten Ordner `Lizenzen` mit den enthaltenen MPL-Quellen weiter. Nur für die ältere Ausgabe benötigst du die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Drittanbieterhinweise](docs/Lizenzen.md)
 
 > **Hinweis zur Entwicklung**
 >
@@ -23,7 +23,15 @@ Unter [Releases](https://github.com/Elfwyn/Frameboard/releases/latest) findest d
 - Für **Windows** brauchst du einen 64-Bit-PC mit Windows 10 oder 11 sowie die WebView2-Laufzeit von Microsoft. Die Windows-Ausgabe ist nicht digital signiert.
 - Für **Linux** brauchst du einen x86-64-Rechner mit Kernel 6.1 oder neuer, glibc ab 2.35, GTK 3, WebKitGTK 4.1 und ALSA.
 
-Beide Pakete enthalten FFmpeg, FFprobe, alle Schriften und Symbole sowie das [deutsche Handbuch](docs/Frameboard-Handbuch.pdf). Du kannst Frameboard und das Handbuch offline verwenden. Die drei Tutorials in Kapitel 8 beginnen auf Seite 39. Die [Beispielprojekte und Übungsdateien](docs/Beispiele.zip) liegen beiden Paketen bei und sind auch separat verfügbar.
+Beide Pakete enthalten FFmpeg, FFprobe, alle Schriften und Symbole sowie das [deutsche Handbuch](docs/Frameboard-Handbuch.pdf) und die englische Ausgabe. Du kannst Frameboard und das Handbuch offline verwenden. Die drei Tutorials in Kapitel 8 beginnen auf Seite 39. Die [Beispielprojekte und Übungsdateien](docs/Beispiele.zip) liegen beiden Paketen bei und sind auch separat verfügbar.
+
+## Wie kann eine KI das offene Storyboard bearbeiten?
+
+Öffne in der Desktop-App **Einstellungen → Lokale API für KI-Werkzeuge → Nur lesen**. Lass ein KI-Programm mit lokalem Werkzeugzugriff unter demselben Benutzerkonto die [Skill-Datei](skills/frameboard/SKILL.md) lesen. Das enthaltene Beispiel nutzt Python ab 3.9 ohne Zusatzpakete. Frage nach den ersten drei Szenen und vergleiche die Antwort mit dem Fenster.
+
+Schalte die API über die Anzeige unten aus. Wähle dann **Bearbeiten** und bitte die KI im Übungsprojekt, eine Szene anzulegen, ihre Dauer auf fünf Sekunden zu setzen und eine Kamerafahrt einzufügen. Prüfe die Vorschau und lasse den letzten Schritt zurücknehmen. Tabellenänderungen werden sofort gespeichert. Eigene Entwürfe bestätigst du selbst. Die [direkte Dateibearbeitung](docs/Datenformat.md) bleibt möglich.
+
+Die API ist standardmäßig aus und unabhängig vom LAN. Während der Freigabe haben auch andere Programme desselben Kontos Zugriff. Cloud-Clients können Inhalte weitergeben. Frameboard selbst enthält kein Sprachmodell und benötigt keinen Anbieterzugang. [Einrichtung, Beispiele und API](API.de.md) · [Handbuch, Kapitel 10](docs/Frameboard-Handbuch.pdf#page=49)
 
 ## Wie zeichne ich mit einem Tablet im LAN?
 
@@ -82,4 +90,4 @@ Die Medientests benötigen eine FFmpeg-Installation mit Testquellen und dem Enco
 
 Für die LAN-Freigabe erzeugt `npm run build` zusätzlich den Browser-Editor in `dist-editor/`. Rust bettet ihn beim Kompilieren ein. Auch `npm run desktop` baut diesen Teil beim Start. Starte die Desktop-App nach Änderungen am Browser-Editor neu. Der reine Vite-Modus bietet keine LAN-Freigabe.
 
-Mit `npm run test:lan` nach `npm run build` testest du unter Linux die gebaute Tauri-App mit Chromium. Der Test braucht ein Display und eine private IPv4-Adresse. Er öffnet vorübergehend einen LAN-Port für ein temporäres Beispielprojekt und beendet die Freigabe am Testende.
+Mit `npm run test:lan` nach `npm run build` testest du unter Linux die gebaute Tauri-App mit Chromium. Der Test führt auch den Skill mit Python ab 3.9 gegen die lokale API aus. Er braucht ein Display und eine private IPv4-Adresse. Er öffnet vorübergehend einen LAN-Port für ein temporäres Beispielprojekt und beendet die Freigabe am Testende.

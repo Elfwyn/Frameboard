@@ -4,6 +4,8 @@
 
 Frameboard keeps the active storyboard in `board.json`. On Windows the default directory is `%LOCALAPPDATA%\de.amv.frameboard\storyboard`. On Linux it is `$XDG_DATA_HOME/de.amv.frameboard/storyboard`, falling back to `~/.local/share/de.amv.frameboard/storyboard` when `XDG_DATA_HOME` is unset.
 
+To work with a live editor draft, use the [local API and skill](../API.md). Finish the draft and disable the API before editing the file directly.
+
 ## How can another program edit the file?
 
 If you use a script or a tool such as Codex, point both programs at the same working directory. Frameboard has no built-in chat connection. It checks the file for changes about every 1.2 seconds and defers reloading while you edit or play back a scene.

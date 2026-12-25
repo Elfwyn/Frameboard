@@ -1850,6 +1850,75 @@ page(
     ),
 )
 
+chapter("Wie arbeite ich mit einer KI?")
+page(
+    "localApi",
+    "Wie verbinde ich ein KI-Programm?",
+    "Ein KI-Programm kann dein offenes Storyboard lesen und bearbeiten. Frameboard enthält kein Sprachmodell und braucht keinen Schlüssel eines KI-Anbieters.",
+    aside(
+        "local-api", 250, 182,
+        (
+            "Wo finde ich den Zugang?",
+            "Öffne im Menü „Frameboard“ oder im Reiter „Projekt“ die „Einstellungen“. Scrolle zur lokalen API. Die LAN-Freigabe bleibt dafür aus.",
+        ),
+        (
+            "Was brauche ich?",
+            "Das KI-Programm muss im selben Benutzerkonto lokale Werkzeuge ausführen dürfen. Das Beispiel im Skill nutzt Python ab 3.9 ohne Zusatzpakete.",
+        ),
+        crop="fit",
+    ),
+    steps(
+        1,
+        (
+            "Gib dem KI-Programm die Anleitung.",
+            "Öffne im entpackten Programmordner den Ordner „skills“, dann „frameboard“. Lass das KI-Programm die Datei SKILL.md als Anleitung lesen. Unterstützt es Agent Skills, kannst du den Ordner „frameboard“ als Skill einbinden. Ein reiner Textchat kann die App nicht steuern.",
+        ),
+        (
+            "Probiere zuerst „Nur lesen“.",
+            "Klicke in Frameboard auf „Nur lesen“. Bitte die KI anschließend, die Titel und die Dauer der ersten drei Szenen aufzulisten. Vergleiche die Antwort mit dem Fenster. Der Skill findet den Zugang lokal. Kopiere weder Zugangsdaten noch die Datei api.json in den Chat.",
+        ),
+        (
+            "Beende den Zugriff.",
+            "Klicke unten im Fenster auf die API-Anzeige mit dem Kreuz. Du kannst auch in den Einstellungen „API ausschalten“ wählen. Für Schreibzugriff schalte die API zuerst aus und wähle anschließend „Bearbeiten“. Beim nächsten Programmstart ist sie wieder aus.",
+        ),
+    ),
+    tip(
+        "Wer erhält welche Daten?",
+        "Während der Freigabe können andere Programme deines Kontos auch Entwürfe lesen. Ein Cloud-Client kann Ergebnisse an seinen Anbieter senden. Nutze für vertrauliche Inhalte ein vollständig lokales Modell und lokale Werkzeuge.",
+        "apiExample",
+    ),
+)
+page(
+    "apiExample",
+    "Was kann die KI im Storyboard tun?",
+    "Exportiere wichtige Arbeit. Öffne ein Übungsprojekt und schließe den Bildeditor. Wähle in den Einstellungen für die lokale API „Bearbeiten“.",
+    steps(
+        1,
+        (
+            "„Lege am Ende die Szene Bahnsteig mit drei Sekunden an.“",
+            "Die neue Szene erscheint sofort als letzte Zeile. Wähle für den nächsten Schritt ein eindeutiges Bild aus der Galerie. Wenn sie leer ist, lade zuerst selbst ein Bild hinein.",
+        ),
+        (
+            "„Setze die neue Szene auf fünf Sekunden und nimm das erste Galeriebild.“",
+            "Prüfe die Dauer und das Bild in der Zeile. Änderungen an der Tabelle speichert Frameboard automatisch. Du kannst auch Regieanweisungen formulieren, Dialoge eintragen und Szenen umstellen lassen.",
+        ),
+        (
+            "„Fahre vom ganzen Bild in die Mitte auf halbe Bildbreite. Starte die Vorschau.“",
+            "Achte auf den Bildausschnitt am Anfang und am Ende. Schließe die Vorschau mit Esc. Bitte die KI, nur ihren letzten Bearbeitungsschritt rückgängig zu machen. Bild und Dauer bleiben erhalten, wenn die Fahrt ein eigener Schritt war.",
+        ),
+    ),
+    rows(
+        ("Im Bildeditor", "Die KI kann im offenen Entwurf zeichnen, ein Galeriebild als Ebene einfügen oder einen Übergang ändern. Das Tablet sieht fertige Schritte. Einen von dir geöffneten oder mitbearbeiteten Entwurf übernimmst du selbst mit „Fertig“."),
+        ("Bei Konflikten", "Nach einer Änderung am Rechner oder Tablet muss die KI den Stand erneut prüfen. Sie kann nur eigene Schritte in ununterbrochener Folge zurücknehmen. Prüfe bei Zeitüberschreitung zuerst das Ergebnis im Fenster."),
+        ("Über eine Datei", "Du kannst board.json weiterhin extern bearbeiten. Sie enthält nur den gespeicherten Stand. Beende vorher den Entwurf und die API. Warte nach der Änderung, bis Frameboard die Datei neu eingelesen hat."),
+    ),
+    tip(
+        "Wo sind die technischen Beispiele?",
+        "Im Programmordner erklären API.de.md und die englische Datei API.md die Befehle. Die API greift ausschließlich auf die laufende App zu. Mit „Projekt exportieren“ sicherst du eine Kopie.",
+        "save",
+    ),
+)
+
 chapter("Wo finde ich Hilfe?")
 page(
     "interface",
@@ -2028,6 +2097,7 @@ page(
         [
             ("Abbrechen", ["editor", "save"]),
             ("Abspielkopf", ["rhythm", "preview"]),
+            ("API und KI", ["localApi", "apiExample"]),
             ("Audio-Marker", ["rhythm", "beats"]),
             ("Auswahl", ["editor", "manage"]),
             ("Bewegungspfeil", ["move", "ten"]),

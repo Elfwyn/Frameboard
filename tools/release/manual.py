@@ -67,7 +67,7 @@ rose = "#FCF0E7"
 white = "#FFFFFF"
 tutorial = "#00665E"
 version = json.loads(Path("package.json").read_text())["version"]
-register_step = 15.0
+register_step = 14.5
 L = 39
 R = W - L
 width = R - L
@@ -212,7 +212,7 @@ pages = [
 ]
 numbers = {item[0]: i for i, (_, item) in enumerate(pages, 3)}
 assert len(numbers) == len(pages)
-palette = [red, blue, green, "#79476E", "#226288", "#1C7167", "#9A4822", tutorial, "#16655F", slate]
+palette = [red, blue, green, "#79476E", "#226288", "#1C7167", "#9A4822", tutorial, "#16655F", "#6B4E90", slate]
 
 
 def jump(key, x, y, w, h):
@@ -276,7 +276,7 @@ for x, label, key in [
     txt(x + 240, 149, f"{numbers[key]:02}  ›", 10.6, "M", tutorial, "right")
     jump(key, x, 129, 248, 32)
 
-for column, ids in enumerate([range(4), range(4, len(chapters))]):
+for column, ids in enumerate([range(5), range(5, len(chapters))]):
     y = 174
     dy = (615 - len(ids) * 37) / sum(len(chapters[i][1]) for i in ids)
     x = L + column * 269

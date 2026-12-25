@@ -1,4 +1,11 @@
 {
+  "apiTitle": "AI ツール用のローカル API",
+  "apiHint": "ローカルツールが使える AI クライアントで skills/frameboard/SKILL.md を開きます。有効時は同じユーザーのプログラムが下書きも読めます。編集モードではシーンの変更をすぐに保存します。内容がクラウドに送られる場合があります。",
+  "apiRead": "読み取り専用",
+  "apiWrite": "編集",
+  "apiStop": "API をオフにする",
+  "apiError": "開始できません。他のウィンドウで API が有効になっていないか、プロファイルに書き込めるかを確認してください。",
+  "apiHelp": "使い方と例",
   "settings": "設定",
   "lanPort": "LAN ポート",
   "lanPortDefault": "既定値 {port}",

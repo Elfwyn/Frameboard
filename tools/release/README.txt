@@ -84,3 +84,45 @@ Wo finde ich die Drittanbietertexte und den MPL-Quellcode?
 Öffne „Lizenzen/README.txt“. Die vollständigen Quellarchive der
 Rust-Pakete unter MPL 2.0 liegen in „Lizenzen/MPL“. Gib den
 gesamten Ordner „Lizenzen“ zusammen mit dem Programm weiter.
+
+Wie nutze ich ein KI-Programm mit Frameboard?
+---------------------------------------------------------------
+Kapitel 10 auf Seite 49 zeigt die ersten Schritte. Öffne im Menü
+„Frameboard“ oder im Reiter „Projekt“ die „Einstellungen“. Scrolle
+zu „Lokale API für KI-Werkzeuge“ und wähle „Nur lesen“. Lass einen
+KI-Client mit lokalem Werkzeugzugriff unter demselben Benutzerkonto
+die Anleitung skills/frameboard/SKILL.md lesen. Das Beispiel darin
+verwendet Python ab 3.9 ohne Zusatzpakete. Frage nach den ersten
+drei Szenen und vergleiche die Antwort mit dem Fenster.
+
+Klicke zum Abschalten auf die API-Anzeige unten. Aktiviere dann bei
+Bedarf „Bearbeiten“. Lass im Übungsprojekt eine Szene anlegen, auf
+fünf Sekunden setzen und eine Kamerafahrt hinzufügen. Prüfe das
+Ergebnis in der Vorschau. Die Tabelle speichert sofort. Die KI kann
+ihre letzten ununterbrochenen Schritte rückgängig machen. Bestätige
+eigene Entwürfe selbst. Für externe Änderungen an board.json beende
+zuerst den Entwurf und schalte die API aus.
+
+Die API ist unabhängig vom LAN. Auch andere Programme deines Kontos
+haben während der Freigabe Zugriff. Cloud-Dienste können Inhalte
+erhalten. Verwende für vertrauliche Arbeit rein lokale Werkzeuge.
+Gib die Sitzungsdatei nie weiter. Details stehen in API.de.md.
+
+English quick start
+---------------------------------------------------------------
+Extract everything. Run Frameboard.exe on Windows or sh Start.sh
+on Linux. See Frameboard-User-Guide.pdf for requirements, backup
+instructions and examples. Keep Lizenzen with the application.
+It contains third-party notices and the complete MPL source archives.
+
+For AI tools see chapter 10 on page 49 and API.md. In Settings
+choose Local API for AI tools, then Read only. Ask a trusted client
+with local execution under the same account to use the instructions
+in skills/frameboard/SKILL.md and list the first three scenes.
+The example uses Python 3.9+ with no extra packages. Click the API
+badge to turn it off. Choose Edit to try adding a five-second scene,
+a camera move and Undo. Table changes save immediately. Apply your
+own drafts yourself. Turn off the API before editing board.json
+directly. Other programs under your account can access the API
+while enabled. Cloud clients may send content to their provider.
+Use local tools for private work. Never share the session file.

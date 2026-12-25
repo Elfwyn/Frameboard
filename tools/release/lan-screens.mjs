@@ -31,6 +31,14 @@ const capture = async (name, s) => {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(380)
   assert.equal(await page.locator('.lan-card img,.lan-card textarea').count(), 0)
+  if (s === '.api-settings' || s === '.lan-settings form') {
+    const { x, y, width, height } = await q(s).boundingBox()
+    await page.screenshot({
+      path: out + '/' + name + '.png',
+      clip: { x: x - 10, y: y - 8, width: width + 20, height: height + 16 },
+    })
+    return
+  }
   await (s ? q(s) : page).screenshot({ path: out + '/' + name + '.png', animations: 'disabled' })
 }
 try {
@@ -61,10 +69,17 @@ try {
   await q('.lan-card .open-settings').tap()
   await q('#lan-port').waitFor()
   assert.equal(await q('#lan-port').inputValue(), '37357')
-  await capture('lan-port', '.lan-settings')
+  await capture('lan-port', '.lan-settings form')
+  await capture('local-api', '.api-settings')
+  await q('#lan-port').focus()
   await page.keyboard.press('F1')
   await q('.handbook[data-topic=lanPort]').waitFor()
   await page.keyboard.press('Escape')
+  await q('.api-settings .q-btn').first().tap()
+  await q('.handbook[data-topic=localApi]').waitFor()
+  await page.keyboard.press('Escape')
+  await q('.lan-settings').waitFor({ state: 'detached' })
+  await q('.lan-card .open-settings').tap()
   await q('.lan-settings .port-save').tap()
   await q('.lan-settings').waitFor({ state: 'detached' })
   await q('.lan-tab').focus()

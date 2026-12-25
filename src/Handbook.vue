@@ -243,7 +243,7 @@ onUnmounted(() => {
             </button>
           </article>
           <article v-else-if="!current" class="directory">
-            <div class="eyebrow">Frameboard &nbsp; / &nbsp; 0.1.4</div>
+            <div class="eyebrow">Frameboard &nbsp; / &nbsp; 0.1.5</div>
             <h1>Was möchtest du tun?</h1>
             <nav class="quick-start" aria-label="Erste Schritte">
               <button @click="go('start')">

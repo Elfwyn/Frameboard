@@ -1,4 +1,11 @@
 {
+  "apiTitle": "API locale pour les outils d’IA",
+  "apiHint": "Ouvrez skills/frameboard/SKILL.md dans un client IA avec outils locaux. Une fois l’API activée, les programmes de votre compte peuvent aussi lire les brouillons. Modifier enregistre les scènes immédiatement. Les services cloud peuvent recevoir le contenu.",
+  "apiRead": "Lecture seule",
+  "apiWrite": "Modifier",
+  "apiStop": "Désactiver l’API",
+  "apiError": "Échec du démarrage. Vérifiez si une autre instance utilise l’API ou si votre profil est en lecture seule.",
+  "apiHelp": "Guide et exemples",
   "settings": "Paramètres",
   "lanPort": "Port du réseau local",
   "lanPortDefault": "Par défaut {port}",

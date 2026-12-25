@@ -51,6 +51,7 @@ import LayerStack from './LayerStack.vue'
 import Handbook from './Handbook.vue'
 import { helpTopic } from './help'
 import Options from './Options.vue'
+import { useLocalApi } from './localApi'
 import Share from './Share.vue'
 import Editor from './Editor.vue'
 import Player from './Player.vue'
@@ -183,6 +184,8 @@ const {
   refresh,
   save,
   keepLocal,
+  diskCurrent,
+  saved,
 } = useWorkspace(busy)
 const saveState = computed(() => {
   if (editor.value) return { icon: 'edit', label: tr('inProgress') }
@@ -721,6 +724,46 @@ function focus(e: FocusEvent) {
   focused.value = e.type === 'focusin' && (e.target as HTMLElement).matches('input,textarea,select')
   if (!focused.value) historyEnd()
 }
+const {
+  mode: apiMode,
+  stop: stopApi,
+  invalidate: apiChanged,
+} = useLocalApi({
+  board,
+  diskCurrent,
+  saved,
+  checkpoint,
+  undo,
+  selected: () => chosen.value?.id,
+  editor: () => liveEditor.value,
+  choose: chooseRow,
+  open: openEditor,
+  previewing: () => play.value !== undefined,
+  preview: (i) => {
+    play.value = i
+  },
+  close: closePreview,
+  publish: () => share.value?.changed(),
+  blocked: () =>
+    !ready.value ||
+    !!selection.value ||
+    !!helpTopic.value ||
+    adjusting.value !== undefined ||
+    !!asset.value ||
+    rhythmOpen.value ||
+    videoOpen.value ||
+    galleryOpen.value ||
+    drag.value >= 0 ||
+    (musicBusy.value && play.value === undefined) ||
+    focused.value ||
+    importing.value ||
+    exporting.value ||
+    !!document.querySelector('.q-dialog, .q-menu, input:focus, textarea:focus, select:focus'),
+})
+function drawingChanged() {
+  apiChanged()
+  share.value?.changed()
+}
 onMounted(() => window.addEventListener('keydown', key))
 onUnmounted(() => window.removeEventListener('keydown', key))
 </script>
@@ -733,9 +776,20 @@ onUnmounted(() => window.removeEventListener('keydown', key))
       :board="board"
       :blocked="play !== undefined || !!helpTopic"
       :warning="conflict ? tr('unsaved') : error"
+      @remote-change="apiChanged"
       @append="appendConcepts([$event])"
       @discard="editor = undefined"
     />
+    <button
+      v-if="apiMode"
+      type="button"
+      class="api-active"
+      data-help="localApi"
+      @click="stopApi"
+      :title="tr('apiStop')"
+    >
+      API · {{ tr(apiMode === 'write' ? 'apiWrite' : 'apiRead') }} ×
+    </button>
     <Handbook @open="transport.pause()" />
     <header :inert="!!editor || rhythmOpen">
       <input
@@ -1533,7 +1587,7 @@ onUnmounted(() => window.removeEventListener('keydown', key))
               <Editor
                 v-if="editor && editor.id === s.id"
                 :ref="(el) => (liveEditor = el as InstanceType<typeof Editor>)"
-                @changed="share?.changed()"
+                @changed="drawingChanged"
                 :scene="scenes[i]"
                 :scenes="scenes"
                 :gallery="board.gallery || []"
@@ -1615,3 +1669,20 @@ onUnmounted(() => window.removeEventListener('keydown', key))
     />
   </div>
 </template>
+
+<style scoped>
+.api-active {
+  position: fixed;
+  z-index: 1999;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #114e48;
+  color: white;
+  padding: 6px 12px;
+  border: 1px solid white;
+  border-radius: 20px;
+  cursor: pointer;
+  font: 600 13px/1.3 sans-serif;
+}
+</style>

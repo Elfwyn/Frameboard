@@ -16,7 +16,7 @@ const props = defineProps<{
   blocked: boolean
   warning: string
 }>()
-const emit = defineEmits<{ append: [concept: Concept]; discard: [] }>()
+const emit = defineEmits<{ remoteChange: []; append: [concept: Concept]; discard: [] }>()
 const preferences = ref<InstanceType<typeof LanSettings>>()
 const activePort = computed(() => (url.value ? new URL(url.value).port : ''))
 const startError = ref('')
@@ -173,6 +173,7 @@ async function receive(raw: string, link: string) {
       default:
         throw Error()
     }
+    emit('remoteChange')
     await nextTick()
     changed(id)
   } catch {

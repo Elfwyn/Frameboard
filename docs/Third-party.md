@@ -1,6 +1,10 @@
-# Third-party notices and source code for Frameboard 0.1.4
+# Third-party notices and source code for Frameboard 0.1.5
 
 **English** · [Deutsch](Lizenzen.md) · [Documentation](README.md)
+
+Both 0.1.5 packages include the notices in `Frameboard/Lizenzen/`. Distribute the complete folder with the app. It includes `Drittanbieter.txt`, the MPL source archives and checksums in `MPL/` and FFmpeg and zlib sources in `FFmpeg/`. No additional download is required for 0.1.5.
+
+## Earlier version 0.1.4
 
 **[Licence supplement for Windows and Linux (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip)** · [SHA-256](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip.sha256) · [Applications 0.1.4](https://github.com/Elfwyn/Frameboard/releases/tag/v0.1.4)
 

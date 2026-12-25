@@ -3,6 +3,7 @@
 mod audio;
 mod clips;
 mod lan;
+mod local_api;
 mod video;
 use base64::{engine::general_purpose::STANDARD, Engine};
 use std::{fs, io::Write, path::PathBuf};
@@ -181,7 +182,16 @@ fn main() {
             Ok(())
         })
         .manage(lan::Server::default())
-        .on_page_load(|view, _| lan::stop_share(view.state::<lan::Server>()))
+        .manage(local_api::Server::default())
+        .on_window_event(|window, event| {
+            if matches!(event, tauri::WindowEvent::Destroyed) {
+                local_api::disable_api(window.state());
+            }
+        })
+        .on_page_load(|view, _| {
+            lan::stop_share(view.state());
+            local_api::disable_api(view.state());
+        })
         .manage(clips::Export::default())
         .manage(video::Video::default())
         .manage(video::Folder::default())
@@ -190,6 +200,9 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             read_board,
             lan::share_addresses,
+            local_api::enable_api,
+            local_api::disable_api,
+            local_api::api_response,
             lan::start_share,
             lan::publish_share,
             lan::stop_share,

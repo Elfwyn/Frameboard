@@ -1,5 +1,6 @@
 // Exercise a real Tauri window and the embedded, production browser bundle.
 // Run after npm run build on Linux with a display and private IPv4 interface.
+import { testApi } from './localApi.mjs'
 import { chromium } from 'playwright'
 import { createServer } from 'node:http'
 import { createServer as netServer } from 'node:net'
@@ -48,6 +49,24 @@ async function driver(endpoint) {
     throw Error(s + ' missing')
   }
   async function command(cmd) {
+    if (cmd === 'api-stop') {
+      ;(await wait('.api-active')).click()
+      return {}
+    }
+    if (cmd === 'api-read' || cmd === 'api-write') {
+      localStorage.setItem('frameboard-ribbon', 'off')
+      if (q('.lan-drawer.expanded')) q('.lan-card .open-settings').click()
+      else if (q('.editor')) {
+        q('.lan-indicator').click()
+        ;(await wait('.lan-card .open-settings')).click()
+      } else {
+        ;(await wait('.brand:enabled')).click()
+        ;(await wait('.q-menu .open-settings')).click()
+      }
+      ;(await wait('.' + cmd)).click()
+      await wait('.api-active')
+      return {}
+    }
     if (cmd === 'address') {
       await wait('.frame')
       return { ip: (await window.__TAURI_INTERNALS__.invoke('share_addresses'))[0] }
@@ -126,6 +145,10 @@ async function driver(endpoint) {
       layer: q('.drawing [data-kind=pip]')?.dataset.object,
       gallery: document.querySelectorAll('.gallery-strip button').length,
       editing: !!q('.editor'),
+      platform:
+        document.body.innerText.includes('Platform') ||
+        Array.from(document.querySelectorAll('input,textarea')).some((e) => e.value === 'Platform'),
+      preview: !!q('.player'),
       activePort: q('.lan-card textarea') ? new URL(q('.lan-card textarea').value).port : undefined,
       text: document.body.innerText.slice(-150),
     }
@@ -174,6 +197,7 @@ try {
     spawn('src-tauri/target/debug/frameboard', [], {
       env: {
         ...process.env,
+        HOME: dir,
         FRAMEBOARD_DIR: dir + '/project',
         XDG_DATA_HOME: dir + '/data',
         XDG_CACHE_HOME: dir + '/cache',
@@ -184,6 +208,13 @@ try {
     })
   app = launch()
   const { ip } = await desktop('address')
+  const combined = await testApi(dir, desktop)
+  const restart = once(app, 'exit')
+  app.kill()
+  await restart
+  await rm(dir + '/project', { recursive: true })
+  app = launch()
+  await desktop('address')
   // Only test against the isolated example profile. Do not expose a server on
   // the normal default port while checking edits, retries and blocked starts.
   occupied = netServer((socket) => socket.destroy())
@@ -294,6 +325,7 @@ try {
   assert.equal((await desktop('read')).expanded, false)
   await desktop('toggle')
   assert.equal((await desktop('read')).expanded, true)
+  await combined(page)
   const media = await q('.drawing img').first().getAttribute('src')
   const base = new URL(media, origin)
   await writeFile(dir + '/project/images/hidden.png', 'not public')

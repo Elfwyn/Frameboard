@@ -1149,7 +1149,17 @@ function accept(value: Draft) {
   linked.value = value.linked
   selected.value = id ? value.scene.marks.findIndex((m) => m.id === id) : -1
 }
-defineExpose({ snapshot, busy, accept, step, save, canUndo, canRedo })
+defineExpose({
+  apiBusy: () => !!(busy() || pendingImage.value || menuOpen.value),
+  runPreview,
+  snapshot,
+  busy,
+  accept,
+  step,
+  save,
+  canUndo,
+  canRedo,
+})
 </script>
 <template>
   <Ribbon

@@ -1,9 +1,30 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { control } from './localApi'
+import { helpTopic } from './help'
+import { computed, ref, inject } from 'vue'
 import { tr } from './i18n'
 import { defaultPort, lanPort, portError, savePort } from './lanPort'
 
 defineProps<{ active: string }>()
+const api = inject(control)!
+const starting = ref(false)
+const apiError = ref(false)
+async function grant(edit: boolean) {
+  apiError.value = false
+  starting.value = true
+  try {
+    await api.start(edit)
+    visible.value = false
+  } catch {
+    apiError.value = true
+  } finally {
+    starting.value = false
+  }
+}
+function guide() {
+  visible.value = false
+  helpTopic.value = 'localApi'
+}
 const visible = ref(false)
 const value = ref('')
 const failed = ref(false)
@@ -11,6 +32,7 @@ const error = computed(() => portError(value.value))
 function open() {
   value.value = String(lanPort.value)
   failed.value = false
+  apiError.value = false
   visible.value = true
 }
 function reset() {
@@ -71,6 +93,51 @@ defineExpose({ open })
           />
         </q-card-actions>
       </form>
+      <section class="api-settings" data-help="localApi">
+        <h2><q-icon name="code" />{{ tr('apiTitle') }}</h2>
+        <p>{{ tr('apiHint') }}</p>
+        <q-btn
+          dense
+          flat
+          no-caps
+          icon="help_outline"
+          color="teal-9"
+          :label="tr('apiHelp')"
+          @click="guide"
+        />
+        <div v-if="apiError" role="alert" class="text-negative">{{ tr('apiError') }}</div>
+        <q-card-actions align="right">
+          <q-btn
+            v-if="api.mode.value"
+            no-caps
+            unelevated
+            color="negative"
+            class="api-stop"
+            :label="tr('apiStop')"
+            @click="api.stop"
+          />
+          <template v-else>
+            <q-btn
+              no-caps
+              outline
+              color="teal-9"
+              class="api-read"
+              :disable="starting"
+              :label="tr('apiRead')"
+              @click="grant(false)"
+            />
+            <q-btn
+              no-caps
+              unelevated
+              color="teal-9"
+              class="api-write"
+              :disable="starting"
+              :label="tr('apiWrite')"
+              @click="grant(true)"
+            />
+          </template>
+        </q-card-actions>
+      </section>
     </q-card>
   </q-dialog>
 </template>
@@ -81,6 +148,16 @@ defineExpose({ open })
   padding: 22px;
   background: #fffdf6;
   color: #242d37;
+}
+.api-settings {
+  border-top: 1px solid #ccc;
+  padding-top: 16px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.api-settings h2 {
+  margin-bottom: 8px;
+  font-size: 18px;
 }
 h2 {
   display: flex;

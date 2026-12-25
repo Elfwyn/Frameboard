@@ -73,6 +73,8 @@ To reproduce the [0.1.4 supplement](../../docs/Third-party.md), place the origin
 
 Return to the original build directory. Use the same shell you used for the media tools. The scripts first create examples and screenshots. Generate the German handbook before building the app so both ZIPs contain the same text as the bundled PDF.
 
+The package builder takes the English PDF from `docs/`. Copy the regenerated English edition back from the separate checkout before packaging. The LAN test also checks the local API and executes both Python blocks from `skills/frameboard/SKILL.md` in a temporary user profile. This requires Python 3.9 or later.
+
 ```bash
 unset MANUAL_LANG
 node tools/release/ensemble.mjs

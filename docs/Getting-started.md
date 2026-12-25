@@ -1,8 +1,8 @@
-# Getting started with Frameboard 0.1.4
+# Getting started with Frameboard 0.1.5
 
 **English** · [Deutsch](Start.md) · [Documentation](README.md)
 
-**For distribution** · Keep the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip) with the application. [Third-party notices](Third-party.md)
+**For distribution** · In 0.1.5 keep the complete `Lizenzen` folder including MPL sources with the application. Only the previous version needs the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Third-party notices](Third-party.md)
 
 Sketch scenes, time cuts to music and export a storyboard PDF or clips for editing. This guide covers the startup instructions in both editions of the German [package README](../tools/release/README.txt).
 
@@ -27,7 +27,7 @@ If libraries are missing, use the command for your distribution.
 
 ## Where is the guide?
 
-Save the [English PDF](Frameboard-User-Guide.pdf) for offline use. The extracted `Frameboard-Handbuch.pdf` and the built-in help are in German. Press F1 for the current tool. Both PDFs use the same page numbers.
+Both packages include the [English PDF](Frameboard-User-Guide.pdf) for offline use. The extracted `Frameboard-Handbuch.pdf` and the built-in help are in German. Press F1 for the current tool. Both PDFs use the same page numbers.
 
 ## Can I draw on a tablet?
 
@@ -55,3 +55,11 @@ Choose **Export project** to keep a copy. The `.frameboard.json` file includes i
 ## Which media tools are included?
 
 The [FFmpeg](https://ffmpeg.org/) 8.1.4 tools use zlib and handle selected local formats. Network streams are disabled. The `Lizenzen/FFmpeg` folder contains the sources, build instructions and licence terms (LGPL 2.1 or later). See `Lizenzen` for other notices.
+
+## How can an AI client edit the open storyboard?
+
+In the desktop app choose **Settings → Local API for AI tools → Read only**. Ask an AI client with local tool access under your account to read the [skill file](../skills/frameboard/SKILL.md). Its example uses Python 3.9 or later without extra packages. Ask for the first three scenes and compare the answer with the window.
+
+Turn access off with the badge at the bottom. Choose **Edit** and try adding a scene to a practice project, setting its duration to five seconds and creating a camera move. Check the preview and ask the client to undo its last step. Table changes save immediately. Apply personal drafts yourself. [Direct file editing](File-format.md) remains available.
+
+The API is off by default and independent of LAN sharing. Other programs under the same account can use it while enabled. Cloud clients may transmit content. Frameboard has no built-in language model and requires no provider account. [Setup, examples and API](../API.md) · [User guide, chapter 10](Frameboard-User-Guide.pdf#page=49)

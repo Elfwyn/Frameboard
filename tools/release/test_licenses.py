@@ -23,6 +23,13 @@ class NoticeTests(unittest.TestCase):
                 tp.verify_package(archive, expected)
                 with ZipFile(archive) as z:
                     self.assertIsNone(z.testzip())
+                    for name in ("API.md", "API.de.md", "skills/frameboard/SKILL.md",
+                                 "Frameboard-Handbuch.pdf", "Frameboard-User-Guide.pdf"):
+                        src = Path("docs" if name.endswith(".pdf") else ".", name)
+                        self.assertEqual(z.read("Frameboard/" + name), src.read_bytes())
+                    self.assertEqual([n for n in z.namelist() if "/skills/" in n],
+                                     ["Frameboard/skills/frameboard/SKILL.md"])
+                    self.assertFalse(any(n.endswith(("api.json", "api.lock")) for n in z.namelist()))
                     prefix = "Frameboard/Lizenzen/"
                     self.assertEqual({n.removeprefix(prefix) for n in z.namelist()
                                       if n.startswith(prefix)}, set(expected))

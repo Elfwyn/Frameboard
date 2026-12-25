@@ -1,8 +1,8 @@
-# Frameboard 0.1.4 starten
+# Frameboard 0.1.5 starten
 
 [English](Getting-started.md) · **Deutsch** · [Dokumentation](README.md)
 
-**Zur Weitergabe** · Bewahre die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip) beim Programm auf. [Drittanbieterhinweise](Lizenzen.md)
+**Zur Weitergabe** · Gib unter 0.1.5 den gesamten Ordner `Lizenzen` mit den enthaltenen MPL-Quellen weiter. Nur für die ältere Ausgabe benötigst du die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Drittanbieterhinweise](Lizenzen.md)
 
 [Windows x64 (ZIP)](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Windows-x64.zip) · [Linux x64 (ZIP)](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Linux-x64.zip) · [Handbuch (PDF)](Frameboard-Handbuch.pdf) · [Beispiele (ZIP)](Beispiele.zip)
 
@@ -129,3 +129,11 @@ keine Netzwerkstreams öffnen. Im Ordner „Lizenzen/FFmpeg“ findest
 du die Quelltexte, die Bauanleitung und die Lizenzbedingungen
 (LGPL 2.1 oder neuer). Weitere Hinweise stehen im Ordner „Lizenzen“.
 Informationen zu FFmpeg findest du unter [ffmpeg.org](https://ffmpeg.org/).
+
+## Wie kann eine KI das offene Storyboard bearbeiten?
+
+Öffne in der Desktop-App **Einstellungen → Lokale API für KI-Werkzeuge → Nur lesen**. Lass ein KI-Programm mit lokalem Werkzeugzugriff unter demselben Benutzerkonto die [Skill-Datei](../skills/frameboard/SKILL.md) lesen. Das enthaltene Beispiel nutzt Python ab 3.9 ohne Zusatzpakete. Frage nach den ersten drei Szenen und vergleiche die Antwort mit dem Fenster.
+
+Schalte die API über die Anzeige unten aus. Wähle dann **Bearbeiten** und bitte die KI im Übungsprojekt, eine Szene anzulegen, ihre Dauer auf fünf Sekunden zu setzen und eine Kamerafahrt einzufügen. Prüfe die Vorschau und lasse den letzten Schritt zurücknehmen. Tabellenänderungen werden sofort gespeichert. Eigene Entwürfe bestätigst du selbst. Die [direkte Dateibearbeitung](Datenformat.md) bleibt möglich.
+
+Die API ist standardmäßig aus und unabhängig vom LAN. Während der Freigabe haben auch andere Programme desselben Kontos Zugriff. Cloud-Clients können Inhalte weitergeben. Frameboard selbst enthält kein Sprachmodell und benötigt keinen Anbieterzugang. [Einrichtung, Beispiele und API](../API.de.md) · [Handbuch, Kapitel 10](Frameboard-Handbuch.pdf#page=49)

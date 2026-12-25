@@ -75,6 +75,8 @@ Wechsle zurück in das ursprüngliche Arbeitsverzeichnis.
 
 Führe die folgenden Befehle in derselben Shell aus. Die Skripte erzeugen zuerst die Beispiele und die Bildschirmaufnahmen. Erstelle dann das Handbuch, bevor du die App baust. So enthalten beide Pakete dieselben Texte wie das PDF.
 
+Der Paketbau übernimmt die englische PDF aus `docs/`. Kopiere die neu erzeugte englische Ausgabe deshalb vor dem Paketbau aus der separaten Arbeitskopie zurück. Der LAN-Test prüft auch die lokale API und führt beide Python-Blöcke aus `skills/frameboard/SKILL.md` in einem temporären Benutzerprofil aus. Dafür wird Python 3.9 oder neuer benötigt.
+
 ```bash
 unset MANUAL_LANG
 node tools/release/ensemble.mjs

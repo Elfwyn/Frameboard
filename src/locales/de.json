@@ -1,4 +1,11 @@
 {
+  "apiTitle": "Lokale API für KI-Werkzeuge",
+  "apiHint": "Öffne skills/frameboard/SKILL.md in einem KI-Programm mit lokalem Werkzeugzugriff. Programme unter deinem Benutzerkonto können bei aktiver API auch Entwürfe lesen. Bearbeiten speichert Szenen direkt. Cloud-Dienste können Inhalte erhalten.",
+  "apiRead": "Nur lesen",
+  "apiWrite": "Bearbeiten",
+  "apiStop": "API ausschalten",
+  "apiError": "Start fehlgeschlagen. Prüfe, ob die API in einer anderen Instanz läuft oder das Benutzerprofil schreibgeschützt ist.",
+  "apiHelp": "Anleitung und Beispiele",
   "settings": "Einstellungen",
   "lanPort": "LAN-Port",
   "lanPortDefault": "Standard {port}",

@@ -532,6 +532,28 @@ Windows | Check the inbound rules in Windows Defender Firewall with Advanced Sec
 Linux with UFW | Review the rules with “sudo ufw status numbered”. For a logged block, compare the source (SRC), destination (DST), interface (IN) and destination port (DPT) with your session.
 How long does the exception last? | “Stop sharing” leaves the firewall rule in place. Remove the exception when you no longer need it. Avoid opening a range of ports or setting up port forwarding on the router.
 
+[localApi]
+Working with an AI client
+How do I connect an AI client?
+An AI client can read and edit the open storyboard. Frameboard has no built-in language model and requires no provider API key.
+Where do I find the controls? | Open Settings in the Frameboard menu or on the Project tab. Scroll down to the local API. You can leave LAN sharing off.
+What do I need? | Your AI client needs permission to run local tools under the same user account. The skill example uses Python 3.9 or later with no extra packages.
+Give the client its instructions. | In the extracted application folder, open “skills”, then “frameboard”. Ask the client to read SKILL.md as instructions. If it supports Agent Skills, you can import the frameboard folder as a skill. A text-only chat cannot control the app.
+Try “Read only” first. | Click “Read only” in Frameboard. Ask the client to list the titles and durations of the first three scenes. Compare its answer with the window. The skill discovers the connection locally. Never paste credentials or api.json into chat.
+End access. | Click the API badge with the cross at the bottom of the window, or choose “Turn off API” in Settings. To grant write access, switch it off first and then choose “Edit”. The API is off at the next launch.
+Who can see my data? | While access is on, other programs under your account can read drafts too. A cloud client may send results to its provider. For confidential material, use a fully local model and local tools.
+
+[apiExample]
+What can AI do in my storyboard?
+Try these requests on a practice project. Export important work first. Close the picture editor and enable the local API by choosing “Edit” in Settings.
+“Append a three-second scene called Platform.” | The scene appears immediately in the last row. Identify a picture in the gallery for the next step. If the gallery is empty, load an image yourself first.
+“Make the new scene five seconds long and use the first gallery image.” | Check the duration and picture in the row. Frameboard automatically saves table changes. You can also ask for direction notes, dialogue or a new scene order.
+“Push in from the full frame to half width at the centre. Start preview.” | Watch how the framing changes from start to finish. Press Esc to close the preview. Ask the client to undo just its last edit. The image and duration stay in place if the camera move was a separate step.
+In the editor | The client can draw in the open draft, add a picture-in-picture layer or change a transition. A tablet sees completed edits. If you opened or edited the draft yourself, click “Done” to apply it.
+Conflicts | After an edit on the computer or tablet, the client must recheck the state. It can undo only its own uninterrupted sequence of edits. After a timeout, check the window before repeating an action.
+File editing | You can still edit board.json externally. It contains only saved work. Finish the draft and turn off the API first. After editing, wait for Frameboard to reload the file.
+Where are the technical examples? | In the application folder, API.md and the German API.de.md describe the commands. The API controls only the running app. Use “Export project” to keep a backup.
+
 [interface]
 Finding help
 How do I use the ribbon?
@@ -541,7 +563,7 @@ Tab bar | On the left you can undo and redo changes. On the right a tick indicat
 Tools | A coloured number or circle on the picture marks the selection. The editor adapts its tools to that selection. In a narrow window, use the list and arrows to reach the tools.
 Project | The Project tab contains file commands, settings, language and the handbook. Use “Audio track” to load music and “Storyboard” to choose columns.
 Language | Choose German, English, French or Japanese. Your own text stays as written. The language applies to all projects on this device.
-Handbook | Open “Handbook (German)” or press F1 for help with the current tool. Esc or F1 closes help. Playback stays paused. The built-in help in version 0.1.4 is in German.
+Handbook | Open “Handbook (German)” or press F1 for help with the current tool. Esc or F1 closes help. Playback stays paused. The built-in help in version 0.1.5 is in German.
 Search | In the built-in handbook press Ctrl + F and enter a German term or a page number. Press Enter to open the first result.
 Navigation | Use the arrow keys to turn pages. “Themen im Kapitel” lists the topics in this chapter. The back arrow returns to the last topic.
 Which keyboard shortcuts can I use?
@@ -587,6 +609,7 @@ Where can I find a topic?
 Click a term to open the first matching page. If several page numbers appear beside a term, you can also click the one you want.
 Cancel
 Playhead
+AI and API
 Audio markers
 Selection
 Motion arrow

@@ -106,6 +106,28 @@ export function useWorkspace(busy: Ref<boolean>) {
       error.value = errorText(e)
     }
   }
+  async function diskCurrent() {
+    if (reading || writing || dirty.value || !ready.value || error.value) return false
+    try {
+      return (await call('read_board')) === original && !reading && !writing && !dirty.value
+    } catch {
+      return false
+    }
+  }
+  async function saved() {
+    if (saving.value && !conflict.value && !error.value) {
+      await new Promise<void>((resolve) => {
+        const finish = () => {
+          clearTimeout(timer)
+          unwatch()
+          resolve()
+        }
+        const unwatch = watch([saving, conflict, error], finish)
+        const timer = setTimeout(finish, 3000)
+      })
+    }
+    return !saving.value && !conflict.value && !error.value
+  }
   function protect(e: BeforeUnloadEvent) {
     if (dirty.value) {
       e.preventDefault()
@@ -136,5 +158,7 @@ export function useWorkspace(busy: Ref<boolean>) {
     refresh,
     save,
     keepLocal,
+    diskCurrent,
+    saved,
   }
 }

@@ -4,6 +4,8 @@
 
 Frameboard speichert das aktuelle Storyboard in `board.json`. Unter Windows liegt die Datei normalerweise in `%LOCALAPPDATA%\de.amv.frameboard\storyboard`, unter Linux in `$XDG_DATA_HOME/de.amv.frameboard/storyboard`. Wenn `XDG_DATA_HOME` nicht gesetzt ist, verwendet Frameboard `~/.local/share/de.amv.frameboard/storyboard`.
 
+Für den laufenden Editor mit offenem Entwurf gibt es zusätzlich die [lokale API mit Skill](../API.de.md). Beende den Entwurf und schalte die API aus, bevor du direkt an der Datei arbeitest.
+
 ## Wie bearbeite ich die Datei mit einem anderen Programm?
 
 Wenn du die Datei mit einem Skript oder einem Werkzeug wie Codex bearbeitest, müssen beide Programme denselben Arbeitsordner verwenden. Eine Chatverbindung ist dafür nicht eingebaut. Frameboard prüft etwa alle 1,2 Sekunden, ob sich die Datei geändert hat. Während der Bearbeitung oder Wiedergabe wartet es mit dem Laden.

@@ -65,6 +65,7 @@ try {
       'Wie gebe ich ein Projekt weiter?',
       'Probiere die Tutorials aus!',
       'Wie arbeite ich im LAN?',
+      'Wie arbeite ich mit einer KI?',
       'Wo finde ich Hilfe?',
     ],
   )
