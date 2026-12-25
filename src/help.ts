@@ -4,6 +4,10 @@ import { ref } from 'vue'
 export const helpTopic = ref('')
 export function contextualHelp() {
   const hovered = (selector: string) => document.querySelector<HTMLElement>(selector)?.dataset.help
+  if (document.querySelector('.lan-drawer.expanded, .lan-tab:is(:hover, :focus-visible)')) return 'lan'
+  if (document.querySelector('.sync-dialog .q-card__actions')) return 'draftSync'
+  if (document.querySelector('.sync-dialog')) return 'lanTimeout'
+  if (document.querySelector('.remote .connection:hover')) return 'tablet'
   // Quasar submenus are teleported to the document body. Prefer the innermost open tool.
   const panels = Array.from(document.querySelectorAll<HTMLElement>('.q-menu [data-help-panel]'))
   const panel = panels.findLast((p) => p.getClientRects().length)

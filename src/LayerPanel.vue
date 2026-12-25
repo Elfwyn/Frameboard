@@ -5,7 +5,7 @@ import { tr } from './i18n'
 import { layerTypes, type LayerType, type LayerMark, type Layer } from './effects'
 import { panelRows, type Level } from './layerOrder'
 import type { Strip } from './spans'
-import { images, number, sceneImage, type Scene, type Concept } from './model'
+import { thumbnailUrl, images, number, sceneImage, type Scene, type Concept } from './model'
 import ImageControls from './ImageControls.vue'
 import type { ImageLook } from './imageLook'
 import LayerFields from './LayerFields.vue'
@@ -202,7 +202,7 @@ function action(m: LayerMark, a: 'travel' | 'delete' | 'upload' | 'wand') {
         <div class="cutout-picker" data-help-panel="wand">
           <strong>{{ tr('newCutout') }}</strong>
           <div v-for="{ image, title } in sources" :key="image" class="cutout-choice">
-            <img :src="images[image]" alt="" draggable="false" />
+            <img loading="lazy" :src="thumbnailUrl(image)" alt="" draggable="false" />
             <strong :title="title">{{ title }}</strong>
             <div>
               <button v-close-popup class="quick-wand" @click="emit('extract', image, 'wand')">

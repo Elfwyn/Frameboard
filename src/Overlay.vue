@@ -89,6 +89,7 @@ function head(m: Mark) {
       <g
         v-for="m in i < 0 ? [] : [marks[i]]"
         :data-mark="i"
+        :data-object="m.id"
         :data-kind="m.type"
         :transform="isLayer(m) ? motifTransform(m) : undefined"
         :class="{ 'selected-mark': i === selected }"

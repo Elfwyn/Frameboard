@@ -104,7 +104,8 @@ const api: Connect.NextHandleFunction = async (req, res, next) => {
     res.writeHead(409).end((e as Error).message)
   }
 }
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  build: mode === 'lan' ? { outDir: 'dist-editor', rollupOptions: { input: 'editor.html' } } : {},
   plugins: [
     vue({ template: { transformAssetUrls } }),
     quasar(),
@@ -129,4 +130,4 @@ export default defineConfig({
     watch: { ignored: ['**/storyboard/**', '**/src-tauri/**'] },
   },
   preview: { cors: false },
-})
+}))

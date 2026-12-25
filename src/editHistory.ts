@@ -6,10 +6,10 @@ export function editHistory<T>(read: () => T, restore: (snapshot: T) => void, li
   const future = shallowReactive<T[]>([])
   let restoring = false
   let slider: HTMLInputElement | undefined
-  function remember(previous = read()) {
+  function remember(previous = read(), independent = false) {
     if (restoring) return
     const input = document.activeElement
-    if (input instanceof HTMLInputElement && input.type === 'range') {
+    if (!independent && input instanceof HTMLInputElement && input.type === 'range') {
       if (input === slider) return
       slider = input
       const done = () => {

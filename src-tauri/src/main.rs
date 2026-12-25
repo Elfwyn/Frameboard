@@ -2,6 +2,7 @@
 
 mod audio;
 mod clips;
+mod lan;
 mod video;
 use base64::{engine::general_purpose::STANDARD, Engine};
 use std::{fs, io::Write, path::PathBuf};
@@ -103,7 +104,11 @@ fn checked_image(name: &str) -> Result<PathBuf, String> {
     {
         return Err("ERR:badFile".into());
     }
-    Ok(folder().join("images").join(name))
+    let dir = folder().join("images");
+    if dir.is_symlink() {
+        return Err("ERR:noLinks".into());
+    }
+    Ok(dir.join(name))
 }
 
 #[tauri::command]
@@ -175,6 +180,8 @@ fn main() {
             WORKSPACE.set(path).expect("workspace already set");
             Ok(())
         })
+        .manage(lan::Server::default())
+        .on_page_load(|view, _| lan::stop_share(view.state::<lan::Server>()))
         .manage(clips::Export::default())
         .manage(video::Video::default())
         .manage(video::Folder::default())
@@ -182,6 +189,10 @@ fn main() {
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
             read_board,
+            lan::share_addresses,
+            lan::start_share,
+            lan::publish_share,
+            lan::stop_share,
             start_in_rhythm,
             clips::export_clips,
             clips::preview_source,

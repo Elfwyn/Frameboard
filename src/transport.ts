@@ -12,7 +12,7 @@ import {
 } from 'vue'
 import { invoke, isTauri } from '@tauri-apps/api/core'
 import { Notify } from 'quasar'
-import { browserRequest, call, dataUrl, type Board, type Track } from './model'
+import { mediaRoot, browserRequest, call, dataUrl, type Board, type Track } from './model'
 import { clamp } from './motion'
 import { audioExtension } from './audioFormats'
 import { timeline } from './time'
@@ -29,11 +29,16 @@ export async function storeAudio(label: string, data: string, sourceName = label
 async function prepareBrowser(name: string) {
   const context = new OfflineAudioContext(2, 1, 44100)
   const decode = async (command: string) => {
-    const response = await browserRequest(command, { name })
+    const response = mediaRoot
+      ? await fetch(mediaRoot + 'audio/' + name)
+      : await browserRequest(command, { name })
     return context.decodeAudioData(await response.arrayBuffer())
   }
   // Chromium builds differ in their support for AAC, ALAC and other codecs.
-  const audio = await decode('original_audio').catch(() => decode('decoded_audio'))
+  const audio = await decode('original_audio').catch((e) => {
+    if (mediaRoot) throw e
+    return decode('decoded_audio')
+  })
   const peaks = new Uint8Array(Math.ceil(audio.duration * 500))
   for (let c = 0; c < audio.numberOfChannels; c++) {
     const channel = audio.getChannelData(c)

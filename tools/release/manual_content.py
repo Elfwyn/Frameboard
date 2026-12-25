@@ -698,7 +698,7 @@ page(
         ),
         (
             "Verlauf",
-            "Mit den beiden Pfeilen unten kannst du die letzten Schritte im Bildeditor einzeln rückgängig machen oder wiederholen.",
+            "Die Pfeile unten nehmen Schritte zurück oder wiederholen sie. Über die Lasche „LAN“ bearbeitest du den Entwurf auch auf einem Tablet (Kapitel 9).",
         ),
         (
             "Abschluss",
@@ -1652,6 +1652,162 @@ page(
     ),
 )
 
+chapter("Wie arbeite ich im LAN?")
+page(
+    "lan",
+    "Wie verbinde ich mein Tablet?",
+    "Verbinde beide Geräte mit demselben Heimnetz. Öffne am Rechner ein Szenenbild. Im Browser auf dem Tablet erscheint nur der Bildeditor. Du musst dort nichts installieren.",
+    aside(
+        "lan-button", 208, 122,
+        (
+            "Wo finde ich die Freigabe?",
+            "Links am Bild sitzt die Lasche „LAN“, gegenüber von Galerie und Ebenen. Klicke oder tippe darauf. Beende vorher das Freistellen oder Zuschneiden.",
+        ),
+        crop=(0, 0.20, 0.46, 0.66),
+    ),
+    aside(
+        "lan-start", 248, 146,
+        (
+            "Wer darf mitarbeiten?",
+            "Wer den Link hat und den Rechner erreicht, kann Bilder und Tonspur abrufen, den Entwurf ändern, speichern und verwerfen. Nutze nur dein vertrautes Heimnetz. Lass Frameboard geöffnet und den Rechner wach.",
+        ),
+        crop="fit",
+    ),
+    steps(
+        1,
+        (
+            "Gib den Bildeditor frei.",
+            "Falls mehrere Adressen erscheinen, wähle unter „IPv4“ den Anschluss zum Heimnetz. Klicke auf „Freigabe starten“. Der QR-Code bleibt zunächst sichtbar.",
+        ),
+        (
+            "Öffne die Einladung auf dem zweiten Gerät.",
+            "Scanne den QR-Code mit der Kamera und öffne den erkannten Link im Browser. Alternativ klickst du am Rechner ins Adressfeld und kopierst die ganze markierte Adresse einschließlich des Schlüssels hinter dem Zeichen #. Übertrage sie vertraulich.",
+        ),
+        (
+            "Vergleiche die Szene auf beiden Geräten.",
+            "Sobald der Browser den Empfang des Entwurfs bestätigt, fährt die Lasche ein. „LAN aktiv“ zeigt Code und Adresse erneut. Die Lasche bleibt dann offen, bis du sie schließt. Einklappen beendet die Freigabe nicht.",
+        ),
+    ),
+    tip(
+        "Halte Link und QR-Code geheim.",
+        "HTTP und WebSocket übertragen die Daten unverschlüsselt. Nutze kein öffentliches WLAN. Falls der Link bekannt geworden ist, klicke auf „LAN aktiv“ und „Freigabe beenden“. Starte bei Bedarf eine neue Sitzung.",
+        "lanTimeout",
+    ),
+)
+
+page(
+    "tablet",
+    "Wie zeichne ich mit dem Stift?",
+    "Probiere den Abgleich mit einem kleinen Zeichen aus. Lege das Tablet quer. Du kannst auch mit dem Finger oder der Maus arbeiten.",
+    fig(
+        "lan-tablet", 288,
+        "Im Reiter „Zeichnen & Regie“ liegt „Freihand“ rechts neben dem Hinweispfeil.", crop="fit",
+    ),
+    steps(
+        1,
+        (
+            "Zeichne eine Linie.",
+            "Tippe auf „Freihand“ und ziehe den Stift über das Bild. Hebe ihn ab. Erst jetzt erscheint der fertige Strich am Rechner. Nimm ihn dort mit dem linken Pfeil zurück und hole ihn am Tablet mit dem rechten Pfeil wieder.",
+        ),
+        (
+            "Setze ein Motiv ins Bild.",
+            "Öffne rechts die „Konzeptgalerie“ und wähle ein Motiv. Unter „Ebenen“ kannst du es auswählen und seine Reihenfolge ändern. Nutze links die Lupen und die Hand, um Details zu prüfen. Beim Freistellen kannst du zur Auswahl malen oder Teile entfernen.",
+        ),
+        (
+            "Prüfe die Wirkung.",
+            "Tippe auf „Entwurf abspielen“. Die Vorschau nutzt die Szenenbilder und die Tonspur, sofern der Browser ihr Format unterstützt. Externe Originalvideos bleiben am Rechner.",
+        ),
+    ),
+    tip(
+        "Wie lade ich ein Bild vom Tablet?",
+        "Wähle unter „Bild“ je nach Szene „Bild laden“ oder „Bild ersetzen“ und eine PNG-, JPEG- oder WebP-Datei bis 20 MB. Der Import bleibt auch nach „Abbrechen“ in der Projektgalerie am Rechner.",
+        "layers",
+    ),
+)
+
+page(
+    "draftSync",
+    "Welcher Entwurf bleibt erhalten?",
+    "Der Rechner verwaltet das Projekt und den gemeinsamen Entwurf. Wechselt euch ab und wartet, bis „Abgleich läuft …“ verschwindet. Prüft das Ergebnis auf beiden Geräten.",
+    rows(
+        (
+            "Gemeinsamer Verlauf",
+            "Zeichnen, Verschieben, Löschen und Änderungen an Ebenen erscheinen nach Abschluss des Schritts auf der anderen Seite. Rückgängig und Wiederholen gelten auch für Schritte des anderen Geräts.",
+        ),
+        (
+            "Unterbrechung",
+            "Lass den Tab offen. Der Browser wartet und verbindet sich automatisch wieder. Beim Neuladen können unbestätigte Schritte verloren gehen. Der Browser speichert keine eigene Projektdatei.",
+        ),
+    ),
+    aside(
+        "lan-conflict", 287, 116,
+        (
+            "Zwei Änderungen zugleich",
+            "Hat sich der Stand am Rechner inzwischen geändert, kann der Browser nachfragen. Vergleicht beide Bilder. Frameboard führt die Entwürfe nicht automatisch zusammen.",
+        ),
+        crop="fit",
+    ),
+    rows(
+        (
+            "Stand vom Rechner übernehmen",
+            "Der Browser lädt den aktuellen Stand. Seine noch nicht übernommenen Änderungen gehen verloren.",
+        ),
+        (
+            "Rechner mit meinem Stand überschreiben",
+            "Nur beim selben offenen Entwurf verfügbar. Der gesamte Browserentwurf ersetzt den Stand am Rechner. Neuere Änderungen dort gehen verloren. Wähle das nur nach Absprache.",
+        ),
+    ),
+    wide(
+        "Wie schließe ich die Szene ab?",
+        "Beende zuerst das Freistellen oder Zuschneiden. Im Bildeditor übernimmt „Fertig“ den Entwurf ins Projekt. „Abbrechen“ verwirft die Änderungen seit dem Öffnen. Beides gilt für alle. Der Browser wartet, bis du am Rechner das nächste Bild öffnest. Die Freigabe folgt auch dieser Szene.",
+    ),
+    tip(
+        "Wie beende ich den Zugriff?",
+        "Klicke am Rechner auf „LAN aktiv“ und „Freigabe beenden“. Ein Projektwechsel oder das Beenden der App beendet die Sitzung ebenfalls. Ein geschlossener Browser-Tab allein beendet die Freigabe nicht.",
+        "lanTimeout",
+    ),
+)
+
+page(
+    "lanTimeout",
+    "Warum erreiche ich den Rechner nicht?",
+    "Bei einer Netzwerkzeitüberschreitung prüfst du zuerst die laufende Freigabe. Ist der Editor schon geladen, lass den Tab mit dem offenen Entwurf stehen.",
+    steps(
+        1,
+        (
+            "Prüfe die Einladung am Rechner.",
+            "Öffne „LAN aktiv“. Fehlt die Anzeige, starte die Freigabe im Bildeditor. Nach jedem Start brauchst du den neuen Link. Die Adresse kann sich ändern, der Port wird neu gewählt und der alte Schlüssel gilt nicht mehr.",
+        ),
+        (
+            "Vergleiche Adresse und Port.",
+            "Der Port ist die Zahl hinter dem Doppelpunkt direkt nach der IPv4-Adresse. Prüfe, ob der Browser die aktuelle Adresse mit diesem Port und HTTP verwendet. Für einen neuen Verbindungsversuch scanne den aktuellen Code in einem zweiten Tab.",
+        ),
+        (
+            "Prüfe die Verbindung der Geräte.",
+            "Ein Gastnetz oder die Geräteisolierung im WLAN kann direkte Verbindungen blockieren. Nutze das vertraute Heimnetz auf beiden Geräten. Bei mehreren Anschlüssen prüfe, ob die Freigabe die passende IPv4-Adresse verwendet.",
+        ),
+    ),
+    wide(
+        "Wie prüfe ich die Firewall, ohne sie auszuschalten?",
+        "Suche im Firewall-Protokoll des Rechners zur Uhrzeit des Versuchs nach einer blockierten Verbindung vom Tablet zum aktuellen TCP-Port. Falls nötig, erlaube eingehend nur die IP-Adresse des Tablets am Heimnetzanschluss zur gewählten Rechneradresse und genau diesem TCP-Port.",
+    ),
+    rows(
+        (
+            "Windows",
+            "Prüfe in der Defender-Firewall mit erweiterter Sicherheit die eingehenden Regeln. Begrenze eine Ausnahme auf das private Profil, die beiden IP-Adressen und den lokalen Port.",
+        ),
+        (
+            "Linux mit UFW",
+            "Prüfe mit „sudo ufw status numbered“ die Regeln. Vergleiche bei einem protokollierten Block die Quelle (SRC), das Ziel (DST), den Anschluss (IN) und den Zielport (DPT) mit deiner Freigabe.",
+        ),
+    ),
+    tip(
+        "Räume die Ausnahme nach der Sitzung wieder auf.",
+        "Die Firewall-Regel bleibt nach „Freigabe beenden“ bestehen. Entferne gezielt die eingerichtete Ausnahme. Öffne keinen Portbereich und richte keine Weiterleitung am Router ein.",
+        "lan",
+    ),
+)
+
 chapter("Wo finde ich Hilfe?")
 page(
     "interface",
@@ -1841,6 +1997,7 @@ page(
             ("Bildspuren", ["spans", "study"]),
             ("Blendendauer", ["transition", "handles"]),
             ("BPM", ["beats"]),
+            ("Browser", ["lan"]),
             ("Deckkraft", ["look", "move"]),
             ("Dialog", ["notes"]),
             ("Drehung", ["look", "mask"]),
@@ -1851,6 +2008,7 @@ page(
             ("Export", ["share", "clips"]),
             ("Filter", ["crop"]),
             ("Filmklappe", ["four", "mark"]),
+            ("Firewall", ["lanTimeout"]),
             ("Freistellung", ["mask", "wand"]),
             ("Galerie", ["gallery", "layers"]),
             ("Größe einer Figur", ["look", "mask"]),
@@ -1858,6 +2016,7 @@ page(
             ("Kamerafahrt", ["camera", "cue"]),
             ("Kapitel", ["import", "mark"]),
             ("Konturpunkte", ["mask", "wand"]),
+            ("LAN", ["lan"]),
             ("Lyrics", ["music", "notes"]),
             ("Maske", ["mask", "originals"]),
             ("Menüband", ["interface", "look"]),
@@ -1870,6 +2029,7 @@ page(
             ("PDF", ["share"]),
             ("Programm starten", ["firstSteps", "start"]),
             ("Projektwechsel", ["save", "start"]),
+            ("QR-Code", ["lan"]),
             ("Rechner wechseln", ["save", "four"]),
             ("Regiezeichen", ["camera", "share"]),
             ("Rhythmus", ["rhythm", "beats"]),
@@ -1886,14 +2046,17 @@ page(
             ("Startzeit", ["times", "music"]),
             ("Szenen teilen", ["cuts"]),
             ("Szenenübersicht", ["rail"]),
+            ("Tablet", ["tablet"]),
             ("Taktmarken", ["rhythm", "cuts"]),
             ("Tastenkürzel", ["keys"]),
             ("Tutorials", ["firstSteps", "cutExercise"]),
             ("Übergänge", ["transition", "handles"]),
+            ("Verbindung unterbrochen", ["draftSync"]),
             ("Videomarke", ["mark", "originals"]),
             ("Vorschau", ["preview", "originals"]),
             ("Zauberstab", ["wand", "mask"]),
             ("Zeitfenster", ["move", "cue"]),
+            ("Zeitüberschreitung", ["lanTimeout"]),
             ("Zoom", ["camera", "crop"]),
         ],
     ),

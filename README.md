@@ -11,6 +11,22 @@ Unter [Releases](https://github.com/Elfwyn/Frameboard/releases/latest) findest d
 
 Beide Pakete enthalten FFmpeg, FFprobe, alle Schriften und Symbole sowie das [deutsche Handbuch](docs/Frameboard-Handbuch.pdf). Du kannst Frameboard und das Handbuch offline verwenden. Die drei Tutorials in Kapitel 8 beginnen auf Seite 39. Die [Beispielprojekte und Übungsdateien](docs/Beispiele.zip) liegen beiden Paketen bei und sind auch separat verfügbar.
 
+## Wie zeichne ich mit einem Tablet im LAN?
+
+1. Verbinde beide Geräte mit demselben **vertrauenswürdigen privaten Netz**. Öffne in der Desktop-App eine Szene zum Bearbeiten. Öffne am linken Rand des Bildeditors die Lasche **LAN**. Falls mehrere IPv4-Adressen angeboten werden, wähle die deines lokalen Netzes. Klicke auf **Freigabe starten**.
+2. Scanne den QR-Code oder öffne den vollständigen Link im Browser. Lass die App laufen. Erst wenn der Browser den Empfang des Entwurfs bestätigt, fährt die Lasche automatisch ein. Tippe auf **LAN aktiv**, um sie erneut zu öffnen. Sie bleibt dann offen, bis du sie wieder schließt. Einklappen beendet die Freigabe nicht.
+3. Zeichne mit Stift, Finger oder Maus. Das Menüband bietet die Werkzeuge, die rechten Reiter öffnen Galerie und Ebenen. Auf Touchgeräten kannst du links zoomen und mit der Hand die vergrößerte Ansicht verschieben. Beim Freistellen kannst du zur Auswahl malen oder Teile entfernen.
+4. Über **Bild** kannst du ein PNG-, JPEG- oder WebP-Bild bis 20 MB vom Browsergerät importieren. Es landet direkt in der Projektgalerie am Rechner und bleibt auch beim Verwerfen der Zeichnung erhalten.
+5. **Fertig** übernimmt den Entwurf am Rechner. **Abbrechen** verwirft ihn für alle. Öffne danach am Rechner eine weitere Szene, um im gleichen Browser weiterzuarbeiten. Zum Abschalten klicke am Rechner auf **LAN aktiv → Freigabe beenden**. Ein Projektwechsel oder das Beenden der App beendet die Sitzung ebenfalls.
+
+Kapitel 9 im [Handbuch](docs/Frameboard-Handbuch.pdf#page=44) führt dich auf den Seiten 44 bis 47 durch die gemeinsame Bearbeitung. F1 an der LAN-Lasche öffnet die Anleitung in der App.
+
+**Netzwerkzeitüberschreitung?** Prüfe zuerst die aktuelle Einladung unter **LAN aktiv**, den Anschluss zum Heimnetz und die WLAN-Geräteisolierung. Bei jedem Start wird der Port neu gewählt. Falls die Firewall den Zugriff blockiert, beschränke die eingehende Ausnahme auf den Heimnetzanschluss, die IP des Tablets, die Zieladresse des Rechners und den angezeigten TCP-Port. Entferne die Regel anschließend gezielt. Sie bleibt beim Beenden der Freigabe bestehen.
+
+**Halte den Link geheim.** HTTP und WebSocket sind unverschlüsselt. Wer den Link hat, kann den jeweiligen Entwurf bearbeiten, speichern und verwerfen sowie die Projektbilder und die Tonspur abrufen. Gib den Port nicht ins Internet frei. Bei jedem Start entsteht ein neuer Link.
+
+Abgeschlossene Schritte und der Verlauf für Rückgängig und Wiederholen sind gemeinsam. Während einer Unterbrechung wartet der Browser auf die Wiederverbindung. Bei konkurrierenden Änderungen kannst du den Stand des Rechners übernehmen oder, solange dieselbe Szene offen ist, ausdrücklich mit deinem Entwurf überschreiben. Warte vor dem Neuladen auf das Ende des Abgleichs. Der Browser speichert kein eigenes Projekt. Die Vorschau verwendet die Bilder des Storyboards und die vom Browser unterstützte Tonspur. Externe Originalvideos bleiben am Rechner.
+
 ## Wie baue ich Frameboard aus dem Quellcode?
 
 Das Backend ist in Rust geschrieben. Die Desktop-App verwendet Tauri 2. Die Oberfläche basiert auf Vue 3, TypeScript und Quasar.
@@ -45,3 +61,7 @@ cargo test --manifest-path src-tauri/Cargo.toml --release
 ```
 
 Die Medientests benötigen eine FFmpeg-Installation mit Testquellen und dem Encoder libx264. Weitere Testbefehle findest du in [package.json](package.json). Die [Beschreibung des Datenformats](docs/Datenformat.md) erklärt, wie Frameboard Szenen und Medien speichert.
+
+Für die LAN-Freigabe erzeugt `npm run build` zusätzlich den Browser-Editor in `dist-editor/`. Rust bettet ihn beim Kompilieren ein. Auch `npm run desktop` baut diesen Teil beim Start. Starte die Desktop-App nach Änderungen am Browser-Editor neu. Der reine Vite-Modus bietet keine LAN-Freigabe.
+
+Mit `npm run test:lan` nach `npm run build` testest du unter Linux die gebaute Tauri-App mit Chromium. Der Test braucht ein Display und eine private IPv4-Adresse. Er öffnet vorübergehend einen LAN-Port für ein temporäres Beispielprojekt und beendet die Freigabe am Testende.

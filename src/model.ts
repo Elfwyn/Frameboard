@@ -1,3 +1,4 @@
+import { uuid } from './identity'
 import { validLook, type ImageLook } from './imageLook'
 import { filters, filterImage, type ImageFilter } from './filters'
 import { validCrop, type Crop } from './crop'
@@ -9,6 +10,7 @@ import { invoke, isTauri } from '@tauri-apps/api/core'
 import { reactive } from 'vue'
 export type Point = [number, number]
 export type Mark = {
+  id?: string
   layer?: Layer
   type: LayerType | 'pen' | 'arrow' | 'zoom' | 'start' | 'note' | 'text'
   color: string
@@ -67,7 +69,7 @@ export type Board = {
   scenes: Scene[]
 }
 export const empty = (): Scene => ({
-  id: crypto.randomUUID(),
+  id: uuid(),
   image: '',
   title: '',
   action: '',
@@ -89,6 +91,13 @@ export const empty = (): Scene => ({
 export const number = (i: number) => String(i + 1).padStart(2, '0')
 export const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value))
 export const images = reactive<Record<string, string>>({})
+export let mediaRoot = ''
+export function setMediaRoot(root: string) {
+  mediaRoot = root
+}
+export function thumbnailUrl(name: string) {
+  return mediaRoot ? mediaRoot + 'thumb/' + name : images[name]
+}
 export async function call(command: string, args: Record<string, string> = {}) {
   if (isTauri()) return invoke<string>(command, args)
   return (await browserRequest(command, args)).text()
@@ -213,6 +222,13 @@ export function parse(raw: string): Board {
     )
   )
     throw Error(tr('badBoard'))
+  // Legacy marks gain an ID in memory. Loading alone never writes the board.
+  const ids = new Set<string>()
+  for (const scene of b.scenes)
+    for (const m of scene.marks) {
+      if (!m.id || typeof m.id !== 'string' || ids.has(m.id)) m.id = uuid()
+      ids.add(m.id)
+    }
   return b
 }
 export function sceneImages(board: Board) {
@@ -252,7 +268,7 @@ export async function loadImages(board: Board) {
 export async function addImage(url: string) {
   const match = url.match(/^data:image\/(png|jpeg|webp);base64,(.+)$/)
   if (!match) throw Error(tr('badImage'))
-  const name = crypto.randomUUID() + '.' + match[1]
+  const name = uuid() + '.' + match[1]
   await call('add_image', { name, data: match[2] })
   images[name] = url
   return name

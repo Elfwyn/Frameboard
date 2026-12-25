@@ -26,6 +26,8 @@ Das Feld `transition` enthält einen [Übergang](../src/motion.ts). Der Wert `tr
 
 ## Wie beschreibt Frameboard Zeichnungen und Ebenen?
 
+Jedes Zeichenobjekt in `marks` hat eine projektweit eindeutige `id`. Behalte sie bei Änderungen und beim Verschieben bei und vergib für echte Kopien neue IDs. Bei älteren Dateien ergänzt Frameboard fehlende oder doppelte IDs im Arbeitsspeicher. Sie werden bei der nächsten Projektänderung mitgespeichert. Die separate `layer.orderId` für die Ebenenreihenfolge bleibt erhalten.
+
 Die Elemente in `marks` liegen auf einer Fläche von 1280 × 720 Einheiten. Der Ursprung liegt oben links. Die Punkte `a` und `b` enthalten jeweils die Koordinaten `[x, y]`. Die Farbe `color` hat das Format `#rrggbb`. Die Strichstärke steht in `width`.
 
 Für einen Schwenk verwendest du einen Pfeil vom Typ `arrow`. Für eine Kamerafahrt kannst du je einen Start- und Zielrahmen vom Typ `start` und `zoom` im Format 16:9 angeben. Das Feld `camera` beschreibt die Bewegung in Kurzform. Eine Freihandlinie vom Typ `pen` braucht eine Punktliste in `points`. Bei einer Beschriftung vom Typ `text` steht der Inhalt in `text`. Ein Pfeil vom Typ `note` dient nur als Hinweis.

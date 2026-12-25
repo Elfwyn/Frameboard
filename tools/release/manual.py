@@ -52,7 +52,8 @@ pale = "#EDF1F5"
 rose = "#FCF0E7"
 white = "#FFFFFF"
 tutorial = "#00665E"
-register_step = 16.3
+version = json.loads(Path("package.json").read_text())["version"]
+register_step = 15.0
 L = 39
 R = W - L
 width = R - L
@@ -151,7 +152,7 @@ rect(0, 0, W, H, paper)
 c.bookmarkPage("p1")
 c.addOutlineEntry("Frameboard", "p1")
 txt(L, 40, "HANDBUCH     /     WINDOWS  +  LINUX", 10, "M", slate)
-txt(R, 40, "AUSGABE  0.1.2", 10, "M", red, "right")
+txt(R, 40, f"AUSGABE  {version}", 10, "M", red, "right")
 line(L, 54, R, 54, ink, 1)
 txt(L - 3, 136, "Frameboard", 68, "H")
 txt(L + 1, 174, "So planst du deinen Film.", 23, "K", red)
@@ -191,7 +192,7 @@ pages = [
 ]
 numbers = {item[0]: i for i, (_, item) in enumerate(pages, 3)}
 assert len(numbers) == len(pages)
-palette = [red, blue, green, "#79476E", "#226288", "#1C7167", "#9A4822", tutorial, slate]
+palette = [red, blue, green, "#79476E", "#226288", "#1C7167", "#9A4822", tutorial, "#16655F", slate]
 
 
 def jump(key, x, y, w, h):
@@ -225,7 +226,7 @@ def header(title, intro, chapter=None):
 
 def footer():
     line(L, 795, R, 795)
-    txt(L, 815, "FRAMEBOARD   /   0.1.2", 8.5, "M", slate)
+    txt(L, 815, f"FRAMEBOARD   /   {version}", 8.5, "M", slate)
     for x, label, k in [
         (309, "INHALT", 2),
         (390, "REGISTER", numbers["index"]),

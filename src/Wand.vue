@@ -7,7 +7,13 @@ import type { LayerMark } from './effects'
 import type { Crop } from './crop'
 import { clamp } from './motion'
 import { tr } from './i18n'
-const props = defineProps<{ src: string; existing?: LayerMark; crop?: Crop; space: boolean }>()
+const props = defineProps<{
+  src: string
+  existing?: LayerMark
+  crop?: Crop
+  space: boolean
+  paint?: 0 | 1
+}>()
 const emit = defineEmits<{ apply: [rings: Point[][]]; cancel: []; error: [] }>()
 const w = 960,
   h = 540
@@ -136,7 +142,7 @@ function start(e: PointerEvent) {
     last: p,
     clientX: e.clientX,
     tolerance: tolerance.value,
-    paint: e.altKey ? 0 : e.shiftKey ? 1 : undefined,
+    paint: e.altKey ? 0 : e.shiftKey ? 1 : props.paint,
   }
   move(e)
 }
@@ -144,7 +150,7 @@ function move(e: PointerEvent) {
   if (!original) return
   const p = at(e)
   cursor.value = p
-  painting.value = e.altKey || e.shiftKey
+  painting.value = e.altKey || e.shiftKey || props.paint !== undefined
   if (!gesture || e.pointerId !== gesture.id) return
   const g = gesture
   if (g.paint !== undefined) {

@@ -64,6 +64,7 @@ try {
       'Wie prüfe ich meinen Film?',
       'Wie gebe ich ein Projekt weiter?',
       'Probiere die Tutorials aus!',
+      'Wie arbeite ich im LAN?',
       'Wo finde ich Hilfe?',
     ],
   )
@@ -88,6 +89,12 @@ try {
     if (['times', 'move', 'scenes', 'mask', 'index', 'firstPictures'].includes(p.key)) await shot(p.key)
   }
   for (const [term, target] of [
+    ['LAN', 'lan'],
+    ['QR-Code', 'lan'],
+    ['Stift', 'tablet'],
+    ['Konflikt', 'draftSync'],
+    ['Netzwerkzeitüberschreitung', 'lanTimeout'],
+    ['Firewall', 'lanTimeout'],
     ['Audio Marker', 'rhythm'],
     ['Erste Schritte', 'firstSteps'],
     ['Neues Projekt', 'start'],

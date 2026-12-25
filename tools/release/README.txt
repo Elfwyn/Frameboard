@@ -20,6 +20,22 @@ Du kannst das Handbuch auch in der App lesen. Wenn du bei der
 Arbeit eine Frage hast, drücke F1. Frameboard öffnet die Hilfe
 zum aktuellen Werkzeug. Beide Fassungen sind offline verfügbar.
 
+Wie zeichne ich auf einem Tablet?
+---------------------------------------------------------------
+Kapitel 9 auf den Seiten 44 bis 47 erklärt den LAN-Editor. Öffne
+ein Szenenbild und links die Lasche „LAN“. Klicke auf „Freigabe
+starten“ und scanne den QR-Code mit dem Tablet. Lass die App am
+Rechner geöffnet. Nach dem ersten bestätigten Abgleich fährt die
+Lasche ein. „LAN aktiv“ öffnet sie wieder. Nur „Freigabe beenden“
+schaltet den Zugriff gezielt ab.
+
+Verwende nur ein vertrautes Netz. Die Übertragung ist unverschlüsselt.
+Halte den Link geheim. Wer darüber zugreift, kann die Projektbilder
+und die Tonspur abrufen und den Entwurf ändern oder verwerfen.
+Bei Zeitüberschreitung prüfe den aktuellen Link und den TCP-Port.
+Der Port kann wechseln. Firewall-Ausnahmen bleiben bestehen.
+Wie du den Zugriff gezielt begrenzt, steht auf Seite 47.
+
 Wie probiere ich Frameboard aus?
 ---------------------------------------------------------------
 Auf den Seiten 39 bis 43 zeigen dir drei Tutorials, wie du mit

@@ -1,10 +1,10 @@
 {
   "$schema":"https://schema.tauri.app/config/2",
   "productName": "Frameboard",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "identifier": "de.amv.frameboard",
   "build": {
-    "beforeDevCommand": "npm run dev",
+    "beforeDevCommand": "npm run build:editor && npm run dev",
     "devUrl": "http://localhost:5173",
     "beforeBuildCommand": "npm run build",
     "frontendDist": "../dist"

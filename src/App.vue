@@ -51,12 +51,16 @@ import LayerStack from './LayerStack.vue'
 import Handbook from './Handbook.vue'
 import { helpTopic } from './help'
 import Options from './Options.vue'
+import Share from './Share.vue'
 import Editor from './Editor.vue'
 import Player from './Player.vue'
+const liveEditor = shallowRef<InstanceType<typeof Editor>>()
+const share = ref<InstanceType<typeof Share>>()
 function openEditor(scene: Scene) {
   transport.pause()
   chosenId.value = scene.id
   editor.value = clone(scene)
+  for (const m of editor.value.marks) m.id ??= crypto.randomUUID()
   nextTick(() => {
     const row = document.getElementById('row-' + scene.id)
     row?.scrollIntoView({ block: 'start', inline: 'start', behavior: 'instant' })
@@ -361,7 +365,9 @@ function add(i: number, source?: Scene) {
   checkpoint()
   const s = source ? { ...clone(source), id: crypto.randomUUID() } : empty()
   // Duplicated local marks may overlap the original span in the new scene.
-  for (const { layer } of s.marks) {
+  for (const mark of s.marks) {
+    mark.id = crypto.randomUUID()
+    const { layer } = mark
     if (!layer?.orderId) continue
     const old = layer.orderId
     const id = (layer.orderId = crypto.randomUUID())
@@ -717,6 +723,16 @@ onUnmounted(() => window.removeEventListener('keydown', key))
 </script>
 <template>
   <div class="ribbon-space" :class="{ 'with-rail': hasRail }" @focusin="focus" @focusout="focus">
+    <Share
+      v-if="isTauri()"
+      ref="share"
+      :editor="liveEditor"
+      :board="board"
+      :blocked="play !== undefined || !!helpTopic"
+      :warning="conflict ? tr('unsaved') : error"
+      @append="appendConcepts([$event])"
+      @discard="editor = undefined"
+    />
     <Handbook @open="transport.pause()" />
     <header :inert="!!editor || rhythmOpen">
       <input
@@ -1505,6 +1521,8 @@ onUnmounted(() => window.removeEventListener('keydown', key))
               </article>
               <Editor
                 v-if="editor && editor.id === s.id"
+                :ref="(el) => (liveEditor = el as InstanceType<typeof Editor>)"
+                @changed="share?.changed()"
                 :scene="scenes[i]"
                 :scenes="scenes"
                 :gallery="board.gallery || []"

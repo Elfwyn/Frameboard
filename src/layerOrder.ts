@@ -1,3 +1,4 @@
+import { uuid } from './identity'
 import type { LayerMark } from './effects'
 import type { Scene } from './model'
 import type { Strip } from './spans'
@@ -38,5 +39,5 @@ export function saveOrder(scene: Scene, rows: Level[]) {
       return
     }
   }
-  scene.layerOrder = rows.map((m) => (m ? (m.layer.orderId ??= crypto.randomUUID()) : null))
+  scene.layerOrder = rows.map((m) => (m ? (m.layer.orderId ??= uuid()) : null))
 }

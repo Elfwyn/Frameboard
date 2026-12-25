@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { uuid } from './identity'
+import type { Draft, History, Action } from './sharedDraft'
+import { thumbnailUrl } from './model'
 import Ribbon from './Ribbon.vue'
 import Cmd from './RibbonButton.vue'
 import { ribbonVisible } from './ribbon'
@@ -47,8 +50,17 @@ const props = defineProps<{
   gallery: Concept[]
   previewing: boolean
   strips: Strip[]
+  remote?: History
+  uploadImage?: (url: string, title: string) => Promise<string>
+  initialLinked?: Record<number, Scene>
 }>()
-const emit = defineEmits<{ preview: [rows: Scene[]]; save: [s: Scene, linked: Scene[]]; close: [] }>()
+const emit = defineEmits<{
+  changed: []
+  action: [action: Action]
+  preview: [rows: Scene[]]
+  save: [s: Scene, linked: Scene[]]
+  close: []
+}>()
 const $q = useQuasar()
 const draft = defineModel<Scene>('draft', { required: true })
 const index = props.scenes.findIndex((s) => s.id === props.scene.id)
@@ -56,7 +68,7 @@ const index = props.scenes.findIndex((s) => s.id === props.scene.id)
 // marks in frames have scene-relative timing and must never be written back.
 const owners = [...new Set(props.strips.filter((bar) => bar.owner < index).map((bar) => bar.owner))]
 const linked = ref<Record<number, Scene>>(
-  Object.fromEntries(owners.map((i) => [i, clone(props.scenes[i])])),
+  props.initialLinked ?? Object.fromEntries(owners.map((i) => [i, clone(props.scenes[i])])),
 )
 const editScenes = computed(() =>
   props.scenes.map((s, i) => (i === index ? draft.value : (linked.value[i] ?? s))),
@@ -260,6 +272,7 @@ function endWand(rings?: Point[][]) {
   const settings = wand.value
   if (!settings) return
   reset()
+  paint.value = undefined
   wand.value = undefined
   if (!rings?.length) return
   remember()
@@ -277,6 +290,7 @@ function endWand(rings?: Point[][]) {
     selected.value =
       draft.value.marks.push({
         ...shape,
+        id: uuid(),
         type: 'mask',
         color: '#974887',
         width: 3,
@@ -378,6 +392,22 @@ function runPreview() {
 }
 const armed = ref<Tool>()
 const selectOnly = ref(false)
+const hand = ref(false)
+const paint = ref<0 | 1>()
+function setPaint(mode: 0 | 1) {
+  hand.value = false
+  paint.value = paint.value === mode ? undefined : mode
+}
+function magnify(deltaY: number) {
+  const box = viewport.value!.getBoundingClientRect()
+  wheel(
+    new WheelEvent('wheel', {
+      clientX: box.left + box.width / 2,
+      clientY: box.top + box.height / 2,
+      deltaY,
+    }),
+  )
+}
 const space = ref(false),
   panning = ref(false)
 const pressed = ref<Tool>()
@@ -396,10 +426,10 @@ function ribbonFocus() {
   return { owner, position: editScenes.value[owner].marks.indexOf(m) }
 }
 const {
-  remember: record,
+  remember: capture,
   step,
-  canUndo,
-  canRedo,
+  canUndo: localUndo,
+  canRedo: localRedo,
 } = editHistory(
   () => clone({ scene: draft.value, linked: linked.value, focus: ribbonFocus() }),
   ({ scene, linked: shared, focus }) => {
@@ -411,6 +441,41 @@ const {
     selected.value = focus?.owner === index ? focus.position : -1
   },
 )
+const canUndo = computed(() => props.remote?.undo ?? localUndo.value)
+const canRedo = computed(() => props.remote?.redo ?? localRedo.value)
+let scheduled = false
+let range: HTMLInputElement | undefined
+function completed() {
+  if (scheduled) return
+  scheduled = true
+  // remember() can precede a mutation. Wait for v-model replacements too.
+  queueMicrotask(() => {
+    scheduled = false
+    emit('changed')
+  })
+}
+function record(previous?: Parameters<typeof capture>[0]) {
+  if (!props.remote) capture(previous)
+  const input = document.activeElement
+  if (input instanceof HTMLInputElement && input.type === 'range' && input.matches(':active')) {
+    if (range === input) return
+    range = input
+    function done() {
+      range = undefined
+      input!.removeEventListener('change', done)
+      input!.removeEventListener('blur', done)
+      window.removeEventListener('pointerup', done)
+      window.removeEventListener('pointercancel', done)
+      completed()
+    }
+    input.addEventListener('change', done)
+    input.addEventListener('blur', done)
+    window.addEventListener('pointerup', done)
+    window.addEventListener('pointercancel', done)
+    return
+  }
+  completed()
+}
 function remember(previous?: Scene) {
   record(previous ? { scene: previous, linked: clone(linked.value), focus: undefined } : undefined)
 }
@@ -420,9 +485,14 @@ function undo(redo = false) {
     choose()
     return
   }
-  step(redo)
+  if (props.remote) emit('action', redo ? 'redo' : 'undo')
+  else {
+    step(redo)
+    completed()
+  }
 }
 function choose(type?: Tool) {
+  hand.value = false
   pendingImage.value = undefined
   pinned.value = undefined
   sharedSelection.value = undefined
@@ -495,7 +565,15 @@ function editText(insert: boolean) {
   if (insert) {
     const at: Point = [menuAt[0], Math.max(menuAt[1], 42)]
     selected.value =
-      draft.value.marks.push({ type: 'text', a: at, b: at, text: '', color: red, width: 4 }) - 1
+      draft.value.marks.push({
+        id: uuid(),
+        type: 'text',
+        a: at,
+        b: at,
+        text: '',
+        color: red,
+        width: 4,
+      }) - 1
   }
   editing.value = true
   nextTick(() => {
@@ -519,6 +597,7 @@ function endText(cancel = false) {
   }
 }
 function doubleClick(e: MouseEvent) {
+  if (wand.value || props.previewing || beforeCrop.value) return
   selected.value = hit(document.elementFromPoint(e.clientX, e.clientY))
   if (selected.value >= draft.value.marks.length) selected.value = -1
   if (mark.value?.type === 'text') editText(false)
@@ -579,7 +658,7 @@ function start(e: PointerEvent) {
     panning.value = true
     return
   }
-  if (e.button === 1 || space.value) {
+  if (e.button === 1 || space.value || (hand.value && scale.value > 1)) {
     panning.value = true
     beginPan(e)
     return
@@ -643,7 +722,7 @@ function start(e: PointerEvent) {
       )
     }
     const color = type === 'pen' ? penColor.value : tools.find((t) => t.type === type)!.color
-    const m: Mark = { type, a: at, b: at, color, width: stroke.value }
+    const m: Mark = { id: uuid(), type, a: at, b: at, color, width: stroke.value }
     if (type === 'pen') m.points = [at, at]
     if (type === 'pip' || type === 'split' || type === 'mask') {
       const i = props.scenes.findIndex((s) => s.id === draft.value.id)
@@ -941,7 +1020,7 @@ async function load(file?: File, layer?: LayerMark) {
     const img = new Image()
     img.src = url
     await img.decode()
-    const name = await addImage(url)
+    const name = props.uploadImage ? await props.uploadImage(url, file.name) : await addImage(url)
     if (layer) patch(layer, { image: name, source: undefined })
     else {
       remember()
@@ -1022,6 +1101,11 @@ const ribbonTabs = computed<Parameters<typeof tr>[0][]>(() => {
 function save() {
   if (loading.value || pointer !== undefined) return
   endText()
+  endCrop()
+  if (props.remote) {
+    queueMicrotask(() => emit('action', 'save'))
+    return
+  }
   const changed = owners
     .filter((i) => JSON.stringify(linked.value[i]) !== JSON.stringify(props.scenes[i]))
     .map((i) => linked.value[i])
@@ -1033,6 +1117,39 @@ function save() {
   if (local) draft.value.camera = motion(draft.value.marks)
   emit('save', clone(draft.value), clone(changed))
 }
+
+function snapshot(): Draft {
+  return clone({ scene: draft.value, linked: linked.value })
+}
+function busy() {
+  return !!(
+    scheduled ||
+    range ||
+    loading.value ||
+    editing.value ||
+    pointer !== undefined ||
+    wand.value ||
+    beforeCrop.value ||
+    document.querySelector(
+      '.layer-panel input:focus, .layer-panel .moving, .q-menu input:not([type=range]):focus, .app-ribbon input:not([type=range]):focus',
+    )
+  )
+}
+function accept(value: Draft) {
+  if (!props.remote) capture(undefined, true)
+  const id = mark.value?.id
+  pinned.value =
+    sharedSelection.value =
+    contour.value =
+    travelTarget.value =
+    fileTarget.value =
+      undefined
+  menu.value?.hide()
+  draft.value = value.scene
+  linked.value = value.linked
+  selected.value = id ? value.scene.marks.findIndex((m) => m.id === id) : -1
+}
+defineExpose({ snapshot, busy, accept, step, save, canUndo, canRedo })
 </script>
 <template>
   <Ribbon
@@ -1280,9 +1397,13 @@ function save() {
               clickable
               v-close-popup
               @click="pickImage(item.image)"
-              ><img :src="images[item.image]" width="64" height="40" style="object-fit: contain" />{{
-                item.title || tr('untitled')
-              }}</q-item
+              ><img
+                loading="lazy"
+                :src="thumbnailUrl(item.image)"
+                width="64"
+                height="40"
+                style="object-fit: contain"
+              />{{ item.title || tr('untitled') }}</q-item
             ></q-list
           >
         </Cmd>
@@ -1335,7 +1456,7 @@ function save() {
               :key="item.image + item.title"
               class="cutout-choice"
             >
-              <img :src="images[item.image]" alt="" />
+              <img loading="lazy" :src="thumbnailUrl(item.image)" alt="" />
               <strong>{{ item.title }}</strong>
               <div>
                 <button v-close-popup @click="extract(item.image, 'wand')">{{ tr('wand') }}</button>
@@ -1387,7 +1508,7 @@ function save() {
       :class="{
         turning: !!turning,
         moving: panning,
-        grab: space || !!beforeCrop,
+        grab: space || (hand && scale > 1) || !!beforeCrop,
         cropping: !!beforeCrop,
         creating: currentTool || travelTarget,
         selecting: selectOnly,
@@ -1396,7 +1517,7 @@ function save() {
       @pointerdown.prevent="start"
       @pointermove="move"
       @pointerup="finish"
-      @pointercancel="cancelDrag"
+      @pointercancel="pointer === $event.pointerId && cancelDrag()"
       @lostpointercapture="finish"
       @dblclick="doubleClick"
       @dragover.prevent
@@ -1409,7 +1530,8 @@ function save() {
           :src="wand.src"
           :crop="wand.crop"
           :existing="wand.existing"
-          :space="space"
+          :space="space || (hand && scale > 1)"
+          :paint="paint"
           @apply="endWand"
           @error="wandError"
         />
@@ -1777,7 +1899,7 @@ function save() {
       v-show="!beforeCrop && !wand"
       class="gallery-drawer"
       :aria-label="tr('gallery') + ' / ' + tr('layers')"
-      @mouseleave="galleryOpen = false"
+      @pointerleave="$event.pointerType === 'mouse' && (galleryOpen = false)"
       @focusout="
         !($event.currentTarget as HTMLElement).contains($event.relatedTarget as Node | null) &&
         (galleryOpen = false)
@@ -1792,8 +1914,12 @@ function save() {
           class="edge-tab gallery-tab"
           :aria-expanded="galleryOpen"
           :title="tr('useConcept')"
-          @mouseenter="openGallery"
-          @click="openGallery"
+          @pointerenter="$event.pointerType === 'mouse' && openGallery()"
+          @click="
+            galleryOpen && ($event as PointerEvent).pointerType !== 'mouse'
+              ? (galleryOpen = false)
+              : openGallery()
+          "
           @wheel.prevent="thumbnails?.scrollBy(0, $event.deltaY * ($event.deltaMode ? 16 : 1))"
         >
           <q-icon name="o_photo_library" />{{ tr('gallery') }}
@@ -1801,7 +1927,7 @@ function save() {
         <button
           class="edge-tab layers-tab"
           :aria-expanded="layersOpen && !galleryOpen"
-          @mouseenter="galleryOpen = false"
+          @pointerenter="$event.pointerType === 'mouse' && (galleryOpen = false)"
           @click="toggleLayers"
         >
           <q-icon name="layers" />{{ tr('layers') }}
@@ -1838,7 +1964,7 @@ function save() {
           @contextmenu.prevent="sourceOptions(item, $event)"
           @click="pickImage(item.image)"
         >
-          <img :src="images[item.image]" alt="" loading="lazy" draggable="false" />
+          <img :src="thumbnailUrl(item.image)" alt="" loading="lazy" draggable="false" />
           <span><q-icon v-if="item.video" name="movie" /> {{ item.title || tr('untitled') }}</span>
           <q-icon v-if="item.image === draft.image" class="selected" name="done" />
         </button>
@@ -1877,6 +2003,30 @@ function save() {
         </q-list>
       </q-menu>
     </aside>
+    <div v-if="remote" class="touch-tools">
+      <button :title="tr('zoomIn')" @click="magnify(-125)"><q-icon name="zoom_in" /></button>
+      <button :title="tr('zoomOut')" @click="magnify(125)"><q-icon name="zoom_out" /></button>
+      <button
+        v-if="!beforeCrop"
+        :title="tr('panView')"
+        :disabled="scale === 1"
+        :aria-pressed="hand && scale > 1"
+        @click="hand = !hand"
+      >
+        <q-icon name="pan_tool" />
+      </button>
+      <template v-if="wand">
+        <button
+          v-for="mode in [1, 0] as const"
+          :key="mode"
+          :title="tr(mode ? 'lanPaint' : 'lanErase')"
+          :aria-pressed="paint === mode"
+          @click="setPaint(mode)"
+        >
+          <q-icon :name="mode ? 'brush' : 'remove_circle_outline'" />
+        </button>
+      </template>
+    </div>
     <footer v-if="wand" class="wand-footer">
       <RibbonToggle />
       <span class="wand-readout"
@@ -1962,6 +2112,41 @@ function save() {
   </section>
 </template>
 <style scoped>
+.touch-tools {
+  display: none;
+}
+@media (any-pointer: coarse) {
+  .touch-tools {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    left: 0;
+    top: 12px;
+    background: #e4efe9;
+    color: #17554c;
+    border-radius: 0 6px 6px 0;
+    overflow: hidden;
+  }
+  .touch-tools button {
+    height: 40px;
+    width: 34px;
+    font-size: 21px;
+  }
+  .touch-tools button[aria-pressed='true'] {
+    background: #196859;
+    color: white;
+  }
+  .touch-tools button:disabled {
+    opacity: 0.4;
+  }
+  .editor:has(.touch-tools) .drawing {
+    max-width: calc(100% - 72px);
+  }
+  .editor:has(.touch-tools) .wand-help {
+    display: none;
+  }
+}
+
 .wand-footer {
   display: flex;
   align-items: center;

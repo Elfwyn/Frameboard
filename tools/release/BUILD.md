@@ -45,6 +45,7 @@ Führe die folgenden Befehle in derselben Shell aus. Die Skripte erzeugen zuerst
 node tools/release/ensemble.mjs
 node tools/release/examples.mjs
 PATH="$B/linux/tools:$PATH" node tools/release/screens.mjs
+node tools/release/lan-screens.mjs  # Beispiel und simulierte Verbindung ohne gültige Einladung
 SHOTS=tmp/pdfs node tests/layers.mjs
 SHOTS=tmp/pdfs node tests/overlap.mjs
 SHOTS=tmp/pdfs node tests/ribbon.mjs
@@ -58,6 +59,8 @@ node tests/handbook.mjs
 node tests/spans.mjs
 node tests/rhythm.mjs
 npm run build
+# Linux mit Display und privater IPv4. Nutzt ein temporäres Projekt.
+env -u CARGO_TARGET_DIR npm run test:lan
 for target in x86_64-unknown-linux-gnu x86_64-pc-windows-gnullvm; do
   cargo metadata --format-version 1 --manifest-path src-tauri/Cargo.toml --locked --filter-platform "$target" > "$B/$target.json"
 done

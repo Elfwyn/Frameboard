@@ -9,7 +9,7 @@ use std::{
     time::Duration,
 };
 
-fn audio_path(name: &str) -> Result<PathBuf, String> {
+pub(super) fn audio_path(name: &str) -> Result<PathBuf, String> {
     let (stem, format) = name.rsplit_once('.').ok_or("ERR:unknownFormat")?;
     if !matches!(
         format,

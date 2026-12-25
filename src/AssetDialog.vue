@@ -62,6 +62,7 @@ const draft = computed<LayerMark>(() => {
   const m: LayerMark = mark
     ? clone(mark)
     : {
+        id: crypto.randomUUID(),
         type: 'pip',
         a: [818, 440],
         b: [1242, 680],

@@ -19,3 +19,4 @@ test-results/
 !/storyboard/images/ticket-clean.webp
 *.frameboard.json
 __pycache__/
+dist-editor/

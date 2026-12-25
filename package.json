@@ -1,11 +1,11 @@
 {
   "name": "frameboard",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build",
+    "build": "vue-tsc --noEmit && vite build && npm run build:editor",
     "preview": "vite preview",
     "tauri": "tauri",
     "desktop": "tauri dev",
@@ -20,7 +20,9 @@
     "test:languages": "node tests/languages.mjs",
     "test:crop": "node tests/crop.mjs",
     "test:composition": "node tests/composition.mjs",
-    "test:video": "node tests/video.mjs"
+    "test:video": "node tests/video.mjs",
+    "build:editor": "vite build --mode lan",
+    "test:lan": "node tests/lan.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/klee-one": "^0.4.2",
@@ -31,6 +33,7 @@
     "@quasar/extras": "^1.18.0",
     "@tauri-apps/api": "2.12.5",
     "jspdf": "^4.2.1",
+    "qrcode": "^1.5.4",
     "quasar": "^2.36.0",
     "vue": "^3.5.48",
     "vue-i18n": "^11.5.2"
@@ -39,6 +42,7 @@
     "@quasar/vite-plugin": "^1.12.0",
     "@tauri-apps/cli": "^2.13.1",
     "@types/node": "^24.19.5",
+    "@types/qrcode": "^1.5.6",
     "@vitejs/plugin-vue": "^6.1.2",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",

@@ -36,7 +36,7 @@ export function splitScenes(board: Board, markers: number[]) {
         scene.id = crypto.randomUUID()
         scene.lyrics = ''
         scene.dialogue = ''
-        scene.marks = scene.marks.filter((m) => !m.layer)
+        scene.marks = scene.marks.filter((m) => !m.layer).map((m) => ({ ...m, id: crypto.randomUUID() }))
         if (tracks[i].some((track) => track.slot === 0))
           scene.videoOffset = (ticks(original.videoOffset ?? 0) + left - start) / 100
       }

@@ -50,6 +50,10 @@ const keywords = new Map<string, string[]>([
   ['speichern unter', ['save']],
   ['film exportieren', ['share', 'clips']],
   ['video exportieren', ['share', 'clips']],
+  ['netzwerkzeitüberschreitung', ['lanTimeout']],
+  ['wlan', ['lanTimeout', 'lan']],
+  ['konflikt', ['draftSync']],
+  ['stift', ['tablet']],
   ['tutorial', ['firstSteps', 'cutExercise', 'cameraExercise']],
 ])
 for (const block of byId.get('index')!.blocks) {
@@ -235,7 +239,7 @@ onUnmounted(() => {
             </button>
           </article>
           <article v-else-if="!current" class="directory">
-            <div class="eyebrow">Frameboard &nbsp; / &nbsp; 0.1.2</div>
+            <div class="eyebrow">Frameboard &nbsp; / &nbsp; 0.1.3</div>
             <h1>Was möchtest du tun?</h1>
             <nav class="quick-start" aria-label="Erste Schritte">
               <button @click="go('start')">

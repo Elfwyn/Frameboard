@@ -98,6 +98,7 @@ export function resizeStrip(scenes: Scene[], strip: Strip, first: number, last: 
   const next: LayerMark = mark
     ? { ...mark, layer: { ...mark.layer } }
     : {
+        id: crypto.randomUUID(),
         type: 'pip',
         a: [818, 440],
         b: [1242, 680],
