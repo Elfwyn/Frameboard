@@ -67,7 +67,7 @@ Use Python 3.11 or later and the original Cargo registry cache with the .crate a
 
 After an update, once both `cargo metadata` commands have run, generate two candidate inventories with `python3 tools/release/third_party.py "$B" --candidate tmp/notice-review`. Compare both TSVs against `tools/release/licenses/`. Review versions, licence alternatives, copyright, additional notices, font and runtime terms and source requirements. Record missing upstream texts under `originals/` with provenance, versions and SHA-256 in `supplements.json`. Adopt the TSVs only after review. Normal builds never update them. Modified MPL sources require an updated source distribution matching the build.
 
-To reproduce the [0.1.4 supplement](../../docs/Third-party.md), place the original unchanged ZIPs in `tmp/originals`. Use the reviewed licence update commit and run `python3 tools/release/supplement_014.py "$B" tmp/originals output/supplement`. This creates only the supplement and its checksum.
+To reproduce the [0.1.4 supplement](../../docs/Third-party.en.md), place the original unchanged ZIPs in `tmp/originals`. Use the reviewed licence update commit and run `python3 tools/release/supplement_014.py "$B" tmp/originals output/supplement`. This creates only the supplement and its checksum.
 
 ## How do I build the packages for both systems?
 

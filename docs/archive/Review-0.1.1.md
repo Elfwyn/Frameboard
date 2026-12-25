@@ -1,6 +1,6 @@
 # How easy was it to follow the Frameboard 0.1.1 documentation?
 
-**English** · [Deutsch](Sprachpruefung-0.1.1.md) · [Documentation](README.md)
+**English** · [Deutsch](Sprachpruefung-0.1.1.md) · [Documentation](../README.md)
 
 This is a translation of the review of the German documentation on 23 December 2026. Page numbers and test results refer to version 0.1.1. The review covered the project README, the instructions for both operating systems, the build guide, the German handbook and the built-in help. Could readers complete a task without knowing the internal file structure?
 
@@ -18,9 +18,9 @@ This is a translation of the review of the German documentation on 23 December 2
 
 ## What does each document cover?
 
-The [README](../README.md) covers the program, requirements, downloads, builds and tests. The [build guide](../tools/release/BUILD.en.md) explains how to make the packages. The [file format](File-format.md) is for people who edit projects with other programs.
+The [README](../../README.md) covers the program, requirements, downloads, builds and tests. The [build guide](../../tools/release/BUILD.en.md) explains how to make the packages. The [file format](../File-format.md) is for people who edit projects with other programs.
 
-Each chapter and topic in the [German handbook](Frameboard-Handbuch.pdf) addresses a specific question. Answers identify the tool, explain the action and describe the result. Commands, keys, columns, captions and index entries remain recognisable as labels. Instructions explain how to use them.
+Each chapter and topic in the [German handbook](../Frameboard-Handbuch.pdf) addresses a specific question. Answers identify the tool, explain the action and describe the result. Commands, keys, columns, captions and index entries remain recognisable as labels. Instructions explain how to use them.
 
 ## What did the review check?
 

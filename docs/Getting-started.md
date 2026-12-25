@@ -2,7 +2,7 @@
 
 **English** · [Deutsch](Start.md) · [Documentation](README.md)
 
-**For distribution** · In 0.1.5 keep the complete `Lizenzen` folder including MPL sources with the application. Only the previous version needs the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Third-party notices](Third-party.md)
+**For distribution** · In 0.1.5 keep the complete `Lizenzen` folder including MPL sources with the application. Only the previous version needs the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Third-party notices](Third-party.en.md)
 
 Sketch scenes, time cuts to music and export a storyboard PDF or clips for editing. This guide covers the startup instructions in both editions of the German [package README](../tools/release/README.txt).
 

@@ -8,7 +8,7 @@ Look under **Assets** for the ready-to-run packages. The **Source code** archive
 
 [English user guide (PDF)](docs/Frameboard-User-Guide.pdf) · [Handbuch auf Deutsch (PDF)](docs/Frameboard-Handbuch.pdf) · [Examples (ZIP)](docs/Beispiele.zip)
 
-**For distribution** · In 0.1.5 keep the complete `Lizenzen` folder including MPL sources with the application. Only the previous version needs the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Third-party notices](docs/Third-party.md)
+**For distribution** · In 0.1.5 keep the complete `Lizenzen` folder including MPL sources with the application. Only the previous version needs the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Third-party notices](docs/Third-party.en.md)
 
 > **AI disclosure**
 >

@@ -2,7 +2,7 @@
 
 [English](Getting-started.md) · **Deutsch** · [Dokumentation](README.md)
 
-**Zur Weitergabe** · Gib unter 0.1.5 den gesamten Ordner `Lizenzen` mit den enthaltenen MPL-Quellen weiter. Nur für die ältere Ausgabe benötigst du die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Drittanbieterhinweise](Lizenzen.md)
+**Zur Weitergabe** · Gib unter 0.1.5 den gesamten Ordner `Lizenzen` mit den enthaltenen MPL-Quellen weiter. Nur für die ältere Ausgabe benötigst du die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Drittanbieterhinweise](Third-party.de.md)
 
 [Windows x64 (ZIP)](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Windows-x64.zip) · [Linux x64 (ZIP)](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Linux-x64.zip) · [Handbuch (PDF)](Frameboard-Handbuch.pdf) · [Beispiele (ZIP)](Beispiele.zip)
 

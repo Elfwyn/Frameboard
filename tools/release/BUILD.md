@@ -67,7 +67,7 @@ Verwende Python ab 3.11 und den unveränderten Cargo-Registry-Cache mit den .cra
 
 Nach einem Update erzeugst du nach beiden Befehlen für `cargo metadata` mit `python3 tools/release/third_party.py "$B" --candidate tmp/notice-review` zwei Prüflisten. Vergleiche beide TSV-Dateien mit `tools/release/licenses/`. Prüfe neue Versionen, Wahlmöglichkeiten, Urheberangaben, ergänzende Hinweise, Schrift- und Laufzeitlizenzen sowie Quellpflichten. Fehlende Originaltexte kommen mit Herkunft, Versionsbezug und SHA-256 in `originals/` und `supplements.json`. Erst nach der Prüfung übernimmst du die TSV-Dateien. Ein normaler Paketbau aktualisiert sie nie. Abweichende MPL-Quellen erfordern eine angepasste Beilage mit dem tatsächlich verwendeten Quelltext.
 
-Für die [Beilage 0.1.4](../../docs/Lizenzen.md) benötigst du beide unveränderten Original-ZIPs im Ordner `tmp/originals`. Erzeuge die Beilage mit dem geprüften Stand der Lizenzergänzung und `python3 tools/release/supplement_014.py "$B" tmp/originals output/supplement`. Der Befehl erzeugt ausschließlich die Beilage und deren Prüfsumme.
+Für die [Beilage 0.1.4](../../docs/Third-party.de.md) benötigst du beide unveränderten Original-ZIPs im Ordner `tmp/originals`. Erzeuge die Beilage mit dem geprüften Stand der Lizenzergänzung und `python3 tools/release/supplement_014.py "$B" tmp/originals output/supplement`. Der Befehl erzeugt ausschließlich die Beilage und deren Prüfsumme.
 
 ## Wie baue ich die Pakete für beide Systeme?
 

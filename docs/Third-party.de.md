@@ -1,6 +1,6 @@
 # Drittanbieter und Quellcode für Frameboard 0.1.5
 
-[English](Third-party.md) · **Deutsch** · [Dokumentation](README.md)
+[English](Third-party.en.md) · **Deutsch** · [Dokumentation](README.md)
 
 In beiden Paketen von 0.1.5 liegt die vollständige Beilage direkt unter `Frameboard/Lizenzen/`. Gib diesen Ordner mit dem Programm weiter. Darin findest du `Drittanbieter.txt`, die zugehörigen MPL-Quellarchive und ihre Prüfsummen in `MPL/` sowie die FFmpeg- und zlib-Quellen in `FFmpeg/`. Für 0.1.5 brauchst du keinen zusätzlichen Download.
 

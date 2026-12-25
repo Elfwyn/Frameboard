@@ -8,7 +8,7 @@ Unter **Assets** findest du die fertigen Programme. Die Einträge **Source code*
 
 [Handbuch auf Deutsch (PDF)](docs/Frameboard-Handbuch.pdf) · [English user guide (PDF)](docs/Frameboard-User-Guide.pdf) · [Beispiele (ZIP)](docs/Beispiele.zip)
 
-**Zur Weitergabe** · Gib unter 0.1.5 den gesamten Ordner `Lizenzen` mit den enthaltenen MPL-Quellen weiter. Nur für die ältere Ausgabe benötigst du die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Drittanbieterhinweise](docs/Lizenzen.md)
+**Zur Weitergabe** · Gib unter 0.1.5 den gesamten Ordner `Lizenzen` mit den enthaltenen MPL-Quellen weiter. Nur für die ältere Ausgabe benötigst du die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Drittanbieterhinweise](docs/Third-party.de.md)
 
 > **Hinweis zur Entwicklung**
 >
