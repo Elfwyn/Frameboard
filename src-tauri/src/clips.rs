@@ -534,6 +534,75 @@ pub fn cancel_clips(state: tauri::State<'_, Export>) {
     state.cancel.store(true, Ordering::Relaxed);
 }
 
+fn valid_shots(shots: &[Shot]) -> bool {
+    !shots.iter().any(|s| {
+        !(1..=86_400_000_000).contains(&s.duration_us)
+            || !(0..=86_400_000_000).contains(&s.head_us)
+            || !(0..=s.duration_us).contains(&s.tail_us)
+    })
+}
+// An API export can only use the single pin held by the current scrubber grant.
+// Never resolve external paths from the project, the remembered library or a picker.
+#[tauri::command]
+pub async fn api_clips(
+    app: AppHandle,
+    shots: Vec<Shot>,
+    key: String,
+    ticket: String,
+) -> Result<serde_json::Value, ()> {
+    use crate::local_api::{export_dir, Server};
+    if !app.state::<Server>().writable(&ticket) || !valid_shots(&shots) {
+        return Err(());
+    }
+    let path = app.state::<Video>().granted_path(&key).ok_or(())?;
+    let state = app.state::<Export>();
+    if state.running.swap(true, Ordering::AcqRel) {
+        return Err(());
+    }
+    state.cancel.store(false, Ordering::Relaxed);
+    let worker = app.clone();
+    let result = tauri::async_runtime::spawn_blocking(move || {
+        let active = || {
+            worker.state::<Server>().writable(&ticket)
+                && !worker.state::<Export>().cancel.load(Ordering::Relaxed)
+                && worker.state::<Video>().granted_path(&key).as_ref() == Some(&path)
+        };
+        if !active() {
+            return Err(());
+        }
+        let dir = directory(&export_dir()?, "Clips").map_err(|_| ())?;
+        let report = write_shots(
+            dir,
+            &shots,
+            |src| {
+                if !active() || !matches_source(&path, src) {
+                    return Err("source_skipped".into());
+                }
+                let raw = worker.state::<Video>().clip_index(&path, active)?;
+                Index::parse(path.clone(), &raw)
+            },
+            active,
+            |_, _| {},
+        )
+        .map_err(|_| ())?;
+        if report.cancelled || !active() {
+            return Err(());
+        }
+        let artifact = report
+            .folder
+            .file_name()
+            .and_then(|n| n.to_str())
+            .ok_or(())?;
+        Ok(serde_json::json!({
+            "artifact": artifact, "written": report.written, "missing": report.missing,
+            "failed": report.failed, "short": report.short
+        }))
+    })
+    .await;
+    state.running.store(false, Ordering::Release);
+    result.map_err(|_| ())?
+}
+
 #[tauri::command]
 pub async fn export_clips(
     app: AppHandle,
@@ -543,11 +612,7 @@ pub async fn export_clips(
     locate: String,
     progress: Channel<(usize, usize)>,
 ) -> Result<Option<Report>, String> {
-    if shots.iter().any(|s| {
-        !(1..=86_400_000_000).contains(&s.duration_us)
-            || !(0..=86_400_000_000).contains(&s.head_us)
-            || !(0..=s.duration_us).contains(&s.tail_us)
-    }) {
+    if !valid_shots(&shots) {
         return Err("ERR:badBoard".into());
     }
     let state = app.state::<Export>();

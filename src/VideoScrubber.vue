@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { helpTopic } from './help'
-import { computed, watch, ref, shallowRef, onMounted, onUnmounted, reactive } from 'vue'
+import { control } from './localApi'
+import { inject, computed, watch, ref, shallowRef, onMounted, onUnmounted, reactive } from 'vue'
 import { tr, errorText } from './i18n'
 import { addImage, type Concept } from './model'
-import { timecode, frames, inspect, indexAt, closeClip, type Clip } from './video'
+import { frameDetails, timecode, frames, inspect, indexAt, closeClip, type Clip } from './video'
 import { clamp } from './motion'
 import { useClipPlayback } from './clipPlayback'
 
+const api = inject(control, null)
 const props = defineProps<{ clip: Clip; items: Concept[]; target?: number; canBrowse: boolean }>()
 const emit = defineEmits<{ grab: [item: Concept]; close: []; browse: [] }>()
 const source = shallowRef<Awaited<ReturnType<typeof inspect>>>({
@@ -159,33 +161,29 @@ function jump(e: Event, byTime = false) {
   } else if (!byTime && /^\d+$/.test(txt)) move(+txt - 1)
   input.value = byTime ? timecode(us.value, 6) : String(current.value + 1)
 }
+async function shareVideo() {
+  if (!api || saving.value) return
+  saving.value = true
+  failed.value = ''
+  try {
+    await api.shareVideo(props.clip, source.value)
+  } catch {
+    failed.value = tr('videoError')
+  } finally {
+    saving.value = false
+  }
+}
 async function grab() {
   if (playing.value) pause()
   const index = current.value
   if (disposed || saving.value || !cache.has(index) || saved.value) return
-  const chapter = activeChapter.value
   saving.value = true
   failed.value = ''
   try {
     const png = (await frames(props.clip.token, source.value, index, 1, true)).get(index)
     if (!png) throw Error('ERR:videoIndex')
-    const timeUs = times.value[index]
     const image = await addImage(png)
-    const { file, bytes } = props.clip
-    emit('grab', {
-      id: crypto.randomUUID(),
-      image,
-      title: file.replace(/\.[^.]*$/, '') + ' · ' + timecode(timeUs),
-      video: {
-        file,
-        bytes,
-        frame: index + 1,
-        timeUs,
-        relative: props.clip.relative,
-        chapter: chapter < 0 ? undefined : chapter + 1,
-        chapterTitle: chapters.value[chapter]?.name || undefined,
-      },
-    })
+    emit('grab', { id: crypto.randomUUID(), image, ...frameDetails(props.clip, source.value, index) })
   } catch (e) {
     failed.value = errorText(e)
   } finally {
@@ -449,6 +447,16 @@ onUnmounted(() => {
             :icon="saved ? 'check' : 'o_add_photo_alternate'"
             :label="saved ? tr('grabbed') : tr('grabFrame')"
             @click="grab"
+          />
+        </div>
+        <div v-if="api?.mode.value === 'write'" class="text-center q-mt-xs">
+          <q-btn
+            dense
+            no-caps
+            outline
+            :disable="saving || api.switching.value || !times.length"
+            :label="tr(api.videoKey.value === clip.token ? 'apiUnshareVideo' : 'apiShareVideo')"
+            @click="shareVideo"
           />
         </div>
         <div class="scrub-help">{{ tr('scrubHelp') }}</div>

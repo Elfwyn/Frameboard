@@ -73,7 +73,9 @@ To reproduce the [0.1.4 supplement](../../docs/Third-party.en.md), place the ori
 
 Return to the original build directory. Use the same shell you used for the media tools. The scripts first create examples and screenshots. Generate the German handbook before building the app so both ZIPs contain the same text as the bundled PDF.
 
-The package builder takes the English PDF from `docs/`. Copy the regenerated English edition back from the separate checkout before packaging. The LAN test also checks the local API and executes both Python blocks from `skills/frameboard/SKILL.md` in a temporary user profile. This requires Python 3.9 or later.
+The package builder takes the English PDF from `docs/`. Copy the regenerated English edition back from the separate checkout before packaging. The LAN test also checks the local API and executes the first two Python blocks from `skills/frameboard/SKILL.md` in a temporary user profile. This requires Python 3.9 or later.
+
+Generate the offline catalog from authenticated responses in the isolated test app. After version or contract changes run `python3 tests/apiMedia.py --write-catalog` from the reviewed source commit. Inspect and commit `API-catalog.json`. The regular test compares all 36 live operations against the file and executes all five skill examples. No user instance is required.
 
 ```bash
 unset MANUAL_LANG
@@ -96,6 +98,9 @@ node tests/rhythm.mjs
 npm run build
 # Linux with a display and private IPv4. Uses a temporary project.
 env -u CARGO_TARGET_DIR npm run test:lan
+# API, skill and JSON Schemas in an isolated Linux instance without simulated input.
+# Requires Xvfb and Python with jsonschema 4.18 or later. Tests the current commit.
+python3 tests/apiMedia.py
 for target in x86_64-unknown-linux-gnu x86_64-pc-windows-gnullvm; do
   cargo metadata --format-version 1 --manifest-path src-tauri/Cargo.toml --locked --filter-platform "$target" > "$B/$target.json"
 done

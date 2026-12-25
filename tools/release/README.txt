@@ -88,25 +88,47 @@ gesamten Ordner „Lizenzen“ zusammen mit dem Programm weiter.
 Wie nutze ich ein KI-Programm mit Frameboard?
 ---------------------------------------------------------------
 Kapitel 10 auf Seite 49 zeigt die ersten Schritte. Öffne im Menü
-„Frameboard“ oder im Reiter „Projekt“ die „Einstellungen“. Scrolle
-zu „Lokale API für KI-Werkzeuge“ und wähle „Nur lesen“. Lass einen
-KI-Client mit lokalem Werkzeugzugriff unter demselben Benutzerkonto
-die Anleitung skills/frameboard/SKILL.md lesen. Das Beispiel darin
-verwendet Python ab 3.9 ohne Zusatzpakete. Frage nach den ersten
-drei Szenen und vergleiche die Antwort mit dem Fenster.
+„Frameboard“ oder im Reiter „Projekt“ die „Einstellungen“. Schalte
+den „KI-Modus“ ein. Er startet sofort mit „Nur lesen“. Schließe die
+Einstellungen. Lass einen KI-Client mit lokalem Werkzeugzugriff
+unter demselben Benutzerkonto die Anleitung
+skills/frameboard/SKILL.md lesen. Das Beispiel darin verwendet
+Python ab 3.9 ohne Zusatzpakete. Frage nach den ersten drei Szenen
+und vergleiche die Antwort mit dem Fenster.
 
-Klicke zum Abschalten auf die API-Anzeige unten. Aktiviere dann bei
-Bedarf „Bearbeiten“. Lass im Übungsprojekt eine Szene anlegen, auf
+Wähle für Änderungen im aktiven KI-Modus „Bearbeiten“ und schließe
+die Einstellungen. Lass im Übungsprojekt eine Szene anlegen, auf
 fünf Sekunden setzen und eine Kamerafahrt hinzufügen. Prüfe das
 Ergebnis in der Vorschau. Die Tabelle speichert sofort. Die KI kann
 ihre letzten ununterbrochenen Schritte rückgängig machen. Bestätige
 eigene Entwürfe selbst. Für externe Änderungen an board.json beende
 zuerst den Entwurf und schalte die API aus.
 
-Die API ist unabhängig vom LAN. Auch andere Programme deines Kontos
-haben während der Freigabe Zugriff. Cloud-Dienste können Inhalte
-erhalten. Verwende für vertrauliche Arbeit rein lokale Werkzeuge.
-Gib die Sitzungsdatei nie weiter. Details stehen in API.de.md.
+Seiten 53–56 erklären alle 36 Befehle nach Aufgaben. Der Skill
+verlinkt API.de.md, API.md und den Offline-Katalog API-catalog.json.
+Der Katalog enthält Parameter, Grenzen, Antworten und Fehler.
+Frage im Lesemodus nach erlaubten Übergängen und nötigen Rechten.
+Mit „describe“ prüft der Skill die Befehle der laufenden API.
+Bei älteren Versionen gilt die jeweils mitgelieferte Anleitung.
+
+Der Skill nutzt nur die lokale API. Er braucht keine Maus-,
+Tastatur- oder Bildschirmsteuerung. Bereits „Nur lesen“ erlaubt
+Bildvorschauen. Unter „Bearbeiten“ kannst du eine Szene mit einem
+neuen PNG, JPEG oder WebP anlegen lassen. Für Einzelbilder öffne
+in der Konzeptgalerie über „Video importieren“ oder „Ordner“
+einen Titel und wähle „Dieses Video für KI freigeben (Sitzung)“.
+Kehre zur Tabelle zurück und frage „Nimm Bild 3 für eine neue
+Szene.“ Siehe Handbuch Seite 51. Auf Seite 52 findest du Takterkennung,
+Schnitt und PDF. Bearbeiten erlaubt auch Löschen und Exportieren.
+Exporte landen unter KI-Exporte. Du wählst Dateien selbst aus.
+
+Schalte den KI-Modus in den Einstellungen oder über die Anzeige
+unten aus. Nach jedem Programmstart ist er aus. Jedes Einschalten
+beginnt mit „Nur lesen“. Die API ist unabhängig vom LAN. Auch
+andere Programme deines Kontos haben während der Freigabe Zugriff.
+Cloud-Dienste können Inhalte erhalten. Verwende für vertrauliche
+Arbeit rein lokale Werkzeuge. Gib die Sitzungsdatei nie weiter.
+Details stehen in API.de.md.
 
 English quick start
 ---------------------------------------------------------------
@@ -116,13 +138,32 @@ instructions and examples. Keep Lizenzen with the application.
 It contains third-party notices and the complete MPL source archives.
 
 For AI tools see chapter 10 on page 49 and API.md. In Settings
-choose Local API for AI tools, then Read only. Ask a trusted client
-with local execution under the same account to use the instructions
-in skills/frameboard/SKILL.md and list the first three scenes.
-The example uses Python 3.9+ with no extra packages. Click the API
-badge to turn it off. Choose Edit to try adding a five-second scene,
-a camera move and Undo. Table changes save immediately. Apply your
-own drafts yourself. Turn off the API before editing board.json
-directly. Other programs under your account can access the API
-while enabled. Cloud clients may send content to their provider.
-Use local tools for private work. Never share the session file.
+switch on AI mode. It starts in Read only every time. Close
+Settings. Ask a trusted client with local execution under the same
+account to use the instructions in skills/frameboard/SKILL.md and
+list the first three scenes. The example uses Python 3.9+ with no
+extra packages. Choose Edit under AI mode and close Settings to try
+adding a five-second scene, a camera move and Undo. Table changes
+save immediately. Apply your own drafts yourself. Turn off AI mode
+in Settings or click the bottom badge. It stays off at launch.
+
+Pages 53–56 explain all 36 operations by task. The skill links to
+API.md, API.de.md and the offline API-catalog.json file. It lists
+parameters, limits, responses and errors.
+Ask about supported transitions and permissions in Read only.
+The skill uses “describe” to inspect the running API. For older
+versions use the guide that shipped with that build.
+
+The skill uses only the local API. It needs no mouse, keyboard or
+screen control. Read only includes picture previews. With Edit,
+ask for a new scene using a PNG, JPEG or WebP. For frames, go to
+the concept gallery, open a title via “Import video” or “Folder”
+and click “Share this video with AI for this session”. Return to
+the table and ask “Use frame 3 in a new scene.” See page 51 of
+the guide. Page 52 explains beat detection, cuts and PDF. Edit
+allows deletion and exports to KI-Exporte. Select files yourself.
+
+Disable it before editing board.json directly. Other programs under
+your account can access the API while enabled. Cloud clients may
+send content to their provider. Use local tools for private work.
+Never share the session file.

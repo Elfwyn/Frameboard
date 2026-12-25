@@ -1,4 +1,4 @@
-# Frameboard
+# Frameboard 0.1.6
 
 [English](README.md) · **Deutsch** · [Dokumentation](docs/README.md)
 
@@ -8,7 +8,9 @@ Unter **Assets** findest du die fertigen Programme. Die Einträge **Source code*
 
 [Handbuch auf Deutsch (PDF)](docs/Frameboard-Handbuch.pdf) · [English user guide (PDF)](docs/Frameboard-User-Guide.pdf) · [Beispiele (ZIP)](docs/Beispiele.zip)
 
-**Zur Weitergabe** · Gib unter 0.1.5 den gesamten Ordner `Lizenzen` mit den enthaltenen MPL-Quellen weiter. Nur für die ältere Ausgabe benötigst du die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Drittanbieterhinweise](docs/Third-party.de.md)
+**[36 KI-Befehle nach Aufgabe](API.de.md#operations)** · [API Deutsch](API.de.md) · [API English](API.md) · [Skill](skills/frameboard/SKILL.md) · [Alle Parameter als JSON](API-catalog.json)
+
+**Zur Weitergabe** · Gib unter 0.1.6 den gesamten Ordner `Lizenzen` mit den enthaltenen MPL-Quellen weiter. Nur für die ältere Ausgabe benötigst du die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Drittanbieterhinweise](docs/Third-party.de.md)
 
 > **Hinweis zur Entwicklung**
 >
@@ -27,11 +29,19 @@ Beide Pakete enthalten FFmpeg, FFprobe, alle Schriften und Symbole sowie das [de
 
 ## Wie kann eine KI das offene Storyboard bearbeiten?
 
-Öffne in der Desktop-App **Einstellungen → Lokale API für KI-Werkzeuge → Nur lesen**. Lass ein KI-Programm mit lokalem Werkzeugzugriff unter demselben Benutzerkonto die [Skill-Datei](skills/frameboard/SKILL.md) lesen. Das enthaltene Beispiel nutzt Python ab 3.9 ohne Zusatzpakete. Frage nach den ersten drei Szenen und vergleiche die Antwort mit dem Fenster.
+Mit **0.1.6** kannst du den KI-Modus einschalten, Vorlagen prüfen, Bilder und Videoframes importieren und die 36 Befehle mit `describe` abfragen. Die ältere Version 0.1.5 bietet in den Einstellungen direkt „Nur lesen“ und „Bearbeiten“ mit kleinerem Befehlsumfang.
 
-Schalte die API über die Anzeige unten aus. Wähle dann **Bearbeiten** und bitte die KI im Übungsprojekt, eine Szene anzulegen, ihre Dauer auf fünf Sekunden zu setzen und eine Kamerafahrt einzufügen. Prüfe die Vorschau und lasse den letzten Schritt zurücknehmen. Tabellenänderungen werden sofort gespeichert. Eigene Entwürfe bestätigst du selbst. Die [direkte Dateibearbeitung](docs/Datenformat.md) bleibt möglich.
+**Beispiel für „Nur lesen“** · Frage „Welche Übergänge kann ich für Szene 1 verwenden?“ Der Skill ruft über die lokale, angemeldete Verbindung zuerst `{"op":"describe"}` und dann `{"op":"describe","operation":"edit"}` auf. Die erlaubten Übergänge stehen unter `request.properties.changes.properties.transition.enum`. Für den Bildeditor gilt `draftRequest`. Seiten 53–56 zeigen alle Befehle und ihre Grenzen.
 
-Die API ist standardmäßig aus und unabhängig vom LAN. Während der Freigabe haben auch andere Programme desselben Kontos Zugriff. Cloud-Clients können Inhalte weitergeben. Frameboard selbst enthält kein Sprachmodell und benötigt keinen Anbieterzugang. [Einrichtung, Beispiele und API](API.de.md) · [Handbuch, Kapitel 10](docs/Frameboard-Handbuch.pdf#page=49)
+Schalte in der Desktop-App unter **Einstellungen** den **KI-Modus** ein. Die lokale API startet sofort mit **Nur lesen**. Klicke auf **Schließen**. Lass ein KI-Programm mit lokalem Werkzeugzugriff unter demselben Benutzerkonto die [Skill-Datei](skills/frameboard/SKILL.md) lesen. Das enthaltene Beispiel nutzt Python ab 3.9 ohne Zusatzpakete. Frage nach den ersten drei Szenen und vergleiche die Antwort mit dem Fenster.
+
+Wähle für Änderungen bei eingeschaltetem **KI-Modus** in den Einstellungen ausdrücklich **Bearbeiten**. Schließe die Einstellungen und bitte die KI im Übungsprojekt, eine Szene anzulegen, ihre Dauer auf fünf Sekunden zu setzen und eine Kamerafahrt einzufügen. Prüfe die Vorschau und lasse den letzten Schritt zurücknehmen. Tabellenänderungen werden sofort gespeichert. Eigene Entwürfe bestätigst du selbst. Die [direkte Dateibearbeitung](docs/Datenformat.md) bleibt möglich.
+
+Der Skill nutzt nur die lokale API. Er braucht keine Maus-, Tastatur- oder Bildschirmsteuerung. Bereits „Nur lesen“ erlaubt Bildvorschauen. Unter „Bearbeiten“ kannst du eine Szene mit einem neuen PNG, JPEG oder WebP anlegen lassen. Für Einzelbilder öffne in der Konzeptgalerie über „Video importieren“ oder „Ordner“ einen Titel und wähle „Dieses Video für KI freigeben (Sitzung)“. Kehre zur Tabelle zurück und frage „Nimm Bild 3 für eine neue Szene.“ Siehe Handbuch Seite 51.
+
+Auf Seite 52 findest du Beispiele für Schnitt, Ebenen, Takterkennung und PDF-Export. **Bearbeiten** erlaubt auch das Löschen von Szenen und Exporte unter `KI-Exporte`. Bei einem Projektwechsel oder einer Dateiauswahl bleibt der nächste Schritt bei dir.
+
+Schalte den **KI-Modus** in den Einstellungen oder über die Anzeige unten aus. Nach jedem Programmstart ist er aus. Beim erneuten Einschalten gilt wieder **Nur lesen**. Die LAN-Freigabe bleibt unabhängig. Während der Freigabe haben auch andere Programme desselben Kontos Zugriff. Cloud-Clients können Inhalte weitergeben. Frameboard selbst enthält kein Sprachmodell und benötigt keinen Anbieterzugang. [Einrichtung, Beispiele und API](API.de.md) · [Handbuch, Kapitel 10](docs/Frameboard-Handbuch.pdf#page=49)
 
 ## Wie zeichne ich mit einem Tablet im LAN?
 

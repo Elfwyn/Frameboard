@@ -2633,7 +2633,7 @@
         [
           [
             "Wo finde ich den Zugang?",
-            "Öffne im Menü „Frameboard“ oder im Reiter „Projekt“ die „Einstellungen“. Scrolle zur lokalen API. Die LAN-Freigabe bleibt dafür aus."
+            "Öffne im Menü „Frameboard“ oder im Reiter „Projekt“ die „Einstellungen“. Oben findest du den Schalter „KI-Modus“. Die LAN-Freigabe bleibt unabhängig."
           ],
           [
             "Was brauche ich?",
@@ -2651,18 +2651,18 @@
           ],
           [
             "Probiere zuerst „Nur lesen“.",
-            "Klicke in Frameboard auf „Nur lesen“. Bitte die KI anschließend, die Titel und die Dauer der ersten drei Szenen aufzulisten. Vergleiche die Antwort mit dem Fenster. Der Skill findet den Zugang lokal. Kopiere weder Zugangsdaten noch die Datei api.json in den Chat."
+            "Schalte den „KI-Modus“ ein. Die lokale API startet sofort mit „Nur lesen“. Klicke auf „Schließen“. Lass die KI die ersten drei Szenen mit Titel und Dauer auflisten. Vergleiche die Antwort mit dem Fenster. Kopiere weder Zugangsdaten noch api.json in den Chat."
           ],
           [
-            "Beende den Zugriff.",
-            "Klicke unten im Fenster auf die API-Anzeige mit dem Kreuz. Du kannst auch in den Einstellungen „API ausschalten“ wählen. Für Schreibzugriff schalte die API zuerst aus und wähle anschließend „Bearbeiten“. Beim nächsten Programmstart ist sie wieder aus."
+            "Ändere oder beende den Zugriff.",
+            "Wähle für Änderungen im aktiven KI-Modus ausdrücklich „Bearbeiten“. Zum Abschalten klicke auf den Schalter oder die Anzeige unten im Fenster. Bei jedem Programmstart ist der KI-Modus aus. Jedes Einschalten beginnt mit „Nur lesen“."
           ]
         ]
       ]
     ],
     "tip": [
       "Wer erhält welche Daten?",
-      "Während der Freigabe können andere Programme deines Kontos auch Entwürfe lesen. Ein Cloud-Client kann Ergebnisse an seinen Anbieter senden. Nutze für vertrauliche Inhalte ein vollständig lokales Modell und lokale Werkzeuge.",
+      "Während der Freigabe können andere Programme deines Kontos auch Entwürfe und Bildvorschauen lesen. Ein Cloud-Client kann Ergebnisse an seinen Anbieter senden. Nutze für vertrauliche Inhalte ein vollständig lokales Modell und lokale Werkzeuge.",
       "apiExample"
     ]
   },
@@ -2671,7 +2671,7 @@
     "title": "Was kann die KI im Storyboard tun?",
     "chapter": "Wie arbeite ich mit einer KI?",
     "page": 50,
-    "intro": "Exportiere wichtige Arbeit. Öffne ein Übungsprojekt und schließe den Bildeditor. Wähle in den Einstellungen für die lokale API „Bearbeiten“.",
+    "intro": "Exportiere wichtige Arbeit. Öffne ein Übungsprojekt und schließe den Bildeditor. Schalte den KI-Modus ein. Wähle „Bearbeiten“ und dann „Schließen“.",
     "blocks": [
       [
         "steps",
@@ -2679,7 +2679,7 @@
         [
           [
             "„Lege am Ende die Szene Bahnsteig mit drei Sekunden an.“",
-            "Die neue Szene erscheint sofort als letzte Zeile. Wähle für den nächsten Schritt ein eindeutiges Bild aus der Galerie. Wenn sie leer ist, lade zuerst selbst ein Bild hinein."
+            "Die neue Szene erscheint sofort als letzte Zeile. Wähle für den nächsten Schritt ein eindeutiges Bild aus der Galerie. Für neue Bilder und Videoframes lies die nächste Seite."
           ],
           [
             "„Setze die neue Szene auf fünf Sekunden und nimm das erste Galeriebild.“",
@@ -2708,16 +2708,310 @@
       ]
     ],
     "tip": [
-      "Wo sind die technischen Beispiele?",
-      "Im Programmordner erklären API.de.md und die englische Datei API.md die Befehle. Die API greift ausschließlich auf die laufende App zu. Mit „Projekt exportieren“ sicherst du eine Kopie.",
+      "Welche Befehle kennt meine Version?",
+      "Der Skill verlinkt API.de.md und API.md. Bitte ihn im Lesemodus, mit „describe“ die erlaubten Übergänge und nötigen Rechte zu prüfen. Die Abfrage ändert nichts und erfasst nur API-Befehle.",
       "save"
+    ]
+  },
+  {
+    "key": "apiMedia",
+    "title": "Wie fügt die KI Bilder und Frames ein?",
+    "chapter": "Wie arbeite ich mit einer KI?",
+    "page": 51,
+    "intro": "Verwende den mitgelieferten Skill. Er steuert Frameboard nur über die lokale API. Die KI braucht weder Maus und Tastatur noch Zugriff auf Systemdialoge. Lehne solche Anfragen ab.",
+    "blocks": [
+      [
+        "steps",
+        1,
+        [
+          [
+            "„Zeige mir das Hintergrundbild von Szene 1 als Vorlage.“",
+            "Schon „Nur lesen“ liefert eine JPEG-Vorschau ohne Zeichnungen und Effekte. Die lange Seite misst höchstens 1280 Pixel. Gib private Vorlagen nur an vertrauenswürdige Werkzeuge weiter. Frameboard erzeugt selbst keine Bilder."
+          ],
+          [
+            "„Hänge eine Szene mit meinem neuen Bild Abfahrt.png an.“",
+            "Wähle „Bearbeiten“. Nenne dem KI-Programm das gewünschte Bild oder lass es selbst eines erzeugen. Der Skill kann PNG, JPEG oder WebP bis 8 MiB übernehmen. Bild und Szene erscheinen zusammen. Die neue Zeile ist ausgewählt. Prüfe beides, bevor du weiterarbeitest."
+          ],
+          [
+            "Gib ein einzelnes Video frei.",
+            "Öffne in der Konzeptgalerie „Video importieren“ oder wähle über „Ordner“ einen Titel. Klicke im Videofenster auf „Dieses Video für KI freigeben (Sitzung)“. Schließe Videofenster, Titelliste und Galerie. Die Freigabe bleibt für diesen Titel aktiv."
+          ],
+          [
+            "„Nimm Bild 3 aus dem freigegebenen Film für eine neue Szene.“",
+            "Die Zählung beginnt bei 1. Du kannst auch eine Zeit nennen. Frameboard nimmt das Bild, das zu diesem Zeitpunkt zu sehen ist. Der Skill prüft Bildnummer, Zeit und Zuordnung. Für eine vorhandene Szene nenne ihre Nummer. Manuell geht es mit „In Galerie übernehmen“."
+          ]
+        ]
+      ],
+      [
+        "rows",
+        [
+          "Zugriff beenden",
+          "Ein anderer freigegebener Titel ersetzt den bisherigen. Wechsle zu „Nur lesen“ oder schalte den KI-Modus aus, um die Videofreigabe zu beenden. Übernommene Bilder bleiben im Projekt."
+        ],
+        [
+          "Wenn etwas fehlt",
+          "Der Skill meldet fehlende Funktionen oder Rechte. Er darf keine Eingaben simulieren. Externe Dateibearbeitung ist ein eigener, ausdrücklich gewählter Weg."
+        ]
+      ]
+    ],
+    "tip": [
+      "Wie verwende ich die Bilder später?",
+      "Die Galerie bewahrt das Einzelbild mit Bildnummer und Zeit. Für den Videoschnitt brauchst du weiterhin das Originalvideo. Technische Beispiele stehen in API.de.md und SKILL.md.",
+      "import"
+    ]
+  },
+  {
+    "key": "apiWork",
+    "title": "Wie bearbeite ich Schnitt, Bild und Ton?",
+    "chapter": "Wie arbeite ich mit einer KI?",
+    "page": 52,
+    "intro": "Probiere die Aufgaben einzeln an einer Kopie aus. Lass die KI zuerst mit „describe“ prüfen, was deine Version im aktuellen Modus kann. Für Änderungen brauchst du „Bearbeiten“.",
+    "blocks": [
+      [
+        "steps",
+        1,
+        [
+          [
+            "„Welche Schnitte liegen nahe am Takt?“",
+            "Lade im Reiter „Tonspur“ ein Musikstück und kehre zur Tabelle zurück. Schon „Nur lesen“ erlaubt die automatische Takterkennung. Lass dir für jeden vierten Schlag eine Marke nahe einem Schnitt vorschlagen. Noch ändert sich nichts."
+          ],
+          [
+            "„Übernimm diese Marken. Richte dann die Schnitte daran aus.“",
+            "Prüfe zuerst die Zeiten. Die KI kann Marken ergänzen und nahe Schnitte verschieben. Alternativ kann sie Szenen an Marken teilen. Neue leere Szenen aus allen Marken zu erzeugen ersetzt die bisherigen Szenen. Bestätige das nur, wenn du es wirklich möchtest."
+          ],
+          [
+            "„Dupliziere Szene 1 und stelle in der Kopie das Bild auf Graustufen.“",
+            "Prüfe das Ergebnis in der neuen Zeile. Die KI kann auch einen Ausschnitt wählen, eine Kontur freistellen und eine Ebene über mehrere Szenen bewegen. Lass dir das Ergebnis als Bild mit oder ohne Regiepfeile zeigen."
+          ],
+          [
+            "„Exportiere das Storyboard als PDF mit Regiepfeilen.“",
+            "Im Projektordner entsteht unter „KI-Exporte“ eine neue Datei. Auch Einzelbilder, ganze Projekte und Videoclips sind möglich. Für Clips gib das Originalvideo frei und prüfe die Schnittliste auf fehlende Quellen. Rückgängig entfernt keine Exportdatei."
+          ]
+        ]
+      ],
+      [
+        "rows",
+        [
+          "Deine Entscheidung",
+          "Bei „Neu“, „Öffnen“ oder einer neuen Tonspur kann unten ein Vorschlag erscheinen. Klicke nur darauf, wenn du die Aktion ausführen möchtest. Wähle Dateien selbst. Beim Projektwechsel endet die Freigabe."
+        ],
+        [
+          "Privatsphäre",
+          "Auch fertige Montagen enthalten private Bildinhalte. Kläre vorab, ob dein KI-Programm sie an einen externen Dienst sendet."
+        ]
+      ]
+    ],
+    "tip": [
+      "Wie finde ich weitere Aufgaben?",
+      "API.de.md ordnet die Werkzeuge ihren Befehlen zu. Bei einem gesperrten Schritt erklärt der Skill, was du selbst tun musst. Schalte den KI-Modus anschließend aus.",
+      "localApi"
+    ]
+  },
+  {
+    "key": "apiRead",
+    "title": "Was kann die KI nur lesend prüfen?",
+    "chapter": "Wie arbeite ich mit einer KI?",
+    "page": 53,
+    "intro": "Diese sieben Befehle funktionieren schon mit „Nur lesen“. Frage zuerst „Was kann meine Version gerade tun? Lies nur den Stand und ändere nichts.“",
+    "blocks": [
+      [
+        "rows",
+        [
+          "status",
+          "Prüft Titel, Szenen, Auswahl, Galerie und Rechte. draft nennt die Szene im Bildeditor. revision kennzeichnet den aktuellen Stand. Bei einer Änderung des Standes muss die KI neu prüfen."
+        ],
+        [
+          "describe",
+          "Listet die unterstützten Befehle auf. Mit operation kommt ein einzelner Steckbrief. available und blockedBy zeigen, was momentan möglich ist und welche Voraussetzungen fehlen."
+        ],
+        [
+          "scene",
+          "Liest eine Szene über ihre id mit Texten, Dauer, Kamera, Übergang und Zeichenobjekten. Bei der aktiven Szene sind die offenen Bildänderungen enthalten."
+        ],
+        [
+          "inspect",
+          "Zeigt die gespeicherte Zeitleiste, Spalten, Ebenenfolge und ihre Ursprünge, Tonlänge, Marken, Abspielposition und Schnittplan. Der Entwurf gehört nicht zur gespeicherten Zeitleiste."
+        ],
+        [
+          "beats",
+          "Schätzt bei geladener Musik das Tempo. every wählt jeden 1., 2., 4. oder 8. Schlag. bpm erlaubt 30 bis 300. anchor setzt einen Bezugspunkt in Sekunden. nearCuts begrenzt Vorschläge auf die Nähe von Schnitten."
+        ],
+        [
+          "reference",
+          "Liefert das Ausgangsbild einer Szene (id) oder Galerievorlage (galleryId) als JPEG mit höchstens 1280 Pixeln an der langen Seite. Gib genau eine ID und die geprüfte revision an."
+        ],
+        [
+          "composition",
+          "Zeigt die fertige Montage als Standbild mit Ebenen und Stiftstrichen. id und revision sind Pflicht. Mit annotated kann die KI auch die Regiezeichen prüfen. Das Bild kann private Inhalte zeigen."
+        ]
+      ],
+      [
+        "wide",
+        "Wie sehe ich die erlaubten Übergänge?",
+        "Die KI fragt mit {\"op\":\"describe\",\"operation\":\"edit\"} nach. Im Abschnitt request folgt sie properties → changes → properties → transition → enum. Im Bildeditor gilt draftRequest. Es wird nichts geschrieben."
+      ]
+    ],
+    "tip": [
+      "Wo stehen die genauen Werte?",
+      "Öffne im entpackten Ordner API.de.md und API-catalog.json. Für jedes Kommando stehen dort Felder, Pflichtangaben, Varianten, Einheiten, Grenzen und mögliche Fehler. Die aktuelle Freigabe kennt nur die laufende App.",
+      "apiBoard"
+    ]
+  },
+  {
+    "key": "apiBoard",
+    "title": "Wie ändere ich Projekt und Szenen?",
+    "chapter": "Wie arbeite ich mit einer KI?",
+    "page": 54,
+    "intro": "Ab hier brauchst du „Bearbeiten“ und die zuletzt geprüfte revision. Schließe vor Tabellenarbeiten den Bildeditor selbst. Die Tabelle speichert sofort.",
+    "blocks": [
+      [
+        "rows",
+        [
+          "project",
+          "Ändert über settings den Titel, Vorlauf in Sekunden und sichtbare Spalten. Dazu gehören Liedtext, Regie, Dialog, Ton und Musik."
+        ],
+        [
+          "select · open",
+          "select springt zur Zeile mit der angegebenen id. open öffnet den Bildeditor dieser Szene. Zum Öffnen einer Projektdatei ist deine Mitwirkung erforderlich."
+        ],
+        [
+          "create · edit",
+          "create hängt eine Szene an und wählt sie aus. edit ändert die angegebene id. In changes stehen nur die gewünschten Felder. Dauer in Hundertsteln von 0,01 bis 86 400 Sekunden. Im Entwurf sind nur Bildänderungen erlaubt."
+        ],
+        [
+          "duplicate · move",
+          "duplicate fügt hinter dem Original eine unabhängige Kopie mit neuen Objekt-IDs ein. affected nennt ihre id. move setzt eine Szene an die gewünschte Endposition, gezählt ab 1."
+        ],
+        [
+          "set_start · split",
+          "set_start verschiebt den Anfang über die vorherige Dauer oder den Vorlauf. split teilt an den Sekundenwerten in times. Dialog und Liedtext bleiben im ersten Teil."
+        ],
+        [
+          "delete",
+          "Entfernt die Szene und abhängige Bildverweise. Prüfe zuerst die Auswirkungen auf andere Szenen. Erlaube confirm=true nur für die konkret besprochene Löschung."
+        ],
+        [
+          "save · discard",
+          "Übernimmt oder verwirft den API-eigenen Entwurf mit passender id und canSave=true. Verwerfen braucht confirm=true und ist endgültig. Nach Eingriffen am Rechner oder Tablet entscheidest du selbst."
+        ]
+      ],
+      [
+        "wide",
+        "undo · redo",
+        "Nimmt einen eigenen Schritt zurück oder stellt ihn wieder her. Prüfe canUndo und canRedo. Fremde Änderungen unterbrechen die Folge. Exporte bleiben bestehen."
+      ]
+    ],
+    "tip": [
+      "„Füge eine Kopie von Szene 1 vor Szene 4 ein.“",
+      "Die KI ermittelt zuerst die ID der bisherigen vierten Szene. Nach duplicate prüft sie deren neue Position und setzt die Kopie mit move davor. Vergleiche Titel und Reihenfolge.",
+      "apiArt"
+    ]
+  },
+  {
+    "key": "apiArt",
+    "title": "Wie steuere ich Bilder und Ebenen?",
+    "chapter": "Wie arbeite ich mit einer KI?",
+    "page": 55,
+    "intro": "Arbeite für Importe und Bildspuren in der Tabelle. Im Bildeditor darf die KI mit art und edit nur den aktuellen Entwurf bearbeiten. Die Zeichenfläche misst 1280 × 720.",
+    "blocks": [
+      [
+        "rows",
+        [
+          "import_image",
+          "Übernimmt PNG, JPEG oder WebP mit title, mime und data über /v1/images. Bis 8 MiB, 8192 Pixel je Seite und 16 777 216 Pixel insgesamt. Mit changes entsteht im selben Schritt eine ausgewählte Szene."
+        ],
+        [
+          "frame_preview",
+          "Zeigt ein JPEG des freigegebenen Titels, ohne ein Bild zu übernehmen. Wähle sourceId und entweder frame ab 1 oder timeUs in Mikrosekunden im Bereich aus status.videos."
+        ],
+        [
+          "capture",
+          "Übernimmt mit derselben Auswahl ein Einzelbild samt Zeit, Bildnummer und gegebenenfalls Kapitel. changes fügt auch eine Szene an. Für eine vorhandene Szene verwendet edit die neue galleryId."
+        ],
+        [
+          "gallery · collect",
+          "gallery benennt eine Karte um oder entfernt sie mit remove=true. Verwendete Bilder bleiben in ihren Szenen. collect speichert eine gerenderte Szene als weitere Karte."
+        ],
+        [
+          "art",
+          "Die Aktion image beschneidet, spiegelt, dreht und filtert. clear_image entfernt den Hintergrund nach Bestätigung. camera ändert den zeitlichen Verlauf. draw und object erzeugen oder ändern Zeichenobjekte."
+        ],
+        [
+          "mask und wand",
+          "Zwei weitere Aktionen von art. mask verwendet die Außenkontur und weitere Ringe. wand wählt nach Toleranz, ergänzt oder entfernt Bereiche und verfeinert mit Pinselstrichen. Das Originalbild bleibt erhalten."
+        ],
+        [
+          "order · span",
+          "order sortiert Ebenen lokal von vorn ab 1. span verschiebt oder verlängert eine Bildspur von firstId bis lastId. markId=null meint das Grundbild. Ändere eine geteilte Ebene an ihrer Ursprungsszene."
+        ]
+      ],
+      [
+        "wide",
+        "„Stelle die Person mit Tasche frei.“",
+        "Lass zuerst die Vorlage prüfen. Die KI legt mit art und mask eine Ebene aus dem Galeriebild an. Prüfe Haare und Zwischenräume. Öffne bei Bedarf selbst rechts „Ebenen“. Die API kann diese Lasche nicht aufklappen."
+      ]
+    ],
+    "tip": [
+      "Wie passe ich Bewegung und Übergänge an?",
+      "edit setzt Start und Ziel der Kamera, Übergang und Dauer. art steuert je Ebene Quelle, Sperre, Deckkraft, Lage, Weg und Einblendung. from und to sind Zeitanteile von 0 bis 1. Der Start liegt vor dem Ende.",
+      "apiOutput"
+    ]
+  },
+  {
+    "key": "apiOutput",
+    "title": "Wie steuere ich Ton und Ausgabe?",
+    "chapter": "Wie arbeite ich mit einer KI?",
+    "page": 56,
+    "intro": "Diese Befehle brauchen „Bearbeiten“. Prüfe vor einer Weitergabe, welche Bilder und Töne im Projekt enthalten sind. Das lokale Werkzeug kann einen Cloud-Dienst verwenden.",
+    "blocks": [
+      [
+        "rows",
+        [
+          "rhythm",
+          "merge ergänzt Marken. replace ersetzt die Liste, auch zum Leeren. align passt nahe Schnitte an, split teilt an Marken. generate ersetzt Szenen, remove_audio entfernt die Tonspur. Bestätige Ersetzen und Entfernen ausdrücklich."
+        ],
+        [
+          "preview · stop",
+          "preview startet ab der angegebenen Szene oder im offenen Entwurf. stop schließt die Vorschau. Den KI-Zugriff beendest du über die Anzeige unten oder die Einstellungen."
+        ],
+        [
+          "playback",
+          "Spielt ab, pausiert, spult zurück und springt nach Zeit oder zur Nachbarszene. Zum Probehören in der Tabelle gib position und until in Sekunden innerhalb der verfügbaren Länge an."
+        ],
+        [
+          "display",
+          "Schaltet Regiezeichen, Menüband und Bildspuren in der Tabellenansicht vorübergehend um. Die Ebenenliste im Bildeditor und der Zoom der Arbeitsfläche bleiben in deiner Hand."
+        ],
+        [
+          "export",
+          "Erzeugt unter „KI-Exporte“ einen neuen Namen. output.format wählt project, pdf, png oder clips. PNG braucht die Szenen-ID. Für PNG und PDF schaltet annotated Regiezeichen hinzu. artifact nennt das Ergebnis."
+        ],
+        [
+          "request_user",
+          "Bietet unten für bis zu 60 Sekunden eine Aktion an. new und open betreffen Projekte, audio eine Musikdatei. Weitere Möglichkeiten sind clips, originals in der Vorschau, settings, help, rhythm und gallery. pending meldet nur das Angebot."
+        ],
+        [
+          "Was bestätige ich selbst?",
+          "Du klickst auf den Vorschlag und wählst Dateien selbst aus. Ein Projektwechsel beendet die API. Nur du bestimmst KI-Rechte, Videofreigabe und LAN. Die KI darf keine Eingaben simulieren."
+        ]
+      ],
+      [
+        "wide",
+        "„Exportiere saubere Clips für den Schnitt.“",
+        "Gib einen Titel frei. Prüfe Schnittliste, geschriebene, fehlende, fehlerhafte und verkürzte Clips. Bei mehreren Quellen nutze den manuellen Export. Nach Abbruch können Dateien zurückbleiben."
+      ]
+    ],
+    "tip": [
+      "Was passiert bei einem Konflikt?",
+      "Bei stale, external_change, check_state oder Zeitüberschreitung erst den Stand im Fenster prüfen. Keine blinde Wiederholung. Eine Bestätigung im Chat kann die App nicht selbst überprüfen.",
+      "localApi"
     ]
   },
   {
     "key": "interface",
     "title": "Wie bediene ich das Menüband?",
     "chapter": "Wo finde ich Hilfe?",
-    "page": 51,
+    "page": 57,
     "intro": "Drücke Strg + F1, um die Werkzeuge über dem Storyboard einzublenden. Mit dem Pfeil ganz rechts kehrst du zur Kopfzeile mit dem Menü „Frameboard“ zurück.",
     "blocks": [
       [
@@ -2785,7 +3079,7 @@
     "key": "keys",
     "title": "Welche Tastenkürzel gibt es?",
     "chapter": "Wo finde ich Hilfe?",
-    "page": 52,
+    "page": 58,
     "intro": "Manche Tasten haben je nach Ansicht eine andere Wirkung. Wenn du gerade Text eingibst, gelten die gewohnten Tastenkürzel für die Textbearbeitung.",
     "blocks": [
       [
@@ -2850,7 +3144,7 @@
     "key": "errors",
     "title": "Wie behebe ich häufige Probleme?",
     "chapter": "Wo finde ich Hilfe?",
-    "page": 53,
+    "page": 59,
     "intro": "Suche links das Problem, das du beobachtest. Rechts erfährst du, was du prüfen kannst. Falls ein Videoclip fehlt, sieh auch in der Schnittliste unter „Status“ nach.",
     "blocks": [
       [
@@ -2911,7 +3205,7 @@
     "key": "index",
     "title": "Wo finde ich ein bestimmtes Thema?",
     "chapter": "Wo finde ich Hilfe?",
-    "page": 54,
+    "page": 60,
     "intro": "Klicke auf ein Stichwort, um die erste passende Seite zu öffnen. Stehen rechts mehrere Seitenzahlen, kannst du auch direkt die gewünschte Seite auswählen.",
     "blocks": [
       [
@@ -2932,10 +3226,21 @@
             ]
           ],
           [
+            "API-Befehle",
+            [
+              "apiRead",
+              "apiBoard",
+              "apiArt",
+              "apiOutput"
+            ]
+          ],
+          [
             "API und KI",
             [
               "localApi",
-              "apiExample"
+              "apiExample",
+              "apiMedia",
+              "apiWork"
             ]
           ],
           [

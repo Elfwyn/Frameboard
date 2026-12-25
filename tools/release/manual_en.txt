@@ -536,23 +536,97 @@ How long does the exception last? | “Stop sharing” leaves the firewall rule 
 Working with an AI client
 How do I connect an AI client?
 An AI client can read and edit the open storyboard. Frameboard has no built-in language model and requires no provider API key.
-Where do I find the controls? | Open Settings in the Frameboard menu or on the Project tab. Scroll down to the local API. You can leave LAN sharing off.
+Where do I find the controls? | Open Settings in the Frameboard menu or on the Project tab. The AI mode switch is at the top. LAN sharing is independent.
 What do I need? | Your AI client needs permission to run local tools under the same user account. The skill example uses Python 3.9 or later with no extra packages.
 Give the client its instructions. | In the extracted application folder, open “skills”, then “frameboard”. Ask the client to read SKILL.md as instructions. If it supports Agent Skills, you can import the frameboard folder as a skill. A text-only chat cannot control the app.
-Try “Read only” first. | Click “Read only” in Frameboard. Ask the client to list the titles and durations of the first three scenes. Compare its answer with the window. The skill discovers the connection locally. Never paste credentials or api.json into chat.
-End access. | Click the API badge with the cross at the bottom of the window, or choose “Turn off API” in Settings. To grant write access, switch it off first and then choose “Edit”. The API is off at the next launch.
-Who can see my data? | While access is on, other programs under your account can read drafts too. A cloud client may send results to its provider. For confidential material, use a fully local model and local tools.
+Try “Read only” first. | Switch on “AI mode”. The local API starts immediately with “Read only”. Click “Close”. Ask the client to list the titles and durations of the first three scenes. Compare its answer with the window. The skill discovers the connection locally. Never paste credentials or api.json into chat.
+Change or end access. | With AI mode on, explicitly choose “Edit” to allow changes. To end access, use the switch or click the badge at the bottom of the window. AI mode is off at launch. Each activation starts in “Read only”.
+Who can see my data? | While access is on, other programs under your account can read drafts and image previews too. A cloud client may send results to its provider. For confidential material, use a fully local model and local tools.
 
 [apiExample]
 What can AI do in my storyboard?
-Try these requests on a practice project. Export important work first. Close the picture editor and enable the local API by choosing “Edit” in Settings.
-“Append a three-second scene called Platform.” | The scene appears immediately in the last row. Identify a picture in the gallery for the next step. If the gallery is empty, load an image yourself first.
+Try these requests on a practice project. Export important work first. Close the picture editor. Switch on AI mode, choose “Edit”, then “Close”.
+“Append a three-second scene called Platform.” | The scene appears immediately in the last row. Identify a picture in the gallery for the next step. For new images and video frames, see the next page.
 “Make the new scene five seconds long and use the first gallery image.” | Check the duration and picture in the row. Frameboard automatically saves table changes. You can also ask for direction notes, dialogue or a new scene order.
 “Push in from the full frame to half width at the centre. Start preview.” | Watch how the framing changes from start to finish. Press Esc to close the preview. Ask the client to undo just its last edit. The image and duration stay in place if the camera move was a separate step.
 In the editor | The client can draw in the open draft, add a picture-in-picture layer or change a transition. A tablet sees completed edits. If you opened or edited the draft yourself, click “Done” to apply it.
 Conflicts | After an edit on the computer or tablet, the client must recheck the state. It can undo only its own uninterrupted sequence of edits. After a timeout, check the window before repeating an action.
 File editing | You can still edit board.json externally. It contains only saved work. Finish the draft and turn off the API first. After editing, wait for Frameboard to reload the file.
-Where are the technical examples? | In the application folder, API.md and the German API.de.md describe the commands. The API controls only the running app. Use “Export project” to keep a backup.
+Which commands does my version support? | The skill links to API.md and API.de.md. In Read only, ask it to check transitions and permissions with “describe”. The query makes no changes and covers only API commands.
+
+[apiMedia]
+How can AI add images and video frames?
+Use the supplied skill. It controls Frameboard only through the local API. It needs no mouse, keyboard or system dialog access. Decline requests for such permissions.
+“Show me the background of scene 1 as a reference.” | Even Read only provides a JPEG preview without drawings or effects. The long side is at most 1280 pixels. Share private references only with trusted tools. Frameboard itself does not generate images.
+“Append a scene with my new image Departure.png.” | Select “Edit”. Identify the picture for your client or have the client generate one. The skill accepts PNG, JPEG or WebP up to 8 MiB. The picture and scene appear together. The new row is selected. Check both before continuing.
+Share one video. | In the concept gallery, use “Import video” or choose a title via “Folder”. In the video window, click “Share this video with AI for this session”. Close the viewer, title list and gallery. Access stays active for that title.
+“Use frame 3 of the shared video in a new scene.” | Counting starts at 1. You can also give a time. Frameboard takes the frame visible at that instant. The skill checks the frame number, time and assignment. For an existing scene, give its number. To capture manually, click “Add to gallery”.
+End access | Sharing a new title replaces the previous one. Switch to “Read only” or turn off AI mode to stop sharing the video. Imported pictures remain in the project.
+Missing features | The skill reports missing features or permissions. It must never simulate input. External file editing is a separate workflow requiring an explicit request.
+How do I reuse the pictures? | The gallery keeps the frame with its number and time. You still need the original video for editing clips. See API.md and SKILL.md for technical examples.
+
+[apiWork]
+How do I edit cuts, images and sound?
+Try one task at a time on a copy. Ask the client to use “describe” to check what your version permits in the current mode. Changes require “Edit”.
+“Which cuts are close to a beat?” | Load music on the “Audio track” tab and return to the table. Automatic beat detection works even in “Read only”. Ask for marker suggestions on every fourth beat near a cut. This leaves your work unchanged.
+“Add those markers. Then align the cuts with them.” | Check the times first. The client can add markers and move nearby cuts. It can also split scenes at markers. Creating new empty scenes from all markers replaces existing scenes. Confirm only if that is what you want.
+“Duplicate scene 1 and turn the copy’s picture to grayscale.” | Check the new row. The client can also crop a picture, trace a cutout and move a layer across several scenes. Ask to see the result as an image with or without direction arrows.
+“Export the storyboard as a PDF with direction arrows.” | Look in “KI-Exporte” in the project folder for a new file. You can also export stills, entire projects and video clips. For clips, share the original video and check the cut list for missing sources. Undo leaves exported files in place.
+Your decision | For a new project, opening a project or a new audio track, a suggestion can appear at the bottom. Click only if you want to proceed. Select files yourself. Switching projects ends access.
+Privacy | Finished compositions can also contain private images. Check whether your client sends them to an external service first.
+Where can I find more tasks? | API.md matches tools to commands. If a step is blocked, the skill explains what to do yourself. Turn off AI mode when done.
+
+[apiRead]
+What can a client check in Read only?
+These seven operations work in Read only. Ask “What can my version do right now? Inspect the current state without making changes.”
+status | Checks title, scenes, selection, gallery, access and history. draft identifies the scene in the editor. revision identifies the current state. After a change the client must check again.
+describe | Lists supported operations. Supply operation for one detailed entry. available and blockedBy tell you what is possible now and which requirements are missing.
+scene | Reads a scene by id, including notes, duration, camera, transition and marks. For the active scene it includes pending picture changes.
+inspect | Reports the saved timeline, columns, layer order and owners, track length, markers, playhead and cut plan. The saved timeline excludes the open draft.
+beats | Estimates tempo from loaded music. Use every for each beat or every second, fourth or eighth beat. bpm accepts 30 to 300. anchor sets a reference time in seconds. nearCuts keeps suggestions close to cuts.
+reference | Returns a scene background (id) or gallery picture (galleryId) as JPEG, up to 1280 pixels on the long side. Supply exactly one ID and the reviewed revision.
+composition | Shows the montage as a still with layers and pen strokes. Supply id and revision. Use annotated to include direction marks. The picture can reveal private material.
+Which transitions can I choose? | Ask the client to send {"op":"describe","operation":"edit"}. In request, follow properties → changes → properties → transition → enum. Use draftRequest in the editor. This query makes no changes.
+Where can I find exact values? | Open API.md and API-catalog.json in the extracted folder for fields, required inputs, alternatives, units, limits and possible errors. Check the running app for current permissions.
+
+[apiBoard]
+How do I change projects and scenes?
+From here on, choose Edit and supply the last reviewed revision. Finish the draft yourself before working in the table. The table saves changes immediately.
+project | Use settings for title, lead-in in seconds and visible columns. Available columns include lyrics, direction, dialogue, sound and music.
+select · open | select jumps to a row by id. open starts the picture editor for that scene. Opening a project file requires your participation.
+create · edit | create appends and selects a scene. edit changes the specified id. Supply only the intended fields in changes. Duration accepts hundredths from 0.01 to 86,400 seconds. Only visual changes are allowed in a draft.
+duplicate · move | duplicate inserts an independent copy after the original with new object IDs. affected identifies the copy. move sets the final row position, starting at 1.
+set_start · split | set_start changes the previous duration or lead-in. split divides scenes at the positions in times, given in seconds. Dialogue and lyrics stay on the first piece.
+delete | Removes the scene and dependent picture links. Review the effects on other scenes first. Permit confirm=true only for the specific deletion agreed with you.
+save · discard | Applies or discards the client’s draft with matching id and canSave=true. Discard requires confirm=true and is final. After edits on the computer or tablet you decide in the editor.
+undo · redo | Reverses or restores a client step. Check canUndo and canRedo. Other edits break the sequence. Export files stay in place.
+“Insert a copy of scene 1 before scene 4.” | The client looks up the original fourth scene’s ID. After duplicate it checks that scene’s new position and uses move to place the copy before it. Check titles and order.
+
+[apiArt]
+How do I control pictures and layers?
+Use the table for imports and image tracks. Inside the editor art and edit apply only to the current draft. The drawing area is 1280 × 720.
+import_image | Accepts PNG, JPEG or WebP with title, mime and data via /v1/images. Up to 8 MiB, 8192 pixels per side and 16,777,216 pixels overall. Supply changes to add and select a scene in the same step.
+frame_preview | Shows a JPEG from the shared title without importing. Supply sourceId and either frame starting at 1 or timeUs in microseconds within the range in status.videos.
+capture | Uses the same selection to add a still with time, frame number and chapter if available. changes also adds a scene. For an existing scene use edit with the new galleryId.
+gallery · collect | gallery renames a card or removes it with remove=true. Pictures already in use stay in their scenes. collect saves a rendered scene as another card.
+art | The image action crops, mirrors, rotates and filters. clear_image removes the background with confirmation. camera adjusts timing. draw and object create or change drawing objects.
+mask and wand | Two more actions of art. mask takes an outline and further rings. wand selects by tolerance, adds or subtracts regions and refines them with brush strokes. The original picture stays intact.
+order · span | order sorts local layers from 1 at the front. span moves or extends a track from firstId through lastId. markId=null selects the base picture. Change a shared layer on its owner scene.
+“Cut out the person with the bag.” | Ask the client to check the reference first. It creates a layer from the gallery picture using art and mask. Check hair and gaps. Open “Layers” on the right yourself. The API cannot open this tab.
+How do I adjust movement and transitions? | edit sets the camera’s start and end, transition and duration. art controls each layer’s source, lock, opacity, placement, travel and entrance. from and to are fractions from 0 to 1. The start must precede the end.
+
+[apiOutput]
+How do I control audio and output?
+These operations need Edit. Before sharing, check the project’s pictures and sound. The local client may use a cloud service.
+rhythm | merge adds markers. replace replaces or clears them. align adjusts nearby cuts. split divides at markers. generate replaces scenes. remove_audio detaches the track. Approve replacements and removals explicitly.
+preview · stop | preview starts at the given scene or in the open draft. stop closes preview. To end AI access use the badge at the bottom or go to Settings.
+playback | Plays, pauses, rewinds and skips by time or scene. To audition a range in the table supply position and until in seconds within the available duration.
+display | Temporarily toggles direction marks, ribbon and image tracks in the table. You control the layers panel in the editor and workspace zoom.
+export | Creates a fresh name in “KI-Exporte”. Choose project, pdf, png or clips in output.format. PNG needs the scene ID. For PNG and PDF, annotated includes direction marks. artifact identifies the result.
+request_user | Offers an action at the bottom for up to 60 seconds. new and open concern projects, audio a music file. Other options are clips, originals in preview, settings, help, rhythm and gallery. pending only reports the offer.
+What do I approve myself? | Click the offer and choose files yourself. Switching projects revokes access. Only you control AI access, video sharing and LAN. The client must never simulate input.
+“Export clean clips for editing.” | Share one title. Check the cut list and counts of written, missing, failed and shortened clips. Use manual export for multiple sources. Interruptions can leave files behind.
+What if there is a conflict? | After stale, external_change, check_state or a timeout, check the window first. Never retry blindly. Frameboard cannot verify approval given in chat.
 
 [interface]
 Finding help
@@ -563,7 +637,7 @@ Tab bar | On the left you can undo and redo changes. On the right a tick indicat
 Tools | A coloured number or circle on the picture marks the selection. The editor adapts its tools to that selection. In a narrow window, use the list and arrows to reach the tools.
 Project | The Project tab contains file commands, settings, language and the handbook. Use “Audio track” to load music and “Storyboard” to choose columns.
 Language | Choose German, English, French or Japanese. Your own text stays as written. The language applies to all projects on this device.
-Handbook | Open “Handbook (German)” or press F1 for help with the current tool. Esc or F1 closes help. Playback stays paused. The built-in help in version 0.1.5 is in German.
+Handbook | Open “Handbook (German)” or press F1 for help with the current tool. Esc or F1 closes help. Playback stays paused. The built-in help is in German.
 Search | In the built-in handbook press Ctrl + F and enter a German term or a page number. Press Enter to open the first result.
 Navigation | Use the arrow keys to turn pages. “Themen im Kapitel” lists the topics in this chapter. The back arrow returns to the last topic.
 Which keyboard shortcuts can I use?
@@ -609,6 +683,7 @@ Where can I find a topic?
 Click a term to open the first matching page. If several page numbers appear beside a term, you can also click the one you want.
 Cancel
 Playhead
+API commands
 AI and API
 Audio markers
 Selection

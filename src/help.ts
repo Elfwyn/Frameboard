@@ -4,6 +4,7 @@ import { ref } from 'vue'
 export const helpTopic = ref('')
 export function contextualHelp() {
   const hovered = (selector: string) => document.querySelector<HTMLElement>(selector)?.dataset.help
+  if (document.querySelector('.lan-settings form:focus-within')) return 'lanPort'
   if (document.querySelector('.api-settings:is(:hover, :focus-within), .api-active:hover'))
     return 'localApi'
   if (document.querySelector('.lan-settings, .open-settings:is(:hover, :focus-visible)'))

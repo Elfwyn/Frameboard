@@ -51,6 +51,9 @@ import LayerStack from './LayerStack.vue'
 import Handbook from './Handbook.vue'
 import { helpTopic } from './help'
 import Options from './Options.vue'
+import { projectBlob } from './apiWork'
+import { duplicateScene, removeScene, removeCard } from './boardActions'
+import type { Args } from './apiEdits'
 import { useLocalApi } from './localApi'
 import Share from './Share.vue'
 import Editor from './Editor.vue'
@@ -366,16 +369,7 @@ function changeStart(i: number, e: Event) {
 }
 function add(i: number, source?: Scene) {
   checkpoint()
-  const s = source ? { ...clone(source), id: crypto.randomUUID() } : empty()
-  // Duplicated local marks may overlap the original span in the new scene.
-  for (const mark of s.marks) {
-    mark.id = crypto.randomUUID()
-    const { layer } = mark
-    if (!layer?.orderId) continue
-    const old = layer.orderId
-    const id = (layer.orderId = crypto.randomUUID())
-    if (s.layerOrder) s.layerOrder = s.layerOrder.map((key) => (key === old ? id : key))
-  }
+  const s = source ? duplicateScene(source) : empty()
   chosenId.value = s.id
   scenes.value.splice(i, 0, s)
   nextTick(() => {
@@ -447,12 +441,7 @@ function renameConcept(item: Concept, title: string) {
 }
 function removeConcept(item: Concept) {
   checkpoint()
-  board.value.gallery = board.value.gallery?.filter((c) => c.id !== item.id)
-  // Removing the gallery card must not orphan a frame still used in a shot or layer.
-  if (item.video && sceneImages(board.value).has(item.image)) {
-    board.value.videoSources ??= {}
-    board.value.videoSources[item.image] = item.video
-  }
+  removeCard(board.value, item)
 }
 function placeConcept(item: Concept, scene?: Scene) {
   checkpoint()
@@ -499,13 +488,7 @@ function remove(s: Scene) {
       const i = scenes.value.findIndex((t) => t.id === s.id)
       if (i >= 0) {
         checkpoint()
-        for (const row of uses) row.marks = row.marks.filter((m) => m.layer?.source !== s.id)
-        for (const [k, row] of scenes.value.entries()) {
-          for (const m of row.marks)
-            if (m.layer?.through === s.id)
-              m.layer.through = k < i - 1 ? scenes.value[i - 1].id : undefined
-        }
-        scenes.value.splice(i, 1)
+        removeScene(scenes.value, s.id)
       }
     },
   )
@@ -597,15 +580,8 @@ async function exportBoard(format: string) {
       ).exportPdf({ ...board.value, scenes: composition.value.frames }, annotated.value)
       return
     }
-    const assets = Object.fromEntries(
-      Array.from(sceneImages(board.value), (name) => [name, images[name]]),
-    )
-    const track = board.value.track
-    if (track) assets[track.file] = await call('read_audio', { name: track.file })
     await download(
-      new Blob([JSON.stringify({ board: board.value, timeline: timing.value.shots, assets })], {
-        type: 'application/json',
-      }),
+      await projectBlob(board.value),
       (board.value.title || tr('board')) + '.frameboard.json',
     )
   } catch (e) {
@@ -724,16 +700,64 @@ function focus(e: FocusEvent) {
   focused.value = e.type === 'focusin' && (e.target as HTMLElement).matches('input,textarea,select')
   if (!focused.value) historyEnd()
 }
+const apiPlayer = ref<InstanceType<typeof Player>>()
+const requested = shallowRef<{ name: string; valid: () => boolean }>()
+const jobLabels = {
+  new: 'newBoard',
+  open: 'openProject',
+  audio: 'loadTrack',
+  clips: 'clipExport',
+  originals: 'originalVideos',
+  settings: 'settings',
+  help: 'handbook',
+  rhythm: 'rhythm',
+  gallery: 'gallery',
+} as const
+function approveRequest() {
+  const job = requested.value
+  requested.value = undefined
+  if (!job || !job.valid()) return
+  // These actions are dispatched only by the user's own button press.
+  switch (job.name) {
+    case 'rhythm':
+      showMusic(true)
+      break
+    case 'gallery':
+      toggleGallery()
+      break
+    case 'originals':
+      apiPlayer.value?.originals()
+      break
+    case 'help':
+      option('handbook')
+      break
+    default:
+      option(job.name)
+  }
+}
 const {
   mode: apiMode,
   stop: stopApi,
+  switching: apiSwitching,
   invalidate: apiChanged,
 } = useLocalApi({
   board,
+  tools: {
+    transport,
+    display: { annotated, ribbon: ribbonVisible, strips: stripsEnabled },
+    player: (action: Args) => apiPlayer.value?.controlPlayback(action),
+    offer: (name, valid) => {
+      const job = { name, valid }
+      requested.value = job
+      setTimeout(() => {
+        if (requested.value === job) requested.value = undefined
+      }, 60000)
+    },
+  },
   diskCurrent,
   saved,
   checkpoint,
-  undo,
+  undo: (redo) => undo(redo, true),
   selected: () => chosen.value?.id,
   editor: () => liveEditor.value,
   choose: chooseRow,
@@ -743,8 +767,11 @@ const {
     play.value = i
   },
   close: closePreview,
+  discard: () => {
+    editor.value = undefined
+  },
   publish: () => share.value?.changed(),
-  blocked: () =>
+  blocked: (playback = false) =>
     !ready.value ||
     !!selection.value ||
     !!helpTopic.value ||
@@ -754,11 +781,14 @@ const {
     videoOpen.value ||
     galleryOpen.value ||
     drag.value >= 0 ||
-    (musicBusy.value && play.value === undefined) ||
+    (musicBusy.value && play.value === undefined && !(playback && playing.value)) ||
     focused.value ||
     importing.value ||
     exporting.value ||
     !!document.querySelector('.q-dialog, .q-menu, input:focus, textarea:focus, select:focus'),
+})
+watch([apiMode, board, play, editor, chosenId], () => {
+  requested.value = undefined
 })
 function drawingChanged() {
   apiChanged()
@@ -785,11 +815,22 @@ onUnmounted(() => window.removeEventListener('keydown', key))
       type="button"
       class="api-active"
       data-help="localApi"
+      :disabled="apiSwitching"
       @click="stopApi"
       :title="tr('apiStop')"
     >
-      API · {{ tr(apiMode === 'write' ? 'apiWrite' : 'apiRead') }} ×
+      {{ tr('apiTitle') }} · {{ tr(apiMode === 'write' ? 'apiWrite' : 'apiRead') }} ×
     </button>
+    <div v-if="requested && apiMode === 'write'" class="api-active api-offer">
+      <q-btn
+        dense
+        flat
+        no-caps
+        :label="tr('apiTitle') + ' · ' + tr(jobLabels[requested.name as keyof typeof jobLabels])"
+        @click="approveRequest"
+      />
+      <q-btn dense flat round icon="close" :aria-label="tr('cancel')" @click="requested = undefined" />
+    </div>
     <Handbook @open="transport.pause()" />
     <header :inert="!!editor || rhythmOpen">
       <input
@@ -1624,6 +1665,7 @@ onUnmounted(() => window.removeEventListener('keydown', key))
         </button>
 
         <Player
+          ref="apiPlayer"
           v-if="play !== undefined"
           :board="previewScenes ? { ...board, scenes: previewScenes } : board"
           :index="play"
@@ -1671,6 +1713,10 @@ onUnmounted(() => window.removeEventListener('keydown', key))
 </template>
 
 <style scoped>
+.api-active.api-offer {
+  bottom: 56px;
+  z-index: 6001;
+}
 .api-active {
   position: fixed;
   z-index: 1999;

@@ -1,4 +1,4 @@
-import { renderFrame } from './renderFrame'
+import { renderComposition } from './renderFrame'
 import { transitionTime, isLayer } from './effects'
 import { language, tr, term } from './i18n'
 import fontUrl from '@expo-google-fonts/klee-one/400Regular/KleeOne_400Regular.ttf?url'
@@ -7,7 +7,7 @@ import { download, dataUrl, number, type Board } from './model'
 import { columns } from './columns'
 import { timeline, seconds } from './time'
 import { motion } from './motion'
-export async function exportPdf(board: Board, annotated: boolean) {
+export async function makePdf(board: Board, annotated: boolean) {
   const pdf = new jsPDF({ format: 'a4', unit: 'mm', compress: true })
   const unicode =
     language.value === 'ja' ||
@@ -37,12 +37,11 @@ export async function exportPdf(board: Board, annotated: boolean) {
   }
   pdf.setLanguage(language.value)
   const { shots } = timeline(board)
-  const frames = document.querySelectorAll<SVGSVGElement>('.frame > svg.overlay')
   for (const [i, s] of board.scenes.entries()) {
     if (i) pdf.addPage()
     pdf.setTextColor('#1e293b').setFontSize(12).text(board.title, 16, 16)
     pdf.text(number(i) + '  /  ' + board.scenes.length, 194, 16, { align: 'right' })
-    const canvas = await renderFrame(s, frames[i], annotated)
+    const canvas = await renderComposition(s, board.scenes, annotated)
     pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 16, 22, 178, 100)
     let y = 134
     const rows = [
@@ -100,5 +99,8 @@ export async function exportPdf(board: Board, annotated: boolean) {
       y += 2.5
     }
   }
-  await download(pdf.output('blob'), (board.title || tr('board')) + '.pdf')
+  return pdf.output('blob')
+}
+export async function exportPdf(board: Board, annotated: boolean) {
+  await download(await makePdf(board, annotated), (board.title || tr('board')) + '.pdf')
 }

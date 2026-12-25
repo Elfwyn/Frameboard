@@ -6,21 +6,7 @@ import { tr } from './i18n'
 import { defaultPort, lanPort, portError, savePort } from './lanPort'
 
 defineProps<{ active: string }>()
-const api = inject(control)!
-const starting = ref(false)
-const apiError = ref(false)
-async function grant(edit: boolean) {
-  apiError.value = false
-  starting.value = true
-  try {
-    await api.start(edit)
-    visible.value = false
-  } catch {
-    apiError.value = true
-  } finally {
-    starting.value = false
-  }
-}
+const { mode, change, switching, sharedTitle, error: apiError } = inject(control)!
 function guide() {
   visible.value = false
   helpTopic.value = 'localApi'
@@ -32,7 +18,6 @@ const error = computed(() => portError(value.value))
 function open() {
   value.value = String(lanPort.value)
   failed.value = false
-  apiError.value = false
   visible.value = true
 }
 function reset() {
@@ -49,8 +34,60 @@ defineExpose({ open })
 <template>
   <q-dialog v-model="visible" aria-labelledby="lan-settings-title">
     <q-card class="lan-settings" @keydown.stop @paste.stop>
+      <h2 id="lan-settings-title"><q-icon name="settings" />{{ tr('settings') }}</h2>
+      <section class="api-settings" data-help="localApi" :aria-busy="switching">
+        <div class="row items-center justify-between">
+          <q-toggle
+            class="api-toggle"
+            color="teal-9"
+            :model-value="!!mode"
+            :label="tr('apiTitle')"
+            :disable="switching"
+            aria-describedby="api-hint"
+            @update:model-value="change($event ? 'read' : '')"
+          />
+          <strong aria-live="polite">{{ switching ? '…' : tr(mode ? 'apiOn' : 'apiOff') }}</strong>
+        </div>
+        <div v-if="mode" class="row q-gutter-sm">
+          <q-btn
+            v-for="level in ['read', 'write'] as const"
+            :key="level"
+            no-caps
+            :class="'api-' + level"
+            color="teal-9"
+            :outline="mode !== level"
+            unelevated
+            :aria-pressed="mode === level"
+            :disable="switching || apiError === 'apiStopError'"
+            :label="tr(level === 'read' ? 'apiRead' : 'apiWrite')"
+            @click="change(level)"
+          />
+        </div>
+        <p v-if="sharedTitle" class="q-mt-sm" style="overflow-wrap: anywhere">
+          <q-icon name="movie" /> {{ sharedTitle }}
+          <q-btn
+            dense
+            no-caps
+            flat
+            :disable="switching"
+            :label="tr('apiUnshareVideo') + ' · ' + tr('apiRead')"
+            @click="change('read')"
+          />
+        </p>
+        <p v-if="apiError" role="alert" class="text-negative">{{ tr(apiError) }}</p>
+        <p id="api-hint">{{ tr('apiHint') }}</p>
+        <q-btn
+          dense
+          flat
+          no-caps
+          class="api-guide"
+          icon="help_outline"
+          color="teal-9"
+          :label="tr('apiHelp')"
+          @click="guide"
+        />
+      </section>
       <form @submit.prevent="submit">
-        <h2 id="lan-settings-title"><q-icon name="settings" />{{ tr('settings') }}</h2>
         <label for="lan-port">{{ tr('lanPort') }} (TCP)</label>
         <div class="row items-center q-gutter-sm">
           <input
@@ -59,7 +96,6 @@ defineExpose({ open })
             type="text"
             inputmode="numeric"
             autocomplete="off"
-            autofocus
             aria-describedby="port-hint port-error"
             :aria-invalid="!!error"
             @input="failed = false"
@@ -81,7 +117,7 @@ defineExpose({ open })
         <p v-if="active" class="port-active">{{ tr('lanPortActive', { port: active }) }}</p>
         <p id="port-hint">{{ tr('lanPortHint') }}</p>
         <q-card-actions align="right">
-          <q-btn flat no-caps type="button" v-close-popup :label="tr('cancel')" />
+          <q-btn flat no-caps type="button" class="settings-close" v-close-popup :label="tr('close')" />
           <q-btn
             no-caps
             unelevated
@@ -93,51 +129,6 @@ defineExpose({ open })
           />
         </q-card-actions>
       </form>
-      <section class="api-settings" data-help="localApi">
-        <h2><q-icon name="code" />{{ tr('apiTitle') }}</h2>
-        <p>{{ tr('apiHint') }}</p>
-        <q-btn
-          dense
-          flat
-          no-caps
-          icon="help_outline"
-          color="teal-9"
-          :label="tr('apiHelp')"
-          @click="guide"
-        />
-        <div v-if="apiError" role="alert" class="text-negative">{{ tr('apiError') }}</div>
-        <q-card-actions align="right">
-          <q-btn
-            v-if="api.mode.value"
-            no-caps
-            unelevated
-            color="negative"
-            class="api-stop"
-            :label="tr('apiStop')"
-            @click="api.stop"
-          />
-          <template v-else>
-            <q-btn
-              no-caps
-              outline
-              color="teal-9"
-              class="api-read"
-              :disable="starting"
-              :label="tr('apiRead')"
-              @click="grant(false)"
-            />
-            <q-btn
-              no-caps
-              unelevated
-              color="teal-9"
-              class="api-write"
-              :disable="starting"
-              :label="tr('apiWrite')"
-              @click="grant(true)"
-            />
-          </template>
-        </q-card-actions>
-      </section>
     </q-card>
   </q-dialog>
 </template>
@@ -150,13 +141,14 @@ defineExpose({ open })
   color: #242d37;
 }
 .api-settings {
-  border-top: 1px solid #ccc;
-  padding-top: 16px;
-  margin-top: 12px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
   overflow-wrap: anywhere;
 }
-.api-settings h2 {
-  margin-bottom: 8px;
+.api-toggle {
+  margin-left: -10px;
+  font-weight: 650;
   font-size: 18px;
 }
 h2 {

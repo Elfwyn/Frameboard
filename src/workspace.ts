@@ -3,6 +3,13 @@ import { ref, computed, watch, onMounted, onUnmounted, type Ref } from 'vue'
 import { call, parse, loadImages, type Board, clone } from './model'
 import { Notify } from 'quasar'
 
+// Only use for a checked edit/history step in this same project. A new
+// board identity means a project switch and revokes both sharing modes.
+export function updateCurrent(board: Board, next: Board) {
+  for (const key of Object.keys(board)) if (!Object.hasOwn(next, key)) Reflect.deleteProperty(board, key)
+  Object.assign(board, next)
+}
+
 export function useWorkspace(busy: Ref<boolean>) {
   const board = ref<Board>({ title: '', offset: 0, scenes: [] })
   const ready = ref(false),
@@ -15,7 +22,7 @@ export function useWorkspace(busy: Ref<boolean>) {
     known = JSON.stringify(board.value),
     historyKey = '',
     writing = false,
-    reading = false
+    reading: Promise<void> | undefined
   const dirty = computed(() => saving.value || conflict.value)
   function checkpoint(key = '') {
     if (!key || key !== historyKey) {
@@ -25,12 +32,14 @@ export function useWorkspace(busy: Ref<boolean>) {
     historyKey = key
     future.value = []
   }
-  function undo(redo = false) {
+  function undo(redo = false, sameProject = false) {
     const stack = redo ? future : past
     if (!stack.value.length) return
     ;(redo ? past : future).value.push(clone(board.value))
     historyKey = ''
-    board.value = stack.value.pop()!
+    const previous = stack.value.pop()!
+    if (sameProject) updateCurrent(board.value, previous)
+    else board.value = previous
   }
   async function save() {
     if (writing || !ready.value || conflict.value) return
@@ -64,7 +73,14 @@ export function useWorkspace(busy: Ref<boolean>) {
   )
   async function refresh(force = false) {
     if (reading || writing || (!force && (busy.value || dirty.value))) return
-    reading = true
+    reading = reload(force)
+    try {
+      await reading
+    } finally {
+      reading = undefined
+    }
+  }
+  async function reload(force: boolean) {
     try {
       const data = await call('read_board')
       if (data === original && !force) {
@@ -88,8 +104,6 @@ export function useWorkspace(busy: Ref<boolean>) {
       error.value = ''
     } catch (e) {
       error.value = tr('loadFailed') + ' ' + errorText(e)
-    } finally {
-      reading = false
     }
   }
   async function keepLocal() {
@@ -107,12 +121,21 @@ export function useWorkspace(busy: Ref<boolean>) {
     }
   }
   async function diskCurrent() {
-    if (reading || writing || dirty.value || !ready.value || error.value) return false
-    try {
-      return (await call('read_board')) === original && !reading && !writing && !dirty.value
-    } catch {
-      return false
+    // A background poll in progress is not evidence that the file changed.
+    // Wait for it, then compare again. Never retry a write or adopt a new
+    // baseline here. The API also rechecks the grant and revision afterwards.
+    const expected = original
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (reading) await reading
+      if (original !== expected || writing || dirty.value || !ready.value || error.value) return false
+      try {
+        if ((await call('read_board')) !== expected) return false
+      } catch {
+        return false
+      }
+      if (!reading) return original === expected && !writing && !dirty.value && !error.value
     }
+    return false
   }
   async function saved() {
     if (saving.value && !conflict.value && !error.value) {

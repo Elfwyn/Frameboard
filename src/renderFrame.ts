@@ -1,5 +1,24 @@
+import { createApp, h } from 'vue'
+import Overlay from './Overlay.vue'
+import LayerStack from './LayerStack.vue'
 import { cropRect, type Crop } from './crop'
 import { sceneImage, type Scene } from './model'
+
+// Compose from a snapshot so an export never depends on which guides or rows
+// happen to be visible while the image is being encoded.
+export async function renderComposition(scene: Scene, scenes: Scene[], annotated: boolean) {
+  const holder = document.createElement('div')
+  const app = createApp({
+    render: () =>
+      h(Overlay, { marks: scene.marks }, { default: () => h(LayerStack, { scene, scenes }) }),
+  })
+  app.mount(holder)
+  try {
+    return await renderFrame(scene, holder.querySelector('svg')!, annotated)
+  } finally {
+    app.unmount()
+  }
+}
 
 // Render the same SVG used on the page, including its clip paths and embedded images.
 export async function renderFrame(scene: Scene, frame: SVGSVGElement, annotated: boolean) {

@@ -126,3 +126,27 @@ export function outlines(mask: Uint8Array, w: number, h: number): Point[][] {
     .slice(0, 256)
     .map((r) => r.points)
 }
+
+// Rasterise a mask brush segment identically for the editor and local API.
+export function paintRegion(
+  region: Uint8Array,
+  w: number,
+  h: number,
+  last: Point,
+  p: Point,
+  radius: number,
+  paint: number,
+) {
+  const dx = p[0] - last[0],
+    dy = p[1] - last[1]
+  const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / (radius * 0.4)))
+  for (let j = 1; j <= steps; j++) {
+    const x = Math.round(last[0] + (dx * j) / steps),
+      y = Math.round(last[1] + (dy * j) / steps)
+    for (let v = -radius; v <= radius; v++) {
+      if (y + v < 0 || y + v >= h) continue
+      const span = Math.floor(Math.sqrt(radius ** 2 - v * v))
+      region.fill(paint, (y + v) * w + Math.max(0, x - span), (y + v) * w + Math.min(w, x + span + 1))
+    }
+  }
+}

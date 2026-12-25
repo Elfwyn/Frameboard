@@ -75,7 +75,9 @@ Wechsle zurück in das ursprüngliche Arbeitsverzeichnis.
 
 Führe die folgenden Befehle in derselben Shell aus. Die Skripte erzeugen zuerst die Beispiele und die Bildschirmaufnahmen. Erstelle dann das Handbuch, bevor du die App baust. So enthalten beide Pakete dieselben Texte wie das PDF.
 
-Der Paketbau übernimmt die englische PDF aus `docs/`. Kopiere die neu erzeugte englische Ausgabe deshalb vor dem Paketbau aus der separaten Arbeitskopie zurück. Der LAN-Test prüft auch die lokale API und führt beide Python-Blöcke aus `skills/frameboard/SKILL.md` in einem temporären Benutzerprofil aus. Dafür wird Python 3.9 oder neuer benötigt.
+Der Paketbau übernimmt die englische PDF aus `docs/`. Kopiere die neu erzeugte englische Ausgabe deshalb vor dem Paketbau aus der separaten Arbeitskopie zurück. Der LAN-Test prüft auch die lokale API und führt die ersten beiden Python-Blöcke aus `skills/frameboard/SKILL.md` in einem temporären Benutzerprofil aus. Dafür wird Python 3.9 oder neuer benötigt.
+
+Der Offline-Katalog wird aus den authentifizierten Antworten der isolierten Test-App erzeugt. Nutze bei einer neuen Version oder Vertragsänderung zuerst `python3 tests/apiMedia.py --write-catalog` aus dem geprüften Quellstand. Prüfe und versioniere `API-catalog.json`. Der reguläre Test vergleicht alle 36 Befehle mit der Datei und führt alle fünf Skill-Beispiele aus. Er braucht keine laufende Nutzer-App.
 
 ```bash
 unset MANUAL_LANG
@@ -98,6 +100,9 @@ node tests/rhythm.mjs
 npm run build
 # Linux mit Display und privater IPv4. Nutzt ein temporäres Projekt.
 env -u CARGO_TARGET_DIR npm run test:lan
+# API, Skill und JSON-Schemas in einer isolierten Linux-Instanz ohne Eingabesimulation.
+# Benötigt Xvfb und Python mit jsonschema ab 4.18. Prüft den aktuellen Commit.
+python3 tests/apiMedia.py
 for target in x86_64-unknown-linux-gnu x86_64-pc-windows-gnullvm; do
   cargo metadata --format-version 1 --manifest-path src-tauri/Cargo.toml --locked --filter-platform "$target" > "$B/$target.json"
 done

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { editHistory } from './editHistory'
 import { ref, onMounted } from 'vue'
-import { contiguous, outlines } from './wand'
+import { contiguous, outlines, paintRegion } from './wand'
 import type { Point } from './model'
 import type { LayerMark } from './effects'
 import type { Crop } from './crop'
@@ -154,22 +154,7 @@ function move(e: PointerEvent) {
   if (!gesture || e.pointerId !== gesture.id) return
   const g = gesture
   if (g.paint !== undefined) {
-    const dx = p[0] - g.last[0],
-      dy = p[1] - g.last[1]
-    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / (radius.value * 0.4)))
-    for (let j = 1; j <= steps; j++) {
-      const x = Math.round(g.last[0] + (dx * j) / steps),
-        y = Math.round(g.last[1] + (dy * j) / steps)
-      for (let v = -radius.value; v <= radius.value; v++) {
-        if (y + v < 0 || y + v >= h) continue
-        const span = Math.floor(Math.sqrt(radius.value ** 2 - v * v))
-        region.fill(
-          g.paint,
-          (y + v) * w + Math.max(0, x - span),
-          (y + v) * w + Math.min(w, x + span + 1),
-        )
-      }
-    }
+    paintRegion(region, w, h, g.last, p, radius.value, g.paint)
   } else {
     tolerance.value = clamp(Math.round(g.tolerance + e.clientX - g.clientX), 0, 255)
     region.set(contiguous(original, g.start[0], g.start[1], tolerance.value, alphaOnly))

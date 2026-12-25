@@ -185,12 +185,12 @@ fn main() {
         .manage(local_api::Server::default())
         .on_window_event(|window, event| {
             if matches!(event, tauri::WindowEvent::Destroyed) {
-                local_api::disable_api(window.state());
+                local_api::disable_api(window.state(), window.state());
             }
         })
         .on_page_load(|view, _| {
             lan::stop_share(view.state());
-            local_api::disable_api(view.state());
+            local_api::disable_api(view.state(), view.state());
         })
         .manage(clips::Export::default())
         .manage(video::Video::default())
@@ -201,8 +201,11 @@ fn main() {
             read_board,
             lan::share_addresses,
             local_api::enable_api,
+            local_api::api_export,
+            clips::api_clips,
             local_api::disable_api,
             local_api::api_response,
+            local_api::share_api_video,
             lan::start_share,
             lan::publish_share,
             lan::stop_share,

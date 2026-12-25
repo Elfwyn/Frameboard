@@ -88,7 +88,7 @@ def package(platform):
         )
         add("Frameboard-Handbuch.pdf", "output/pdf/Frameboard-Handbuch.pdf")
         add("Frameboard-User-Guide.pdf", "docs/Frameboard-User-Guide.pdf")
-        for name in ("skills/frameboard/SKILL.md", "API.md", "API.de.md"):
+        for name in ("skills/frameboard/SKILL.md", "API.md", "API.de.md", "API-catalog.json"):
             add(name, name)
         for example in EXAMPLES:
             add("Beispiele/" + example.name, example)

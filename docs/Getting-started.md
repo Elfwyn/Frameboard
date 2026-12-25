@@ -1,8 +1,8 @@
-# Getting started with Frameboard 0.1.5
+# Getting started with Frameboard 0.1.6
 
 **English** · [Deutsch](Start.md) · [Documentation](README.md)
 
-**For distribution** · In 0.1.5 keep the complete `Lizenzen` folder including MPL sources with the application. Only the previous version needs the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Third-party notices](Third-party.en.md)
+**For distribution** · In 0.1.6 keep the complete `Lizenzen` folder including MPL sources with the application. Only version 0.1.4 needs the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Third-party notices](Third-party.en.md)
 
 Sketch scenes, time cuts to music and export a storyboard PDF or clips for editing. This guide covers the startup instructions in both editions of the German [package README](../tools/release/README.txt).
 
@@ -58,8 +58,16 @@ The [FFmpeg](https://ffmpeg.org/) 8.1.4 tools use zlib and handle selected local
 
 ## How can an AI client edit the open storyboard?
 
-In the desktop app choose **Settings → Local API for AI tools → Read only**. Ask an AI client with local tool access under your account to read the [skill file](../skills/frameboard/SKILL.md). Its example uses Python 3.9 or later without extra packages. Ask for the first three scenes and compare the answer with the window.
+**0.1.6** adds an AI mode switch, reference previews, image and video frame import and discovery of 36 operations through `describe`. In 0.1.5 choose Read only or Edit directly in Settings for a smaller set of operations.
 
-Turn access off with the badge at the bottom. Choose **Edit** and try adding a scene to a practice project, setting its duration to five seconds and creating a camera move. Check the preview and ask the client to undo its last step. Table changes save immediately. Apply personal drafts yourself. [Direct file editing](File-format.md) remains available.
+**Read only example** · Ask “Which transitions can I use for scene 1?” The skill sends `{"op":"describe"}` followed by `{"op":"describe","operation":"edit"}` over the authenticated local connection. Read `request.properties.changes.properties.transition.enum` for the allowed transitions. Use `draftRequest` in the editor. Pages 53–56 cover all operations and their limits.
 
-The API is off by default and independent of LAN sharing. Other programs under the same account can use it while enabled. Cloud clients may transmit content. Frameboard has no built-in language model and requires no provider account. [Setup, examples and API](../API.md) · [User guide, chapter 10](Frameboard-User-Guide.pdf#page=49)
+In the desktop app open **Settings** and switch on **AI mode**. The local API starts immediately with **Read only**. Click **Close**. Ask an AI client with local tool access under your account to read the [skill file](../skills/frameboard/SKILL.md). Its example uses Python 3.9 or later without extra packages. Ask for the first three scenes and compare the answer with the window.
+
+To allow changes, choose **Edit** under **AI mode** in Settings. Close Settings and try adding a scene to a practice project, setting its duration to five seconds and creating a camera move. Check the preview and ask the client to undo its last step. Table changes save immediately. Apply personal drafts yourself. [Direct file editing](File-format.md) remains available.
+
+The skill uses only the local API. It needs no mouse, keyboard or screen control. Read only includes picture previews. With Edit, ask for a new scene using a PNG, JPEG or WebP. For frames, go to the concept gallery, open a title via “Import video” or “Folder” and click “Share this video with AI for this session”. Return to the table and ask “Use frame 3 in a new scene.” See page 51 of the guide.
+
+Page 52 shows cuts, layers, beat detection and PDF export. **Edit** also permits deleting scenes and exporting to `KI-Exporte`. You decide whether to switch projects and which files to open.
+
+Turn **AI mode** off in Settings or click the badge at the bottom. It is off at every launch and starts in **Read only** each time you switch it on. LAN sharing is independent. Other programs under the same account can use it while enabled. Cloud clients may transmit content. Frameboard has no built-in language model and requires no provider account. [Setup, examples and API](../API.md) · [User guide, chapter 10](Frameboard-User-Guide.pdf#page=49)

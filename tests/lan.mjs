@@ -53,7 +53,7 @@ async function driver(endpoint) {
       ;(await wait('.api-active')).click()
       return {}
     }
-    if (cmd === 'api-read' || cmd === 'api-write') {
+    if (cmd.startsWith('api-')) {
       localStorage.setItem('frameboard-ribbon', 'off')
       if (q('.lan-drawer.expanded')) q('.lan-card .open-settings').click()
       else if (q('.editor')) {
@@ -63,9 +63,41 @@ async function driver(endpoint) {
         ;(await wait('.brand:enabled')).click()
         ;(await wait('.q-menu .open-settings')).click()
       }
-      ;(await wait('.' + cmd)).click()
-      await wait('.api-active')
-      return {}
+      const toggle = await wait('.api-toggle[role=switch]')
+      const state = () =>
+        toggle.getAttribute('aria-checked') === 'true'
+          ? q('.api-write[aria-pressed=true]')
+            ? 'write'
+            : 'read'
+          : 'off'
+      const before = state()
+      const settled = async () => {
+        await Promise.resolve()
+        await wait('.api-settings[aria-busy=false]')
+      }
+      if (
+        cmd === 'api-off' ||
+        cmd === 'api-burst' ||
+        cmd === 'api-fail' ||
+        (before === 'off' && cmd !== 'api-state')
+      ) {
+        toggle.click()
+        if (cmd === 'api-burst') for (let i = 0; i < 8; i++) toggle.click()
+        await settled()
+      }
+      if (cmd === 'api-write' || cmd === 'api-read') {
+        ;(await wait('.' + cmd)).click()
+        await settled()
+      }
+      const result = {
+        before,
+        after: state(),
+        badge: !!q('.api-active'),
+        failed: !!q('.api-settings [role=alert]'),
+      }
+      q('.settings-close').click()
+      for (let i = 0; i < 40 && q('.lan-settings'); i++) await new Promise((r) => setTimeout(r, 25))
+      return result
     }
     if (cmd === 'address') {
       await wait('.frame')
@@ -208,7 +240,13 @@ try {
     })
   app = launch()
   const { ip } = await desktop('address')
-  const combined = await testApi(dir, desktop)
+  const combined = await testApi(dir, desktop, async () => {
+    const exited = once(app, 'exit')
+    app.kill()
+    await exited
+    app = launch()
+    await desktop('address')
+  })
   const restart = once(app, 'exit')
   app.kill()
   await restart

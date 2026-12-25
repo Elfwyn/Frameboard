@@ -70,6 +70,19 @@ function filmStyle(index: number) {
 function skip(n: number) {
   seek(starts[clamp(lead.value ? 0 : index.value + n, 0, starts.length - 1)])
 }
+function controlPlayback(a: Record<string, unknown>) {
+  if (a.kind === 'previous' || a.kind === 'next') skip(a.kind === 'previous' ? -1 : 1)
+  else if (a.kind === 'seek' || a.kind === 'rewind')
+    seek(a.kind === 'rewind' ? 0 : (a.position as number))
+  else if (a.kind === 'pause') {
+    if (running.value) toggle()
+  } else if (a.kind === 'play') {
+    if (a.position !== undefined) seek(a.position as number)
+    if (a.until !== undefined && !enabled.value) void play(time.value, a.until as number)
+    else if (!running.value) toggle()
+  }
+}
+defineExpose({ controlPlayback, originals: switchMode })
 function key(e: KeyboardEvent) {
   // Focus can still be on the time slider after seeking. Keep the player keys
   // from also triggering the slider or a previously focused button.

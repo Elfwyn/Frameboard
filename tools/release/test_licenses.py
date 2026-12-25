@@ -1,6 +1,7 @@
 """Offline release checks. Run after package.py from the repository root."""
 
 import io
+import posixpath
 import re
 import sys
 import unittest
@@ -23,13 +24,20 @@ class NoticeTests(unittest.TestCase):
                 tp.verify_package(archive, expected)
                 with ZipFile(archive) as z:
                     self.assertIsNone(z.testzip())
-                    for name in ("API.md", "API.de.md", "skills/frameboard/SKILL.md",
+                    for name in ("API.md", "API.de.md", "API-catalog.json", "skills/frameboard/SKILL.md",
                                  "Frameboard-Handbuch.pdf", "Frameboard-User-Guide.pdf"):
                         src = Path("docs" if name.endswith(".pdf") else ".", name)
                         self.assertEqual(z.read("Frameboard/" + name), src.read_bytes())
                     self.assertEqual([n for n in z.namelist() if "/skills/" in n],
                                      ["Frameboard/skills/frameboard/SKILL.md"])
                     self.assertFalse(any(n.endswith(("api.json", "api.lock")) for n in z.namelist()))
+                    skill = "Frameboard/skills/frameboard/SKILL.md"
+                    links = re.findall(r"\]\(([^)]+)\)", z.read(skill).decode())
+                    for doc in ("API.md", "API.de.md", "API-catalog.json"):
+                        target = "../../" + doc
+                        self.assertIn(target, links)
+                        resolved = posixpath.normpath(posixpath.join(posixpath.dirname(skill), target))
+                        self.assertEqual(z.read(resolved), Path(doc).read_bytes())
                     prefix = "Frameboard/Lizenzen/"
                     self.assertEqual({n.removeprefix(prefix) for n in z.namelist()
                                       if n.startswith(prefix)}, set(expected))

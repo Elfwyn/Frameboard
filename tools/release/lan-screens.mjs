@@ -50,6 +50,11 @@ try {
     window.__TAURI_INTERNALS__ = {
       transformCallback: () => 1,
       invoke: async (cmd, args) => {
+        if (cmd === 'enable_api') {
+          if (args.write) throw Error('Expected read only')
+          return
+        }
+        if (cmd === 'disable_api') return
         if (cmd === 'start_share') {
           if (args.port !== 37357) throw Error('Wrong default port')
           return 'http://example.invalid:37357/'
@@ -70,12 +75,16 @@ try {
   await q('#lan-port').waitFor()
   assert.equal(await q('#lan-port').inputValue(), '37357')
   await capture('lan-port', '.lan-settings form')
+  await q('.api-toggle[aria-checked=false]').tap()
+  await q('.api-read[aria-pressed=true]').waitFor()
   await capture('local-api', '.api-settings')
+  await q('.api-toggle[aria-checked=true]').tap()
+  await q('.api-active').waitFor({ state: 'detached' })
   await q('#lan-port').focus()
   await page.keyboard.press('F1')
   await q('.handbook[data-topic=lanPort]').waitFor()
   await page.keyboard.press('Escape')
-  await q('.api-settings .q-btn').first().tap()
+  await q('.api-guide').tap()
   await q('.handbook[data-topic=localApi]').waitFor()
   await page.keyboard.press('Escape')
   await q('.lan-settings').waitFor({ state: 'detached' })
