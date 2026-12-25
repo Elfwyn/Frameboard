@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { nextTick, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 import { Channel, invoke } from '@tauri-apps/api/core'
 import QRCode from 'qrcode'
+import LanSettings from './LanSettings.vue'
+import { lanPort } from './lanPort'
 import { Notify } from 'quasar'
 import type Editor from './Editor.vue'
 import { addImage, clone, prepareFilter, sceneImages, type Board, type Concept } from './model'
@@ -15,6 +17,12 @@ const props = defineProps<{
   warning: string
 }>()
 const emit = defineEmits<{ append: [concept: Concept]; discard: [] }>()
+const preferences = ref<InstanceType<typeof LanSettings>>()
+const activePort = computed(() => (url.value ? new URL(url.value).port : ''))
+const startError = ref('')
+watch(lanPort, () => {
+  startError.value = ''
+})
 const url = ref(''),
   qr = ref(''),
   expanded = ref(false),
@@ -208,11 +216,13 @@ async function start() {
     return
   }
   starting.value = true
+  startError.value = ''
+  const port = lanPort.value
   try {
     const incoming = new Channel<string>()
     let requests = Promise.resolve()
     const editor = props.editor
-    const link = await invoke<string>('start_share', { incoming, ip: address.value })
+    const link = await invoke<string>('start_share', { incoming, ip: address.value, port })
     contextChanged = true
     receipt = crypto.randomUUID()
     url.value = link
@@ -229,7 +239,9 @@ async function start() {
     const image = await QRCode.toDataURL(link, { width: 480, margin: 4 })
     if (url.value === link) qr.value = image
   } catch (e) {
-    fail(e)
+    if (e === 'ERR:lanPortUnavailable')
+      startError.value = tr('lanPortUnavailable', { port: String(port) })
+    else fail(e)
   } finally {
     starting.value = false
   }
@@ -246,9 +258,13 @@ function stop() {
   void invoke('stop_share')
 }
 onUnmounted(stop)
-defineExpose({ changed })
+function settings() {
+  preferences.value?.open()
+}
+defineExpose({ changed, settings })
 </script>
 <template>
+  <LanSettings ref="preferences" :active="activePort" />
   <Teleport v-if="editor || url" :to="editor ? '.editor' : 'body'" :key="editor ? 'editor' : 'waiting'">
     <aside
       class="lan-drawer"
@@ -296,7 +312,20 @@ defineExpose({ changed })
             </select>
           </label>
         </template>
-        <q-card-actions align="right">
+        <p v-if="startError" class="lan-start-error text-negative" role="alert">{{ startError }}</p>
+        <q-card-actions align="between">
+          <q-btn
+            flat
+            dense
+            no-caps
+            icon="settings"
+            class="open-settings"
+            :disable="starting"
+            :title="tr('settings')"
+            :aria-label="tr('settings')"
+            :label="'TCP ' + (activePort || lanPort)"
+            @click="settings"
+          />
           <q-btn
             v-if="url"
             class="stop-share"

@@ -19,9 +19,13 @@ Beide Pakete enthalten FFmpeg, FFprobe, alle Schriften und Symbole sowie das [de
 4. Über **Bild** kannst du ein PNG-, JPEG- oder WebP-Bild bis 20 MB vom Browsergerät importieren. Es landet direkt in der Projektgalerie am Rechner und bleibt auch beim Verwerfen der Zeichnung erhalten.
 5. **Fertig** übernimmt den Entwurf am Rechner. **Abbrechen** verwirft ihn für alle. Öffne danach am Rechner eine weitere Szene, um im gleichen Browser weiterzuarbeiten. Zum Abschalten klicke am Rechner auf **LAN aktiv → Freigabe beenden**. Ein Projektwechsel oder das Beenden der App beendet die Sitzung ebenfalls.
 
-Kapitel 9 im [Handbuch](docs/Frameboard-Handbuch.pdf#page=44) führt dich auf den Seiten 44 bis 47 durch die gemeinsame Bearbeitung. F1 an der LAN-Lasche öffnet die Anleitung in der App.
+Kapitel 9 im [Handbuch](docs/Frameboard-Handbuch.pdf#page=44) führt dich auf den Seiten 44 bis 48 durch die gemeinsame Bearbeitung. F1 an der LAN-Lasche öffnet die Anleitung in der App.
 
-**Netzwerkzeitüberschreitung?** Prüfe zuerst die aktuelle Einladung unter **LAN aktiv**, den Anschluss zum Heimnetz und die WLAN-Geräteisolierung. Bei jedem Start wird der Port neu gewählt. Falls die Firewall den Zugriff blockiert, beschränke die eingehende Ausnahme auf den Heimnetzanschluss, die IP des Tablets, die Zieladresse des Rechners und den angezeigten TCP-Port. Entferne die Regel anschließend gezielt. Sie bleibt beim Beenden der Freigabe bestehen.
+**LAN-Port einstellen.** Wähle im Menü **Frameboard → Einstellungen**, im Reiter **Projekt → Einstellungen** oder in der LAN-Lasche über das Zahnrad einen festen TCP-Port. Der Standard ist **37357**. Erlaubt sind ganze Zahlen von 1024 bis 65535 außer den von Browsern gesperrten Ports. Klicke auf **Speichern**. Die Auswahl bleibt auf diesem Gerät im Benutzerprofil erhalten. **Standard 37357 → Speichern** setzt sie zurück.
+
+Eine bestehende Freigabe behält ihren Port. Warte den Abgleich ab und beende die Freigabe, bevor du sie wieder startest. Der neue Port gilt ab diesem Start. Ist er belegt oder gesperrt, meldet Frameboard das und weicht nicht auf einen anderen Port aus. Scanne bei jedem Start den neuen QR-Code, auch bei unverändertem Port.
+
+**Netzwerkzeitüberschreitung?** Prüfe zuerst die aktuelle Einladung unter **LAN aktiv**, den Anschluss zum Heimnetz und die WLAN-Geräteisolierung. Vergleiche den Port im Link mit der Firewall-Regel. Falls die Firewall den Zugriff blockiert, beschränke die eingehende Ausnahme auf den Heimnetzanschluss, die IP des Tablets, die Zieladresse des Rechners und den angezeigten TCP-Port. Entferne die Regel, sobald du sie nicht mehr benötigst. Sie bleibt beim Beenden der Freigabe bestehen.
 
 **Halte den Link geheim.** HTTP und WebSocket sind unverschlüsselt. Wer den Link hat, kann den jeweiligen Entwurf bearbeiten, speichern und verwerfen sowie die Projektbilder und die Tonspur abrufen. Gib den Port nicht ins Internet frei. Bei jedem Start entsteht ein neuer Link.
 

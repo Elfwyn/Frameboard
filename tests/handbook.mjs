@@ -90,6 +90,9 @@ try {
   }
   for (const [term, target] of [
     ['LAN', 'lan'],
+    ['LAN-Port', 'lanPort'],
+    ['Einstellungen', 'lanPort'],
+    ['37357', 'lanPort'],
     ['QR-Code', 'lan'],
     ['Stift', 'tablet'],
     ['Konflikt', 'draftSync'],

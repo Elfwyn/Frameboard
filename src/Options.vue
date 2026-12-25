@@ -29,6 +29,16 @@ const emit = defineEmits<{ action: [type: string] }>()
     <q-item clickable v-close-popup @click="toggleRibbon"
       ><q-icon name="view_compact" />{{ tr(ribbonVisible ? 'hideRibbon' : 'showRibbon') }}</q-item
     >
+    <q-item
+      v-if="isTauri()"
+      clickable
+      v-close-popup
+      class="open-settings"
+      data-help="lanPort"
+      @click="emit('action', 'settings')"
+    >
+      <q-icon name="settings" />{{ tr('settings') }}
+    </q-item>
     <q-item clickable class="language-menu">
       <q-icon name="translate" />{{ tr('language') }}<q-space /><q-icon name="chevron_right" />
       <q-menu anchor="top end" self="top start">

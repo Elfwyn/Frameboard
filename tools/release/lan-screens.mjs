@@ -40,8 +40,11 @@ try {
     window.isTauri = true
     window.__TAURI_INTERNALS__ = {
       transformCallback: () => 1,
-      invoke: async (cmd) => {
-        if (cmd === 'start_share') return 'Illustration ohne Zugang'
+      invoke: async (cmd, args) => {
+        if (cmd === 'start_share') {
+          if (args.port !== 37357) throw Error('Wrong default port')
+          return 'http://example.invalid:37357/'
+        }
         if (cmd === 'publish_share' || cmd === 'stop_share') return
         if (cmd === 'share_addresses') return ['example']
         throw Error('Unexpected request: ' + cmd)
@@ -54,6 +57,16 @@ try {
   await q('.open-share').tap()
   await page.waitForTimeout(300)
   await capture('lan-start', '.lan-card')
+  await q('.lan-card .open-settings').tap()
+  await q('#lan-port').waitFor()
+  assert.equal(await q('#lan-port').inputValue(), '37357')
+  await capture('lan-port', '.lan-settings')
+  await page.keyboard.press('F1')
+  await q('.handbook[data-topic=lanPort]').waitFor()
+  await page.keyboard.press('Escape')
+  await q('.lan-settings .port-save').tap()
+  await q('.lan-settings').waitFor({ state: 'detached' })
+  await q('.lan-tab').focus()
   await page.keyboard.press('F1')
   await q('.handbook[data-topic=lan]').waitFor()
   await page.keyboard.press('Escape')

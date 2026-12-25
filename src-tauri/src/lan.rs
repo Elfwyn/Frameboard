@@ -83,9 +83,32 @@ pub fn share_addresses() -> Result<Vec<Ipv4Addr>, String> {
     Ok(addresses)
 }
 
+// Shared with the settings form. Never pass port 0 to bind, even via direct IPC.
+fn checked_port(port: u32) -> Result<u16, String> {
+    if !(1024..=65535).contains(&port) {
+        return Err("ERR:lanPortInvalid".into());
+    }
+    let blocked: Vec<u16> = serde_json::from_str(include_str!("../../src/blockedPorts.json"))
+        .expect("static Fetch blocked port list");
+    if blocked.contains(&(port as u16)) {
+        return Err("ERR:lanPortBlocked".into());
+    }
+    Ok(port as u16)
+}
+
+async fn bind_share(ip: Ipv4Addr, port: u32) -> Result<TcpListener, String> {
+    TcpListener::bind((ip, checked_port(port)?))
+        .await
+        .map_err(|e| match e.kind() {
+            std::io::ErrorKind::AddrNotAvailable => "ERR:lanAddress".into(),
+            _ => "ERR:lanPortUnavailable".into(),
+        })
+}
+
 #[tauri::command]
 pub async fn start_share(
     ip: Ipv4Addr,
+    port: u32,
     server: tauri::State<'_, Server>,
     incoming: Channel<String>,
 ) -> Result<String, String> {
@@ -95,9 +118,7 @@ pub async fn start_share(
     if !ip.is_private() {
         return Err("ERR:lanAddress".into());
     }
-    let listener = TcpListener::bind((ip, 0))
-        .await
-        .map_err(|e| e.to_string())?;
+    let listener = bind_share(ip, port).await?;
     let origin = format!(
         "http://{}",
         listener.local_addr().map_err(|e| e.to_string())?
@@ -350,5 +371,37 @@ async fn media(
             }
             Ok(([(header::CONTENT_TYPE,mime)],data).into_response())
         })=>result.map_err(|_|missing)?
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn port_limits_and_browser_restrictions() {
+        for p in [0, 1, 1023, 65536, u32::MAX] {
+            assert_eq!(checked_port(p).unwrap_err(), "ERR:lanPortInvalid");
+        }
+        for p in [2049, 6000, 6667, 10080] {
+            assert_eq!(checked_port(p).unwrap_err(), "ERR:lanPortBlocked");
+        }
+        for p in [1024, 37357, 65535] {
+            assert_eq!(checked_port(p).unwrap(), p as u16);
+        }
+    }
+
+    #[tokio::test]
+    async fn port_in_use_is_not_replaced() {
+        let ip = Ipv4Addr::LOCALHOST;
+        let occupied = TcpListener::bind((ip, 0)).await.unwrap();
+        let port = occupied.local_addr().unwrap().port() as u32;
+        assert_eq!(
+            bind_share(ip, port).await.unwrap_err(),
+            "ERR:lanPortUnavailable"
+        );
+        drop(occupied);
+        let listener = bind_share(ip, port).await.unwrap();
+        assert_eq!(listener.local_addr().unwrap().port() as u32, port);
     }
 }

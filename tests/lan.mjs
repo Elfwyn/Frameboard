@@ -2,6 +2,7 @@
 // Run after npm run build on Linux with a display and private IPv4 interface.
 import { chromium } from 'playwright'
 import { createServer } from 'node:http'
+import { createServer as netServer } from 'node:net'
 import { spawn, execFileSync } from 'node:child_process'
 import { mkdtemp, cp, rm, writeFile, readFile } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
@@ -31,7 +32,7 @@ async function desktop(command) {
     const timer = setTimeout(() => reject(Error('Desktop timeout: ' + command)), 10000)
     reply = (value) => {
       clearTimeout(timer)
-      if (value.error) reject(Error(value.error))
+      if (value.error) reject(Error(command + ' ' + value.error))
       else resolve(value)
     }
   })
@@ -44,14 +45,51 @@ async function driver(endpoint) {
       if (q(s)) return q(s)
       await new Promise((resolve) => setTimeout(resolve, 50))
     }
-    throw Error(s + ' missing ' + document.body.innerText.slice(-250))
+    throw Error(s + ' missing')
   }
   async function command(cmd) {
-    if (cmd === 'start') {
+    if (cmd === 'address') {
+      await wait('.frame')
+      return { ip: (await window.__TAURI_INTERNALS__.invoke('share_addresses'))[0] }
+    }
+    if (cmd.startsWith('port:')) {
+      if (q('.lan-drawer.expanded')) q('.lan-card .open-settings').click()
+      else {
+        ;(await wait('.brand:enabled')).click()
+        ;(await wait('.q-menu .open-settings')).click()
+      }
+      const input = await wait('#lan-port')
+      const previous = input.value
+      const put = async (value) => {
+        input.value = value
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+        await Promise.resolve()
+      }
+      const active = q('.port-active')?.textContent
+      const invalid = []
+      for (const bad of ['', '0', '-1', '1023', '65536', '1.5', '2e4', '6000', ' 3000']) {
+        await put(bad)
+        invalid.push(!!q('.port-save').disabled && !!q('#port-error').textContent.trim())
+      }
+      const wanted = cmd.slice(5)
+      if (wanted === 'reset') q('.port-default').click()
+      else await put(wanted)
+      await Promise.resolve()
+      q('.port-save').click()
+      for (let n = 0; n < 30 && q('#lan-port'); n++)
+        await new Promise((resolve) => setTimeout(resolve, 30))
+      if (q('#lan-port')) throw Error('Could not save LAN settings')
+      return { previous, active, invalid }
+    }
+    if (cmd === 'start' || cmd === 'busy') {
       localStorage.setItem('frameboard-ribbon', 'off')
-      ;(await wait('.frame')).click()
-      ;(await wait('.open-share')).click()
+      if (!q('.editor')) (await wait('.frame')).click()
+      if (!q('.lan-drawer.expanded')) (await wait('.open-share')).click()
       ;(await wait('.lan-drawer.expanded .start-share:enabled')).click()
+      if (cmd === 'busy') {
+        const error = (await wait('.lan-start-error')).textContent
+        return { errorShown: !!error, sharing: !!q('.lan-card textarea') }
+      }
       const link = (await wait('.lan-card textarea')).value
       await wait('.lan-card img')
       return { link }
@@ -76,7 +114,7 @@ async function driver(endpoint) {
     if (cmd === 'redo') q('.editor .step-forward').click()
     if (cmd === 'next') document.querySelectorAll('.frame')[1].click()
     if (cmd === 'stop') {
-      q('.lan-indicator').click()
+      if (!q('.lan-drawer.expanded')) q('.lan-indicator').click()
       ;(await wait('.stop-share')).click()
     }
     return {
@@ -88,6 +126,7 @@ async function driver(endpoint) {
       layer: q('.drawing [data-kind=pip]')?.dataset.object,
       gallery: document.querySelectorAll('.gallery-strip button').length,
       editing: !!q('.editor'),
+      activePort: q('.lan-card textarea') ? new URL(q('.lan-card textarea').value).port : undefined,
       text: document.body.innerText.slice(-150),
     }
   }
@@ -104,7 +143,7 @@ async function driver(endpoint) {
     await new Promise((resolve) => setTimeout(resolve, 75))
   }
 }
-let app, browser
+let app, browser, occupied
 try {
   await cp('dist', dir + '/web', { recursive: true })
   const html = await readFile('dist/index.html', 'utf8')
@@ -131,18 +170,60 @@ try {
     env: { ...process.env, TAURI_CONFIG: JSON.stringify(config) },
     stdio: 'inherit',
   })
-  app = spawn('src-tauri/target/debug/frameboard', [], {
-    env: {
-      ...process.env,
-      FRAMEBOARD_DIR: dir + '/project',
-      XDG_DATA_HOME: dir + '/data',
-      XDG_CONFIG_HOME: dir + '/config',
-      WEBKIT_DISABLE_DMABUF_RENDERER: '1',
-    },
-    stdio: 'inherit',
-  })
+  const launch = () =>
+    spawn('src-tauri/target/debug/frameboard', [], {
+      env: {
+        ...process.env,
+        FRAMEBOARD_DIR: dir + '/project',
+        XDG_DATA_HOME: dir + '/data',
+        XDG_CACHE_HOME: dir + '/cache',
+        XDG_CONFIG_HOME: dir + '/config',
+        WEBKIT_DISABLE_DMABUF_RENDERER: '1',
+      },
+      stdio: 'inherit',
+    })
+  app = launch()
+  const { ip } = await desktop('address')
+  // Only test against the isolated example profile. Do not expose a server on
+  // the normal default port while checking edits, retries and blocked starts.
+  occupied = netServer((socket) => socket.destroy())
+  occupied.listen(0, ip)
+  await once(occupied, 'listening')
+  const testPort = String(occupied.address().port)
+  assert.notEqual(testPort, '37357')
+  const initial = await desktop('port:' + testPort)
+  assert.equal(initial.previous, '37357')
+  assert(initial.invalid.every(Boolean))
+  await delay(1300)
+  const exited = once(app, 'exit')
+  app.kill()
+  await exited
+  app = launch()
+  const persisted = await desktop('port:' + testPort)
+  assert.equal(persisted.previous, testPort)
+  assert.deepEqual(await desktop('busy'), { errorShown: true, sharing: false })
+  await new Promise((resolve) => occupied.close(resolve))
+  const firstShare = await desktop('start')
+  assert.equal(new URL(firstShare.link).port, testPort)
+  await desktop('stop')
+  await delay(200)
   const { link } = await desktop('start')
   const { origin } = new URL(link)
+  assert.equal(new URL(link).port, testPort)
+  assert(new URL(link).hash !== new URL(firstShare.link).hash)
+  const reset = await desktop('port:reset')
+  assert(reset.active.includes(testPort))
+  // Reserve a second test port without opening another LAN interface.
+  occupied.listen(0, '127.0.0.1')
+  await once(occupied, 'listening')
+  const nextPort = String(occupied.address().port)
+  await new Promise((resolve) => occupied.close(resolve))
+  assert.notEqual(nextPort, '37357')
+  assert.notEqual(nextPort, testPort)
+  const restored = await desktop('port:' + nextPort)
+  assert.equal(restored.previous, '37357')
+  assert.equal((await desktop('read')).activePort, testPort)
+  console.log('Default, invalid input, app restart, occupied port, reuse, new key and active port OK')
   const read = async () => JSON.parse(await readFile(dir + '/project/board.json', 'utf8'))
   assert.equal((await fetch(origin + '/board.json')).status, 404)
   assert.equal((await fetch(origin + '/_frameboard')).status, 404)
@@ -183,7 +264,7 @@ try {
     }
   })
   const q = (s) => page.locator(s)
-  await page.goto(origin + '/#invalid')
+  await page.goto(firstShare.link)
   await page.waitForTimeout(500)
   assert.equal(await q('.editor').count(), 0)
   assert.equal((await desktop('read')).expanded, true)
@@ -368,9 +449,14 @@ try {
   await desktop('stop')
   await delay(300)
   await assert.rejects(fetch(origin))
+  const nextShare = await desktop('start')
+  assert.equal(new URL(nextShare.link).port, nextPort)
+  await desktop('stop')
+  console.log('Changed port applies on next start OK')
   assert.deepEqual(errors, [])
   console.log('Access, gallery, original bytes, preview, save, scene switch, discard and stop OK')
 } finally {
+  if (occupied?.listening) occupied.close()
   app?.kill()
   await browser?.close()
   server.close()

@@ -1769,6 +1769,48 @@ page(
 )
 
 page(
+    "lanPort",
+    "Wie stelle ich den LAN-Port ein?",
+    "Frameboard verwendet für die Freigabe standardmäßig TCP-Port 37357. Der Port bleibt beim Neustart gleich, der geheime Schlüssel im Link wechselt jedes Mal.",
+    aside(
+        "lan-port", 260, 177,
+        (
+            "Wo finde ich die Einstellung?",
+            "Öffne im Storyboard das Menü „Frameboard“ und wähle „Einstellungen“. Bei eingeblendetem Menüband findest du den Befehl im Reiter „Projekt“.",
+        ),
+        (
+            "Im Bildeditor",
+            "Öffne die LAN-Lasche und tippe unten auf das Zahnrad neben der Portnummer.",
+        ),
+        crop="fit",
+    ),
+    steps(
+        1,
+        (
+            "Wähle einen festen Port.",
+            "Wenn die Firewall bereits TCP-Port 37357 für dein Tablet erlaubt, behalte den Standard. Für einen anderen Port gib eine ganze Zahl von 1024 bis 65535 ein. Von Browsern gesperrte Ports lehnt Frameboard ab.",
+        ),
+        (
+            "Speichere die Einstellung.",
+            "Klicke auf „Speichern“. Frameboard merkt sich den Port in deinem Benutzerprofil auf diesem Gerät. Die Einstellung gilt für alle deine Storyboards und bleibt beim Projektexport auf dem Rechner. Mit „Standard 37357“ und „Speichern“ stellst du den Ausgangswert wieder her.",
+        ),
+        (
+            "Wechsle erst nach dem Abgleich.",
+            "Eine laufende Freigabe behält ihren Port. Du siehst ihn in der LAN-Lasche und in den Einstellungen. Warte, bis beide Geräte denselben Entwurf zeigen. Klicke dann auf „Freigabe beenden“ und starte die Freigabe neu. Scanne den neuen QR-Code.",
+        ),
+    ),
+    wide(
+        "Was bedeutet „belegt oder gesperrt“?",
+        "Frameboard konnte den Anschluss auf dem Rechner nicht öffnen. Es weicht nicht auf einen anderen Port aus. Prüfe, ob bereits eine zweite Freigabe läuft. Wähle bei Bedarf einen anderen freien Port und passe die Firewall-Regel gezielt an.",
+    ),
+    tip(
+        "Der QR-Code ist sichtbar, aber das Tablet erreicht den Rechner nicht?",
+        "Vergleiche den Port in der aktuellen Einladung mit dem Zielport der Firewall-Regel. Eine geänderte Einstellung passt die Firewall nicht automatisch an.",
+        "lanTimeout",
+    ),
+)
+
+page(
     "lanTimeout",
     "Warum erreiche ich den Rechner nicht?",
     "Bei einer Netzwerkzeitüberschreitung prüfst du zuerst die laufende Freigabe. Ist der Editor schon geladen, lass den Tab mit dem offenen Entwurf stehen.",
@@ -1776,11 +1818,11 @@ page(
         1,
         (
             "Prüfe die Einladung am Rechner.",
-            "Öffne „LAN aktiv“. Fehlt die Anzeige, starte die Freigabe im Bildeditor. Nach jedem Start brauchst du den neuen Link. Die Adresse kann sich ändern, der Port wird neu gewählt und der alte Schlüssel gilt nicht mehr.",
+            "Öffne „LAN aktiv“. Fehlt die Anzeige, starte die Freigabe im Bildeditor. Nach jedem Start brauchst du den neuen Link. Der Schlüssel ist neu. Die IP-Adresse kann sich ändern. Der eingestellte Port bleibt gleich.",
         ),
         (
             "Vergleiche Adresse und Port.",
-            "Der Port ist die Zahl hinter dem Doppelpunkt direkt nach der IPv4-Adresse. Prüfe, ob der Browser die aktuelle Adresse mit diesem Port und HTTP verwendet. Für einen neuen Verbindungsversuch scanne den aktuellen Code in einem zweiten Tab.",
+            "Die Zahl hinter dem Doppelpunkt nach der IPv4-Adresse ist der Port, normalerweise 37357. Prüfe, ob der Browser die aktuelle Adresse mit diesem Port und HTTP verwendet. Für einen neuen Verbindungsversuch scanne den aktuellen Code in einem zweiten Tab.",
         ),
         (
             "Prüfe die Verbindung der Geräte.",
@@ -1802,9 +1844,9 @@ page(
         ),
     ),
     tip(
-        "Räume die Ausnahme nach der Sitzung wieder auf.",
-        "Die Firewall-Regel bleibt nach „Freigabe beenden“ bestehen. Entferne gezielt die eingerichtete Ausnahme. Öffne keinen Portbereich und richte keine Weiterleitung am Router ein.",
-        "lan",
+        "Wie lange bleibt die Ausnahme bestehen?",
+        "„Freigabe beenden“ löscht die Firewall-Regel nicht. Entferne die Ausnahme, sobald du sie nicht mehr brauchst. Öffne keinen Portbereich und richte keine Weiterleitung am Router ein.",
+        "lanPort",
     ),
 )
 
@@ -2017,6 +2059,7 @@ page(
             ("Kapitel", ["import", "mark"]),
             ("Konturpunkte", ["mask", "wand"]),
             ("LAN", ["lan"]),
+            ("LAN-Port", ["lanPort"]),
             ("Lyrics", ["music", "notes"]),
             ("Maske", ["mask", "originals"]),
             ("Menüband", ["interface", "look"]),

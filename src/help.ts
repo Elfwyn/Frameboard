@@ -4,6 +4,8 @@ import { ref } from 'vue'
 export const helpTopic = ref('')
 export function contextualHelp() {
   const hovered = (selector: string) => document.querySelector<HTMLElement>(selector)?.dataset.help
+  if (document.querySelector('.lan-settings, .open-settings:is(:hover, :focus-visible)'))
+    return 'lanPort'
   if (document.querySelector('.lan-drawer.expanded, .lan-tab:is(:hover, :focus-visible)')) return 'lan'
   if (document.querySelector('.sync-dialog .q-card__actions')) return 'draftSync'
   if (document.querySelector('.sync-dialog')) return 'lanTimeout'

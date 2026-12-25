@@ -50,6 +50,10 @@ const keywords = new Map<string, string[]>([
   ['speichern unter', ['save']],
   ['film exportieren', ['share', 'clips']],
   ['video exportieren', ['share', 'clips']],
+  ['einstellungen', ['lanPort']],
+  ['port', ['lanPort']],
+  ['tcp', ['lanPort']],
+  ['37357', ['lanPort']],
   ['netzwerkzeitüberschreitung', ['lanTimeout']],
   ['wlan', ['lanTimeout', 'lan']],
   ['konflikt', ['draftSync']],
@@ -85,7 +89,7 @@ const search = pages.map((p) => ({
 }))
 const results = computed(() => {
   const term = words(query.value.trim())
-  if (/^\d+$/.test(term)) return pages.filter((p) => p.page === Number(term))
+  if (/^\d+$/.test(term) && !keywords.has(term)) return pages.filter((p) => p.page === Number(term))
   const terms = term.split(/\s+/)
   const direct = keywords.get(term) ?? []
   const matches = (text: string) => terms.every((t) => text.includes(t))
@@ -239,7 +243,7 @@ onUnmounted(() => {
             </button>
           </article>
           <article v-else-if="!current" class="directory">
-            <div class="eyebrow">Frameboard &nbsp; / &nbsp; 0.1.3</div>
+            <div class="eyebrow">Frameboard &nbsp; / &nbsp; 0.1.4</div>
             <h1>Was möchtest du tun?</h1>
             <nav class="quick-start" aria-label="Erste Schritte">
               <button @click="go('start')">

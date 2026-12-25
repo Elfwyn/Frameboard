@@ -656,6 +656,9 @@ async function openFile() {
 }
 function option(command: string) {
   switch (command) {
+    case 'settings':
+      share.value?.settings()
+      break
     case 'handbook':
       helpTopic.value = 'contents'
       break
@@ -807,6 +810,14 @@ onUnmounted(() => window.removeEventListener('keydown', key))
             @click="option('clips')"
           />
           <hr />
+          <Cmd
+            v-if="isTauri()"
+            class="open-settings"
+            icon="settings"
+            data-help="lanPort"
+            :label="tr('settings')"
+            @click="option('settings')"
+          />
           <Cmd icon="translate" data-help="interface" :label="tr('language')"
             ><q-list
               ><q-item

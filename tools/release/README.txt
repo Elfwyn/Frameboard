@@ -22,7 +22,7 @@ zum aktuellen Werkzeug. Beide Fassungen sind offline verfügbar.
 
 Wie zeichne ich auf einem Tablet?
 ---------------------------------------------------------------
-Kapitel 9 auf den Seiten 44 bis 47 erklärt den LAN-Editor. Öffne
+Kapitel 9 auf den Seiten 44 bis 48 erklärt den LAN-Editor. Öffne
 ein Szenenbild und links die Lasche „LAN“. Klicke auf „Freigabe
 starten“ und scanne den QR-Code mit dem Tablet. Lass die App am
 Rechner geöffnet. Nach dem ersten bestätigten Abgleich fährt die
@@ -33,8 +33,14 @@ Verwende nur ein vertrautes Netz. Die Übertragung ist unverschlüsselt.
 Halte den Link geheim. Wer darüber zugreift, kann die Projektbilder
 und die Tonspur abrufen und den Entwurf ändern oder verwerfen.
 Bei Zeitüberschreitung prüfe den aktuellen Link und den TCP-Port.
-Der Port kann wechseln. Firewall-Ausnahmen bleiben bestehen.
-Wie du den Zugriff gezielt begrenzt, steht auf Seite 47.
+Der Standard ist TCP-Port 37357. Unter „Frameboard“ oder im Reiter
+„Projekt“ öffnest du „Einstellungen“. Wähle den LAN-Port und klicke
+auf „Speichern“. Im Editor erreichst du die Einstellung über das
+Zahnrad in der LAN-Lasche. Der Port bleibt im Benutzerprofil auf
+diesem Gerät gespeichert und gilt ab der nächsten Freigabe. Der
+Schlüssel im Link wechselt bei jedem Start. Ein belegter Port führt
+zu einer Fehlermeldung. Firewall-Ausnahmen bleiben bestehen.
+Die Seiten 47 und 48 erklären die Einstellung und den Zugriff.
 
 Wie probiere ich Frameboard aus?
 ---------------------------------------------------------------
