@@ -1,5 +1,7 @@
 # Zeichnungen für „Der letzte Zug“
 
+[English](Artwork.md) · **Deutsch** · [Dokumentation](README.md)
+
 Die vier Vorlagen wurden mit dem integrierten Imagegen-Werkzeug als gemeinsamer Bogen erstellt. Im zweiten Durchgang wurden die beiden eingezeichneten Pfeile entfernt. Die vier Bildfelder sind einzeln im Projekt gespeichert. Die Regiezeichen liegen als veränderbare Vektoren in der Projektdatei.
 
 - [Bahnsteig](../storyboard/images/bahnsteig-clean.webp)

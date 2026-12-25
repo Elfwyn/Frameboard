@@ -1,3 +1,4 @@
+import { locale, ui } from './capture-locale.mjs'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import { mkdir, readFile, writeFile, copyFile, mkdtemp, rm } from 'node:fs/promises'
@@ -16,7 +17,7 @@ const server = await createServer({ server: { port: 5419 } })
 await server.listen()
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM })
 const page = await browser.newPage({
-  locale: 'de-DE',
+  locale,
   viewport: { width: 1366, height: 900 },
   deviceScaleFactor: 1.35,
 })
@@ -61,7 +62,7 @@ try {
   await page.waitForTimeout(750)
   await capture('video')
   await q('.grab').click()
-  await q('.grab').filter({ hasText: 'In der Galerie' }).waitFor()
+  await q('.grab').filter({ hasText: ui.grabbed }).waitFor()
   await key('Escape')
   await q('.scrubber').waitFor({ state: 'detached' })
   await capture('video-karte', '.concept:last-of-type')
@@ -80,7 +81,7 @@ try {
   await capture('kanten', '.drawing')
   await key('Control+z')
   await context()
-  await page.getByText('Bild zuschneiden').first().click()
+  await page.getByText(ui.cropImage).first().click()
   await q('.accept-crop').waitFor()
   await q('.drawing').hover({ position: { x: 760, y: 300 } })
   await page.mouse.wheel(0, -242)
@@ -88,10 +89,16 @@ try {
   await key('Escape')
   await q('.done').click()
   await q('.brand').click()
-  await choose(page.getByText('Musikspur laden').first(), 'Taktspur.mp3')
+  await choose(page.getByText(ui.loadTrack).first(), 'Taktspur.mp3')
   await q('.trackbar input').waitFor()
-  await page.locator('.lyrics textarea').nth(0).fill('Erste Gesangszeile')
-  await page.locator('.lyrics textarea').nth(1).fill('Zweite Gesangszeile')
+  await page
+    .locator('.lyrics textarea')
+    .nth(0)
+    .fill(locale === 'en-GB' ? 'First line of the song' : 'Erste Gesangszeile')
+  await page
+    .locator('.lyrics textarea')
+    .nth(1)
+    .fill(locale === 'en-GB' ? 'Second line of the song' : 'Zweite Gesangszeile')
   await page.locator('.lyrics textarea').nth(1).blur()
   await page
     .locator('.scene .lane')
@@ -103,7 +110,7 @@ try {
   await q('input[accept=".json"]').setInputFiles(
     path.join(out, 'Beispiele', 'Am Gleis im Takt.frameboard.json'),
   )
-  await page.getByRole('button', { name: 'Öffnen', exact: true }).click()
+  await page.getByRole('button', { name: ui.open, exact: true }).click()
   await q('.open-rhythm').click()
   await page.locator('.wave .marker').nth(4).waitFor()
   const wave = await q('.wave').boundingBox()

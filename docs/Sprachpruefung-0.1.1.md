@@ -1,5 +1,7 @@
 # Wie verständlich ist die Dokumentation von Frameboard 0.1.1?
 
+[English](Review-0.1.1.md) · **Deutsch** · [Dokumentation](README.md)
+
 Am 23. Dezember 2026 wurden die README des Projekts, die Begleittexte für beide Betriebssysteme, die Bauanleitung und das deutsche Handbuch geprüft. Die Prüfung umfasste auch die integrierte Hilfe. Im Mittelpunkt stand die Frage, ob jemand ohne Kenntnis der internen Dateistruktur eine Aufgabe selbstständig erledigen kann.
 
 ## Was hat das Verständnis erschwert?
@@ -16,7 +18,7 @@ Am 23. Dezember 2026 wurden die README des Projekts, die Begleittexte für beide
 
 ## Welche Aufgaben haben die Texte jetzt?
 
-Die [README](../README.md) beschreibt das Programm, die Systemvoraussetzungen, den Download, den Bau und die Tests. Die [Bauanleitung](../tools/release/BUILD.md) erklärt die Herstellung der Pakete. Die [Beschreibung des Datenformats](Datenformat.md) richtet sich an Personen, die Projektdateien mit anderen Programmen bearbeiten.
+Die [README](../README.de.md) beschreibt das Programm, die Systemvoraussetzungen, den Download, den Bau und die Tests. Die [Bauanleitung](../tools/release/BUILD.md) erklärt die Herstellung der Pakete. Die [Beschreibung des Datenformats](Datenformat.md) richtet sich an Personen, die Projektdateien mit anderen Programmen bearbeiten.
 
 Im [Handbuch](Frameboard-Handbuch.pdf) benennen die Kapitel und Themenseiten eine konkrete Frage. Die Antworten nennen das Werkzeug, erklären die Handlung und beschreiben das Ergebnis. Menübefehle, Tasten, Tabellenspalten, Bildlegenden und Registereinträge bleiben als Bezeichnungen erkennbar. Sie ersetzen keine Anweisungen.
 

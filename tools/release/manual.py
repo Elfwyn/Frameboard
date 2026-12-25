@@ -1,5 +1,6 @@
-"""Generate the German A4 field guide from the example project and UI captures."""
+"""Generate the A4 field guide from the example project and UI captures."""
 
+import argparse
 import json
 import os
 from io import BytesIO
@@ -15,13 +16,26 @@ from reportlab.pdfbase import pdfmetrics as fonts
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--en", action="store_true", help="English PDF only, using English screenshots")
+english = parser.parse_args().en
+if english:
+    from manual_english import translate
+    chapters = translate(chapters)
+
+
+def localise(de, en):
+    return en if english else de
+
+
 # Produce the offline reader and the print edition together, with identical crops.
 illustrations = Path("public/handbook")
-illustrations.mkdir(parents=True, exist_ok=True)
+if not english:
+    illustrations.mkdir(parents=True, exist_ok=True)
 reader = []
 pictures = []
 tmp = Path("tmp/pdfs")
-dest = Path("output/pdf/Frameboard-Handbuch.pdf")
+dest = Path("output/pdf") / localise("Frameboard-Handbuch.pdf", "Frameboard-User-Guide.pdf")
 dest.parent.mkdir(exist_ok=True, parents=True)
 fontdir = Path(os.environ.get("MANUAL_FONTS", "/usr/share/fonts/TTF"))
 web = WebFont("node_modules/@fontsource/kalam/files/kalam-latin-400-normal.woff")
@@ -36,11 +50,11 @@ for key, path in [
     fonts.registerFont(TTFont(key, str(fontdir / (path + ".ttf"))))
 fonts.registerFont(TTFont("K", str(tmp / "Kalam.ttf")))
 W, H = A4
-c = canvas.Canvas(str(dest), pagesize=A4, pageCompression=1, lang="de-DE")
-c.setTitle("Frameboard  |  Benutzerhandbuch")
+c = canvas.Canvas(str(dest), pagesize=A4, pageCompression=1, lang=localise("de-DE", "en-GB"))
+c.setTitle(localise("Frameboard  |  Benutzerhandbuch", "Frameboard  |  User Guide"))
 c.showOutline()
 c.setAuthor("Frameboard")
-c.setSubject("Storyboard, Kamera, Bildmontage und Schnittvorbereitung")
+c.setSubject(localise("Storyboard, Kamera, Bildmontage und Schnittvorbereitung", "Storyboards, camera moves, compositing and preparing an edit"))
 ink = "#1D2D48"
 slate = "#435671"
 faint = "#B9C3CA"
@@ -102,6 +116,11 @@ def pic(name, x, y, w, h=None, crop=None, frame=True):
     )
     im = Image.open(path).convert("RGB")
     if crop == "fit":
+        # A translated dialog may be wider than its allotted column.
+        if h * im.width > w * im.height:
+            h1 = w * im.height / im.width
+            y += (h - h1) / 2
+            h = h1
         w1 = h * im.width / im.height
         x += (w - w1) / 2
         w = w1
@@ -128,7 +147,8 @@ def pic(name, x, y, w, h=None, crop=None, frame=True):
             im = im.crop((round(a), 0, round(a + f), im.height))
     if n >= 3:
         filename = f"{item[0]}-{len(pictures)}.webp"
-        im.save(illustrations / filename, quality=91, method=5)
+        if not english:
+            im.save(illustrations / filename, quality=91, method=5)
         pictures.append(filename)
     data = BytesIO()
     im.save(data, format="JPEG", quality=92, optimize=True, subsampling=0)
@@ -151,11 +171,11 @@ n = 1
 rect(0, 0, W, H, paper)
 c.bookmarkPage("p1")
 c.addOutlineEntry("Frameboard", "p1")
-txt(L, 40, "HANDBUCH     /     WINDOWS  +  LINUX", 10, "M", slate)
-txt(R, 40, f"AUSGABE  {version}", 10, "M", red, "right")
+txt(L, 40, localise("HANDBUCH     /     WINDOWS  +  LINUX", "USER GUIDE     /     WINDOWS  +  LINUX"), 10, "M", slate)
+txt(R, 40, localise(f"AUSGABE  {version}", f"EDITION  {version}"), 10, "M", red, "right")
 line(L, 54, R, 54, ink, 1)
 txt(L - 3, 136, "Frameboard", 68, "H")
-txt(L + 1, 174, "So planst du deinen Film.", 23, "K", red)
+txt(L + 1, 174, localise("So planst du deinen Film.", "Plan your film, shot by shot."), 23, "K", red)
 pic("bahnsteig-clean", L, 210, width)
 line(L + 55, 272, L + 143, 272, red, 2)
 line(L + 143, 272, L + 130, 265, red, 2)
@@ -163,26 +183,26 @@ line(L + 143, 272, L + 130, 279, red, 2)
 rect(L + 318, 256, 184, 103.5, stroke=green, lw=1.5)
 for i, (name, tag) in enumerate(
     [
-        ("blick-clean", "02    NAHAUFNAHME"),
-        ("ticket-clean", "03    DETAIL"),
-        ("einfahrt-clean", "04    HALBTOTALE"),
+        ("blick-clean", localise("02    NAHAUFNAHME", "02    MEDIUM CLOSE-UP")),
+        ("ticket-clean", localise("03    DETAIL", "03    EXTREME CLOSE-UP")),
+        ("einfahrt-clean", localise("04    HALBTOTALE", "04    FULL SHOT")),
     ]
 ):
     x = L + i * (width + 6) / 3
     pic(name, x, 507, (width - 12) / 3)
     txt(x, 620, tag, 8.7, "M", slate)
-txt(L, 675, "Wie arbeitest du mit Frameboard?", 24, "B")
+txt(L, 675, localise("Wie arbeitest du mit Frameboard?", "What can you do with Frameboard?"), 24, "B")
 par(
     L,
     703,
-    "Mit Frameboard planst du Szenen und spielst sie mit Musik ab. Du kannst dein Storyboard als PDF oder Projektdatei weitergeben. Den fertigen Film erstellst du später in einem Schnittprogramm.",
+    localise("Mit Frameboard planst du Szenen und spielst sie mit Musik ab. Du kannst dein Storyboard als PDF oder Projektdatei weitergeben. Den fertigen Film erstellst du später in einem Schnittprogramm.", "Plan scenes and play them back with music. Share your storyboard as a PDF or a project file, then finish the film in your video editor. The examples keep their original German file names."),
     width - 16,
     13,
     18,
 )
 line(L, 781, R, 781, ink, 0.9)
-txt(L, 805, "STORYBOARD   /   ANIMATIC   /   SCHNITT", 9, "M", slate)
-txt(R, 805, "ZUM INHALT   /   02", 9, "M", red, "right")
+txt(L, 805, localise("STORYBOARD   /   ANIMATIC   /   SCHNITT", "STORYBOARD   /   ANIMATIC   /   EDIT"), 9, "M", slate)
+txt(R, 805, localise("ZUM INHALT   /   02", "CONTENTS   /   02"), 9, "M", red, "right")
 c.linkRect("", "p2", (R - 125, H - 823, R, H - 780), thickness=0)
 c.showPage()
 
@@ -209,7 +229,7 @@ def header(title, intro, chapter=None):
     accent = palette[chapter] if chapter is not None else red
     rect(0, 0, W, H, paper)
     section = (
-        "WEGWEISER"
+        localise("WEGWEISER", "CONTENTS")
         if chapter is None
         else f"{chapter + 1:02}   /   {chapters[chapter][0].upper()}"
     )
@@ -228,10 +248,10 @@ def footer():
     line(L, 795, R, 795)
     txt(L, 815, f"FRAMEBOARD   /   {version}", 8.5, "M", slate)
     for x, label, k in [
-        (309, "INHALT", 2),
-        (390, "REGISTER", numbers["index"]),
-        (468, "‹ ZURÜCK", n - 1),
-        (534, "WEITER ›", n + 1),
+        (309, localise("INHALT", "CONTENTS"), 2),
+        (390, localise("REGISTER", "INDEX"), numbers["index"]),
+        (468, localise("‹ ZURÜCK", "‹ BACK"), n - 1),
+        (534, localise("WEITER ›", "NEXT ›"), n + 1),
     ]:
         if k <= len(pages) + 2 and k != n:
             txt(x, 815, label, 8.7, "M", accent, "center")
@@ -241,14 +261,15 @@ def footer():
 
 n = 2
 c.bookmarkPage("p2")
-c.addOutlineEntry("Inhalt", "p2")
+c.addOutlineEntry(localise("Inhalt", "Contents"), "p2")
 header(
-    "Was möchtest du tun?",
-    f"Klicke auf eine Frage oder suche im Register auf Seite {numbers['index']} nach einem Stichwort.",
+    localise("Was möchtest du tun?", "What would you like to do?"),
+    localise(f"Klicke auf eine Frage oder suche im Register auf Seite {numbers['index']} nach einem Stichwort.",
+            f"Click a question or look up a keyword in the index on page {numbers['index']}."),
 )
 for x, label, key in [
-    (L, "Wie starte ich Frameboard?", "start"),
-    (L + 269, "Wie übe ich mit zwei Bildern?", "firstSteps"),
+    (L, localise("Wie starte ich Frameboard?", "How do I start Frameboard?"), "start"),
+    (L + 269, localise("Wie übe ich mit zwei Bildern?", "Try the two-picture tutorial"), "firstSteps"),
 ]:
     rect(x, 129, 248, 32, "#E0F1E9")
     txt(x + 8, 149, label, 11.6, "B", tutorial, maxw=198)
@@ -418,7 +439,7 @@ def render(item, y):
                     )
                     jump(key, tx - 18, py, 22, register_step)
     if kind == "cross":
-        txt(L, y + 12, "Was möchtest du als Nächstes tun?", 13, "B", accent)
+        txt(L, y + 12, localise("Was möchtest du als Nächstes tun?", "What would you like to do next?"), 13, "B", accent)
         for j, (tag, key) in enumerate(a):
             py = y + 23 + j * 28
             line(L, py, R, py)
@@ -468,12 +489,13 @@ for n, (ch, item) in enumerate(pages, 3):
     line(L, end, L, 778, red, 2.4)
     txt(L + 13, end + 18, tip, 11.9, "B", red, maxw=width - 102)
     if more:
-        txt(R - 12, end + 18, f"SEITE {numbers[more]:02}  ›", 9.6, "M", red, "right")
+        txt(R - 12, end + 18, localise("SEITE", "PAGE") + f" {numbers[more]:02}  ›", 9.6, "M", red, "right")
         jump(more, L, end, width, 778 - end)
     par(L + 13, end + 36, body, width - 26, 11, 14.5)
     footer()
 c.save()
-Path("src/handbook.json").write_text(
-    json.dumps(reader, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-)
+if not english:
+    Path("src/handbook.json").write_text(
+        json.dumps(reader, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
 print(dest)

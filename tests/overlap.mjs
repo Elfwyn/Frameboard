@@ -1,3 +1,4 @@
+import { locale, ui } from '../tools/release/capture-locale.mjs'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import { mkdir, readFile, writeFile, mkdtemp, rm } from 'node:fs/promises'
@@ -24,7 +25,7 @@ process.env.FRAMEBOARD_DIR = dir
 const server = await createServer({ server: { port: 5473, host: '127.0.0.1' } })
 await server.listen()
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM })
-const page = await browser.newPage({ locale: 'de-DE', viewport: { width: 1370, height: 910 } })
+const page = await browser.newPage({ locale, viewport: { width: 1370, height: 910 } })
 page.setDefaultTimeout(3800)
 const q = (s) => page.locator(s).first()
 const click = (s) => q(s).click()
@@ -94,7 +95,7 @@ const read = async () => JSON.parse(await readFile(file, 'utf8')).scenes[0]
 const save = async () => {
   await click('.done')
   await q('.editor').waitFor({ state: 'detached' })
-  await page.locator('.status').filter({ hasText: 'Gespeichert' }).first().waitFor()
+  await page.locator('.status').filter({ hasText: ui.saved }).first().waitFor()
 }
 const errors = []
 page.on('pageerror', (e) => errors.push(e.message))
@@ -166,7 +167,7 @@ try {
   await draw(0.085)
   await shot('arranged')
   await click('.cutout-add')
-  assert.match(await q('.cutout-choice').innerText(), /Ausgewählte Ebene · Lea/)
+  assert.match(await q('.cutout-choice').innerText(), new RegExp(ui.selectedLayer + ' · Lea'))
   await key('Escape')
   await q('.cutout-picker').waitFor({ state: 'detached' })
   await key('r')

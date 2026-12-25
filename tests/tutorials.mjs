@@ -1,3 +1,4 @@
+import { locale, ui } from '../tools/release/capture-locale.mjs'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import { mkdir, readFile, writeFile, copyFile, mkdtemp, rm } from 'node:fs/promises'
@@ -18,7 +19,7 @@ const server = await createServer({ server: { port: 5428, open: false } })
 await server.listen()
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM })
 const page = await browser.newPage({
-  locale: 'de-DE',
+  locale,
   viewport: { width: 1366, height: 900 },
   deviceScaleFactor: 1.35,
 })
@@ -45,16 +46,16 @@ const download = async (label) => {
 }
 const save = () =>
   q('.status')
-    .filter({ hasText: /Gespeichert$/ })
+    .filter({ hasText: new RegExp(ui.saved + '$') })
     .waitFor()
-const exported = async () => JSON.parse(await download('Projekt exportieren'))
+const exported = async () => JSON.parse(await download(ui.exportProject))
 try {
   await page.goto(server.resolvedUrls.local[0])
   await save()
   await page.evaluate(() => document.fonts.ready)
   assert.equal(await page.locator('.scene').count(), 4)
-  await menu('Neues Storyboard')
-  await page.getByRole('button', { name: 'Neu anlegen' }).click()
+  await menu(ui.newBoard)
+  await page.getByRole('button', { name: ui.create }).click()
   await q('.frame .empty').waitFor()
   await q('.title-sizer input').fill('Am Bahnsteig')
   await key('Enter')
@@ -75,27 +76,30 @@ try {
       .click({ button: 'right', position: { x: 130, y: 92 } })
   }
   await insert('Bahnsteig')
-  await click('In Szene einsetzen')
-  await page.getByText('01 · Ohne Titel').first().waitFor()
+  await click(ui.replaceConcept)
+  await page
+    .getByText('01 · ' + ui.untitled)
+    .first()
+    .waitFor()
   await shot('tutorial-gallery')
-  await click('01 · Ohne Titel')
+  await click('01 · ' + ui.untitled)
   await q('.scene .frame img').waitFor()
   assert.equal(await page.locator('.scene').count(), 1)
   await q('.switch-view').click()
   await insert('Zug')
-  await click('Als neue Szene einfügen')
+  await click(ui.placeConcept)
   await page.locator('.scene .frame img').nth(1).waitFor()
   assert.equal(await page.locator('.scene').count(), 2)
-  await choose(() => menu('Musikspur laden'), ['Taktspur.mp3'])
+  await choose(() => menu(ui.loadTrack), ['Taktspur.mp3'])
   await q('.trackbar input').waitFor()
   await save()
   await shot('tutorial-two')
   await q('.num').click()
-  await click('Ab hier abspielen')
+  await click(ui.playFrom)
   await q('.player').waitFor()
   await key('Escape')
   await q('.player').waitFor({ state: 'hidden' })
-  assert.equal((await download('Storyboard als PDF')).subarray(0, 4).toString(), '%PDF')
+  assert.equal((await download(ui.pdf)).subarray(0, 4).toString(), '%PDF')
   const first = await exported()
   assert.deepEqual(
     first.board.scenes.map((s) => s.duration),
@@ -122,7 +126,7 @@ try {
   await page.mouse.move(1, 1)
   await shot('tutorial-cut')
   await q('.align').click()
-  await q('.q-dialog').getByRole('button', { name: 'Schnitte ausrichten', exact: true }).click()
+  await q('.q-dialog').getByRole('button', { name: ui.alignMarks, exact: true }).click()
   await q('.q-dialog').waitFor({ state: 'hidden' })
   await key('Escape')
   await q('.rhythm').waitFor({ state: 'hidden' })

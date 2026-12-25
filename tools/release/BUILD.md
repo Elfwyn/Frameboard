@@ -1,10 +1,12 @@
 # Wie erstelle ich die Desktop-Pakete und das Handbuch?
 
+[English](BUILD.en.md) · **Deutsch** · [Dokumentation](../../docs/README.md)
+
 Führe die Befehle im Hauptordner des Projekts auf einem Linux-Rechner mit x86-64-Prozessor aus. Die Skripte schreiben die Ergebnisse nach `output/` und die Zwischendateien nach `tmp/pdfs/`. Beide Ordner bleiben lokal. Das mitgelieferte Beispiel verwendet die vier Bilder aus `src-tauri/assets/example.json`. Dein aktuelles Storyboard wird nicht als Vorlage verwendet.
 
 ## Welche Werkzeuge brauche ich?
 
-Richte zuerst die [Entwicklungsumgebung](../../README.md) ein. Installiere mit `npm ci` die JavaScript-Pakete und mit `npx playwright install chromium` den Testbrowser. Du kannst auch über die Umgebungsvariable `CHROMIUM` den Pfad zu einem vorhandenen Chromium angeben.
+Richte zuerst die [Entwicklungsumgebung](../../README.de.md) ein. Installiere mit `npm ci` die JavaScript-Pakete und mit `npx playwright install chromium` den Testbrowser. Du kannst auch über die Umgebungsvariable `CHROMIUM` den Pfad zu einem vorhandenen Chromium angeben.
 
 Rust braucht die Ziele `x86_64-unknown-linux-gnu` und `x86_64-pc-windows-gnullvm`. Für die Medienwerkzeuge brauchst du außerdem GCC, LLVM-MinGW, NASM und GNU Make. Um den Probefilm zu erzeugen, brauchst du ein vollständiges FFmpeg mit dem Encoder libx264.
 
@@ -37,11 +39,36 @@ Das Skript `manual.py` erzeugt das PDF und die integrierte Hilfe aus demselben M
 
 Für die Neuerstellung brauchst du Python mit ReportLab, Pillow und fontTools. Installiere Fira Sans in den Schnitten Regular, SemiBold und Bold sowie DejaVu Sans Mono. Über `MANUAL_FONTS` kannst du den Ordner mit den Schriftdateien festlegen. Das Paketskript erwartet die Lizenzen in `/usr/share/licenses/ttf-fira-sans/OFL.txt` und `/usr/share/licenses/ttf-dejavu/LICENSE`.
 
+## Wie erzeuge ich das englische Handbuch?
+
+Bearbeite `tools/release/manual_en.txt`. Mit `python3 tools/release/manual_english.py` erhältst du die deutsche Vorlage. Übernimm die Seitenschlüssel in eckigen Klammern und die Reihenfolge der Zeilen und Felder. Ein senkrechter Strich trennt die Felder. Das Skript prüft die Struktur, übernimmt die Sprungziele und sortiert das englische Register alphabetisch. Verwende die Befehle aus `src/locales/en.json` und die unveränderten Dateinamen der Beispiele.
+
+Führe diesen Block in einer eigenen sauberen Kopie der Quellen mit eigenem `npm ci` aus. Die Aufnahmen beider Sprachen nutzen dieselben Dateinamen. Das LAN-Beispiel simuliert den Datenaustausch lokal ohne gültige Einladung. Der englische PDF-Lauf lässt die integrierte deutsche Hilfe unverändert.
+
+```bash
+(
+  set -e
+  export MANUAL_LANG=en SHOTS=tmp/pdfs
+  node tools/release/ensemble.mjs
+  node tools/release/examples.mjs
+  PATH="$B/linux/tools:$PATH" node tools/release/screens.mjs
+  node tools/release/lan-screens.mjs
+  for test in layers overlap ribbon frame-layers wand tutorials; do
+    node "tests/$test.mjs"
+  done
+  python3 tools/release/manual.py --en
+  cp output/pdf/Frameboard-User-Guide.pdf docs/
+)
+```
+
 ## Wie baue ich die Pakete für beide Systeme?
+
+Wechsle zurück in das ursprüngliche Arbeitsverzeichnis.
 
 Führe die folgenden Befehle in derselben Shell aus. Die Skripte erzeugen zuerst die Beispiele und die Bildschirmaufnahmen. Erstelle dann das Handbuch, bevor du die App baust. So enthalten beide Pakete dieselben Texte wie das PDF.
 
 ```bash
+unset MANUAL_LANG
 node tools/release/ensemble.mjs
 node tools/release/examples.mjs
 PATH="$B/linux/tools:$PATH" node tools/release/screens.mjs

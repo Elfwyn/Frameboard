@@ -1,3 +1,4 @@
+import { locale } from '../tools/release/capture-locale.mjs'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import { mkdir, readFile, writeFile, copyFile, mkdtemp, rm, stat } from 'node:fs/promises'
@@ -56,7 +57,7 @@ const server = await createServer({ server: { port: 5426 } })
 await server.listen()
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM })
 const page = await browser.newPage({
-  locale: 'de-DE',
+  locale,
   viewport: { width: 1480, height: 1010 },
   deviceScaleFactor: 1.35,
 })

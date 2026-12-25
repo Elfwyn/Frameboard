@@ -1,0 +1,55 @@
+# Getting started with Frameboard 0.1.4
+
+**English** · [Deutsch](Start.md) · [Documentation](README.md)
+
+Sketch scenes, time cuts to music and export a storyboard PDF or clips for editing. This guide covers the startup instructions in both editions of the German [package README](../tools/release/README.txt).
+
+Download the [Windows x64 ZIP](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Windows-x64.zip) or [Linux x64 ZIP](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Linux-x64.zip) from [Assets](https://github.com/Elfwyn/Frameboard/releases/latest). Extract the entire archive. Keep the `tools` folder containing FFmpeg and FFprobe beside the program. You can run it without Node.js or Rust.
+
+## Windows
+
+Use a 64-bit PC running Windows 10 or 11 with the WebView2 Runtime. Double-click `Frameboard.exe`. Leave `WebView2Loader.dll` in the same folder. If the runtime is missing, install Microsoft’s [Evergreen Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) and restart Frameboard. The Windows build is unsigned. Follow your IT department’s guidance on managed devices.
+
+## Linux
+
+Use an x86-64 computer with kernel 6.1 or later, glibc 2.35 or later, GTK 3, WebKitGTK 4.1 and ALSA. Choose a location that allows executables. Open a terminal in the extracted `Frameboard` folder and run `sh Start.sh`. This restores execute permissions. After that you can also run `./frameboard`.
+
+If libraries are missing, use the command for your distribution.
+
+| System | Command |
+| --- | --- |
+| Debian 12 | `sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0 libasound2` |
+| Ubuntu 24.04 | `sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0t64 libasound2t64` |
+| Arch / CachyOS | `sudo pacman -S --needed webkit2gtk-4.1 gtk3 alsa-lib` |
+| Fedora | `sudo dnf install webkit2gtk4.1 gtk3 alsa-lib` |
+
+## Where is the guide?
+
+Save the [English PDF](Frameboard-User-Guide.pdf) for offline use. The extracted `Frameboard-Handbuch.pdf` and the built-in help are in German. Press F1 for the current tool. Both PDFs use the same page numbers.
+
+## Can I draw on a tablet?
+
+Open a scene image on your computer, open **LAN** on the left and click **Start sharing**. Scan the QR code on the tablet. Keep the desktop app running. The panel closes after the first confirmed sync. **LAN active** reopens it. Choose **Stop sharing** to end access.
+
+Use a trusted private network. Traffic is unencrypted. Keep the link secret. Anyone with access can retrieve project images and audio and change, save or discard the draft.
+
+If the connection times out, check the current link and TCP port. The default is **37357**. Open **Settings** from the **Frameboard** menu, the **Project** tab or the gear on the LAN panel. Choose the LAN port and click **Save**. This device remembers it in your profile for the next sharing session. Every session has a new key. Frameboard reports an error if the port is busy. Firewall exceptions remain in place when you stop sharing. See [chapter 9, pages 44–48](Frameboard-User-Guide.pdf#page=44), especially pages 47 and 48.
+
+## How can I try it out?
+
+The [three tutorials on pages 39–43](Frameboard-User-Guide.pdf#page=39) tell a short story using two images and music. Find `Bahnsteig.webp`, `Zug.webp` and `Taktspur.mp3` in **Beispiele** or the [examples ZIP](Beispiele.zip).
+
+**Opening an example replaces your current storyboard.** Back it up first with **Export project** from **Frameboard** or **Project**. Then choose **Open project** and select a `.frameboard.json` file from **Beispiele**.
+
+## Where is my work saved?
+
+Frameboard saves automatically on this computer.
+
+- Windows uses `%LOCALAPPDATA%\de.amv.frameboard\storyboard`.
+- Linux uses `~/.local/share/de.amv.frameboard/storyboard` or `$XDG_DATA_HOME/de.amv.frameboard/storyboard` when you set `XDG_DATA_HOME`.
+
+Choose **Export project** to keep a copy. The `.frameboard.json` file includes images and music. Take source videos separately when moving to another computer. See [page 34](Frameboard-User-Guide.pdf#page=34).
+
+## Which media tools are included?
+
+The [FFmpeg](https://ffmpeg.org/) 8.1.4 tools use zlib and handle selected local formats. Network streams are disabled. The `Lizenzen/FFmpeg` folder contains the sources, build instructions and licence terms (LGPL 2.1 or later). See `Lizenzen` for other notices.

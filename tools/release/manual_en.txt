@@ -1,0 +1,661 @@
+[scenes]
+Planning scenes
+How do I read a storyboard?
+Think of the storyboard as your film on paper. Read it from top to bottom. Each row represents one scene and shows how long it stays on screen.
+The number (1) opens the menu. Look to the right for direction (2), duration (3) and preview (4).
+Scene row | Click a row to highlight its number. Ribbon commands now apply to that scene. Click the red number to open the scene menu.
+Scene image | Click the image to edit it. Right-click to choose a different image, change the crop or use the same picture in the next scene.
+Text and timing | Click a title or instruction to edit it. The time on the picture tells you when the scene starts. The Duration column tells you how long it lasts.
+Right edge | Click a thumbnail to jump to that scene. On long storyboards a narrow strip shows the entire sequence.
+How do I insert, move or delete scenes?
+How do I set the start time, duration and opening delay?
+How do I switch views? | Open Concept gallery or Preview in the header. If you show the ribbon with Ctrl + F1, both buttons appear to the right of the tabs.
+
+[sceneMenu]
+How do I reorder scenes?
+Click the red number of the scene you want to change. You can also right-click the row or press and hold to open its menu.
+The red number refers to the entire scene. The time on the sketch sets its starting point.
+Insert | Choose “Insert above” or “Insert below” to create a row before or after this scene. “Add scene” puts an empty row at the end.
+Duplicate | Choose “Duplicate” to create a similar scene. You can edit the copy independently. Use an image track to share a single picture across several scenes.
+Move | Drag the red number into position. “Move up” and “Move down” move a scene by one row. Frameboard updates the numbers and start times.
+Play from here | Preview starts at the selected scene. Start one row earlier to see the transition into it.
+Delete scene | Deleting the first scene of an image track also removes its shared layers. Read the confirmation carefully. Press Ctrl + Z to restore the scene.
+What moves with the scene? | The image, notes, lyrics, duration and transition into the next scene all move together. Beat markers stay at the same points in the song.
+What happens to shared tracks? | An image track runs from one scene to another. After reordering scenes, check which ones now show the shared image.
+
+[times]
+When does a scene start and end?
+The time on the image is measured from the beginning of the project. Each scene starts as soon as the previous one ends.
+Duration | Click the number in the Duration column. Enter the length in seconds and press Enter. The start stays fixed. Lengthening the scene pushes all later scenes back.
+First start time | At 0.00 the first image appears immediately. Enter 2.00 to start with two seconds of black. The music still starts straight away.
+Later start times | A scene must start after the previous scene starts. Changing the start time adjusts only the length of the previous scene. The selected scene keeps its duration.
+Number format | Enter 3.48 seconds as 3.48 or 00:03.48. You can set a duration from 0.01 to 86,400 seconds in steps of one hundredth of a second.
+What happens if scene 02 starts one second earlier?
+Before | 01  ·  5 s | 02  ·  4 s | 03  ·  3 s
+New start | 01  ·  4 s | 02  ·  4 s | 03  ·  3 s
+How do I keep scene 03 at its original start time? | In the example, scene 02 now starts at four seconds instead of five. Scene 03 therefore starts at eight seconds. To keep it at nine seconds, extend scene 02 to five seconds.
+When do moves and fades start? | A camera move that starts halfway through a scene will still start halfway through if you extend the scene. For a shared layer, timing is relative to the full length of the image track.
+How does a start time differ from a video marker? | The video marker selects the first frame from the source video. The start time says when it appears on the storyboard. Moving the scene keeps the same first frame.
+
+[notes]
+How do I add notes?
+Beside each picture you can describe the action and how the scene should look and sound. Choose the columns you need.
+How do I choose columns? | Right-click a column heading. You can also open “Columns” on the Storyboard tab or in the Frameboard menu. “Reset” restores Action, Direction and Sound.
+How do I edit text? | Click a field and start typing. The row grows to fit your text. While you are typing, keyboard shortcuts apply to the text in that field.
+Where do the lyrics go? | Enter the words for this scene in Lyrics. Use Sound or separate columns for music notes and dialogue. The audio track displays the song as a waveform.
+Action and direction | Describe what happens in Action. Use Direction to specify, for example, whether to frame a face in close-up or show the whole person.
+Acting and lighting | Record gestures and facial expressions in “Expression & acting”. Describe the atmosphere in “Mood” and the lighting in “Light & colour”.
+Effects and sound | Notes remind you of sounds and effects to add during production. Preview plays the loaded music and shows the movements you created in the image editor.
+What happens to hidden text? | Hiding a column keeps its contents. The notes still appear in the storyboard PDF. Exporting the project also preserves your choice of columns.
+
+[rail]
+How do I find a scene?
+Thumbnails along the right edge follow the order of the storyboard. Use them to find a scene without scrolling through the whole sheet.
+How do I recognise a scene? | Hover over a thumbnail. The larger preview shows the scene number, title, start time and duration. Compare start times when pictures look alike.
+How do I jump to a scene? | Click the thumbnail. Frameboard shows the matching row and cues the music to the start of the scene. Press Space to listen.
+Can I search by number? | Enter the scene number at the top and press Enter.
+Long storyboards | With many scenes, a strip on the far right shows the full sequence. Click a position or drag along the strip to change the visible range.
+Mouse wheel | Move the pointer over the thumbnails and turn the wheel to see neighbouring scenes.
+Keyboard | Use the arrow keys or Page Up and Page Down to change the preview. Home selects the first scene and End the last. Press Enter to open the selected row.
+How can I tell similar scenes apart? | If the background stays the same, look for changes in the inset. The bars in “Image tracks” show how long each picture is visible.
+
+[spans]
+How do I use an image track?
+Want to keep the station platform in the background while different people appear in turn? Link the scenes with an image track.
+What do the bars show? | The “Image tracks” column appears as soon as a layer spans several scenes. A continuous bar shows where the picture stays visible. Use the heading to hide the column.
+How do I link scenes? | Right-click the image and choose “Extend into next scene” or “Extend into previous scene”. Drag the bar to change its length. Press Esc to cancel the drag.
+Properties | Click the bar. Choose the “Image source” and position the inset. Set the last scene of the track under “Through scene”. Check the preview and click “Apply”.
+Picture in picture | Choose “Scenes in the inset, source as the background” to keep the platform large. Otherwise the shared image appears in the inset over the changing scene images.
+Changes | Changing the picture in the first scene affects the entire track. New scenes inserted between the start and end automatically join the track.
+Remove | Click the bin to delete the shared layer. The column disappears when no layers span multiple scenes.
+How do I recognise a shared layer? | The range appears under the layer name, for example “01–03” for the first three scenes. You can move its inset from a later scene. “Edit sketch” takes you to the start of the track.
+
+[gallery]
+Collecting images
+How do I build a gallery?
+Open “Concept gallery” from the storyboard. Collect image files, frames from videos and stills of finished scenes for this project.
+The numbers below the pictures show their order in the gallery.
+Add | Choose “Add images”, drag files into the gallery or paste images from the clipboard. Each PNG, JPEG or WebP file can be up to 20 MB.
+Select | Click the circle on a tile to select the image for ribbon commands. Give the image a memorable name below the tile.
+Enlarge | Click the image to enlarge it. Use the arrow keys to browse adjacent pictures. Press Esc or click again to close the enlarged view.
+Use in a scene | Right-click the tile. Choose “Place in scene”, then pick the target scene. Its notes and layers stay in place. “Add as new scene” appends a row. Both commands take you back to the storyboard.
+Remove | “Remove from gallery” deletes the tile. If the picture is already in a scene, it stays there.
+How do I avoid an empty first scene? | A new storyboard already has one row. For the first picture, choose “Place in scene” and then “01 · Untitled”. Reopen the gallery. Use “Add as new scene” for the second picture.
+
+[import]
+How do I open a video?
+In the concept gallery, choose “Import video” and open the file. Below the large preview you’ll find a filmstrip and a timeline.
+Triangles on the timeline mark the starts of the chapters listed in the chapter menu.
+Single file | Frameboard first works out when each frame appears. The preview then opens. Large files on a network drive can take a little longer.
+Folder | Click the folder icon and choose the folder containing your videos. Search by file name or subfolder. Click the folder icon at the top left to return to the list.
+Chapters | The chapter menu shows the number, title and start time of each chapter. Choose one to jump to its first frame. Use Page Up and Page Down to switch chapters.
+No chapters | Use the timeline, filmstrip or input fields to find the frame you want.
+How do I open a video on a network drive? | Open the shared folder in your file manager first. Frameboard needs access to the files themselves. A link to the media server’s website alone won’t give it that access.
+
+[mark]
+How do I save a video frame?
+When you save a still from a video, Frameboard remembers where it came from. This link to the original frame is called a video marker.
+The filmstrip starts at frame 1. The timeline starts at 0 seconds.
+Position | Click or drag along the timeline. Playback pauses at the selected point. You can also click a frame on the filmstrip.
+Playback | Press K or click the large picture to play or pause. You’ll hear the first available audio track from the video. Your storyboard music stays unchanged.
+Frame by frame | Use the wheel or arrow keys to step one frame at a time. Hold Shift to jump ten frames. Home shows the first frame and End the last.
+Enter a value | Type a time or frame number and press Enter. In a variable frame rate video, individual frames may stay on screen for different lengths of time.
+How do I add the frame to the gallery? | Press Space or click “Save to gallery”. Frameboard saves a PNG at the original resolution. You can keep selecting more frames. Press Esc to return to the gallery.
+What does the clapperboard tell me? | It identifies the source file. The tooltip shows the frame number, time and, where available, chapter and subfolder. This information stays with the frame even if you rename the tile.
+
+[four]
+Where did my video frames come from?
+Your project stores the stills. The videos stay where you opened them. Each layer can show a frame from a different video.
+The two cut-out figures and the two insets each have their own video marker.
+Find the source | Right-click the tile and choose “Locate in source video …”. Select the file. Frameboard checks its name and size and jumps to the saved frame.
+Still image | You can crop and move the saved picture on the storyboard even when the source video is unavailable.
+Play the originals | Turn on “Source videos” in Preview. Each clip starts at its own video marker. The timing of its layer determines when it appears.
+Export for editing | If you use one video several times, each excerpt gets its own entry in the cut list. A single video can therefore produce several files for editing.
+Which files should I share? | Send the project file and the unmodified videos. The project file alone is enough for editing stills. Frameboard needs the originals for video playback and clip export.
+
+[rhythm]
+Timing scenes to music
+How do I set beat markers?
+In the Frameboard menu, choose “Load audio track…” and open a song. Click “Rhythm” beside the audio track. Your scenes appear below the music.
+The waveform shows the music above the scenes. You can put a marker in the middle of a scene too.
+Zoom and pan | Turn the wheel to zoom around the pointer. Drag in the overview or an empty area to pan. Choose “Fit song” to see the whole track again.
+Playhead | Right-click the point you want to hear. Press Space to start or stop playback.
+M · Add a marker | Press M when you hear the beat. While paused, press M to set a marker under the pointer. If the pointer is outside the waveform, the current playhead position is used.
+Move a marker | Drag the marker to its new position. Press Esc to cancel the move. To delete a marker, click it and press Delete or Backspace.
+R · Listen | Press R to hear 0.75 seconds on either side of the pointer. Outside the waveform, R plays around the selected marker or the current playhead position.
+How do I load music and add lyrics?
+How do I fine-tune a marker? | Select the marker. Press Left or Right to move it by 0.01 seconds, or hold Shift to move by 0.10 seconds. With no marker selected, you move the playhead. The cuts stay where they are.
+
+[music]
+How do I add music and lyrics?
+Choose “Load audio track…” on the Audio track tab or in the Frameboard menu. You can also drag an audio file onto the storyboard.
+The slider at the top and the red line in the scene show the same point in the song.
+Reading time | Loading your first song reveals the Audio track and Lyrics columns. The red line travels down each scene. Halfway down the row, half the scene has elapsed.
+Play on the sheet | Click the waveform to select a point. Double-click to play from there. In the audio column, use Up and Down to change position by 0.05 seconds. Press Enter to play.
+Lyrics | Type the words for this scene in Lyrics. They move with the scene. Click the track name to show both columns again.
+Track menu | Open the menu beside the track name. You can jump to the beginning, replace the song or remove it. Loading a new song clears the existing beat markers.
+Which audio files can I load? | Load MP3, M4A, AAC, FLAC, WAV, Ogg Vorbis, Opus, AIFF or WMA files up to 70 MB. There is also a duration limit. For stereo sound at 44.1 kHz, it’s about 25 minutes.
+
+[beats]
+How do I find the beat?
+Click “Suggest beats”. Frameboard shows where it thinks the beats fall. Listen to the suggestions before adding them.
+Dashed lines indicate possible markers. The controls below the waveform adjust the suggestions.
+Tempo in BPM | Tempo is measured in beats per minute (BPM). At 120 BPM you hear a beat every 0.5 seconds. You can edit the estimated tempo.
+Beat interval | Choose every beat or every second, fourth or eighth beat. At 120 BPM, choosing every fourth beat gives you a suggestion every two seconds.
+Reference point | Mark a clear beat and choose “Use selected beat”. The suggestions now line up with that marker. Choose “Reset alignment” to let Frameboard pick the reference again.
+One marker | Hover over a line and press R to listen. Pause playback and press M to place a marker there.
+Several markers | “Near cuts only” looks for a beat within half a second of each cut. Click “Add … markers” to add the displayed number of suggestions. Your own markers stay in place.
+What if the tempo changes? | When the song speeds up or slows down, the spacing may drift. Quiet chord changes can also be hard to spot in the waveform. Listen to the passage and set the marker by hand.
+
+[cuts]
+How do I cut to the beat?
+Placing a marker leaves the storyboard unchanged. Decide whether to move existing cuts, split scenes or start again.
+The marker is at 3.50 seconds. “Split scenes · 1” would add one cut.
+How do I move existing cuts? | Choose “Align cuts”. Each cut moves up to half a second to the nearest suitable marker. Here the cut moves from 3.00 to 3.50 seconds. The scene count and total duration stay the same.
+How do I add cuts? | Choose “Split scenes”. Frameboard splits scenes at the markers. Each part keeps the image and notes. Lyrics and dialogue stay in the first part. The last part keeps the transition. Check the preview because camera moves restart in each part.
+How do I start with empty scenes? | Back up the project first. Confirming “New scenes” replaces every scene, including its text, and the black lead-in. Five markers between the start and end of the song give you six empty scenes. Music, markers and gallery stay in place.
+Undo | Press Ctrl + Z to undo the last change. Use “Open project” to load your exported copy.
+Clear markers | “Clear markers” removes just the markers. Scenes and cut times stay in place.
+Why is “Align cuts” unavailable? | The command stays grey when no cut would move. The markers may already be on the cuts or too far away. Also check that you have at least two scenes.
+
+[study]
+When should the picture change?
+You can let a beat pass without a cut. In this example you hear five distinct beats, but the picture changes only three times.
+How do five markers and three cuts fit into 18 seconds?
+Scenes | Wide shot | Glance | Ticket | Train
+Background | Platform | Arrival
+Accents without cuts | The first picture change comes at 4.5 seconds. Two more cuts follow at 8.5 and 12 seconds. The last scene stays on screen for the beats at 14 and 16 seconds.
+Continuous image | The background stays the same for twelve seconds. At the first two cuts, only the subject in the inset changes.
+How do I keep the same background? | Choose “Scenes in the inset, source as the background”. Turn this option off to keep the picture in the inset fixed while the background changes.
+Where does the track end? | Under “Through scene”, select the last scene in which you want to see the picture. Compare several scenes in Preview.
+What changes when I lengthen a scene? | The next picture change moves later. The beat marker stays at the same point in the song. The shared image track grows with the scene.
+
+[editor]
+Editing an image
+How do I edit a scene image?
+Click a scene image on the storyboard. The editor shows the picture, its layers and your direction marks. Try changes in the draft before saving.
+At the bottom right you can undo steps, discard the draft or keep your changes.
+Selection | Click a figure, line or frame. Press V to enter or leave selection mode. Press Delete to remove the selected item if it’s unlocked.
+Tools | Right-click a subject to see the available commands. The ribbon also adapts to your selection. Open the gallery and the layer list on the right.
+View | Turn the mouse wheel to zoom in. Hold Space or the middle mouse button while dragging to pan. Press 0 to see everything again. These view changes leave the film frame untouched.
+Preview | Press R to watch your draft with all its movements and transitions. Press Esc to return to the draft.
+History | The arrows at the bottom undo and redo steps. Use the LAN tab to edit the same draft on a tablet (chapter 9).
+Finish | Click “Done” or press Ctrl + S to apply all changes, including changes to shared layers. “Cancel” discards everything you changed since opening the editor.
+When does Esc discard my draft? | Esc first exits the current tool, clears the selection or resets the zoom. Once there is nothing left to close or reset, Esc closes the editor and you lose unsaved changes.
+
+[look]
+How do I change size and opacity?
+Select the subject. Look under “Selected layer” on the ribbon for the sliders. To adjust the entire scene image, right-click it and choose “Adjust image”.
+How do I enter a value? | Drag a slider and watch the preview, or enter a number with one decimal place. Press Enter or Tab to confirm. Click “Apply” in the dialog and “Done” in the editor.
+What does opacity do? | At 0% the subject disappears. At 34.5% the picture behind it shows through. At 100% only areas that were transparent in the original remain transparent.
+The green buttons show which way you have flipped the figure.
+Rotation | Drag the round handle on the green frame or enter an angle between −180° and 180°. The figure turns around its centre.
+Size | At 100% the cut-out figure is at its original size. Drag a corner or the slider, enter a percentage, or hold Alt and turn the wheel.
+Flip | The upper button swaps left and right. The lower one swaps top and bottom. You can combine both flips.
+How do I restore the original settings? | The circular arrow resets all displayed values. Ctrl + Z undoes the last entry or the entire slider movement. On an image track the change applies to every scene on the track.
+
+[crop]
+How do I crop an image?
+Click “Draw or load an image” in an empty scene. Right-click the canvas, choose “Load image” and open an image file.
+The original sketch is on the left and the edge sketch on the right. The red direction arrow keeps its colour.
+Place an image | Drag a file into the editor or paste it with Ctrl + V. The yellow tab opens the gallery. Clicking a tile replaces the scene image. Click “Done” to save.
+Fill frame | Right-click the image in the editor. Choose “Fill frame” to centre it and fill the frame. The edges of the picture may be cropped.
+Crop image | Right-click and choose “Crop image”. Zoom with the wheel and drag the image into position. Press Enter to confirm or Esc to cancel.
+Fit entire image | This shows the whole picture. If the aspect ratio differs from 16:9, there may be empty margins.
+Filters | “Grayscale” removes colour. “Edge sketch” brings out the outlines. Choose “Original” to remove the filter and keep the crop.
+What happens when I replace the image? | Choose a new crop and filter for the replacement image. Direction marks and additional layers stay in their previous positions.
+Does this change the source video? | The filter affects only the still on the storyboard. When you preview source videos or export a clip, you see the original colours.
+
+[camera]
+How do I draw a camera move?
+Right-click in the editor and open “Drawing & direction”. You can also select a tool by holding down its shortcut key before you draw.
+The dashed green frame marks the start and the solid frame the end. The blue arrow is a note.
+Freehand and P | Drag in an empty area to draw. Press P to draw over existing items. Choose “Pen colour & width” for new lines and “Colour & width” to change the selected line. Freehand lines also appear in the film.
+Notes | Hold Alt and drag to draw a blue note arrow. Choose “Insert text” to write a note. Double-click to edit it again. Neither notes nor blue arrows appear in the film preview.
+Shift + drag | Hold Shift and draw a red arrow in the direction of the pan. When Frameboard chooses the zoom automatically, the arrow length also affects how far the camera pans.
+Ctrl + drag | Hold Ctrl and drag a frame around the area you want to see at the end. Without a start frame the move begins with the entire image.
+Ctrl + Shift | Hold Ctrl and Shift and drag to draw a dashed start frame. Without an end frame you’ll finish on the entire image. To pan without zooming, draw two frames of equal size in different positions.
+How do I change the camera’s path? | A pan arrow replaces existing camera frames and vice versa. Drag the edge to move a frame. Drag its handles to resize it.
+
+[cue]
+How do I control a camera move?
+First draw a pan arrow or a camera frame. Then right-click and choose “Camera motion & timing” to set when and how the camera moves.
+When does the camera move? | Enter the time in seconds from the start of the scene under “From” and “Until”. The camera holds the first view until the move starts and the last view after it ends. “Reverse motion” changes direction.
+How does the camera move in a five-second scene?
+Camera | Hold | Move | Hold
+Smooth | The camera starts slowly, reaches top speed in the middle and slows down towards the end.
+Linear | The camera travels at a constant speed throughout the move.
+Ease in | The camera starts slowly and gains speed all the way to the end.
+Ease out | The camera starts quickly and approaches the end slowly.
+How do I pan without zooming in further? | Select “Centre on arrow endpoints”. The camera centres the start of the arrow, then moves towards the tip. Zoom stays constant. The pan stops at the image edge before any empty space would enter the frame.
+How do I move just the figure? | A camera move carries the scene image and freehand lines together. To move just the figure, put it on a separate layer and draw a motion arrow on that layer.
+
+[layers]
+Combining images
+How do I build a picture in layers?
+Open the Layers tab on the right of the editor. Imagine each layer as a transparent sheet over the scene. The gaps reveal the pictures beneath it.
+The list runs from front to back. The top visible layer covers all the others wherever it’s opaque.
+New layer | Click the plus sign and choose a shape. To choose the subject first, right-click a gallery image. Left-clicking replaces the scene image.
+Picture in picture | Use a rectangular or oval inset to place a second subject over the scene image.
+Split screen | Draw a dividing line between two pictures. You can draw it at an angle.
+Cutout | Select the figure with the magic wand or trace its outline by hand. You can then move the figure freely.
+How do I reorder, hide or lock layers?
+How do I link scenes with an image track?
+Where do I edit a layer? | Click its thumbnail in the list to change the source, crop and timing. Use the ribbon to rotate or flip the subject and adjust its opacity and size.
+
+[manage]
+How do I arrange layers?
+The top layer is at the front. Clicking where two figures overlap selects the one in front. To reach the one behind it, click its name in the list.
+“Background · 01–03” under the wide shot shows that this background spans scenes 01 to 03.
+Select and name | Click a name to select the layer. Press F2 or double-click to rename it. Press Enter to confirm or Esc to cancel. Click the thumbnail to open its properties.
+Reorder | Drag the dotted handle to the green line. Alt + Up or Down moves a layer one place. Find “Bring to front” and “Send to back” on the ribbon or in the right-click menu.
+Eye | Click the eye to show or hide a layer. Hidden layers stay in the list. Clip export skips them.
+Lock | Click the padlock to protect a layer from changes. You can no longer move or delete it. You can still use the eye to show or hide it.
+Remove | Press Delete to remove an unlocked layer from the current scene. If a figure is simply behind the scene image, drag it forward again in the list.
+Which scenes will change? | Reordering affects just the current scene. Moving a shared layer, hiding it or changing its opacity affects all the scenes on its image track.
+
+[windows]
+How do I show two images at once?
+Choose “Picture in picture” to place a small image over a large one. To show them side by side, divide the frame with “Split screen”.
+The diagonal line separates the two main pictures. The small inset at the bottom left is a separate layer.
+Inset | Drag out a rectangle. Drag the edge to move it and use the corners to resize it. Choose “Elliptical crop” for an oval inset.
+Dividing line | Draw a line between the pictures. Frameboard extends it to the edge of the frame. Drag the endpoints to change the angle. “Swap sides” exchanges the pictures.
+Crop | Choose “Original position” to keep the picture where it was. “Fill from centre” fills the area from the middle outwards. You can also align the picture to an edge.
+Scene as source | If you use another scene’s image, its freehand lines appear too. Choose “Use source camera” to include that scene’s camera move.
+How do I reuse the finished composition? | In the scene menu choose “Save to gallery”. Frameboard combines all visible layers and freehand lines into a single picture without direction marks. You can use it in other scenes.
+
+[mask]
+How do I cut out a figure?
+Cutting out a figure separates it from the background. The figure sits on its own layer so you can move it independently of the rest of the picture.
+The green frame belongs to the selected figure. Its round handle turns the figure around its centre.
+By hand | Under “Layers”, choose “Cut out subject”, then an image. Choose “By hand”. Hold down the left mouse button and trace the subject. Release to close the outline.
+Move | Drag the figure into place. If it’s hidden behind another layer, select it in the list and drag inside its green frame.
+Size and rotation | Drag a corner or hold Alt and turn the wheel. At 100% the figure is at its original size. Hold Shift while dragging the round handle to turn the figure in steps of 15°.
+Edit the outline | Drag the points along the edge to adjust the outline. “Move cutout” brings back the green frame. “Refine mask” opens the magic wand.
+How do I replace the background? | Click the plus sign and choose “Cutout”. Turn off “Cut subject from source”. The existing scene image now appears inside the outline. The new picture fills the area outside it.
+How do I select areas by colour? | Use the magic wand to select areas of similar colour. Your selection can include separate areas and holes in the subject.
+
+[wand]
+How do I use the magic wand?
+Click “Magic wand” beside the image and select the parts to keep visible. This selection is called a mask. Choose “Refine mask” to change it later.
+The left picture shows the selection. The right shows a close-up of its edge. The red line marks the boundary.
+Selection | Click a colour in the image. The wand selects the adjoining area of similar colours, replacing the previous selection. In a transparent image the visible shape is already selected.
+Tolerance | Hold the mouse button down. Drag right to include more shades or left to narrow the selection.
+I · Invert | Is a colourful figure standing against a plain wall? Select the wall first. Press I to invert the selection. Now the figure is selected.
+Brush | Hold Shift while painting to add missing areas. Hold Alt to remove excess. With either key held down, turn the wheel to change brush size.
+Apply | Ctrl + Z undoes the last correction. Press Enter to apply the mask to the draft. Press Esc to discard the selection.
+How do I change just the outline? | Choose “Edit outline” to adjust the boundary while keeping the figure in place. Dragging the green frame moves the entire figure.
+
+[move]
+How do I move a layer?
+Click the thumbnail in the layer list. Set when the subject appears and where it moves. On an image track, timing starts at the first scene of the track.
+When is the subject visible? | Enter times in seconds under “From” and “Until”. The layer appears only during that interval. “Opacity” determines how transparent it remains once it has faded in.
+How does it appear? | “Instant” shows it straight away. “Fade in” reveals it over the first quarter of the interval. “Fade in and out” also hides it over the last quarter. “Wipe in” reveals it from left to right.
+How do I draw the path? | Choose “Draw motion arrow”. The arrow’s direction and length set the path. You can start the arrow beside the figure. “Remove motion” deletes just the path.
+When does the subject move and when does it disappear?
+Visibility | In | Visible | Out
+Motion | From left to right
+How do I change speed and direction? | The motion curve controls whether the figure moves at a steady speed or, for example, slows down towards the end. “Reverse motion” reverses the path. A video on that layer continues to play forwards.
+What if I make the scene longer? | In this example the layer is visible from one to three seconds. Extend the scene from four to eight seconds and the layer appears from two to six seconds.
+
+[ten]
+When do the figures appear?
+A figure at the front can appear last. The editor shows all the figures whose visibility is switched on together so you can arrange them.
+Each figure has its own outline. The order in the layer list determines which figures stand in front of others.
+When do the ten figures in the example appear?
+Back four | Fade in
+Middle three | Wipe in
+Front three | Fade in  ·  two with motion arrows
+Overlap | Where the front figure is transparent, the figure behind shows through. Change the order in the layer list.
+Staggered starts | The four figures at the back appear from the start. Three more appear after one second and the last three after two seconds. If all the moves must finish together, the last figures have less time to move.
+How do I check the figures together? | Press R in the image editor. Preview shows when each figure appears and how their movements work together. Press Esc to return to the draft.
+
+[preview]
+Reviewing the film
+How do I start a preview?
+Preview plays the scenes with your planned camera moves, layers and transitions. If you have loaded music, you’ll hear it in time with the pictures.
+The buttons below the picture switch scenes. The red slider controls the playback position.
+Starting point | If you selected a point in the song within the storyboard’s duration, “Preview” starts there. Otherwise it starts at the beginning. To start from the first scene, click the red 01 and choose “Play from here”.
+Draft | Press R in the image editor to preview a draft before saving. Press Esc to return to the draft.
+Playback | Press Space or click the picture to pause or resume. Drag the red slider to the point you want. Use Left and Right to switch scenes.
+Full screen | Click the full-screen button at the bottom right. Press Esc to return to editing.
+What appears | The film shows freehand lines and visible layers. Direction arrows, notes, dialogue and lyrics are planning aids and stay hidden during playback.
+When does the preview end? | The preview stops at the last image. If the music ends first, the pictures continue in silence. “No scene yet” indicates that part of the song still needs pictures. Preview creates no video file.
+
+[transition]
+How do I blend into the next scene?
+A transition starts in the last few seconds of the first scene. The next scene starts at the planned time. The total duration of the film stays the same.
+How do I choose a transition and set its length? | Click the transition name below the scene duration. In the image editor, open “Transition”, choose “Transition duration” and enter the time in seconds. A transition can last up to the length of the scene.
+If image A lasts four seconds, when does the dissolve start?
+Row A | A alone | A + B
+Row B | B
+Cut | At the end of the scene the next picture appears immediately. Frameboard adds no extra footage for a cut when exporting clips.
+Dissolve | Picture B gradually becomes visible. If A ends at four seconds and the dissolve lasts 0.80 seconds, B first appears at 3.20 seconds. At 3.60 seconds the pictures are equally visible.
+Fade to black or white | The first picture fades to black or white before the next appears. At the end of the film the chosen colour stays on screen.
+Wipe and iris | A wipe reveals the next image from the left, right or diagonally. An iris wipe opens a circle from the centre of the frame.
+Push | Both pictures move together to the left or right.
+How do I time a dissolve to a beat? | With a 0.80-second dissolve, the pictures are equally visible after 0.40 seconds. To hit a beat at four seconds, set the next scene to start at 4.40 seconds. The dissolve will run from 3.60 to 4.40 seconds.
+How does this differ from fading in a layer? | A transition between scenes affects the whole picture. Fading in a layer reveals only that subject. For transitions, exported clips include extra footage where available.
+
+[originals]
+How do I preview source videos?
+If a visible picture has a video marker, the “Source videos” switch appears in Preview. Turn it on to watch the video excerpts in place of stills.
+The yellow switch enables video playback for the scene image and visible video layers.
+Connect | The current scene restarts. Select the original video if prompted. Playback may pause briefly during loading to synchronise the layers.
+Start | The scene image starts at its video marker. If “From” is 1.50 for a layer, its marked frame appears after 1.50 seconds. A transition can reveal earlier frames.
+Picture and sound | Preview shows the original colours at a lower resolution. You hear the storyboard music. To hear the video’s sound, open the video in the importer.
+Masks | The mask follows the arrow you drew. If the person in the video moves outside the outline, start another scene and adjust the outline there.
+Still image | If Frameboard cannot find the video, it shows the gallery still. If the video ends before the scene, the last frame stays on screen.
+How long is the exported clip? | Frameboard exports a clip for the full scene for each visible video layer. Check the storyboard PDF to see when the layer should appear.
+
+[start]
+Sharing a project
+How do I start a new storyboard?
+The first time you open Frameboard you’ll see “Storyboard 01”, a four-scene example. Later it opens your last storyboard. Back it up before starting another.
+Where are the project commands? | Open the Project tab from the storyboard or gallery. When the ribbon is hidden, use the Frameboard menu. Click the storyboard title to rename it.
+Active storyboard | Wait for “Saved” before closing. Next time you start Frameboard on the same computer, you can continue where you left off without opening an exported copy.
+Project file | “Export project” creates a .frameboard.json file with your scenes, gallery, images, music and beat markers. Keep the source videos separately.
+New storyboard | Choose “New storyboard” and confirm with “Create”. Frameboard replaces your current storyboard with one empty scene. Use “Open project” to load your backup.
+Example files | The “Beispiele” folder contains finished projects, an audio track and a short film. If Frameboard asks for the video when you open “Vier Frames”, choose “Probefilm.mkv” in the same folder.
+How do I back up a project and move it to another computer?
+How do I create a PDF of my storyboard?
+How do I export video clips for editing?
+How do I launch Frameboard? | Extract the entire ZIP first. On Windows, open Frameboard.exe. On Linux, run sh Start.sh in the extracted folder. Leave the “tools” folder beside the application.
+
+[save]
+How do I back up and move projects?
+Frameboard saves your changes on this computer. Make a copy for another computer using the Project tab or the Frameboard menu.
+Save status | In the image editor, click “Done” or press Ctrl + S to apply the draft to the storyboard. When “Saved” appears, your changes are stored on this computer.
+Export project | Choose “Export project” and save the .frameboard.json file. The copy contains scenes, notes, images, gallery, music and beat markers. It also preserves hidden columns.
+Open project | Back up the current storyboard first. Confirming the open action replaces your storyboard with the chosen project. The file you opened stays unchanged. Export again to share subsequent changes.
+Undo | Press Ctrl + Z to undo a change. Ctrl + Shift + Z restores it. In a text field this affects only the text. In the editor it affects just the draft.
+Conflicts | Did another program change the storyboard? Choose “Load file” to accept its changes or “Save my version” to keep your work. For now, “Undo” lets you bring back the other version.
+How do I keep an earlier version? | Save a copy before switching projects. Try a name like “Station-2026-12-23.frameboard.json”. The date tells you when you exported that version.
+Continue on another computer | Choose “Export project” and copy the saved file to the other computer. If you already have a storyboard there, export that one first too. Then click “Open project”, choose the copied file and confirm with “Open”.
+How do I take the source videos with me? | You need the original videos for moving previews and clip export. Copy them too or open them from a network drive. When Frameboard asks for a video, select the matching file.
+
+[share]
+How do I share a storyboard?
+Share a PDF, the project or individual clips. Frameboard doesn’t turn the preview into an MP4. Finish your film in a video editor.
+Storyboard PDF | Choose “Export storyboard as PDF” to show or print your scenes. Each scene starts on its own page with a picture and instructions. Long text continues on the following page.
+Export project | To edit the storyboard, the recipient needs Frameboard and the exported project file. It includes the images, gallery and music.
+Video clips | Choose “Export clips for editing” to create video excerpts and a cut list. Include the PDF so the person editing the film has your instructions.
+How do I hide direction marks? | Choose “Hide annotations” on the Storyboard tab or in the Frameboard menu. Freehand lines stay visible. Use the layer list to hide individual parts of the picture.
+What does the PDF show for each scene? | The PDF includes your camera instructions, layer timings and notes. Frameboard uses the application language for labels and keeps your own text as written.
+How do I back up a project and move it to another computer?
+How do I export video clips for editing?
+How do I read the cut list?
+What will other people see? | The PDF includes text in hidden columns too. A project copy also includes the entire gallery, even pictures you haven’t used.
+
+[clips]
+How do I export video clips?
+Frameboard creates a numbered folder for each scene. Every visible image with a video marker gets its own clip, including images on separate layers.
+Where do I save the clips? | On the Project tab or in the Frameboard menu, choose “Export clips for editing”. Choose a location with plenty of space for large ProRes files. Frameboard creates a new folder for each export.
+Sources | A clapperboard identifies a video marker. Frameboard skips hidden layers and layers with 0% opacity. At least one visible image needs a video marker.
+Matching files | When Frameboard asks for the original, select the video file. It checks the name, size, frame number and timestamp. Cancelling the search skips that file.
+Folders and roles | The first four digits identify the scene. In file names, “main” means the scene picture, “pip” an inset, “mask” a mask and “split” one part of a split screen.
+Picture and sound | MOV files contain ProRes 422 with the source frame timing. The first available audio track is included as 48 kHz, 24-bit PCM.
+Schnittliste.csv | The cut list matches each clip to its scene and gives its start time. A scene without a video marker gets an empty folder and a row in the list.
+How can I check that the export is complete? | Check the clip count in the report. The Status column explains missing or shortened clips. If you cancel the export, completed clips remain on disk.
+What do I recreate in the video editor? | Each clip contains the original video for the length of the scene, plus extra footage where possible. Apply cropping, opacity, masks, transitions, motion and music yourself in the video editor.
+
+[handles]
+Why is the clip longer than the scene?
+A video marker sets the scene’s first frame. Where possible, each clip includes extra frames before and after the scene for transitions. These are called handles.
+In this example the scene starts ten seconds into the source video.
+MOV file | Head | Scene  ·  3.00 s | Tail
+Head | The incoming transition lasts 0.80 seconds, so the clip begins at 9.20 seconds in the original video.
+Scene | The scene starts 0.80 seconds into the clip. It lasts three seconds and ends at 3.80 seconds. The frame at that time already belongs to the tail.
+Tail | The transition into the next scene takes half a second. The clip therefore ends at 13.50 seconds in the source video.
+Straight cut | There is no extra footage at a boundary without a transition.
+Why might a handle be slightly longer or shorter? | Frameboard can cut only where a new video frame begins. If the requested time falls between two frames, it adjusts the cut.
+What if a layer appears later in the scene? | The clip still covers the entire scene. The storyboard PDF tells you when you planned to bring in the layer.
+What if the source is too short? | There may be no head at the start of a video. If the source ends too early, part of the scene may also be missing. Check Head_s, Tail_s and Status in the cut list.
+
+[csv]
+How do I read the cut list?
+Open “Schnittliste.csv” in a spreadsheet. Choose a semicolon as the field separator and a point as the decimal separator. Each video source in a scene gets its own row.
+Scene, Title, Role | These fields identify the scene number, its title and the role of the video in the scene.
+TimelineStart_s | This is the scene’s start time on the storyboard. Duration_s gives its length. Times in this table are in seconds.
+Source, SourceMark_s | The original video name and the time of the video marker. SourceFrame_1based counts frames in the original starting at 1.
+File, InFrame_0based | The MOV file and the position of the marked frame in the clip. Counting starts at 0 and includes the head.
+ClipIn_s, ClipOut_s | These times mark the start and end of the scene within the clip. The frame at the end time belongs to the tail.
+Head_s, Tail_s | The actual lengths of the handles. HeadRequested_s and TailRequested_s give the lengths you requested.
+What does the Status column mean? | “ok” means the clip includes the requested head and tail. The other entries explain why footage is missing.
+short_head, short_tail | The head or tail is shorter than requested.
+short_source | The recording ends before the planned end of the scene.
+no_video_source | The scene contains no usable video marker.
+source_skipped | File selection was cancelled for this source.
+What does “frame_time_mismatch” mean? | The saved frame number and timestamp don’t match. Choose “Locate in source video …” and check that you opened the right original.
+
+[firstSteps]
+Three hands-on tutorials
+How do I start my first project?
+In the first tutorial, tell a short story in two pictures. Someone waits on a platform. Then a train arrives. You’ll see both shots and hear the music in six seconds.
+Find the three files. | Extract the whole ZIP for your operating system and open “Beispiele” (Examples). You’ll need Bahnsteig.webp, Zug.webp and Taktspur.mp3. You can also find all three in the separate Beispiele.zip archive.
+Start Frameboard. | On Windows, open Frameboard.exe. On Linux, open a terminal in the extracted “Frameboard” folder and enter sh Start.sh. On first launch you’ll see the four scenes of “Storyboard 01”.
+Back up your work. | If you’ve already started a storyboard, open “Frameboard” at the top left and choose “Export project”. Save the file before you continue. If the ribbon is visible, the command is on the Project tab.
+Create your storyboard. | In the Frameboard menu or on the Project tab, choose “New storyboard” and confirm with “Create”. Click “Untitled” at the top, type “Am Bahnsteig” (On the platform) and press Enter.
+After step 4 you should have exactly one scene. The empty space on the left is for your first picture.
+Why is there already an 01? | Frameboard has created your first scene for you. Keep that row. In the next step you’ll put the picture of the platform there.
+
+[firstPictures]
+Where do I put the two pictures?
+Continue the first tutorial with empty scene 01. Use the existing row for your first picture. Only the second picture needs a new row.
+Open both pictures. | Click “Concept gallery” at the top, then “Add images”. Open Bahnsteig.webp from the “Beispiele” folder. Repeat with Zug.webp. Both pictures now appear in the gallery.
+Fill the first scene. | Right-click “Bahnsteig” and choose “Place in scene”. Click “01 · Untitled” in the list. Frameboard returns to the storyboard. The person waiting on the platform now appears in the first row.
+The 01 in the open menu identifies the target scene. The numbers below the pictures refer to the gallery.
+Add the train as your second scene. | Open “Concept gallery” again. Right-click “Zug” (Train) and this time choose “Add as new scene”. You should now see two filled rows on the storyboard.
+Check the duration. | Both rows should show 3 s under “Duration” on the right. To change a value, click the number, enter 3 and press Enter. “Length” at the top should now read 00:06.
+Do you see three rows instead of two? | If the first row is blank and both pictures are below it, click the red 01. Choose “Delete scene” and confirm. Check that the platform comes before the train.
+
+[firstPreview]
+How do I play music with my pictures?
+Finish the first tutorial by adding an audio track. Check when the train appears and save a copy for the next exercises.
+Load the audio track. | Open the Frameboard menu or the Audio track tab. Choose “Load audio track…” and open Taktspur.mp3 from “Beispiele”. A slider with the file name appears above the scenes.
+The audio track runs through both rows. The second scene starts after three seconds.
+Play the story from the beginning. | Click the red 01 and choose “Play from here”. You’ll hear a steady beat. After three seconds the picture changes from the platform to the train. Press Esc to return to the storyboard.
+Save a copy for the next exercise. | Choose “Export project” in the Frameboard menu or on the Project tab. Save the file as Am Bahnsteig.frameboard.json. The copy includes both pictures and the music.
+Make a PDF to share. | Choose “Export storyboard as PDF” in the same menu and open the saved PDF. Each scene appears on a separate page. Anyone who wants to hear the music too needs Frameboard and the project file.
+Why are there twelve seconds of music left? | The track lasts 18 seconds. The preview ends with the last picture after six seconds. “No scene yet” tells you how much music is left for more pictures.
+
+[cutExercise]
+Can the train arrive one beat later?
+In tutorial two, move the cut from 3.00 to 3.50 seconds. Continue with “Am Bahnsteig” from the first tutorial. The whole sequence will still last six seconds.
+Open the audio track in Rhythm. | Click “Rhythm” beside Taktspur.mp3. Leave playback paused. The two scenes appear below the large waveform. The boundary between them is at three seconds.
+Mark the next beat. | On the large waveform, point at the first peak to the right of that boundary. Press M. Read the marker time at the bottom. Use Left or Right to adjust the time in steps of 0.01 seconds until it reads 3.50 s.
+The orange line marks the next beat after the picture changes. The marker time appears at the bottom.
+Move the existing cut. | Click “Align cuts” at the bottom and confirm with “Align cuts”. Choosing “Split scenes” would create a third scene. Press Esc to return to the storyboard.
+Compare with your first attempt. | The first scene now lasts 3.5 seconds and the second lasts 2.5 seconds. Click the red 01 and choose “Play from here”. The train appears one beat later. Press Esc to return to editing.
+Why is “Align cuts” grey? | Click the marker and check its time. At 3.00 seconds it’s already on the cut. At 3.51 seconds it’s too far away. Set the marker to 3.50 seconds and try again.
+
+[cameraExercise]
+How do I move in on the person?
+In tutorial three, draw attention to the person waiting on the platform. Use the first scene from “Am Bahnsteig”. You can do this with or without the change from tutorial two.
+Open the platform in the image editor. | Click the picture in scene 01. The person is on the right under the roof. Start with a view of the entire platform, then move in to frame the person’s head and upper body.
+Draw the end frame. | Hold Ctrl. Start above and to the left of the person’s head. Hold down the left mouse button and drag down to the right. Release the mouse button first, then Ctrl. The green frame shows the final view.
+At the end of the move the area inside the green frame fills the screen. The frame itself stays hidden.
+Watch the move. | Press R to play the draft. During preview, press Esc to return to the editor. If the head is cropped, drag the edge of the frame upwards. Use the corners to resize it.
+Keep the camera move. | Click “Done” and wait for “Saved”. Choose “Play from here” in scene 01. The camera moves towards the person before the train appears.
+How do I keep both versions? | Choose “Export project” again. Save the new file as Am Bahnsteig mit Kamera.frameboard.json. Open the first copy later to see the original scene without the camera move.
+
+[lan]
+Working on a local network
+How do I connect a tablet?
+Connect both devices to the same home network. Open a scene image on the computer. The tablet browser shows just the image editor. There is nothing to install on the tablet.
+Where do I start? | Click or tap the LAN tab on the left of the picture, opposite the gallery and layers. Finish cutting out or cropping first.
+Who can take part? | Anyone who has the link and can reach your computer can access images and audio and edit, save or discard the draft. Use a trusted home network. Keep Frameboard open and the computer awake.
+Share the image editor. | If several addresses appear, use “IPv4” to choose the connection to your home network. Click “Start sharing”. The QR code stays visible for now.
+Open the invitation on the second device. | Scan the QR code with the camera and open the link in your browser. Alternatively, click the address field on the computer. Copy the full highlighted address, including the key after the # sign. Send it privately.
+Compare the scene on both devices. | The panel slides away when the browser confirms receipt of the draft. “LAN active” shows the code and address again. The panel then stays open until you close it. Collapsing it keeps sharing active.
+Keep the link and QR code private. | HTTP and WebSocket traffic is unencrypted. Avoid public Wi-Fi. If the link has been exposed, click “LAN active” and “Stop sharing”. Start a new session if necessary.
+
+[tablet]
+How do I draw with a stylus?
+Try a small mark to check that both views stay in sync. Turn the tablet sideways. You can also use your finger or a mouse.
+On the Drawing & direction tab, “Freehand” is to the right of “Note arrow”.
+Draw a line. | Tap “Freehand” and draw across the picture. Lift the stylus. The completed stroke now appears on the computer. Undo it there with the left arrow and bring it back on the tablet with the right arrow.
+Add a subject. | Open “Concept gallery” on the right and choose a subject. Select it in “Layers” and change its position in the list. Use the magnifiers and hand on the left to inspect details. When making a cutout, paint into the selection or erase parts of it.
+Check the result. | Tap “Preview draft”. The preview uses the scene images and plays the audio track if the browser supports its format. External source videos stay on the computer.
+How do I load an image from the tablet? | Under “Picture”, choose “Load image” or “Replace image” and select a PNG, JPEG or WebP file up to 20 MB. The import stays in the project gallery on the computer even if you click “Cancel”.
+
+[draftSync]
+Which draft do we keep?
+The computer manages the project and the shared draft. Take turns and wait for “Syncing …” to disappear. Check the result on both devices.
+Shared history | Drawing, moving, deleting and editing layers appear on the other device after each completed step. Undo and redo also apply to steps taken on the other device.
+Lost connection | Keep the tab open. The browser waits and reconnects automatically. Reloading can lose unconfirmed steps. The browser keeps no separate project file.
+Two edits at once | If the version on the computer changes while you work, the browser may ask you to choose. Compare the pictures. Frameboard does not merge drafts automatically.
+Use computer version | The browser loads the computer’s current version. Any browser changes the computer hasn’t accepted are lost.
+Overwrite computer with my draft | Available only while the same draft is open. The entire browser draft replaces the version on the computer. Newer changes there are lost. Agree on this before proceeding.
+How do we finish a scene? | Finish the cutout or crop first. In the editor, “Done” applies the draft to the project. “Cancel” discards changes made since you opened it. Both affect everyone. The browser waits for you to open the next scene on the computer. Sharing follows you to that scene.
+How do I end access? | On the computer, click “LAN active” and “Stop sharing”. Switching projects or quitting the app also ends the session. Closing the browser tab alone leaves sharing active.
+
+[lanPort]
+How do I set the LAN port?
+Frameboard shares on TCP port 37357 by default. The port stays the same across restarts. The secret key in the link changes every time you start sharing.
+Where is the setting? | On the storyboard, open the Frameboard menu and choose “Settings”. With the ribbon visible, find it on the Project tab.
+In the editor | Open the LAN tab and tap the gear beside the port number at the bottom.
+Choose a fixed port. | If your firewall already allows TCP port 37357 for the tablet, keep the default. To use a different port, enter a whole number from 1024 to 65535. Frameboard rejects ports blocked by browsers.
+Save the setting. | Click “Save”. Frameboard remembers the port in your user profile on this device. It applies to all your storyboards and stays on this computer when you export a project. To restore the original value, click “Default 37357” and “Save”.
+Wait for the devices to sync before switching. | A running session keeps its port. You can see it on the LAN tab and in Settings. Wait until both devices show the same draft. Click “Stop sharing”, start sharing again and scan the new QR code.
+What does “in use or blocked” mean? | Frameboard could not open the port on this computer. It won’t switch to another port by itself. Check for another sharing session. If necessary, choose a free port and adjust the specific firewall rule.
+Can you see the QR code but still not connect? | Compare the port in the current invitation with the destination port in the firewall rule. Changing the setting in Frameboard does not update the firewall.
+
+[lanTimeout]
+Why can’t I reach the computer?
+If the connection times out, check the current sharing session first. If the editor has already loaded, leave the tab containing your draft open.
+Check the invitation on the computer. | Open “LAN active”. If it’s missing, start sharing in the editor. Use the new link every time you start sharing. The key is new and the IP address may change. The configured port stays the same.
+Compare the address and port. | The number after the colon following the IPv4 address is the port, usually 37357. Check that the browser uses HTTP, the current address and that port. To try again, open the current QR code in a second tab.
+Check the network. | Guest networks and Wi-Fi client isolation may block direct connections. Use the same trusted home network on both devices. If the computer has several connections, check that you chose the right IPv4 address.
+How can I check the firewall without switching it off? | Check the computer’s firewall log at the time of the attempt for a blocked connection from the tablet to the current TCP port. If needed, allow only incoming traffic from the tablet’s IP on the home network interface to the selected computer address and that exact TCP port.
+Windows | Check the inbound rules in Windows Defender Firewall with Advanced Security. Limit the exception to the private profile, the two IP addresses and the local port.
+Linux with UFW | Review the rules with “sudo ufw status numbered”. For a logged block, compare the source (SRC), destination (DST), interface (IN) and destination port (DPT) with your session.
+How long does the exception last? | “Stop sharing” leaves the firewall rule in place. Remove the exception when you no longer need it. Avoid opening a range of ports or setting up port forwarding on the router.
+
+[interface]
+Finding help
+How do I use the ribbon?
+Press Ctrl + F1 to show the tools above the storyboard. Click the arrow at the far right to return to the header with the Frameboard menu.
+On every storyboard tab you can reach the arrows on the left and the preview on the right.
+Tab bar | On the left you can undo and redo changes. On the right a tick indicates that your work is saved. You can also switch views and start a preview there.
+Tools | A coloured number or circle on the picture marks the selection. The editor adapts its tools to that selection. In a narrow window, use the list and arrows to reach the tools.
+Project | The Project tab contains file commands, settings, language and the handbook. Use “Audio track” to load music and “Storyboard” to choose columns.
+Language | Choose German, English, French or Japanese. Your own text stays as written. The language applies to all projects on this device.
+Handbook | Open “Handbook (German)” or press F1 for help with the current tool. Esc or F1 closes help. Playback stays paused. The built-in help in version 0.1.4 is in German.
+Search | In the built-in handbook press Ctrl + F and enter a German term or a page number. Press Enter to open the first result.
+Navigation | Use the arrow keys to turn pages. “Themen im Kapitel” lists the topics in this chapter. The back arrow returns to the last topic.
+Which keyboard shortcuts can I use?
+How do I solve common problems?
+How do I find a topic in the index?
+How do I find the same topic in the PDF? | Page numbers match in the app and both PDFs. Click a question in the contents or a term in the index. You can read a downloaded PDF offline.
+
+[keys]
+Which shortcuts can I use?
+Some keys have different functions in different views. When you’re typing in a field, the usual text editing shortcuts apply.
+F1 / Ctrl + F1 | Press F1 to open or close help. Ctrl + F1 shows or hides the ribbon.
+Ctrl + Z | Ctrl + Z undoes a change. Ctrl + Shift + Z restores it. In the image editor Ctrl + Y also works for redo.
+Space | Space plays or pauses. During video import, Space saves a frame to the gallery. Use K to play the video there.
+Left / Right | Switch scenes or step between frames during video import. In Rhythm, move by 0.01 seconds. Hold Shift to step ten frames or 0.10 seconds.
+M / R | In Rhythm press M to set a marker and R to listen at that point. In the editor R previews your draft.
+V / P / Delete | In the editor V toggles selection mode and P toggles the pen. Delete removes the selection or a beat marker.
+Wheel / 0 | Turn the wheel to zoom and press 0 to reset. Hold Space or the middle mouse button while dragging to pan.
+Ctrl + drag | Hold Ctrl to draw the end frame and Ctrl + Shift for the start frame. Hold Shift for pans and Alt for note arrows.
+F2 / Alt + arrow | F2 renames a layer. Alt + Up or Down moves it in the list.
+I / Brush | Press I to invert the selection. Paint with Shift to add areas or Alt to remove them. Turn the wheel with the same key held down to resize the brush.
+Alt + wheel | Change the size of the selected figure.
+Enter | Confirm text, a value, a crop or a magic wand selection.
+How do I close the image editor? | “Done” or Ctrl + S applies your draft. Esc first exits the active tool or preview. Closing the editor with Esc discards the draft.
+
+[errors]
+How do I solve common problems?
+Find the symptom on the left and check the suggested action on the right. For missing clips, also check the Status column of the cut list.
+Marker without a cut | M marks a point in the song. Choose “Align cuts” to move cuts up to 0.50 seconds. Use “Split scenes” to add cuts.
+Empty margins | Choose “Fill frame” to centre and fill the frame. Use “Crop image” to choose the exact area you want.
+Scene image replaced | Press Ctrl + Z to restore the previous image. To add a layer in the editor, right-click the gallery tile.
+Missing layer | Check the eye and make sure opacity is above 0%. Is another layer in front? Check the timing too. On an image track, time runs from the first scene of the track.
+Outline won’t move | Unlock the layer. Choose “Edit outline” to edit the points or “Move cutout” to see the frame.
+Selection spills over | Drag left to include fewer shades with the wand. Press I to invert the selection. You can also trace the outline by hand.
+Empty video folder | Check that you can open the folder in your file manager. Clear the search field in case a filter is hiding the videos.
+No chapter menu | You can jump to a chapter only if the video file contains chapters.
+Only a still image | Check for a video marker and make sure the original video is accessible. Then enable “Source videos” in Preview.
+Music stops | If the song ends before the last scene, playback continues in silence. If the track won’t load, check the file size, duration and format.
+No exported clip | Check for a video marker. The cut list tells you whether a file is missing or you skipped it during export.
+What if Frameboard won’t start? | Extract the whole ZIP to your computer. On Windows check that WebView2 is installed. On Linux run sh Start.sh to list missing libraries. See the English setup guide on GitHub or README.txt in the package for installation details.
+
+[index]
+Where can I find a topic?
+Click a term to open the first matching page. If several page numbers appear beside a term, you can also click the one you want.
+Cancel
+Playhead
+Audio markers
+Selection
+Motion arrow
+Picture in picture
+Load image
+Crop
+Frame number
+Image source
+Image tracks
+Transition duration
+BPM
+Browser
+Opacity
+Dialogue
+Rotation
+Layer list
+Fade in
+Still frame
+Getting started
+Export
+Filters
+Clapperboard
+Firewall
+Cutout
+Gallery
+Size of a figure
+Background
+Camera move
+Chapters
+Outline points
+LAN
+LAN port
+Lyrics
+Mask
+Ribbon
+MP4
+Audio track
+New storyboard
+Source videos
+PDF
+Launching Frameboard
+Switching projects
+QR code
+Changing computers
+Direction marks
+Rhythm
+Undo
+Align cuts
+Cut list
+Handles
+Pan
+Columns
+Saving
+Flip
+Split screen
+Language
+Start time
+Split scenes
+Scene overview
+Tablet
+Beat markers
+Keyboard shortcuts
+Tutorials
+Transitions
+Lost connection
+Video marker
+Preview
+Magic wand
+Timing
+Timeout
+Zoom
+How do I open help in the app? | Press F1 for help with the current tool in German. Use Ctrl + F to find a keyword or enter the page number from this guide.

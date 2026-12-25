@@ -1,3 +1,4 @@
+import { locale } from './capture-locale.mjs'
 // Use the real Vue views with the bundled example only. Never start a LAN
 // listener or create an invitation, even temporarily, for these illustrations.
 import { chromium } from 'playwright'
@@ -19,7 +20,7 @@ const server = await createServer({ server: { host: '127.0.0.1', port: 5489, hmr
 await server.listen()
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM })
 const page = await browser.newPage({
-  locale: 'de-DE',
+  locale,
   viewport: { width: 1024, height: 740 },
   hasTouch: true,
   deviceScaleFactor: 2,
@@ -88,6 +89,8 @@ try {
     await q('.start-share').scrollIntoViewIfNeeded()
     await q('.start-share').tap()
     await q('.lan-card img').waitFor()
+    await page.waitForFunction(() => document.querySelector('.lan-card img')?.naturalWidth > 0)
+    await page.waitForTimeout(300)
     const code = await q('.lan-card img').boundingBox()
     const active = await q('.lan-card').boundingBox()
     assert(

@@ -1,3 +1,4 @@
+import { locale, ui } from '../tools/release/capture-locale.mjs'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import { mkdir, readFile, writeFile, mkdtemp, rm } from 'node:fs/promises'
@@ -17,7 +18,7 @@ const server = await createServer({ server: { port: 5421 } })
 await server.listen()
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM })
 const page = await browser.newPage({
-  locale: 'de-DE',
+  locale,
   viewport: { width: 1480, height: 1010 },
   deviceScaleFactor: 1.35,
 })
@@ -41,7 +42,7 @@ const shot = async (name, selector) => {
 try {
   await page.goto(server.resolvedUrls.local[0])
   await q('input[accept=".json"]').setInputFiles('output/release/Zehn Ebenen.frameboard.json')
-  await page.getByRole('button', { name: 'Öffnen', exact: true }).click()
+  await page.getByRole('button', { name: ui.open, exact: true }).click()
   await q('.frame img').waitFor()
   await click('.frame')
   await click('.layers-tab')
@@ -73,7 +74,7 @@ try {
   await q('.layer-fields').waitFor({ state: 'detached' })
   await top.locator('.lock').click()
   await click('.done')
-  await page.locator('.status').filter({ hasText: 'Gespeichert' }).first().waitFor()
+  await page.locator('.status').filter({ hasText: ui.saved }).first().waitFor()
   const read = async () => JSON.parse(await readFile(boardFile, 'utf8')).scenes[0].marks
   await page.waitForTimeout(430)
   const marks = await read()

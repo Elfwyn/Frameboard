@@ -1,60 +1,78 @@
 # Frameboard
 
-Mit Frameboard erstellst du ein Storyboard für deinen Film. Du kannst Szenen skizzieren, Bilder aus Videos übernehmen und die Bildwechsel auf Musik abstimmen. In der Vorschau siehst du, wie die Szenen zusammenwirken. Für den Schnitt kannst du die passenden Videoausschnitte und eine Schnittliste exportieren.
+**English** · [Deutsch](README.de.md) · [Documentation](docs/README.md)
 
-## Wo bekomme ich Frameboard und was brauche ich dafür?
+**[Download for Windows x64 (ZIP)](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Windows-x64.zip)** · **[Download for Linux x64 (ZIP)](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Linux-x64.zip)** · [Latest release](https://github.com/Elfwyn/Frameboard/releases/latest)
 
-Unter [Releases](https://github.com/Elfwyn/Frameboard/releases/latest) findest du die fertigen Pakete für Windows und Linux. Lade die ZIP-Datei für dein Betriebssystem herunter und entpacke sie vollständig. Die Datei `README.txt` im Paket erklärt, wie du die App startest und welche Bibliotheken du gegebenenfalls installieren musst.
+Look under **Assets** for the ready-to-run packages. The **Source code** archives contain the project sources. Extract the entire ZIP for your system. Run `Frameboard.exe` on Windows or `sh Start.sh` in the extracted folder on Linux. [Startup instructions for both systems](docs/Getting-started.md)
 
-- Für **Windows** brauchst du einen 64-Bit-PC mit Windows 10 oder 11 sowie die WebView2-Laufzeit von Microsoft. Die Windows-Ausgabe ist nicht digital signiert.
-- Für **Linux** brauchst du einen x86-64-Rechner mit Kernel 6.1 oder neuer, glibc ab 2.35, GTK 3, WebKitGTK 4.1 und ALSA.
+[English user guide (PDF)](docs/Frameboard-User-Guide.pdf) · [Handbuch auf Deutsch (PDF)](docs/Frameboard-Handbuch.pdf) · [Examples (ZIP)](docs/Beispiele.zip)
 
-Beide Pakete enthalten FFmpeg, FFprobe, alle Schriften und Symbole sowie das [deutsche Handbuch](docs/Frameboard-Handbuch.pdf). Du kannst Frameboard und das Handbuch offline verwenden. Die drei Tutorials in Kapitel 8 beginnen auf Seite 39. Die [Beispielprojekte und Übungsdateien](docs/Beispiele.zip) liegen beiden Paketen bei und sind auch separat verfügbar.
+> **AI disclosure**
+>
+> This application was created entirely using artificial intelligence (AI).
 
-## Wie zeichne ich mit einem Tablet im LAN?
+Plan your film in a storyboard. Sketch scenes, capture stills from video and time the cuts to music. Play the sequence to see how the shots work together, then export clips and a cut list for your video editor.
 
-1. Verbinde beide Geräte mit demselben **vertrauenswürdigen privaten Netz**. Öffne in der Desktop-App eine Szene zum Bearbeiten. Öffne am linken Rand des Bildeditors die Lasche **LAN**. Falls mehrere IPv4-Adressen angeboten werden, wähle die deines lokalen Netzes. Klicke auf **Freigabe starten**.
-2. Scanne den QR-Code oder öffne den vollständigen Link im Browser. Lass die App laufen. Erst wenn der Browser den Empfang des Entwurfs bestätigt, fährt die Lasche automatisch ein. Tippe auf **LAN aktiv**, um sie erneut zu öffnen. Sie bleibt dann offen, bis du sie wieder schließt. Einklappen beendet die Freigabe nicht.
-3. Zeichne mit Stift, Finger oder Maus. Das Menüband bietet die Werkzeuge, die rechten Reiter öffnen Galerie und Ebenen. Auf Touchgeräten kannst du links zoomen und mit der Hand die vergrößerte Ansicht verschieben. Beim Freistellen kannst du zur Auswahl malen oder Teile entfernen.
-4. Über **Bild** kannst du ein PNG-, JPEG- oder WebP-Bild bis 20 MB vom Browsergerät importieren. Es landet direkt in der Projektgalerie am Rechner und bleibt auch beim Verwerfen der Zeichnung erhalten.
-5. **Fertig** übernimmt den Entwurf am Rechner. **Abbrechen** verwirft ihn für alle. Öffne danach am Rechner eine weitere Szene, um im gleichen Browser weiterzuarbeiten. Zum Abschalten klicke am Rechner auf **LAN aktiv → Freigabe beenden**. Ein Projektwechsel oder das Beenden der App beendet die Sitzung ebenfalls.
+<a id="wo-bekomme-ich-frameboard-und-was-brauche-ich-dafür"></a>
 
-Kapitel 9 im [Handbuch](docs/Frameboard-Handbuch.pdf#page=44) führt dich auf den Seiten 44 bis 48 durch die gemeinsame Bearbeitung. F1 an der LAN-Lasche öffnet die Anleitung in der App.
+## What do I need to run Frameboard?
 
-**LAN-Port einstellen.** Wähle im Menü **Frameboard → Einstellungen**, im Reiter **Projekt → Einstellungen** oder in der LAN-Lasche über das Zahnrad einen festen TCP-Port. Der Standard ist **37357**. Erlaubt sind ganze Zahlen von 1024 bis 65535 außer den von Browsern gesperrten Ports. Klicke auf **Speichern**. Die Auswahl bleibt auf diesem Gerät im Benutzerprofil erhalten. **Standard 37357 → Speichern** setzt sie zurück.
+- **Windows** requires a 64-bit PC running Windows 10 or 11 and the Microsoft WebView2 Runtime. The Windows build is unsigned.
+- **Linux** requires an x86-64 computer with kernel 6.1 or later, glibc 2.35 or later, GTK 3, WebKitGTK 4.1 and ALSA.
 
-Eine bestehende Freigabe behält ihren Port. Warte den Abgleich ab und beende die Freigabe, bevor du sie wieder startest. Der neue Port gilt ab diesem Start. Ist er belegt oder gesperrt, meldet Frameboard das und weicht nicht auf einen anderen Port aus. Scanne bei jedem Start den neuen QR-Code, auch bei unverändertem Port.
+Both packages include FFmpeg, FFprobe, fonts, icons and the German handbook. The app and downloaded guides work offline. In version 0.1.4 the bundled `README.txt`, PDF and F1 help are in German. Download the [English guide](docs/Frameboard-User-Guide.pdf) separately. Start with the three tutorials in chapter 8 on page 39. The [example projects and practice files](docs/Beispiele.zip) also come with both packages. The guide uses the filenames from the **Beispiele** folder.
 
-**Netzwerkzeitüberschreitung?** Prüfe zuerst die aktuelle Einladung unter **LAN aktiv**, den Anschluss zum Heimnetz und die WLAN-Geräteisolierung. Vergleiche den Port im Link mit der Firewall-Regel. Falls die Firewall den Zugriff blockiert, beschränke die eingehende Ausnahme auf den Heimnetzanschluss, die IP des Tablets, die Zieladresse des Rechners und den angezeigten TCP-Port. Entferne die Regel, sobald du sie nicht mehr benötigst. Sie bleibt beim Beenden der Freigabe bestehen.
+<a id="wie-zeichne-ich-mit-einem-tablet-im-lan"></a>
 
-**Halte den Link geheim.** HTTP und WebSocket sind unverschlüsselt. Wer den Link hat, kann den jeweiligen Entwurf bearbeiten, speichern und verwerfen sowie die Projektbilder und die Tonspur abrufen. Gib den Port nicht ins Internet frei. Bei jedem Start entsteht ein neuer Link.
+## How do I draw on a tablet over the local network?
 
-Abgeschlossene Schritte und der Verlauf für Rückgängig und Wiederholen sind gemeinsam. Während einer Unterbrechung wartet der Browser auf die Wiederverbindung. Bei konkurrierenden Änderungen kannst du den Stand des Rechners übernehmen oder, solange dieselbe Szene offen ist, ausdrücklich mit deinem Entwurf überschreiben. Warte vor dem Neuladen auf das Ende des Abgleichs. Der Browser speichert kein eigenes Projekt. Die Vorschau verwendet die Bilder des Storyboards und die vom Browser unterstützte Tonspur. Externe Originalvideos bleiben am Rechner.
+1. Connect both devices to the same **trusted private network**. Open a scene image on the computer. Open the **LAN** tab on the left of the editor. If several IPv4 addresses appear, select the one for your home network. Click **Start sharing**.
+2. Scan the QR code or open the full link in the tablet browser. Leave Frameboard running on the computer. The panel slides away once the browser confirms receipt of the draft. Tap **LAN active** to reopen it. It will stay open until you close it. Collapsing the panel leaves sharing on.
+3. Draw with a stylus, finger or mouse. Choose tools on the ribbon and open the gallery or layers on the right. Use the controls on the left to zoom and the hand to pan. When cutting out a subject, paint into the selection or erase parts of it.
+4. Under **Picture**, load a PNG, JPEG or WebP image up to 20 MB from the tablet. Frameboard adds it to the project gallery on the computer. It stays there even if you discard the drawing.
+5. **Done** applies the draft to the project. **Cancel** discards it for everyone. Open another scene on the computer to continue in the same browser. To disconnect, choose **LAN active → Stop sharing** on the computer. Switching projects or quitting the app also ends the session.
 
-## Wie baue ich Frameboard aus dem Quellcode?
+See [chapter 9, pages 44–48](docs/Frameboard-User-Guide.pdf#page=44) for a walkthrough. Press F1 on the LAN tab to open the corresponding German instructions.
 
-Das Backend ist in Rust geschrieben. Die Desktop-App verwendet Tauri 2. Die Oberfläche basiert auf Vue 3, TypeScript und Quasar.
+**Choosing a port.** Open **Frameboard → Settings**, **Project → Settings** or the gear on the LAN tab. The default TCP port is **37357**. Enter a whole number from 1024 to 65535, excluding ports that browsers block. Click **Save** to remember it in your user profile on this device. Choose **Default 37357 → Save** to reset it.
 
-Installiere Node.js ab Version 22.12 mit npm und eine aktuelle stabile Rust-Toolchain mit Cargo. Unter Linux brauchst du zusätzlich einen C-Compiler, `pkg-config` und die Entwicklungsdateien für GTK 3, WebKitGTK 4.1 und ALSA. Unter Windows brauchst du für den üblichen MSVC-Build die C++-Buildtools von Visual Studio und das Windows SDK.
+An active session keeps its port. Wait for the devices to sync, stop sharing and start sharing again to use the new port. If the port is busy or blocked, Frameboard reports the problem and leaves sharing off. Scan the new QR code every time you start sharing, even if the port stays the same.
 
-Öffne ein Terminal im Projektordner und führe die folgenden Befehle aus. Der erste Befehl installiert die JavaScript-Abhängigkeiten in den festgelegten Versionen. Der zweite Befehl baut die Oberfläche und die ausführbare Datei ohne Installationspaket.
+**Connection timed out?** Check the current invitation under **LAN active**, your network connection and Wi-Fi client isolation. Compare the port in the link with your firewall rule. If the firewall blocks the connection, limit any inbound exception to your home network interface, the tablet’s IP, the computer’s destination address and the displayed TCP port. The rule remains in place after you stop sharing. Remove it when you no longer need it.
+
+**Keep the link private.** HTTP and WebSocket traffic is unencrypted. Anyone who can reach the computer with the link can edit, save and discard the draft and access project images and audio. Keep the port closed to the internet. Each session gets a new link.
+
+Both devices share completed edits and the undo and redo history. The browser reconnects automatically after an interruption. If edits conflict, you can choose **Use computer version** or, while the same draft is open, **Overwrite computer with my draft**. The second choice replaces the whole draft on the computer. Wait for syncing to finish before reloading. The browser keeps no separate project. Preview uses storyboard images and audio that the browser can play. External source videos stay on the computer.
+
+<a id="wie-baue-ich-frameboard-aus-dem-quellcode"></a>
+
+## How do I build Frameboard from source?
+
+Frameboard uses Rust and Tauri 2 with Vue 3, TypeScript and Quasar.
+
+Install Node.js 22.12 or later with npm and a current stable Rust toolchain with Cargo. On Linux, also install a C compiler, `pkg-config` and the development packages for GTK 3, WebKitGTK 4.1 and ALSA. For a standard MSVC build on Windows, install the Visual Studio C++ Build Tools and Windows SDK.
+
+From the project root, install the locked JavaScript dependencies and build the frontend and executable without an installer.
 
 ```sh
 npm ci
 npm run tauri build -- --no-bundle
 ```
 
-Wenn du keinen eigenen Zielordner für Cargo eingestellt hast, findest du das Programm unter Linux in `src-tauri/target/release/frameboard` und unter Windows in `src-tauri/target/release/frameboard.exe`.
+With the default Cargo target directory, the executable is `src-tauri/target/release/frameboard` on Linux or `src-tauri/target/release/frameboard.exe` on Windows.
 
-Für den Videoimport und den Export von Clips braucht Frameboard die Programme `ffmpeg` und `ffprobe`. Lege sie im Unterordner `tools/` neben der ausführbaren Datei ab oder füge ihren Ordner zum Suchpfad `PATH` hinzu. Für den Export muss FFmpeg den Encoder `prores_ks` enthalten.
+Video import and clip export need `ffmpeg` and `ffprobe`. Put them in a `tools/` folder beside the executable or add their directory to `PATH`. Export requires FFmpeg with the `prores_ks` encoder.
 
-Die [Bauanleitung für die Veröffentlichung](tools/release/BUILD.md) beschreibt, wie du das Handbuch erzeugst und die ZIP-Pakete mit den Medienwerkzeugen zusammenstellst.
+The [release build guide](tools/release/BUILD.en.md) explains how to generate both manuals and assemble the ZIP packages with the media tools.
 
-## Wie starte und teste ich die App während der Entwicklung?
+<a id="wie-starte-und-teste-ich-die-app-während-der-entwicklung"></a>
 
-Mit `npm run desktop` startest du die Desktop-App im Entwicklungsmodus. Mit `npm run dev` kannst du die Oberfläche über den lokalen Vite-Server im Browser testen. Der Browsermodus und das Linux-Startskript [Frameboard.sh](Frameboard.sh) verwenden standardmäßig den Ordner `storyboard/` im Projekt. Die direkt gestartete Desktop-App speichert das Storyboard im persönlichen Datenordner. Mit `FRAMEBOARD_DIR` kannst du einen anderen Arbeitsordner festlegen.
+## How do I run and test a development build?
 
-Mit den folgenden Befehlen prüfst du die Oberfläche, die integrierte Hilfe und das Backend. Die Browsertests verwenden Chromium. Falls du bereits eine passende Version installiert hast, kannst du ihren Pfad über `CHROMIUM` angeben und die Installation überspringen.
+Run `npm run desktop` for the desktop app in development mode or `npm run dev` for the web interface on a local Vite server. The browser mode and Linux [Frameboard.sh](Frameboard.sh) launcher default to the project’s `storyboard/` directory. When launched directly, the desktop app uses your personal data directory. Set `FRAMEBOARD_DIR` to choose another working directory.
+
+Run these checks for the frontend, built-in help and backend. To use an existing compatible Chromium, set `CHROMIUM` to its path and skip the browser installation.
 
 ```sh
 npm run build
@@ -64,8 +82,8 @@ node tests/handbook.mjs
 cargo test --manifest-path src-tauri/Cargo.toml --release
 ```
 
-Die Medientests benötigen eine FFmpeg-Installation mit Testquellen und dem Encoder libx264. Weitere Testbefehle findest du in [package.json](package.json). Die [Beschreibung des Datenformats](docs/Datenformat.md) erklärt, wie Frameboard Szenen und Medien speichert.
+Media tests require FFmpeg with test sources and libx264. See [package.json](package.json) for additional tests and the [file format](docs/File-format.md) for how scenes and media are stored.
 
-Für die LAN-Freigabe erzeugt `npm run build` zusätzlich den Browser-Editor in `dist-editor/`. Rust bettet ihn beim Kompilieren ein. Auch `npm run desktop` baut diesen Teil beim Start. Starte die Desktop-App nach Änderungen am Browser-Editor neu. Der reine Vite-Modus bietet keine LAN-Freigabe.
+For LAN sharing, `npm run build` generates the browser editor in `dist-editor/`. Rust embeds it at compile time. Running `npm run desktop` also builds it on startup. Restart the desktop app after changing the browser editor. Vite alone does not provide LAN sharing.
 
-Mit `npm run test:lan` nach `npm run build` testest du unter Linux die gebaute Tauri-App mit Chromium. Der Test braucht ein Display und eine private IPv4-Adresse. Er öffnet vorübergehend einen LAN-Port für ein temporäres Beispielprojekt und beendet die Freigabe am Testende.
+On Linux, run `npm run test:lan` after `npm run build` to test the built Tauri app with Chromium. The test needs a display and a private IPv4 address. It opens a temporary LAN port for a sample project and stops sharing at the end.

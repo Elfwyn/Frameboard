@@ -1,5 +1,7 @@
 # Wie speichert Frameboard ein Storyboard?
 
+[English](File-format.md) · **Deutsch** · [Dokumentation](README.md)
+
 Frameboard speichert das aktuelle Storyboard in `board.json`. Unter Windows liegt die Datei normalerweise in `%LOCALAPPDATA%\de.amv.frameboard\storyboard`, unter Linux in `$XDG_DATA_HOME/de.amv.frameboard/storyboard`. Wenn `XDG_DATA_HOME` nicht gesetzt ist, verwendet Frameboard `~/.local/share/de.amv.frameboard/storyboard`.
 
 ## Wie bearbeite ich die Datei mit einem anderen Programm?

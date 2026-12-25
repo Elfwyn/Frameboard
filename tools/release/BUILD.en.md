@@ -1,0 +1,103 @@
+# Building the desktop packages and user guides
+
+**English** · [Deutsch](BUILD.md) · [Documentation](../../docs/README.md)
+
+Run these commands from the project root on x86-64 Linux. The scripts write results to `output/` and intermediate files to `tmp/pdfs/`. Both directories stay local. The bundled example uses the four images referenced by `src-tauri/assets/example.json`. Your active storyboard is never the template.
+
+## What do I need?
+
+Set up the [development environment](../../README.md). Install JavaScript packages with `npm ci` and the test browser with `npx playwright install chromium`. Alternatively, set `CHROMIUM` to an existing Chromium executable.
+
+Install the Rust targets `x86_64-unknown-linux-gnu` and `x86_64-pc-windows-gnullvm`. The media tools also need GCC, LLVM-MinGW, NASM and GNU Make. Use a full FFmpeg build with the libx264 encoder to create the sample film.
+
+## How do I prepare the media tools?
+
+Create `$HOME/.cache/frameboard-build`, referred to below as `B`. Put the original `ffmpeg-8.1.4.tar.xz` and `zlib-1.3.1.tar.gz` archives there. The build script checks their SHA-256 digests before extraction.
+
+Extract LLVM-MinGW into the `mingw` subdirectory. Its licence must be at `mingw/LICENSE.TXT`. Save the Microsoft.Web.WebView2 NuGet package as `webview.nupkg` in the build directory. Match its version to `webview2-com-sys`. This edition uses 1.0.3800.47.
+
+Build against the oldest glibc you intend to support. Check the actual library requirements with `readelf -V` afterwards.
+
+```bash
+export B="$HOME/.cache/frameboard-build"
+export CARGO_TARGET_DIR="$B/target"
+export RUSTFLAGS="--remap-path-prefix=$HOME=/build"
+export CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_LINKER=x86_64-w64-mingw32-clang
+export CC_x86_64_pc_windows_gnullvm=x86_64-w64-mingw32-clang
+export PATH="$B/mingw/bin:$PATH"
+media="$PWD/tools/release/build-media.sh"
+(cd "$B" && bash "$media" linux && bash "$media" windows)
+```
+
+## How do I maintain the handbook and in-app help?
+
+Edit the German source in `tools/release/manual_content.py`. Make each heading clear enough to stand on its own in the contents. Use complete sentences. Explain how to back up work before any step that replaces a project. Copy command names from the German interface.
+
+Update screenshots and the index when the workflow changes. Keep the internal page keys stable. The components and `src/help.ts` use them to open the right page with F1.
+
+By default, `manual.py` generates the German PDF and built-in help from the same manuscript and checks whether the text fits. The generated `src/handbook.json` and `public/handbook/` files are versioned, so building the app with its existing help requires no Python installation.
+
+To regenerate the documents, install Python with ReportLab, Pillow and fontTools. Install Fira Sans Regular, SemiBold and Bold, plus DejaVu Sans Mono. Set `MANUAL_FONTS` to select the font directory. The packaging script expects licences at `/usr/share/licenses/ttf-fira-sans/OFL.txt` and `/usr/share/licenses/ttf-dejavu/LICENSE`.
+
+## How do I generate the English guide?
+
+Edit `tools/release/manual_en.txt`. Run `python3 tools/release/manual_english.py` to print the German template. Match each [page key], line and field separated by a vertical bar. The adapter checks the structure, reuses the page targets and alphabetises the translated index. Use command names from `src/locales/en.json`. Keep the original example filenames.
+
+Run the following block in a separate clean copy of the source with its own `npm ci`. Both languages use the same screenshot filenames. The LAN example simulates a connection locally and creates no usable invitation. The English PDF leaves the German in-app help untouched.
+
+```bash
+(
+  set -e
+  export MANUAL_LANG=en SHOTS=tmp/pdfs
+  node tools/release/ensemble.mjs
+  node tools/release/examples.mjs
+  PATH="$B/linux/tools:$PATH" node tools/release/screens.mjs
+  node tools/release/lan-screens.mjs
+  for test in layers overlap ribbon frame-layers wand tutorials; do
+    node "tests/$test.mjs"
+  done
+  python3 tools/release/manual.py --en
+  cp output/pdf/Frameboard-User-Guide.pdf docs/
+)
+```
+
+## How do I build the packages for both systems?
+
+Return to the original build directory. Use the same shell you used for the media tools. The scripts first create examples and screenshots. Generate the German handbook before building the app so both ZIPs contain the same text as the bundled PDF.
+
+```bash
+unset MANUAL_LANG
+node tools/release/ensemble.mjs
+node tools/release/examples.mjs
+PATH="$B/linux/tools:$PATH" node tools/release/screens.mjs
+node tools/release/lan-screens.mjs  # Example with a simulated connection and no usable invitation
+SHOTS=tmp/pdfs node tests/layers.mjs
+SHOTS=tmp/pdfs node tests/overlap.mjs
+SHOTS=tmp/pdfs node tests/ribbon.mjs
+SHOTS=tmp/pdfs node tests/frame-layers.mjs
+SHOTS=tmp/pdfs node tests/wand.mjs
+SHOTS=tmp/pdfs node tests/tutorials.mjs
+node tests/footage.mjs  # Requires a system FFmpeg with test sources
+python3 tools/release/manual.py
+cp output/pdf/Frameboard-Handbuch.pdf docs/Frameboard-Handbuch.pdf
+node tests/handbook.mjs
+node tests/spans.mjs
+node tests/rhythm.mjs
+npm run build
+# Linux with a display and private IPv4. Uses a temporary project.
+env -u CARGO_TARGET_DIR npm run test:lan
+for target in x86_64-unknown-linux-gnu x86_64-pc-windows-gnullvm; do
+  cargo metadata --format-version 1 --manifest-path src-tauri/Cargo.toml --locked --filter-platform "$target" > "$B/$target.json"
+done
+cargo build --manifest-path src-tauri/Cargo.toml --locked --release --features tauri/custom-protocol
+cargo build --manifest-path src-tauri/Cargo.toml --locked --release --features tauri/custom-protocol --target x86_64-pc-windows-gnullvm
+python3 tools/release/package.py "$B"
+python3 tools/release/guide_examples.py
+(cd output/release && sha256sum -c SHA256SUMS)
+```
+
+## How do I check the finished packages?
+
+Compare the page references in the accompanying documents against both guides. Inspect every PDF page in print preview. Test that F1 opens the relevant topic in the app.
+
+Extract each ZIP into a new folder on its target operating system. Use a separate test profile. Check first launch, saving and loading, the ten-layer example, video import and clip export. Find FFmpeg and FFprobe under `tools/`. The packages include their sources, licence notices and build instructions. The Windows build is unsigned.
