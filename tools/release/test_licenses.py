@@ -1,0 +1,85 @@
+"""Offline release checks. Run after package.py from the repository root."""
+
+import io
+import re
+import sys
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from zipfile import ZipFile
+
+import third_party as tp
+
+BUILD = Path(sys.argv.pop(1)).resolve()
+
+
+class NoticeTests(unittest.TestCase):
+    def test_packages(self):
+        for platform in tp.TARGETS:
+            with self.subTest(platform=platform):
+                expected = tp.collect(BUILD, platform)
+                archive = Path(f"output/release/Frameboard-{platform}-x64.zip")
+                tp.verify_package(archive, expected)
+                with ZipFile(archive) as z:
+                    self.assertIsNone(z.testzip())
+                    prefix = "Frameboard/Lizenzen/"
+                    self.assertEqual({n.removeprefix(prefix) for n in z.namelist()
+                                      if n.startswith(prefix)}, set(expected))
+                sections = re.split(rb"\n--- (\d+) ---\n", expected["Drittanbieter.txt"])
+                bodies = {int(i): tp.digest(b[:-1]) for i, b in zip(sections[1::2], sections[2::2])}
+                rows = sections[0].decode().strip().splitlines()[4:]
+                reviewed = [line.split("\t") for line in expected["Inventory.tsv"].decode().splitlines()[1:]
+                            if not line.startswith("@file\t")]
+                self.assertEqual(len(reviewed), len(rows))
+                referenced = set()
+                for row, fields in zip(rows, reviewed):
+                    name, version, licence, refs = row.split("\t")
+                    self.assertEqual([name, version, licence], fields[:3])
+                    self.assertTrue(licence)
+                    mapped = {}
+                    for ref in refs.split(" | "):
+                        if " → " in ref:
+                            path, number = ref.rsplit(" → ", 1)
+                            mapped[path] = bodies[int(number)]
+                            referenced.add(int(number))
+                        elif ref.endswith(".crate"):
+                            mapped[ref] = tp.digest(expected[ref])
+                        else:
+                            self.assertEqual(ref, "Apache-2.0 option")
+                    self.assertTrue(mapped)
+                    self.assertEqual(mapped, dict(v.rsplit("=", 1) for v in fields[3].split()))
+                self.assertEqual(referenced, set(bodies))
+                sources = expected["MPL/SOURCES.tsv"].decode().splitlines()[1:]
+                self.assertEqual(len(sources), sum(f[2] == "MPL-2.0" for f in reviewed))
+                for line in sources:
+                    name, version, path, checksum, url = line.split("\t")
+                    self.assertEqual(tp.digest(expected[path]), checksum)
+                    self.assertEqual(url, f"https://static.crates.io/crates/{name}/{name}-{version}.crate")
+                self.assertIn(b"Mozilla Public License Version 2.0", expected["MPL/LICENSE.txt"])
+
+    def test_missing_notice(self):
+        with TemporaryDirectory() as tmp:
+            package = ("no-licence-file", "1.0", "MIT", Path(tmp), None)
+            with patch.object(tp, "dependencies", return_value=[package]):
+                with self.assertRaisesRegex(ValueError, "No notice"):
+                    tp.notices(BUILD, "test")
+
+    def test_tampered_notice_and_registry_source(self):
+        buf = io.BytesIO()
+        with ZipFile(buf, "w") as z:
+            z.writestr("Frameboard/Lizenzen/Drittanbieter.txt", b"wrong")
+        with self.assertRaisesRegex(ValueError, "Bad notice"):
+            tp.verify_package(buf, {"Drittanbieter.txt": b"expected"})
+        package = next(p for p in tp.dependencies(BUILD, tp.TARGETS["Linux"]) if p[2] == "MPL-2.0")
+        with self.assertRaisesRegex(ValueError, "Cargo.lock"):
+            tp.mpl_source(package[3], "0" * 64)
+
+    def test_unreviewed_input(self):
+        with patch.object(tp, "notices", return_value=({}, ["unknown"])):
+            with self.assertRaisesRegex(ValueError, "Unreviewed"):
+                tp.collect(BUILD, "Linux")
+
+
+if __name__ == "__main__":
+    unittest.main()

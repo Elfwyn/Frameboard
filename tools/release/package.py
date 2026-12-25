@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from guide_examples import EXAMPLES
+from third_party import TARGETS, collect, verify_package
 
 build = Path(sys.argv[1]).resolve()
 scripts = Path("tools/release")
@@ -46,46 +47,9 @@ Fedora
     sudo dnf install webkit2gtk4.1 gtk3 alsa-lib"""
 
 
-def notices(target):
-    packages = json.loads((build / f"{target}.json").read_text())["packages"]
-    deps = [
-        (p["name"], p["version"], p["license"], Path(p["manifest_path"]).parent)
-        for p in packages
-        if p["source"]
-    ]
-    for folder, p in json.loads(Path("package-lock.json").read_text())[
-        "packages"
-    ].items():
-        if folder and not p.get("dev"):
-            deps.append(
-                (
-                    folder.split("node_modules/")[-1],
-                    p["version"],
-                    p.get("license"),
-                    Path(folder),
-                )
-            )
-    note = ["Drittanbieter · einschließlich Build-Abhängigkeiten", ""]
-    texts = {}
-    for name, v, license_id, root in sorted(deps):
-        refs = []
-        for path in sorted(root.iterdir()):
-            if (
-                path.name.upper().startswith(
-                    ("LICENSE", "LICENCE", "COPYING", "NOTICE", "COPYRIGHT")
-                )
-                and path.is_file()
-            ):
-                body = path.read_text(errors="replace").strip()
-                if body:
-                    refs.append(str(texts.setdefault(body, len(texts) + 1)))
-        note.append(f"{name} {v}   {license_id or ''}   {' '.join(refs)}")
-    for body, idx in texts.items():
-        note.extend(["", f"--- {idx} ---", body])
-    return "\n".join(note).encode()
-
-
-def package(platform, target):
+def package(platform):
+    target = TARGETS[platform]
+    licences = collect(build, platform)
     windows = platform == "Windows"
     ext = ".exe" if windows else ""
     release = build / "target" / (target if windows else "") / "release"
@@ -128,39 +92,20 @@ def package(platform, target):
         if windows:
             add("Frameboard.exe", release / "frameboard.exe", True)
             add("WebView2Loader.dll", release / "WebView2Loader.dll")
-            with ZipFile(build / "webview.nupkg") as webview:
-                for filename in ["LICENSE.txt", "NOTICE.txt"]:
-                    add("Lizenzen/WebView2/" + filename, webview.read(filename))
-            add("Lizenzen/LLVM-MinGW.txt", build / "mingw/LICENSE.TXT")
         else:
             add("Start.sh", scripts / "Start.sh", True)
             add("frameboard", release / "frameboard", True)
         for name in ["ffmpeg", "ffprobe"]:
             tool = "tools/" + name + ext
             add(tool, build / platform.lower() / tool, True)
-        for name in ["ffmpeg-8.1.4.tar.xz", "zlib-1.3.1.tar.gz"]:
-            add("Lizenzen/FFmpeg/" + name, build / name)
-        for name in ["COPYING.LGPLv2.1", "LICENSE.md"]:
-            add(
-                "Lizenzen/FFmpeg/" + name,
-                build / platform.lower() / "ffmpeg-8.1.4" / name,
-            )
-        add("Lizenzen/FFmpeg/zlib.txt", build / platform.lower() / "zlib-1.3.1/LICENSE")
-        add("Lizenzen/FFmpeg/build-media.sh", scripts / "build-media.sh", True)
-        add("Lizenzen/Klee-One.txt", "public/licenses/Klee-One.txt")
-        add(
-            "Lizenzen/Material-Icons.txt",
-            "node_modules/@quasar/extras/material-icons/LICENSE",
-        )
-        add("Lizenzen/Fira-Sans.txt", "/usr/share/licenses/ttf-fira-sans/OFL.txt")
-        add("Lizenzen/DejaVu.txt", "/usr/share/licenses/ttf-dejavu/LICENSE")
-        add("Lizenzen/Drittanbieter.txt", notices(target))
+        for name, data in sorted(licences.items()):
+            add("Lizenzen/" + name, data, name == "FFmpeg/build-media.sh")
+    verify_package(archive.with_suffix(".tmp"), licences)
     archive.with_suffix(".tmp").replace(archive)
     print(archive, archive.stat().st_size)
     return hashlib.sha256(archive.read_bytes()).hexdigest() + "  " + archive.name + "\n"
 
 
 (output / "SHA256SUMS").write_text(
-    package("Linux", "x86_64-unknown-linux-gnu")
-    + package("Windows", "x86_64-pc-windows-gnullvm")
+    package("Linux") + package("Windows")
 )

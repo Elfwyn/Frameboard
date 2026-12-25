@@ -1,0 +1,189 @@
+{
+  "files": {
+    "Apache-2.0.txt": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sources": [
+        "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ]
+    },
+    "MIT.txt": {
+      "sha256": "6d7c9e9d7d12c8d3753bdb24417b84819ba4d6c2f025c37948113d86dc81eef9",
+      "sources": [
+        "https://raw.githubusercontent.com/spdx/license-list-data/v3.26.0/text/MIT.txt"
+      ]
+    },
+    "MPL-2.0.txt": {
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "sources": [
+        "https://www.mozilla.org/media/MPL/2.0/index.815ca599c9df.txt"
+      ]
+    },
+    "Symphonia-LICENSE.txt": {
+      "sha256": "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30",
+      "sources": [
+        "https://github.com/pdeljanov/Symphonia/blob/6d533f26150953a882a6a111ebd13f0abf7129d5/LICENSE"
+      ]
+    },
+    "dlopen2-LICENSE.txt": {
+      "sha256": "39fa265207450e77c62e90c5594a06c085b655d8374c7ced4bf7894b6bd95dd2",
+      "sources": [
+        "https://github.com/OpenByteDev/dlopen2/blob/cc80e4a0a90d499b677fdf7743699b4b3a43a989/LICENSE"
+      ]
+    },
+    "include_dir-LICENSE.txt": {
+      "sha256": "9369f62987b3a116111f2edfdc4cc72633e44ddc94d5d0c68659cf537b76a31f",
+      "sources": [
+        "https://github.com/Michael-F-Bryan/include_dir/blob/d742c6fffce99ee89da91b934e7ce6fb2a82680c/LICENSE"
+      ]
+    },
+    "libappindicator-rs-LICENSE-APACHE.txt": {
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "sources": [
+        "https://github.com/tauri-apps/libappindicator-rs/blob/eafd1e3682a1247f595410266091e9684021cb6f/LICENSE-APACHE"
+      ]
+    },
+    "libappindicator-rs-LICENSE-MIT.txt": {
+      "sha256": "eb227437252b2a7a9c1fc342c93ade1f3d7ce38cc6dd754f613db07d53ceff0b",
+      "sources": [
+        "https://github.com/tauri-apps/libappindicator-rs/blob/eafd1e3682a1247f595410266091e9684021cb6f/LICENSE-MIT"
+      ]
+    },
+    "rust-alloc-no-stdlib-LICENSE.txt": {
+      "sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae",
+      "sources": [
+        "https://github.com/dropbox/rust-alloc-no-stdlib/blob/0a81fd6928ea3b33c8cd484aa4575d50ffb98012/LICENSE"
+      ]
+    },
+    "sample-LICENSE-APACHE.txt": {
+      "sha256": "756c8d2ab2dc24f256e1455b5f03937f4933d83d7bc9f2d55009fc962377d512",
+      "sources": [
+        "https://github.com/rustaudio/sample/blob/97c3bb9b2363c0b46ac1633858bf1054fd02a980/LICENSE-APACHE"
+      ]
+    },
+    "sample-LICENSE-MIT.txt": {
+      "sha256": "b1d6df41ed3aa96806e74c729444d7c121d90e6660a6aed01d298e03fde475a0",
+      "sources": [
+        "https://github.com/rustaudio/sample/blob/97c3bb9b2363c0b46ac1633858bf1054fd02a980/LICENSE-MIT"
+      ]
+    },
+    "tauri-LICENSE-APACHE-2.0.txt": {
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "sources": [
+        "https://github.com/tauri-apps/tauri/blob/9319e539f34237035cb4693bed9246660bc0a926/LICENSE-APACHE-2.0"
+      ]
+    },
+    "tauri-LICENSE-MIT.txt": {
+      "sha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d",
+      "sources": [
+        "https://github.com/tauri-apps/tauri/blob/9319e539f34237035cb4693bed9246660bc0a926/LICENSE-MIT"
+      ]
+    },
+    "tauri-LICENSE.spdx.txt": {
+      "sha256": "5e834fe9788c524210deda859c46a550ffa5aa0cba9ea0572f0d81120e97c008",
+      "sources": [
+        "https://github.com/tauri-apps/tauri/blob/9319e539f34237035cb4693bed9246660bc0a926/LICENSE.spdx"
+      ]
+    },
+    "vue-devtools-LICENSE.txt": {
+      "sha256": "050bbca6960784db52ff387271bf2ecc5cbed7cf8581b415d528a6ecb6585015",
+      "sources": [
+        "https://github.com/vuejs/vue-devtools/blob/df6ab6bb7791a7a525a97990de73b3ea5e9a1941/LICENSE"
+      ]
+    },
+    "webview2-rs-LICENSE.txt": {
+      "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73",
+      "sources": [
+        "https://github.com/wravery/webview2-rs/blob/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE",
+        "https://github.com/wravery/webview2-rs/blob/dffa41a8a46d3f5565eefbff2de57d38d399f158/LICENSE"
+      ]
+    }
+  },
+  "packages": {
+    "@vue/devtools-api@6.6.4": [
+      "vue-devtools-LICENSE.txt"
+    ],
+    "alloc-stdlib@0.3.0": [
+      "rust-alloc-no-stdlib-LICENSE.txt"
+    ],
+    "dasp_sample@0.11.0": [
+      "sample-LICENSE-APACHE.txt",
+      "sample-LICENSE-MIT.txt",
+      "Apache-2.0.txt"
+    ],
+    "dijkstrajs@1.0.3": [
+      "MIT.txt"
+    ],
+    "dlopen2@0.8.2": [
+      "dlopen2-LICENSE.txt"
+    ],
+    "dlopen2_derive@0.4.3": [
+      "dlopen2-LICENSE.txt"
+    ],
+    "include_dir@0.7.4": [
+      "include_dir-LICENSE.txt"
+    ],
+    "include_dir_macros@0.7.4": [
+      "include_dir-LICENSE.txt"
+    ],
+    "libappindicator-sys@0.9.0": [
+      "libappindicator-rs-LICENSE-APACHE.txt",
+      "libappindicator-rs-LICENSE-MIT.txt"
+    ],
+    "selectors@0.38.0": [
+      "MPL-2.0.txt"
+    ],
+    "symphonia-bundle-flac@0.5.5": [
+      "Symphonia-LICENSE.txt"
+    ],
+    "symphonia-bundle-mp3@0.5.5": [
+      "Symphonia-LICENSE.txt"
+    ],
+    "symphonia-codec-aac@0.5.5": [
+      "Symphonia-LICENSE.txt"
+    ],
+    "symphonia-codec-alac@0.5.5": [
+      "Symphonia-LICENSE.txt"
+    ],
+    "symphonia-codec-pcm@0.5.5": [
+      "Symphonia-LICENSE.txt"
+    ],
+    "symphonia-codec-vorbis@0.5.5": [
+      "Symphonia-LICENSE.txt"
+    ],
+    "symphonia-core@0.5.5": [
+      "Symphonia-LICENSE.txt"
+    ],
+    "symphonia-format-isomp4@0.5.5": [
+      "Symphonia-LICENSE.txt"
+    ],
+    "symphonia-format-ogg@0.5.5": [
+      "Symphonia-LICENSE.txt"
+    ],
+    "symphonia-format-riff@0.5.5": [
+      "Symphonia-LICENSE.txt"
+    ],
+    "symphonia-metadata@0.5.5": [
+      "Symphonia-LICENSE.txt"
+    ],
+    "symphonia-utils-xiph@0.5.5": [
+      "Symphonia-LICENSE.txt"
+    ],
+    "symphonia@0.5.5": [
+      "Symphonia-LICENSE.txt"
+    ],
+    "tauri-plugin@2.7.4": [
+      "tauri-LICENSE-APACHE-2.0.txt",
+      "tauri-LICENSE-MIT.txt",
+      "tauri-LICENSE.spdx.txt"
+    ],
+    "webview2-com-macros@0.8.1": [
+      "webview2-rs-LICENSE.txt"
+    ],
+    "webview2-com-sys@0.39.1": [
+      "webview2-rs-LICENSE.txt"
+    ],
+    "webview2-com@0.39.1": [
+      "webview2-rs-LICENSE.txt"
+    ]
+  }
+}

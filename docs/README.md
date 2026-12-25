@@ -9,6 +9,7 @@
 | [Three tutorials · pp. 39–43](Frameboard-User-Guide.pdf#page=39) | [Drei Tutorials · S. 39–43](Frameboard-Handbuch.pdf#page=39) |
 | [Tablet, LAN port and timeouts · pp. 44–48](Frameboard-User-Guide.pdf#page=44) | [Tablet, LAN-Port und Zeitüberschreitungen · S. 44–48](Frameboard-Handbuch.pdf#page=44) |
 | [Example projects and practice files (ZIP)](Beispiele.zip) | [Beispielprojekte und Übungsdateien (ZIP)](Beispiele.zip) |
+| [Third-party licences and MPL sources](Third-party.md) | [Drittanbieterlizenzen und MPL-Quellen](Lizenzen.md) |
 | [Storyboard file format](File-format.md) | [Datenformat des Storyboards](Datenformat.md) |
 | [Building the packages and manuals](../tools/release/BUILD.en.md) | [Pakete und Handbücher erstellen](../tools/release/BUILD.md) |
 | [Artwork for “The Last Train”](Artwork.md) | [Zeichnungen für „Der letzte Zug“](Bildprompts.md) |

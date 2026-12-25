@@ -8,6 +8,8 @@ Look under **Assets** for the ready-to-run packages. The **Source code** archive
 
 [English user guide (PDF)](docs/Frameboard-User-Guide.pdf) · [Handbuch auf Deutsch (PDF)](docs/Frameboard-Handbuch.pdf) · [Examples (ZIP)](docs/Beispiele.zip)
 
+**For distribution** · Keep the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip) with the application. [Third-party notices](docs/Third-party.md)
+
 > **AI disclosure**
 >
 > This application was created entirely using artificial intelligence (AI).

@@ -2,6 +2,8 @@
 
 **English** · [Deutsch](Start.md) · [Documentation](README.md)
 
+**For distribution** · Keep the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip) with the application. [Third-party notices](Third-party.md)
+
 Sketch scenes, time cuts to music and export a storyboard PDF or clips for editing. This guide covers the startup instructions in both editions of the German [package README](../tools/release/README.txt).
 
 Download the [Windows x64 ZIP](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Windows-x64.zip) or [Linux x64 ZIP](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Linux-x64.zip) from [Assets](https://github.com/Elfwyn/Frameboard/releases/latest). Extract the entire archive. Keep the `tools` folder containing FFmpeg and FFprobe beside the program. You can run it without Node.js or Rust.

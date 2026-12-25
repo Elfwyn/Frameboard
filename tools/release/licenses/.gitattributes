@@ -1,0 +1,2 @@
+originals/*.txt -text -whitespace
+*.tsv text eol=lf

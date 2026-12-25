@@ -78,3 +78,9 @@ keine Netzwerkstreams öffnen. Im Ordner „Lizenzen/FFmpeg“ findest
 du die Quelltexte, die Bauanleitung und die Lizenzbedingungen
 (LGPL 2.1 oder neuer). Weitere Hinweise stehen im Ordner „Lizenzen“.
 Informationen zu FFmpeg findest du unter https://ffmpeg.org/.
+
+Wo finde ich die Drittanbietertexte und den MPL-Quellcode?
+---------------------------------------------------------------
+Öffne „Lizenzen/README.txt“. Die vollständigen Quellarchive der
+Rust-Pakete unter MPL 2.0 liegen in „Lizenzen/MPL“. Gib den
+gesamten Ordner „Lizenzen“ zusammen mit dem Programm weiter.

@@ -61,6 +61,14 @@ Führe diesen Block in einer eigenen sauberen Kopie der Quellen mit eigenem `npm
 )
 ```
 
+## Wie prüfe ich die Drittanbietertexte?
+
+Verwende Python ab 3.11 und den unveränderten Cargo-Registry-Cache mit den .crate-Archiven. Der Generator sucht die Dokumentation der Rust-Standardbibliothek in `$(rustc --print sysroot)/share/doc/rust`. Falls nötig, setze `RUST_DOCS` auf das entsprechende Verzeichnis derselben Toolchain. Für 0.1.4 wurden die offiziellen Dokumentationsdateien der Rust-Toolchain 1.100.1 verwendet.
+
+Nach einem Update erzeugst du nach beiden Befehlen für `cargo metadata` mit `python3 tools/release/third_party.py "$B" --candidate tmp/notice-review` zwei Prüflisten. Vergleiche beide TSV-Dateien mit `tools/release/licenses/`. Prüfe neue Versionen, Wahlmöglichkeiten, Urheberangaben, ergänzende Hinweise, Schrift- und Laufzeitlizenzen sowie Quellpflichten. Fehlende Originaltexte kommen mit Herkunft, Versionsbezug und SHA-256 in `originals/` und `supplements.json`. Erst nach der Prüfung übernimmst du die TSV-Dateien. Ein normaler Paketbau aktualisiert sie nie. Abweichende MPL-Quellen erfordern eine angepasste Beilage mit dem tatsächlich verwendeten Quelltext.
+
+Für die [Beilage 0.1.4](../../docs/Lizenzen.md) benötigst du beide unveränderten Original-ZIPs im Ordner `tmp/originals`. Erzeuge die Beilage mit dem geprüften Stand der Lizenzergänzung und `python3 tools/release/supplement_014.py "$B" tmp/originals output/supplement`. Der Befehl erzeugt ausschließlich die Beilage und deren Prüfsumme.
+
 ## Wie baue ich die Pakete für beide Systeme?
 
 Wechsle zurück in das ursprüngliche Arbeitsverzeichnis.
@@ -94,6 +102,7 @@ done
 cargo build --manifest-path src-tauri/Cargo.toml --locked --release --features tauri/custom-protocol
 cargo build --manifest-path src-tauri/Cargo.toml --locked --release --features tauri/custom-protocol --target x86_64-pc-windows-gnullvm
 python3 tools/release/package.py "$B"
+python3 tools/release/test_licenses.py "$B"
 python3 tools/release/guide_examples.py
 (cd output/release && sha256sum -c SHA256SUMS)
 ```

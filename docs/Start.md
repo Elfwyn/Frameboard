@@ -2,6 +2,8 @@
 
 [English](Getting-started.md) · **Deutsch** · [Dokumentation](README.md)
 
+**Zur Weitergabe** · Bewahre die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip) beim Programm auf. [Drittanbieterhinweise](Lizenzen.md)
+
 [Windows x64 (ZIP)](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Windows-x64.zip) · [Linux x64 (ZIP)](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Linux-x64.zip) · [Handbuch (PDF)](Frameboard-Handbuch.pdf) · [Beispiele (ZIP)](Beispiele.zip)
 
 Diese Seite fasst die [Begleittexte](../tools/release/README.txt) beider Pakete zusammen.

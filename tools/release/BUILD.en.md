@@ -61,6 +61,14 @@ Run the following block in a separate clean copy of the source with its own `npm
 )
 ```
 
+## How do I review third-party notices?
+
+Use Python 3.11 or later and the original Cargo registry cache with the .crate archives. The generator looks for the Rust standard library documentation under `$(rustc --print sysroot)/share/doc/rust`. Set `RUST_DOCS` to that directory from the matching toolchain if necessary. Version 0.1.4 uses the official Rust 1.100.1 distribution’s documentation.
+
+After an update, once both `cargo metadata` commands have run, generate two candidate inventories with `python3 tools/release/third_party.py "$B" --candidate tmp/notice-review`. Compare both TSVs against `tools/release/licenses/`. Review versions, licence alternatives, copyright, additional notices, font and runtime terms and source requirements. Record missing upstream texts under `originals/` with provenance, versions and SHA-256 in `supplements.json`. Adopt the TSVs only after review. Normal builds never update them. Modified MPL sources require an updated source distribution matching the build.
+
+To reproduce the [0.1.4 supplement](../../docs/Third-party.md), place the original unchanged ZIPs in `tmp/originals`. Use the reviewed licence update commit and run `python3 tools/release/supplement_014.py "$B" tmp/originals output/supplement`. This creates only the supplement and its checksum.
+
 ## How do I build the packages for both systems?
 
 Return to the original build directory. Use the same shell you used for the media tools. The scripts first create examples and screenshots. Generate the German handbook before building the app so both ZIPs contain the same text as the bundled PDF.
@@ -92,6 +100,7 @@ done
 cargo build --manifest-path src-tauri/Cargo.toml --locked --release --features tauri/custom-protocol
 cargo build --manifest-path src-tauri/Cargo.toml --locked --release --features tauri/custom-protocol --target x86_64-pc-windows-gnullvm
 python3 tools/release/package.py "$B"
+python3 tools/release/test_licenses.py "$B"
 python3 tools/release/guide_examples.py
 (cd output/release && sha256sum -c SHA256SUMS)
 ```
