@@ -1,0 +1,99 @@
+.edge-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 100%;
+}
+.edge-tabs .edge-tab {
+  min-height: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.edge-tabs .layers-tab {
+  background-color: #dbeae7;
+}
+.edge-tabs .layers-tab[aria-expanded='true'] {
+  background-color: #b6d6cc;
+}
+.gallery-drawer {
+  position: absolute;
+  right: 0;
+  top: 12px;
+  bottom: 48px;
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  z-index: 1;
+}
+.edge-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  writing-mode: vertical-rl;
+  padding: 12px 5px;
+  width: 34px;
+  font: 16px/1.35 var(--hand);
+  white-space: nowrap;
+  color: #33332e;
+  background: #fff3bd url(/grain.svg);
+  border: 1px solid #827a60;
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+}
+.edge-tab .q-icon {
+  writing-mode: horizontal-tb;
+  font-size: 19px;
+}
+.edge-tab[aria-expanded='true'] {
+  background-color: #ffe797;
+}
+.gallery-strip {
+  height: 100%;
+  width: clamp(162px, 17vw, 244px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  background: var(--paper) url(/grain.svg);
+  border: 1px solid var(--rule);
+  box-shadow: -4px 4px 13px #32291226;
+  scrollbar-width: thin;
+}
+.gallery-strip button {
+  display: block;
+  width: 100%;
+  position: relative;
+  border: 1px solid #b5b3aa;
+}
+.gallery-strip button + button {
+  margin-top: 10px;
+}
+.gallery-strip button:hover,
+.gallery-strip button:focus-visible,
+.gallery-strip button[aria-pressed='true'] {
+  outline: 2px solid var(--red);
+  outline-offset: -1px;
+  background: #fff4cf;
+}
+.gallery-strip img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+}
+.gallery-strip span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 3px 5px;
+}
+.gallery-strip .selected {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  background: var(--red);
+  color: white;
+  font-size: 18px;
+  border-radius: 50%;
+}

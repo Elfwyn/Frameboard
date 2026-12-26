@@ -1,0 +1,60 @@
+[
+  "Wie passe ich Szenen an Musik an?",
+  [
+    [
+      "rhythm",
+      "Wie setze ich Taktmarken?",
+      "Wähle im Menü „Frameboard“ den Befehl „Musikspur laden …“ und öffne ein Lied. Klicke dann neben der Musikspur auf „Rhythmus“. Unten siehst du die Szenen zur Musik.",
+      [
+        ["figure", [["rhythmus", [0, 0.12, 1, 0.9]]], 180, "Die Wellenform zeigt die Musik über den Szenen. Du kannst auch mitten in einer Szene eine Marke setzen.", []],
+        ["rows", ["Zoom und Ausschnitt", "Drehe das Mausrad, um die Stelle unter dem Zeiger zu vergrößern. Ziehe in der Übersicht oder auf einer freien Fläche, um den Ausschnitt zu verschieben. Mit „Ganzes Lied“ siehst du wieder alles."], ["Abspielkopf", "Klicke mit der rechten Maustaste an die Stelle, die du hören möchtest. Mit der Leertaste startest und stoppst du die Wiedergabe."], ["M · Marke setzen", "Drücke M, sobald du den Schlag hörst. In der Pause setzt du mit M eine Marke unter dem Mauszeiger. Liegt der Zeiger außerhalb der Welle, zählt die aktuelle Abspielposition."], ["Marke verschieben", "Ziehe eine Marke an die gewünschte Stelle. Mit Esc brichst du das Verschieben ab. Um eine Marke zu löschen, klicke sie an und drücke Entf oder die Rücktaste."], ["R · Probehören", "Mit R hörst du je 0,75 Sekunden vor und nach der Stelle unter dem Mauszeiger. Liegt er außerhalb der Welle, hörst du die gewählte Marke oder die aktuelle Abspielposition."]],
+        ["cross", ["Wie lade ich Musik und füge Liedtext ein?", "music"]]
+      ],
+      ["Wie korrigiere ich eine Marke ganz genau?", "Wähle eine Marke aus. Mit der linken oder rechten Pfeiltaste verschiebst du sie um 0,01 Sekunden, mit Umschalt um 0,10 Sekunden. Ohne Auswahl änderst du die Abspielposition. Die Schnitte bleiben dabei unverändert.", "cuts"]
+    ],
+    [
+      "music",
+      "Wie füge ich Musik und Liedtext ein?",
+      "Wähle im Reiter „Musikspur“ oder im Menü „Frameboard“ den Befehl „Musikspur laden …“. Du kannst auch eine Musikdatei auf das Storyboard ziehen.",
+      [
+        ["figure", [["musik", [0.05, 0.18, 0.95, 0.72]]], 203, "Der Regler oben und die rote Linie in der Szene zeigen dieselbe Stelle im Lied an.", []],
+        ["rows", ["Zeitdarstellung", "Sobald du das erste Lied lädst, siehst du die Spalten „Musikspur“ und „Lyrics“. Die rote Linie wandert in jeder Szene von oben nach unten. In der Mitte der Zeile ist die Hälfte der Szene vorbei."], ["Wiedergabe im Blatt", "Klicke in die Wellenform, um eine Stelle auszuwählen. Ein Doppelklick startet dort die Musik. In der Musikspalte kannst du mit den Pfeiltasten nach oben und unten die Position um 0,05 Sekunden ändern. Drücke die Eingabetaste zum Abspielen."], ["Lyrics", "Schreibe den passenden Teil des Liedtextes in die Spalte „Lyrics“. Wenn du die Szene verschiebst, wandert der Text mit. Klicke auf den Namen der Musikspur, um beide Spalten wieder einzublenden."], ["Spurmenü", "Öffne das Menü neben dem Namen der Musikspur. Hier kannst du zum Anfang springen, das Lied ersetzen oder es entfernen. Wenn du ein neues Lied lädst, gehen die bisherigen Taktmarken verloren."]]
+      ],
+      ["Welche Audiodateien kann ich laden?", "Du kannst Dateien bis 70 MB in den Formaten MP3, M4A, AAC, FLAC, WAV, Ogg Vorbis, Opus, AIFF und WMA laden. Auch die Länge ist begrenzt. Bei einer Stereoaufnahme mit 44,1 kHz sind es etwa 25 Minuten.", null]
+    ],
+    [
+      "beats",
+      "Wie finde ich den Takt eines Liedes?",
+      "Klicke auf „Rhythmus vorschlagen“. Frameboard zeigt dir, an welchen Stellen die Schläge des Liedes liegen könnten. Höre dir die Vorschläge an, bevor du sie übernimmst.",
+      [
+        ["figure", [["vorschlag", [0, 0.48, 1, 1]]], 177, "Die gestrichelten Linien zeigen mögliche Taktmarken. Unter der Wellenform passt du die Vorschläge an.", []],
+        ["rows", ["Tempo in BPM", "Das Tempo wird in Schlägen pro Minute angegeben. Die Abkürzung dafür ist BPM. Bei 120 BPM hörst du alle 0,5 Sekunden einen Schlag. Du kannst den geschätzten Wert ändern."], ["Abstand", "Wähle jeden Schlag oder jeden zweiten, vierten oder achten Schlag. Wenn du bei 120 BPM jeden vierten Schlag wählst, siehst du alle zwei Sekunden einen Vorschlag."], ["Bezugspunkt", "Markiere einen deutlichen Schlag und wähle „An Auswahl ausrichten“. Die Vorschläge richten sich nun nach dieser Marke. Mit „Automatisch ausrichten“ überlässt du die Wahl wieder der App."], ["Einzelne Marke", "Bewege den Mauszeiger auf eine Linie und drücke R, um die Stelle zu hören. Pausiere die Wiedergabe und drücke M, um dort eine Marke zu setzen."], ["Mehrere Marken", "Mit „Nur an Schnitten“ suchst du für jeden Schnitt einen Schlag im Abstand von höchstens einer halben Sekunde. Klicke auf „Marken übernehmen“, um die angezeigten Vorschläge hinzuzufügen. Deine eigenen Marken bleiben erhalten."]]
+      ],
+      ["Was mache ich, wenn das Tempo wechselt?", "Wenn das Lied schneller oder langsamer wird, passen die Abstände vielleicht nicht mehr. Auch leise Akkordwechsel sind in der Wellenform schwer zu erkennen. Höre dir die Stelle an und setze die Marke von Hand.", "rhythm"]
+    ],
+    [
+      "cuts",
+      "Wie schneide ich im Takt?",
+      "Eine Taktmarke allein verändert dein Storyboard noch nicht. Entscheide zuerst, ob du vorhandene Schnitte verschieben, Szenen teilen oder ganz neu beginnen möchtest.",
+      [
+        ["figure", [["tutorial-cut", [0.024, 0.71, 0.976, 1]]], 103, "Die Marke liegt bei 3,50 Sekunden. Mit „Szenen teilen · 1“ würdest du einen zusätzlichen Schnitt einfügen.", []],
+        ["wide", "Wie verschiebe ich vorhandene Schnitte?", "Wähle „Schnitte ausrichten“. Frameboard verschiebt vorhandene Schnitte um höchstens eine halbe Sekunde zur nächsten passenden Marke. Im Beispiel wandert der Schnitt von 3,00 auf 3,50 Sekunden. Die Zahl der Szenen und die Gesamtdauer bleiben gleich."],
+        ["wide", "Wie füge ich neue Schnitte ein?", "Wähle „Szenen teilen“. Frameboard teilt die Szene an jeder Marke. Alle Teile behalten Bild und Notizen. Liedtext und Dialog stehen im ersten Teil. Der letzte Teil behält den Übergang. Prüfe danach die Vorschau, denn Kamerafahrten beginnen in jedem Teil neu."],
+        ["wide", "Wie beginne ich mit leeren Szenen?", "Sichere zuerst dein Projekt. Wenn du „Neue Szenen“ bestätigst, ersetzt Frameboard alle Szenen samt Texten und schwarzem Vorlauf. Fünf Marken zwischen Anfang und Ende des Liedes ergeben sechs leere Szenen. Musik, Marken und Galerie bleiben erhalten."],
+        ["rows", ["Rückgängig", "Mit Strg + Z nimmst du die letzte Änderung zurück. Über „Projekt öffnen“ kannst du deine exportierte Kopie laden."], ["Marken löschen", "Mit „Alle Marken löschen“ entfernst du nur die Marken. Die Szenen und ihre Schnittzeiten bleiben erhalten."]]
+      ],
+      ["Warum kann ich „Schnitte ausrichten“ nicht anklicken?", "Der Befehl bleibt grau, wenn sich kein Schnitt verschieben würde. Vielleicht liegen die Marken bereits auf den Schnitten oder sie sind zu weit entfernt. Prüfe auch, ob du mindestens zwei Szenen hast.", "cutExercise"]
+    ],
+    [
+      "study",
+      "Wann soll das Bild wechseln?",
+      "Ein Schlag im Lied muss keinen Bildwechsel auslösen. Im folgenden Beispiel hörst du fünf deutliche Schläge, doch das Bild wechselt nur dreimal.",
+      [
+        ["scheme", "Wie verteilen sich fünf Marken und drei Schnitte auf 18 Sekunden?", [["Szenen", [[0, 0.25, "Totale", 0], [0.25, 0.4722222222222222, "Blick", 1], [0.4722222222222222, 0.6666666666666666, "Ticket", 2], [0.6666666666666666, 1, "Zug", 0]]], ["Hintergrund", [[0, 0.6666666666666666, "Bahnsteig", 3], [0.6666666666666666, 1, "Einfahrt", 1]]]], [[0, "0"], [0.25, "4,5"], [0.4722222222222222, "8,5"], [0.6666666666666666, "12"], [0.7777777777777778, "14"], [0.8888888888888888, "16"], [1, "18 s"]]],
+        ["rows", ["Akzente ohne Schnitt", "Nach 4,5 Sekunden wechselt das Bild zum ersten Mal. Weitere Schnitte folgen nach 8,5 und 12 Sekunden. Bei den Schlägen nach 14 und 16 Sekunden siehst du weiter die letzte Szene."], ["Durchgehendes Bild", "Zwölf Sekunden lang siehst du denselben Hintergrund. Bei den ersten beiden Schnitten wechselt nur das Motiv im kleinen Fenster."]],
+        ["aside", "bereich", 222, 181, null, [["Wie bleibt der Hintergrund gleich?", "Wähle „Szenen im Fenster, Bildquelle als Hintergrund“. Wenn du die Option ausschaltest, bleibt stattdessen das Bild im kleinen Fenster gleich und der Hintergrund wechselt."], ["Wann endet die Bildspur?", "Wähle unter „Bis einschließlich Szene“ die letzte Szene aus, in der du das Bild sehen möchtest. In der Vorschau kannst du mehrere Szenen vergleichen."]]]
+      ],
+      ["Was ändert sich, wenn eine Szene länger wird?", "Verlängerst du eine Szene, verschiebt sich der nächste Bildwechsel nach hinten. Die Taktmarke bleibt an derselben Stelle im Lied. Die gemeinsame Bildspur verlängert sich mit der Szene.", "spans"]
+    ]
+  ]
+]

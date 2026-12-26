@@ -1,0 +1,46 @@
+[
+  "Wie sammle ich Bilder?",
+  [
+    [
+      "gallery",
+      "Wie sammle ich Bilder in der Galerie?",
+      "Öffne im Storyboard die „Konzeptgalerie“. Hier sammelst du Bilddateien, Einzelbilder aus Videos und fertige Szenen als Standbilder für dein Projekt.",
+      [
+        ["figure", [["galerie", [0, 0.17, 1, 0.801]]], 215, "Die Zahlen unter den Bildern geben ihre Reihenfolge in der Galerie an.", []],
+        ["rows", ["Hinzufügen", "Wähle „Bilder hinzufügen“, ziehe Dateien in die Galerie oder füge Bilder aus der Zwischenablage ein. Jede PNG-, JPEG- oder WebP-Datei darf bis zu 20 MB groß sein."], ["Auswahl", "Klicke auf den Kreis an der Kachel, um das Bild für die Befehle im Menüband auszuwählen. Gib dem Bild unter der Kachel einen Namen, an dem du es später wiedererkennst."], ["Großansicht", "Klicke auf das Bild, um es zu vergrößern. Mit den Pfeiltasten wechselst du zum nächsten oder vorherigen Bild. Mit Esc oder einem weiteren Klick schließt du die Ansicht."], ["Verwendung", "Klicke mit der rechten Maustaste auf die Kachel. Wähle „In Szene einsetzen“ und dann die Zielszene. Notizen und Ebenen bleiben erhalten. „Als neue Szene einfügen“ hängt eine Zeile an. Beide Befehle bringen dich zurück zum Storyboard."], ["Entfernen", "Mit „Aus Galerie entfernen“ löschst du die Kachel. Wenn du das Bild schon in einer Szene verwendest, bleibt es dort erhalten."]]
+      ],
+      ["Wie vermeide ich eine leere erste Szene?", "Ein neues Storyboard hat schon eine Zeile. Wähle für das erste Bild „In Szene einsetzen“ und dann „01 · Ohne Titel“. Öffne die Galerie erneut. Wähle erst beim zweiten Bild „Als neue Szene einfügen“.", "firstPictures"]
+    ],
+    [
+      "import",
+      "Wie öffne ich ein Video?",
+      "Wähle in der Konzeptgalerie „Video importieren“ und öffne die gewünschte Datei. Unter dem großen Vorschaubild siehst du einen Filmstreifen und die Zeitleiste.",
+      [
+        ["figure", [["video", "fit"]], 262, "Die Dreiecke auf der Zeitleiste zeigen dir, wo die Kapitel aus dem Kapitelmenü beginnen.", []],
+        ["rows", ["Einzeldatei", "Frameboard ermittelt zuerst, wann die einzelnen Bilder im Video erscheinen. Danach siehst du die Vorschau. Bei großen Dateien auf einem Netzlaufwerk kann das etwas dauern."], ["Ordner", "Klicke auf das Ordnersymbol und wähle den Ordner mit deinen Videos aus. Du kannst nach Dateinamen oder Unterordnern suchen. Das Ordnersymbol oben links bringt dich zurück zur Liste."], ["Kapitel", "Im Kapitelmenü siehst du die Nummer, den Titel und die Startzeit jedes Kapitels. Wähle ein Kapitel, um zum ersten Bild zu springen. Mit den Tasten Bild auf und Bild ab wechselst du das Kapitel."], ["Ohne Kapitel", "Wenn dein Video keine Kapitel hat, kannst du die gewünschte Stelle über die Zeitleiste, den Filmstreifen oder die Eingabefelder suchen."]]
+      ],
+      ["Wie öffne ich Videos von einem Netzlaufwerk?", "Wenn die Videos auf einem Netzwerkspeicher liegen, öffne den freigegebenen Ordner zuerst im Dateimanager. Frameboard braucht Zugriff auf die Dateien. Die Webadresse des Medienservers reicht dafür nicht aus.", "errors"]
+    ],
+    [
+      "mark",
+      "Wie speichere ich ein Videobild?",
+      "Wenn du ein Einzelbild aus einem Video speicherst, merkt sich Frameboard auch die Stelle im Original. Diese Verbindung heißt Videomarke.",
+      [
+        ["figure", [["video", [0, 0.717, 1, 1]]], 96, "Auf dem Filmstreifen hat das erste Bild die Nummer 1. Auf der Zeitleiste beginnt das Video bei 0 Sekunden.", []],
+        ["rows", ["Position", "Klicke auf die Zeitleiste oder ziehe den Zeiger darüber. Das Video hält an der gewählten Stelle an. Du kannst auch direkt auf ein Bild im Filmstreifen klicken."], ["Wiedergabe", "Drücke K oder klicke auf das große Bild, um das Video zu starten oder anzuhalten. Du hörst die erste verfügbare Tonspur des Videos. Die Musik im Storyboard bleibt unverändert."], ["Einzelbild", "Mit dem Mausrad oder den Pfeiltasten wechselst du zum benachbarten Bild. Halte Umschalt gedrückt, um zehn Bilder zu springen. Pos1 zeigt das erste und Ende das letzte Bild."], ["Direkteingabe", "Gib eine Zeit oder eine Bildnummer ein und drücke die Eingabetaste. Bei Videos mit wechselnder Bildrate können einzelne Bilder unterschiedlich lange zu sehen sein."]],
+        ["aside", "video-karte", 172, 152, null, [["Wie übernehme ich das Bild in die Galerie?", "Drücke die Leertaste oder klicke auf „In Galerie übernehmen“. Frameboard speichert das Bild als PNG in der ursprünglichen Auflösung. Du kannst gleich weitere Bilder auswählen. Mit Esc kehrst du zur Galerie zurück."]]]
+      ],
+      ["Was zeigt die Filmklappe an?", "Die Filmklappe zeigt dir, aus welcher Datei das Bild stammt. Im Hinweis findest du Bildnummer, Zeit und gegebenenfalls Kapitel und Unterordner. Diese Angaben bleiben erhalten, wenn du die Kachel umbenennst.", "four"]
+    ],
+    [
+      "four",
+      "Woher stammen meine Videobilder?",
+      "Dein Projekt enthält die gespeicherten Einzelbilder. Die Videos bleiben dort, wo du sie geöffnet hast. Jede Ebene kann ein Bild aus einem anderen Video zeigen.",
+      [
+        ["figure", [["vier-frames", null]], 232, "Die beiden freigestellten Figuren und die beiden Bildfenster haben jeweils eine eigene Videomarke.", []],
+        ["rows", ["Quelle finden", "Klicke mit der rechten Maustaste auf die Kachel und wähle „Im Quellvideo finden …“. Wähle die Datei aus. Frameboard prüft Name und Größe und springt zum gespeicherten Bild."], ["Standbild", "Auch wenn du das Originalvideo gerade nicht zur Hand hast, kannst du das gespeicherte Bild zuschneiden und im Storyboard verschieben."], ["Originalwiedergabe", "Wenn du in der Vorschau „Originalvideos“ einschaltest, beginnt jeder Ausschnitt an seiner Videomarke. Wann du ihn siehst, hängt vom Zeitfenster seiner Ebene ab."], ["Schnittexport", "Verwendest du dasselbe Video mehrmals, findest du jeden Ausschnitt einzeln in der Schnittliste. So können aus einem Video mehrere Dateien für den Schnitt entstehen."]]
+      ],
+      ["Welche Dateien gebe ich weiter?", "Gib die Projektdatei und die unveränderten Videos weiter. Die Projektdatei allein reicht aus, um die Standbilder zu bearbeiten. Für bewegte Bilder und den Export der Clips braucht Frameboard die Originale.", "originals"]
+    ]
+  ]
+]

@@ -1,0 +1,59 @@
+[
+  "Wie bearbeite ich ein Bild?",
+  [
+    [
+      "editor",
+      "Wie bearbeite ich ein Szenenbild?",
+      "Klicke im Storyboard auf ein Szenenbild. Im Bildeditor siehst du das Bild mit seinen Ebenen und Regiezeichen. Du kannst deine Änderungen ausprobieren, bevor du sie speicherst.",
+      [
+        ["figure", [["entwurf", [0, 0.54, 1, 1]]], 142, "Unten rechts kannst du Änderungen zurücknehmen, den Entwurf verwerfen oder ihn übernehmen.", []],
+        ["rows", ["Auswahl", "Klicke auf eine Figur, eine Linie oder einen Rahmen. Mit V wechselst du in den Auswahlmodus und wieder zurück. Mit Entf löschst du das ausgewählte Element, sofern es nicht gesperrt ist."], ["Werkzeuge", "Klicke mit der rechten Maustaste auf ein Motiv, um die passenden Befehle zu sehen. Auch das Menüband passt sich deiner Auswahl an. Rechts öffnest du die Galerie und die Ebenenliste."], ["Ansicht", "Drehe das Mausrad, um ein Detail zu vergrößern. Halte beim Ziehen die Leertaste oder die mittlere Maustaste gedrückt, um die Ansicht zu verschieben. Mit 0 siehst du wieder alles. Das Filmbild bleibt unverändert."], ["Vorschau", "Drücke R, um deinen Entwurf mit allen Bewegungen und Übergängen anzusehen. Mit Esc kehrst du zum Entwurf zurück."], ["Verlauf", "Die Pfeile unten nehmen Schritte zurück oder wiederholen sie. Über die Lasche „LAN“ bearbeitest du den Entwurf auch auf einem Tablet (Kapitel 9)."], ["Abschluss", "Klicke auf „Fertig“ oder drücke Strg + S, um alle Änderungen zu übernehmen. Das gilt auch für gemeinsame Ebenen. Mit „Abbrechen“ verwirfst du alle Änderungen seit dem Öffnen."]]
+      ],
+      ["Wann verwirft Esc meinen Entwurf?", "Esc beendet zuerst das aktuelle Werkzeug, hebt die Auswahl auf oder setzt die Vergrößerung zurück. Wenn kein solcher Schritt mehr offen ist, schließt Esc den Bildeditor. Dabei gehen ungespeicherte Änderungen verloren.", "keys"]
+    ],
+    [
+      "look",
+      "Wie ändere ich Größe und Deckkraft?",
+      "Wähle das Motiv aus. Im Menüband findest du die Regler unter „Ausgewählte Ebene“. Für das ganze Szenenbild klickst du mit der rechten Maustaste darauf und wählst „Bild anpassen“.",
+      [
+        ["aside", "bildwerte", 220, 237, null, [["Wie gebe ich einen Wert ein?", "Ziehe am Regler und beobachte die Vorschau. Du kannst auch eine Zahl mit einer Nachkommastelle eingeben. Bestätige mit der Eingabetaste oder Tab. Klicke im Dialog auf „Übernehmen“ und im Bildeditor auf „Fertig“."], ["Was bewirkt die Deckkraft?", "Bei 0 % verschwindet das Motiv. Bei 34,5 % siehst du das Bild dahinter durch das Motiv hindurch. Bei 100 % bleiben nur die Stellen durchsichtig, die schon im Original durchsichtig waren."]]],
+        ["figure", [["bildregler", null]], 92, "Die grünen Schaltflächen zeigen, in welche Richtung du die Figur gespiegelt hast.", []],
+        ["rows", ["Drehung", "Ziehe am runden Griff des grünen Rahmens, um die Figur zu drehen. Du kannst auch einen Winkel zwischen −180° und 180° eingeben. Die Figur dreht sich um ihre Mitte."], ["Größe", "Bei 100 % hat die freigestellte Figur ihre ursprüngliche Größe. Ziehe an einer Ecke oder am Regler, gib einen Prozentwert ein oder halte Alt gedrückt und drehe das Mausrad."], ["Spiegeln", "Mit dem oberen Knopf vertauschst du links und rechts. Mit dem unteren Knopf vertauschst du oben und unten. Du kannst beide Spiegelungen kombinieren."]]
+      ],
+      ["Wie stelle ich die ursprünglichen Werte wieder her?", "Der runde Pfeil setzt alle angezeigten Werte zurück. Mit Strg + Z nimmst du die letzte Eingabe oder die ganze Bewegung des Reglers zurück. Bei einer Bildspur gilt die Änderung für alle beteiligten Szenen.", null]
+    ],
+    [
+      "crop",
+      "Wie schneide ich ein Bild zu?",
+      "Klicke auf „Zeichnen oder Bild laden“ in einer leeren Szene. Klicke dann mit der rechten Maustaste auf die Zeichenfläche, wähle „Bild laden“ und öffne eine Bilddatei.",
+      [
+        ["figure", [["bahnsteig-clean", null], ["kanten", null]], 143, "Links siehst du die Skizze und rechts die Kantenzeichnung. Der rote Regiepfeil behält seine Farbe.", []],
+        ["rows", ["Bild einsetzen", "Du kannst die Datei auch in den Editor ziehen oder mit Strg + V einfügen. Über die gelbe Lasche öffnest du die Galerie. Ein Klick auf eine Kachel ersetzt das Szenenbild. Klicke zum Speichern auf „Fertig“."], ["Rahmen ausfüllen", "Klicke im Editor mit der rechten Maustaste auf das Bild. Wähle „Rahmen ausfüllen“, um es mittig einzupassen. Dabei können an den Rändern Bildteile wegfallen."], ["Bild zuschneiden", "Wähle per Rechtsklick „Bild zuschneiden“. Vergrößere das Bild mit dem Mausrad und ziehe es an die gewünschte Stelle. Bestätige mit der Eingabetaste oder brich mit Esc ab."], ["Ganzes Bild einpassen", "Mit diesem Befehl siehst du das ganze Bild. Wenn es ein anderes Seitenverhältnis als 16:9 hat, können freie Ränder entstehen."], ["Filter", "Mit „Graustufen“ entfernst du die Farbe. Mit „Kantenzeichnung“ betonst du die Umrisse. Mit „Original“ entfernst du den Filter. Der Ausschnitt bleibt dabei erhalten."]],
+        ["wide", "Was passiert, wenn ich das Bild ersetze?", "Für das neue Bild wählst du den Ausschnitt und den Filter neu. Die Regiezeichen und zusätzlichen Ebenen bleiben an ihren bisherigen Positionen."]
+      ],
+      ["Was passiert mit dem Originalvideo?", "Der Filter verändert nur das Standbild im Storyboard. In der Vorschau mit Originalvideos und im exportierten Clip siehst du die ursprünglichen Farben.", "originals"]
+    ],
+    [
+      "camera",
+      "Wie zeichne ich eine Kamerafahrt?",
+      "Öffne im Bildeditor mit einem Rechtsklick das Menü „Zeichnen & Regie“. Du kannst das Werkzeug auch wählen, indem du vor dem Zeichnen die passende Taste gedrückt hältst.",
+      [
+        ["figure", [["kamera", "fit"]], 198, "Der gestrichelte grüne Rahmen zeigt den Start und der durchgezogene das Ziel. Der blaue Pfeil ist eine Notiz.", []],
+        ["rows", ["Freihand und P", "Ziehe auf einer freien Fläche, um zu zeichnen. Drücke P, um über vorhandene Elemente zu malen. Unter „Stiftfarbe & Stärke“ wählst du den Stift für neue Linien. Mit „Farbe & Stärke“ änderst du die gewählte Linie. Der Film zeigt auch die Freihandlinien."], ["Hinweise", "Halte Alt gedrückt und ziehe einen blauen Hinweispfeil. Mit „Text einfügen“ schreibst du eine Notiz. Ein Doppelklick öffnet sie erneut. Beides bleibt in der Filmvorschau unsichtbar."], ["Umschalt + Ziehen", "Halte Umschalt gedrückt und zeichne einen roten Pfeil in die gewünschte Richtung. Wenn Frameboard die Vergrößerung automatisch wählt, hängt die Länge des Schwenks auch von der Pfeillänge ab."], ["Strg + Ziehen", "Halte Strg gedrückt und ziehe einen Rahmen um den Ausschnitt, den du am Ende sehen möchtest. Ohne Startrahmen beginnt die Fahrt mit dem ganzen Bild."], ["Strg + Umschalt", "Halte Strg und Umschalt gedrückt und ziehe den gestrichelten Startrahmen auf. Ohne Zielrahmen siehst du am Ende das ganze Bild. Für eine Fahrt ohne Zoom zeichnest du zwei gleich große Rahmen an verschiedenen Stellen."]]
+      ],
+      ["Wie ändere ich den Weg der Kamera?", "Ein Schwenkpfeil ersetzt vorhandene Kamerarahmen und umgekehrt. Ziehe am Rand, um einen Rahmen zu verschieben. Ziehe an den Griffen, um seine Größe zu ändern.", "cue"]
+    ],
+    [
+      "cue",
+      "Wie steuere ich die Kamerafahrt?",
+      "Zeichne zuerst einen Schwenkpfeil oder einen Kamerarahmen. Öffne dann mit einem Rechtsklick „Kamerafahrt & Timing“. Hier legst du fest, wann und wie sich die Kamera bewegt.",
+      [
+        ["aside", "timing", 195, 133, null, [["Wann bewegt sich die Kamera?", "Gib unter „Von“ und „Bis“ die Sekunden seit Beginn der Szene ein. Bis zum Start siehst du den ersten Ausschnitt. Nach der Fahrt bleibt der letzte Ausschnitt stehen. Mit „Bewegung umkehren“ wechselst du die Richtung."]]],
+        ["scheme", "Wie bewegt sich die Kamera in einer fünf Sekunden langen Szene?", [["Kamera", [[0, 0.2, "Halten", 3], [0.2, 0.8, "Fahrt", 0], [0.8, 1, "Halten", 3]]]], [[0, "0 s"], [0.2, "1 s"], [0.8, "4 s"], [1, "5 s"]]],
+        ["rows", ["Sanft", "Die Kamera startet langsam, erreicht in der Mitte die höchste Geschwindigkeit und bremst zum Ende hin ab."], ["Linear", "Die Kamera bewegt sich während der ganzen Fahrt gleich schnell."], ["Beschleunigen", "Die Kamera beginnt langsam und wird bis zum Ende schneller."], ["Abbremsen", "Die Kamera beginnt schnell und nähert sich dem Ziel langsam."]],
+        ["wide", "Wie schwenke ich ohne zusätzliche Vergrößerung?", "Wähle „Pfeilpunkte als Bildmitte“. Die Kamera zeigt zuerst die Stelle am Pfeilanfang in der Bildmitte und fährt dann zur Pfeilspitze. Die Vergrößerung bleibt gleich. Am Bildrand endet die Fahrt, sobald das Bild den Rahmen nicht mehr ausfüllen würde."]
+      ],
+      ["Wie bewege ich nur die Figur?", "Die Kamera bewegt das Szenenbild und die Freihandlinien zusammen. Soll sich nur die Figur bewegen, lege sie auf eine eigene Ebene und zeichne dort einen Bewegungspfeil.", "move"]
+    ]
+  ]
+]

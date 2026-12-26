@@ -1,0 +1,37 @@
+[
+  "Wie prüfe ich meinen Film?",
+  [
+    [
+      "preview",
+      "Wie starte ich die Vorschau?",
+      "In der Vorschau siehst du die Szenen mit den geplanten Kamerafahrten, Ebenen und Übergängen. Wenn du Musik geladen hast, hörst du sie passend zu den Bildern.",
+      [
+        ["figure", [["player", [0.0, 0.32, 1, 1]]], 233, "Die Schaltflächen unten wechseln die Szene. Der rote Regler steuert die Abspielposition.", []],
+        ["rows", ["Startposition", "Wenn du im Lied eine Stelle innerhalb des Storyboards gewählt hast, beginnt „Vorschau“ dort. Sonst beginnt sie von vorn. Um sicher von vorn zu starten, klicke auf die rote 01 und wähle „Ab hier abspielen“."], ["Entwurf", "Drücke im Bildeditor R, um deinen Entwurf vor dem Speichern anzusehen. Mit Esc kehrst du zum Entwurf zurück."], ["Wiedergabe", "Drücke die Leertaste oder klicke ins Bild, um die Wiedergabe anzuhalten oder fortzusetzen. Ziehe den roten Regler zur gewünschten Stelle. Mit den Pfeiltasten nach links und rechts wechselst du die Szene."], ["Vollbild", "Klicke unten rechts auf die Schaltfläche für das Vollbild. Mit Esc kehrst du zur Bearbeitung zurück."], ["Filminhalt", "Im Film siehst du deine Freihandlinien und die eingeblendeten Ebenen. Regiepfeile, Hinweise, Dialoge und Liedtexte helfen dir bei der Planung und bleiben im Film unsichtbar."]]
+      ],
+      ["Wann endet die Vorschau?", "Die Vorschau endet mit dem letzten Bild. Ist die Musik kürzer, läuft das Bild ohne Ton weiter. „Noch ohne Szene“ zeigt an, dass für den Rest des Liedes Bilder fehlen. Die Vorschau erzeugt keine Videodatei.", "share"]
+    ],
+    [
+      "transition",
+      "Wie blende ich zur nächsten Szene über?",
+      "Eine Blende beginnt in den letzten Sekunden der ersten Szene. Die nächste Szene beginnt zur geplanten Zeit. Die Gesamtdauer deines Films bleibt gleich.",
+      [
+        ["wide", "Wie wähle ich den Übergang und seine Dauer?", "Klicke unter der Szenendauer auf den Namen des Übergangs. Wähle im Bildeditor unter „Übergang“ die „Blendendauer“ und gib die Sekunden ein. Die Blende kann höchstens so lange dauern wie die Szene selbst."],
+        ["scheme", "Wann beginnt die Blende, wenn Bild A vier Sekunden dauert?", [["Zeile A", [[0, 0.64, "A allein", 0], [0.64, 0.8, "A + B", 4]]], ["Zeile B", [[0.8, 1, "B", 1]]]], [[0, "0 s"], [0.64, "3,20 s"], [0.8, "4 s"], [1, "5 s"]]],
+        ["rows", ["Schnitt", "Am Ende der Szene siehst du sofort das nächste Bild. Für diesen Wechsel fügt Frameboard beim Export kein zusätzliches Videomaterial hinzu."], ["Überblendung", "Bild B wird allmählich sichtbar. Endet Bild A nach vier Sekunden und dauert die Blende 0,80 Sekunden, siehst du Bild B ab Sekunde 3,20. Bei Sekunde 3,60 sind beide Bilder gleich stark zu sehen."], ["Schwarz oder Weiß", "Das erste Bild wird schwarz oder weiß, bevor das nächste erscheint. Am Ende des Films bleibt die gewählte Farbe stehen."], ["Wischen und Iris", "Beim Wischen erscheint das nächste Bild von links, von rechts oder schräg. Bei der Irisblende öffnet sich ein Kreis in der Bildmitte."], ["Schieben", "Beide Bilder verschieben sich gemeinsam nach links oder rechts."]],
+        ["wide", "Wie treffe ich mit der Blende einen Schlag im Lied?", "Bei einer Blende von 0,80 Sekunden siehst du beide Bilder nach 0,40 Sekunden gleich stark. Soll dieser Moment auf den Schlag bei Sekunde 4 fallen, beginne die nächste Szene bei Sekunde 4,40. Die Blende läuft dann von Sekunde 3,60 bis 4,40."]
+      ],
+      ["Was ist der Unterschied zur Einblendung einer Ebene?", "Eine Blende zwischen Szenen betrifft das ganze Bild. Wenn du nur eine Ebene einblendest, erscheint nur dieses Motiv nach und nach. Für Blenden enthält der exportierte Clip nach Möglichkeit zusätzliches Material.", "handles"]
+    ],
+    [
+      "originals",
+      "Wie sehe ich die Originalvideos?",
+      "Wenn ein sichtbares Bild eine Videomarke hat, erscheint in der Vorschau der Schalter „Originalvideos“. Schalte ihn ein, um statt der Standbilder die Videoausschnitte zu sehen.",
+      [
+        ["figure", [["originale", [0.0, 0, 1, 0.65]]], 231, "Der gelbe Schalter aktiviert die Videowiedergabe für das Szenenbild und die sichtbaren Videoebenen.", []],
+        ["rows", ["Verbindung", "Die aktuelle Szene beginnt erneut. Wähle das Originalvideo aus, falls Frameboard danach fragt. Beim Laden kann die Wiedergabe kurz anhalten, damit die Bilder der Ebenen zusammenpassen."], ["Einsatz", "Das Szenenbild beginnt an seiner Videomarke. Steht bei einer Ebene unter „Von“ der Wert 1,50, siehst du das markierte Bild nach 1,50 Sekunden. Während einer Blende kannst du schon frühere Bilder sehen."], ["Bild und Ton", "Die Vorschau zeigt die Originalfarben in geringerer Auflösung. Du hörst die Musik deines Storyboards. Wenn du den Ton des Videos hören möchtest, öffne es im Videoimport."], ["Masken", "Die Maske bewegt sich entlang des gezeichneten Pfeils. Wenn die Person im Video aus dem Umriss läuft, kannst du eine neue Szene beginnen und dort den Umriss anpassen."], ["Standbild", "Wenn Frameboard das Video nicht findet, siehst du das Bild aus der Galerie. Endet das Video vor der Szene, bleibt das letzte Videobild stehen."]]
+      ],
+      ["Wie lang wird der exportierte Clip?", "Für jede sichtbare Videoebene exportiert Frameboard einen Clip für die ganze Szene. Im Storyboard-PDF kannst du nachlesen, wann die Ebene erscheinen soll.", "clips"]
+    ]
+  ]
+]

@@ -1,0 +1,83 @@
+.rhythm {
+  position: fixed;
+  inset: var(--ribbon-height) 0 0;
+  z-index: 90;
+  overflow: auto;
+  background: #f6f5f0 url(/grain.svg);
+  color: #212b39;
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  --beat: #087668;
+  --mono: 'IBM Plex Mono', monospace;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rhythm :deep(.q-btn) {
+  padding: 6px 12px;
+  min-height: 34px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+.rhythm :deep(.q-btn--dense) {
+  padding: 4px 8px;
+}
+.rhythm :deep(.q-icon) {
+  font-size: 20px;
+}
+.mast {
+  padding: 10px 24px;
+  background: #fffefa;
+  border-bottom: 1px solid #d5d4cf;
+}
+.mast strong {
+  font-size: 17px;
+}
+.mast i {
+  height: 20px;
+  border-left: 1px solid #ccc;
+}
+.filename {
+  color: #626b78;
+  max-width: 35vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+small,
+.hints {
+  font-size: 12px;
+  color: #626b78;
+}
+.warn {
+  color: #bb2820;
+}
+.studio {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0 clamp(16px, 3vw, 54px) 18px;
+  min-height: min-content;
+}
+.transport {
+  padding: 15px 0;
+}
+.rhythm .play {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+.clock,
+.readout,
+.zoom {
+  font: 500 15px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.zoom {
+  font-size: 13px;
+  min-width: 50px;
+}

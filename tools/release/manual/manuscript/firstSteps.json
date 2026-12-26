@@ -1,0 +1,60 @@
+[
+  "Probiere die Tutorials aus!",
+  [
+    [
+      "firstSteps",
+      "Wie starte ich mein erstes Projekt?",
+      "Im ersten Tutorial erzählst du mit zwei Bildern eine kleine Geschichte. Jemand wartet am Bahnsteig. Dann fährt der Zug ein. In sechs Sekunden siehst du beides und hörst Musik dazu.",
+      [
+        ["steps", 1, [["Lege die drei Dateien bereit.", "Entpacke die ZIP-Datei für dein Betriebssystem vollständig. Öffne den Ordner „Beispiele“. Für die Übung brauchst du Bahnsteig.webp, Zug.webp und Taktspur.mp3. Du findest die drei Dateien auch im separaten Archiv Beispiele.zip."], ["Starte Frameboard.", "Öffne unter Windows die Datei Frameboard.exe. Unter Linux öffnest du im entpackten Ordner „Frameboard“ ein Terminal und gibst sh Start.sh ein. Beim ersten Start siehst du das Beispiel „Storyboard 01“ mit vier Szenen."]]],
+        ["steps", 3, [["Sichere deine bisherige Arbeit.", "Wenn du schon ein eigenes Storyboard begonnen hast, öffne links oben „Frameboard“ und wähle „Projekt exportieren“. Speichere die Datei, bevor du fortfährst. Wenn du das Menüband siehst, findest du den Befehl im Reiter „Projekt“."], ["Lege das Storyboard an.", "Wähle im Menü „Frameboard“ oder im Reiter „Projekt“ den Befehl „Neues Storyboard“ und bestätige mit „Neu anlegen“. Klicke oben auf „Ohne Titel“, schreibe „Am Bahnsteig“ und drücke die Eingabetaste."]]],
+        ["figure", [["tutorial-start", [0, 0, 1, 0.58]]], 193, "Nach Schritt 4 siehst du genau eine Szene. Das leere Bildfeld links ist für dein erstes Bild bestimmt.", []]
+      ],
+      ["Warum steht dort schon eine 01?", "Frameboard hat die erste Szene für dich angelegt. Lass die Zeile stehen. Im nächsten Schritt setzt du dort das Bild vom Bahnsteig ein.", "firstPictures"]
+    ],
+    [
+      "firstPictures",
+      "Wie verteile ich die beiden Bilder?",
+      "Setze das erste Tutorial mit der leeren Szene 01 fort. Für das erste Bild verwendest du die vorhandene Zeile. Erst das zweite Bild braucht eine neue Zeile.",
+      [
+        ["steps", 5, [["Öffne die beiden Bilder.", "Klicke oben auf „Konzeptgalerie“ und dann auf „Bilder hinzufügen“. Öffne Bahnsteig.webp aus dem Ordner „Beispiele“. Wiederhole den Vorgang mit Zug.webp. Jetzt siehst du beide Bilder in der Galerie."], ["Fülle die erste Szene.", "Klicke mit der rechten Maustaste auf das Bild „Bahnsteig“ und wähle „In Szene einsetzen“. Klicke in der Liste auf „01 · Ohne Titel“. Frameboard kehrt zum Storyboard zurück. In der ersten Zeile siehst du nun die wartende Person."]]],
+        ["figure", [["tutorial-gallery", [0.04, 0.18, 0.75, 0.53]]], 165, "Die 01 im aufgeklappten Menü bezeichnet die Zielszene. Die Nummern unter den Bildern gehören zur Galerie.", []],
+        ["steps", 7, [["Füge den Zug als zweite Szene hinzu.", "Öffne die „Konzeptgalerie“ erneut. Klicke mit der rechten Maustaste auf „Zug“ und wähle diesmal „Als neue Szene einfügen“. Du siehst jetzt zwei ausgefüllte Zeilen im Storyboard."], ["Prüfe die Dauer.", "Rechts unter „Dauer“ sollte in beiden Zeilen 3 s stehen. Um einen Wert zu ändern, klicke auf die Zahl, gib 3 ein und drücke die Eingabetaste. Oben steht jetzt bei „Länge“ der Wert 00:06."]]]
+      ],
+      ["Siehst du drei Zeilen statt zwei?", "Falls die erste Zeile leer ist und beide Bilder darunter stehen, klicke auf die rote 01. Wähle „Szene löschen“ und bestätige die Rückfrage. Prüfe danach, ob der Bahnsteig vor dem Zug erscheint.", "firstPreview"]
+    ],
+    [
+      "firstPreview",
+      "Wie höre ich Musik zu den Bildern?",
+      "Zum Abschluss des ersten Tutorials fügst du eine Tonspur hinzu. Du prüfst, wann der Zug ins Bild kommt, und speicherst eine Kopie für die nächsten Übungen.",
+      [
+        ["steps", 9, [["Lade die Tonspur.", "Öffne das Menü „Frameboard“ oder den Reiter „Musikspur“. Wähle „Musikspur laden …“ und öffne Taktspur.mp3 aus dem Ordner „Beispiele“. Über den Szenen erscheint ein Regler mit dem Dateinamen."]]],
+        ["figure", [["tutorial-two", [0.02, 0.16, 0.9, 0.695]]], 203, "Die Musikspur läuft durch beide Zeilen. Die zweite Szene beginnt nach drei Sekunden.", []],
+        ["steps", 10, [["Spiele die Geschichte von vorn ab.", "Klicke auf die rote 01 und wähle „Ab hier abspielen“. Du hörst gleichmäßige Schläge. Nach drei Sekunden wechselt das Bild vom Bahnsteig zum Zug. Mit Esc kehrst du zum Storyboard zurück."], ["Speichere eine Kopie zum Weiterarbeiten.", "Wähle im Menü „Frameboard“ oder im Reiter „Projekt“ den Befehl „Projekt exportieren“. Speichere die Datei als Am Bahnsteig.frameboard.json. Die Kopie enthält beide Bilder und die Musik."], ["Erstelle ein PDF zum Weitergeben.", "Wähle im selben Menü „Storyboard als PDF“ und öffne das gespeicherte PDF. Du siehst beide Szenen auf getrennten Seiten. Wer die Musik dazu hören möchte, braucht Frameboard und die Projektdatei."]]]
+      ],
+      ["Warum bleiben zwölf Sekunden Musik übrig?", "Die Tonspur dauert 18 Sekunden. Deine Vorschau endet nach sechs Sekunden mit dem letzten Bild. Der Hinweis „Noch ohne Szene“ zeigt, für wie viel Musik du weitere Bilder einplanen könntest.", "cutExercise"]
+    ],
+    [
+      "cutExercise",
+      "Wie kommt der Zug einen Schlag später?",
+      "Im zweiten Tutorial verschiebst du den Schnitt von 3,00 auf 3,50 Sekunden. Arbeite mit „Am Bahnsteig“ aus dem ersten Tutorial weiter. Die Gesamtdauer bleibt bei sechs Sekunden.",
+      [
+        ["steps", 1, [["Öffne die Musikspur in der Rhythmusansicht.", "Klicke neben Taktspur.mp3 auf „Rhythmus“. Lass die Musik angehalten. Unter der großen Wellenform siehst du die beiden Szenen. Die Grenze zwischen ihnen liegt bei drei Sekunden."], ["Markiere den nächsten Schlag.", "Bewege den Mauszeiger in der großen Wellenform zur ersten Spitze rechts von dieser Grenze. Drücke M. Lies unten die Zeit der Marke ab. Mit den Pfeiltasten nach links oder rechts korrigierst du die Zeit in Schritten von 0,01 Sekunden, bis dort 3,50 s steht."]]],
+        ["figure", [["tutorial-cut", [0.024, 0.43, 0.976, 1]]], 202, "Die orange Linie markiert den nächsten Schlag nach dem Bildwechsel. Unten steht die Zeit der Marke.", []],
+        ["steps", 3, [["Verschiebe den vorhandenen Schnitt.", "Klicke unten auf „Schnitte ausrichten“ und bestätige mit „Schnitte ausrichten“. Mit „Szenen teilen“ würdest du eine dritte Szene erzeugen. Drücke Esc, um zum Storyboard zurückzukehren."], ["Vergleiche das Ergebnis mit dem ersten Versuch.", "Die erste Szene dauert jetzt 3,5 Sekunden und die zweite 2,5 Sekunden. Klicke auf die rote 01 und wähle „Ab hier abspielen“. Der Zug erscheint einen Schlag später. Drücke Esc, um zur Bearbeitung zurückzukehren."]]]
+      ],
+      ["Warum ist „Schnitte ausrichten“ grau?", "Klicke auf die Marke und prüfe ihre Zeit. Bei 3,00 Sekunden liegt sie schon auf dem Schnitt. Bei 3,51 Sekunden ist sie zu weit entfernt. Stelle die Marke auf 3,50 Sekunden und versuche es erneut.", "cameraExercise"]
+    ],
+    [
+      "cameraExercise",
+      "Wie fahre ich auf die Person zu?",
+      "Im dritten Tutorial lenkst du den Blick auf die wartende Person. Du brauchst die erste Szene aus „Am Bahnsteig“. Die Übung gelingt auch ohne die Änderung aus Tutorial 2.",
+      [
+        ["steps", 1, [["Öffne den Bahnsteig im Bildeditor.", "Klicke in Szene 01 auf das Bild. Rechts steht die Person unter dem Dach. Die Kamera soll erst den ganzen Bahnsteig zeigen und dann auf den Kopf und den Oberkörper zufahren."], ["Zeichne den Zielrahmen.", "Halte Strg gedrückt. Setze links oberhalb des Kopfes an und ziehe mit gedrückter linker Maustaste nach rechts unten. Lass zuerst die Maustaste und dann Strg los. Der grüne Rahmen zeigt den letzten Ausschnitt der Fahrt."]]],
+        ["figure", [["tutorial-camera", "fit"]], 196, "Am Ende der Fahrt füllt der grün umrandete Ausschnitt das Bild aus. Der Rahmen selbst bleibt unsichtbar.", []],
+        ["steps", 3, [["Sieh dir die Bewegung an.", "Drücke R, um den Entwurf abzuspielen. Drücke während der Vorschau Esc, um in den Editor zurückzukehren. Fehlt ein Teil des Kopfes, ziehe den Rahmen am Rand nach oben. An den Ecken änderst du seine Größe."], ["Übernimm die Fahrt.", "Klicke auf „Fertig“ und warte auf „Gespeichert“. Wähle bei Szene 01 „Ab hier abspielen“. Erst nähert sich die Kamera der Person, dann siehst du den Zug."]]]
+      ],
+      ["Wie behältst du beide Fassungen?", "Wähle wieder „Projekt exportieren“. Speichere die neue Datei als Am Bahnsteig mit Kamera.frameboard.json. Öffnest du später die erste Kopie, siehst du die ursprüngliche Szene ohne Kamerafahrt.", "cue"]
+    ]
+  ]
+]

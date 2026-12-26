@@ -1,0 +1,127 @@
+@media (any-pointer: coarse) {
+  .editor:has(.touch-tools) .drawing {
+    max-width: calc(100% - 72px);
+  }
+}
+.editor {
+  grid-column: 1/-1;
+  width: min(100%, var(--sheet-width, 86vw));
+  position: sticky;
+  left: 0;
+  justify-self: start;
+  align-self: start;
+  padding: 12px 0 0;
+}
+.drawing {
+  width: min(
+    98%,
+    max(380px, (100dvh - var(--ribbon-height) - min(var(--row-height, 25dvh), 38dvh) - 87px) * 16 / 9)
+  );
+  margin: auto;
+}
+.editor:has(.gallery-drawer) .drawing {
+  max-width: calc(100% - 72px);
+}
+.editor {
+  --layers-width: clamp(236px, 21vw, 300px);
+}
+@media (min-width: 930px) {
+  .editor.layers-open {
+    padding-right: calc(var(--layers-width) + 35px);
+  }
+  .editor.layers-open .drawing {
+    max-width: 96%;
+  }
+}
+.drawing {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #fff;
+  outline: 1px solid var(--rule);
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+  mix-blend-mode: multiply;
+}
+.artwork {
+  position: absolute;
+  inset: 0;
+  transform-origin: top left;
+}
+.artwork img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.drawing.selecting:not(.creating, .grab, .moving) {
+  cursor: default;
+}
+.drawing.selecting:not(.creating, .grab, .moving) :deep(g[data-mark]:hover) {
+  filter: drop-shadow(0 0 3px #1872ef);
+}
+.drawing :deep(g[data-mark].selected-mark) {
+  filter: drop-shadow(0 0 2px white) drop-shadow(0 0 4px #1872ef) !important;
+}
+.drawing:not(.creating, .grab, .moving) :deep(g[data-pick]),
+.drawing:not(.creating, .grab, .moving) :deep(g[data-mark]) {
+  cursor: move;
+}
+.drawing:not(.creating, .grab, .moving) :deep(circle) {
+  cursor: crosshair;
+}
+.shared-window {
+  cursor: move;
+}
+.drawing :deep(circle[data-handle='scale']) {
+  cursor: nwse-resize !important;
+}
+.drawing :deep(circle[data-handle='rotate']) {
+  cursor: grab !important;
+}
+.drawing.turning {
+  cursor: grabbing !important;
+}
+.turn-angle {
+  pointer-events: none;
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: #13564f;
+  color: white;
+  font: 600 16px / 1.4 sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.drawing.cropping::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, transparent calc(100% - 1px), #fff9 0) 0 0 / 33.333333% 100%,
+    linear-gradient(to bottom, transparent calc(100% - 1px), #fff9 0) 0 0 / 100% 33.333333%;
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+.drawing.grab {
+  cursor: grab;
+}
+.drawing.moving {
+  cursor: grabbing;
+}
+#markText {
+  position: absolute;
+  background: var(--paper);
+  border: 0;
+  border-bottom: 1px solid;
+  outline: none;
+  padding: 0;
+  line-height: 1;
+  font: bold 20px sans-serif;
+  width: 34%;
+  user-select: text;
+}

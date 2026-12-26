@@ -1,6 +1,6 @@
 # Figures for the layer example
 
-**English** · [Deutsch](README.md) · [Documentation](../../../docs/README.md)
+**English** · [Deutsch](README.md) · [Documentation](../../../docs/README.md) · [Layer example](../examples/README.md)
 
 The built-in Imagegen tool created [figures.png](figures.png), a transparent sheet of ten pencil drawings. The style reference was [bahnsteig-clean.webp](../../../storyboard/images/bahnsteig-clean.webp). Each drawing appears as a separate PNG in the sample project.
 

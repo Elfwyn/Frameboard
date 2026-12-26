@@ -1,0 +1,161 @@
+.overview,
+.timeline {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  border: 1px solid #b5bdc4;
+  background: #fffefa;
+  border-radius: 7px;
+}
+.overview {
+  height: 54px;
+  flex-shrink: 0;
+  color: #6b839f;
+  cursor: grab;
+  margin-bottom: 14px;
+}
+.overview:active {
+  cursor: grabbing;
+}
+.window {
+  position: absolute;
+  inset-block: 0;
+  box-shadow: 0 0 0 5000px #34486629;
+  border: 2px solid #456a92;
+  background: #6494cc0d;
+  min-width: 2px;
+}
+.timeline {
+  display: flex;
+  flex-direction: column;
+  min-height: 212px;
+  flex: 1;
+}
+.ruler {
+  height: 32px;
+  position: relative;
+  background: #f1f2ef;
+  border-bottom: 1px solid #c4cbd0;
+  color: #4b5c6e;
+  cursor: grab;
+}
+.ruler span {
+  position: absolute;
+  top: 7px;
+  padding-left: 6px;
+  font: 12px var(--mono);
+  height: 25px;
+  border-left: 1px solid #aeb8c2;
+}
+.wave {
+  position: relative;
+  flex: 1;
+  min-height: 130px;
+  color: #335e8b;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  overflow: hidden;
+  background: linear-gradient(to bottom, transparent 49.8%, #b1bcc8 50%, transparent 50.2%);
+}
+.wave.grab {
+  cursor: ew-resize;
+}
+.timeline.grabbing > *,
+.timeline.grabbing .wave {
+  cursor: grabbing;
+}
+.wave > * {
+  pointer-events: none;
+}
+.gridline,
+.needle,
+.marker,
+.cross,
+.suggestion {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid #dce1e4;
+}
+.needle {
+  border-left: 2px solid #dc433b;
+  pointer-events: none;
+}
+.wave .needle {
+  top: 16px;
+}
+.cross {
+  border-left: 1px dashed #192638;
+}
+.cross b {
+  position: absolute;
+  bottom: 8px;
+  left: 5px;
+  border-radius: 4px;
+  background: #202d40;
+  color: white;
+  padding: 4px 7px;
+  font: 12px var(--mono);
+  white-space: nowrap;
+}
+.cross .flip {
+  left: auto;
+  right: 5px;
+}
+.marker {
+  border-left: 2px solid var(--beat);
+  box-shadow: 0 0 0 1px #fff9;
+}
+.marker:before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 0;
+  width: 13px;
+  height: 15px;
+  clip-path: polygon(0 0, 100% 0, 100% 65%, 50% 100%, 0 65%);
+  background: var(--beat);
+}
+.marker.selected {
+  --beat: #c25402;
+  border-color: var(--beat);
+  z-index: 1;
+}
+.suggestion {
+  border-left: 2px dashed #b37321;
+  opacity: 0.85;
+}
+.strips {
+  height: 44px;
+  background: #e6e9eb;
+  position: relative;
+  border-top: 1px solid #c1c6cb;
+  cursor: grab;
+}
+.strip {
+  position: absolute;
+  inset-block: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  border-left: 1px solid #7e8d9c;
+  background: #eef0f1;
+}
+.strip span {
+  padding: 0 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.strip img {
+  height: 100%;
+  width: 62px;
+  object-fit: cover;
+}
+.strip.current {
+  background: #d4e5f6;
+  box-shadow: inset 0 -3px #365b84;
+}

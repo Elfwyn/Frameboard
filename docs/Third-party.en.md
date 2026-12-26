@@ -1,8 +1,8 @@
-# Third-party notices and source code for Frameboard 0.1.6
+# Third-party notices and source code for Frameboard 0.1.7
 
 **English** · [Deutsch](Third-party.de.md) · [Documentation](README.md)
 
-Both 0.1.6 packages include the notices in `Frameboard/Lizenzen/`. Distribute the complete folder with the app. It includes `Drittanbieter.txt`, the MPL source archives and checksums in `MPL/` and FFmpeg and zlib sources in `FFmpeg/`. No additional download is required for 0.1.6.
+Both 0.1.7 packages include the notices in `Frameboard/Lizenzen/`. Distribute the complete folder with the app. It includes `Drittanbieter.txt`, the MPL source archives and checksums in `MPL/` and FFmpeg and zlib sources in `FFmpeg/`. No additional download is required for 0.1.7.
 
 ## Earlier version 0.1.4
 

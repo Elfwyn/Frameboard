@@ -7,10 +7,20 @@ import { pipeline } from 'node:stream/promises'
 import { mkdtemp, rm, readdir, readFile } from 'node:fs/promises'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import profiles from './src-tauri/src/video-args.json'
+import profiles from './src-tauri/src/media/video/decode/video-args.json'
 
 const sessions = new Map<string, { dir: string; abort: AbortController; timer: NodeJS.Timeout }>()
+/**
+ * Remove temporary media files for an expired session.
+ * @param dir - Session directory.
+ * @returns The cleanup promise.
+ */
 const clean = (dir: string) => rm(dir, { recursive: true, force: true })
+/**
+ * Release a video session and its temporary files.
+ * @param token - Video session identifier.
+ * @returns A promise that resolves on completion.
+ */
 async function close(token: string) {
   const session = sessions.get(token)
   if (!session) return
@@ -19,9 +29,20 @@ async function close(token: string) {
   session.abort.abort()
   await clean(session.dir)
 }
+/**
+ * Release all development server video sessions.
+ * @returns Nothing.
+ */
 export function disposeClips() {
   for (const token of sessions.keys()) void close(token)
 }
+/**
+ * Handle a local video request or pass control downstream.
+ * @param req - Incoming request.
+ * @param res - Outgoing response.
+ * @param next - Next middleware.
+ * @returns A promise resolving to the middleware result.
+ */
 export const videoApi: Connect.NextHandleFunction = async (req, res, next) => {
   if (req.url !== '/_frameboard/video') return next()
   const token = String(req.headers['x-frameboard-video'])

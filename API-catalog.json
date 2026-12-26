@@ -1,5 +1,5 @@
 {
-  "appVersion": "0.1.6",
+  "appVersion": "0.1.7",
   "errors": {
     "already_captured": 409,
     "body_limit": 413,

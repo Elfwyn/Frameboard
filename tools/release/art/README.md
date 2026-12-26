@@ -1,6 +1,6 @@
 # Figuren für das Ebenenbeispiel
 
-[English](README.en.md) · **Deutsch** · [Dokumentation](../../../docs/README.md)
+[English](README.en.md) · **Deutsch** · [Dokumentation](../../../docs/README.md) · [Ebenenbeispiel](../examples/README.md)
 
 Die Datei `figures.png` ist ein transparenter Bogen mit zehn Bleistiftzeichnungen aus dem integrierten Imagegen-Werkzeug. Stilreferenz war `storyboard/images/bahnsteig-clean.webp`. Das Beispielprojekt enthält jede Zeichnung als eigenes PNG. Das Werkzeug erhielt folgenden Prompt.
 

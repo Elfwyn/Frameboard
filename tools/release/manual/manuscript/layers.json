@@ -1,0 +1,79 @@
+[
+  "Wie kombiniere ich Bilder?",
+  [
+    [
+      "layers",
+      "Wie baue ich ein Bild aus Ebenen auf?",
+      "Öffne rechts im Bildeditor die Lasche „Ebenen“. Stell dir jede Ebene wie eine Folie vor, die du über das Szenenbild legst. Durch freie Stellen siehst du die Bilder darunter.",
+      [
+        ["figure", [["ebenen", null]], 231, "Die Liste zeigt die Reihenfolge von vorn nach hinten. Die oberste sichtbare Ebene liegt über allen anderen.", []],
+        ["rows", ["Neue Ebene", "Klicke auf das Plus und wähle eine Form. Mit einem Rechtsklick auf ein Galeriebild wählst du zuerst das Motiv. Ein Linksklick ersetzt das Szenenbild."], ["Bild im Bild", "Mit einem rechteckigen oder ovalen Fenster zeigst du ein zweites Motiv über dem Szenenbild."], ["Splitscreen", "Zeichne eine Trennlinie zwischen den beiden Bildern. Du kannst die Linie auch schräg ziehen."], ["Freistellung", "Wähle die Figur mit dem Zauberstab aus oder zeichne den Umriss von Hand. Nun kannst du die Figur frei bewegen."]],
+        ["cross", ["Wie sortiere, verberge oder sperre ich Ebenen?", "manage"], ["Wie verbinde ich mehrere Szenen mit einer Bildspur?", "spans"]]
+      ],
+      ["Wo ändere ich eine Ebene?", "Klicke auf das kleine Bild in der Liste, um Quelle, Ausschnitt und Zeiten zu ändern. Im Menüband kannst du das Motiv drehen und spiegeln sowie Deckkraft und Größe ändern.", "look"]
+    ],
+    [
+      "manage",
+      "Wie ordne ich Ebenen an?",
+      "Die oberste Ebene liegt ganz vorn. Wenn du im Bild auf zwei überlappende Figuren klickst, wählst du die vordere aus. Die hintere erreichst du über ihren Namen in der Liste.",
+      [
+        ["figure", [["geteilt", null]], 214, "„Hintergrund · 01–03“ unter „Totale“ zeigt, dass dieser Hintergrund in den Szenen 01 bis 03 zu sehen ist.", []],
+        ["rows", ["Auswahl und Name", "Klicke auf den Namen, um die Ebene auszuwählen. Mit F2 oder einem Doppelklick kannst du sie umbenennen. Bestätige mit der Eingabetaste oder brich mit Esc ab. Ein Klick auf das kleine Bild öffnet die Eigenschaften."], ["Sortieren", "Ziehe die Ebene am gepunkteten Griff zur grünen Linie. Mit Alt und Pfeil auf oder ab verschiebst du sie um einen Platz. „Ganz nach vorne“ und „Ganz nach hinten“ findest du im Menüband und per Rechtsklick."], ["Auge", "Klicke auf das Auge, um die Ebene ein- oder auszublenden. Eine ausgeblendete Ebene bleibt in der Liste. Für sie entsteht beim Export kein Videoclip."], ["Schloss", "Klicke auf das Schloss, um die Ebene vor Änderungen zu schützen. Du kannst sie dann weder verschieben noch löschen. Über das Auge kannst du sie weiter ein- und ausblenden."], ["Entfernen", "Mit Entf löschst du eine entsperrte Ebene der aktuellen Szene. Wenn eine Figur nur hinter dem Szenenbild liegt, kannst du sie in der Liste wieder nach vorn ziehen."]]
+      ],
+      ["Für welche Szenen gilt meine Änderung?", "Du änderst die Reihenfolge nur in der aktuellen Szene. Wenn du eine gemeinsame Ebene verschiebst, ausblendest oder ihre Deckkraft änderst, betrifft das alle Szenen der Bildspur.", "spans"]
+    ],
+    [
+      "windows",
+      "Wie zeige ich zwei Bilder zugleich?",
+      "Soll ein kleines Bild vor einem großen erscheinen? Wähle „Bild im Bild“. Sollen die Bilder nebeneinander stehen, teile die Fläche mit „Splitscreen“.",
+      [
+        ["figure", [["montage", [0, 0.185, 1, 0.989]]], 233, "Die schräge Linie trennt die beiden Hauptbilder. Das kleine Fenster links unten ist eine eigene Ebene.", []],
+        ["rows", ["Bildfenster", "Ziehe ein Rechteck auf. Ziehe es am Rand an die gewünschte Stelle und ändere die Größe an den Ecken. Wähle „Elliptischer Ausschnitt“, wenn das Fenster oval sein soll."], ["Trennlinie", "Zeichne eine Linie zwischen den Bildern. Frameboard verlängert sie bis zum Bildrand. Ziehe an den Endpunkten, um die Neigung zu ändern. Mit „Seiten tauschen“ vertauschst du die Bilder."], ["Bildausschnitt", "Wähle „Originalposition“, um das Bild an seiner ursprünglichen Stelle zu lassen. „Mittig ausfüllen“ füllt die Teilfläche von der Mitte aus. Du kannst das Bild auch an einem Rand ausrichten."], ["Szenenquelle", "Wenn du das Bild einer anderen Szene verwendest, siehst du auch deren Freihandlinien. Wähle „Kamera der Quelle übernehmen“, um die Kamerafahrt dieser Szene mitzunehmen."]]
+      ],
+      ["Wie verwende ich die fertige Montage als Bild?", "Wähle im Szenenmenü „In Galerie übernehmen“. Frameboard speichert alle sichtbaren Ebenen und Freihandlinien zusammen als ein Bild ohne Regiezeichen. Du kannst dieses Bild jetzt in anderen Szenen verwenden.", "gallery"]
+    ],
+    [
+      "mask",
+      "Wie stelle ich eine Figur frei?",
+      "Wenn du eine Figur freistellst, trennst du sie vom Hintergrund. Die Figur liegt dann auf einer eigenen Ebene und lässt sich unabhängig vom restlichen Bild bewegen.",
+      [
+        ["figure", [["arranged", [0.035, 0.3, 0.97, 0.88]]], 204, "Der grüne Rahmen gehört zur ausgewählten Figur. Der runde Griff dreht sie um ihre Mitte.", []],
+        ["rows", ["Von Hand", "Wähle unter „Ebenen“ den Befehl „Motiv freistellen“ und dann ein Bild. Wähle „Von Hand“ und umfahre das Motiv mit gedrückter linker Maustaste. Beim Loslassen schließt sich der Umriss."], ["Verschieben", "Ziehe die Figur an die gewünschte Stelle. Ist sie verdeckt, wähle sie in der Ebenenliste aus und ziehe innerhalb des grünen Rahmens."], ["Größe und Drehung", "Ziehe an einer Ecke oder drehe bei gedrückter Alt-Taste das Mausrad. Bei 100 % hat die Figur ihre ursprüngliche Größe. Ziehe am runden Griff und halte Umschalt gedrückt. So drehst du die Figur in Schritten von 15°."], ["Kontur bearbeiten", "Ziehe die Punkte am Rand, um den Umriss zu ändern. Mit „Motiv verschieben“ kehrst du zum grünen Rahmen zurück. „Maske nachbearbeiten“ öffnet den Zauberstab."]],
+        ["wide", "Wie tausche ich den Hintergrund aus?", "Klicke auf das Plus und wähle „Freistellung“. Schalte „Motiv aus der Quelle“ aus. Innerhalb des Umrisses siehst du jetzt das bisherige Szenenbild. Das neue Bild füllt den Bereich außerhalb des Umrisses."]
+      ],
+      ["Wie wähle ich Flächen nach ihrer Farbe aus?", "Mit dem Zauberstab kannst du Flächen mit ähnlichen Farben auswählen. Auch getrennte Flächen und Löcher im Motiv sind möglich.", "wand"]
+    ],
+    [
+      "wand",
+      "Wie benutze ich den Zauberstab?",
+      "Klicke neben dem Bild auf „Zauberstab“ und wähle aus, welche Teile sichtbar bleiben. Diese Auswahl heißt Maske. Mit „Maske nachbearbeiten“ änderst du sie später.",
+      [
+        ["figure", [["zauberstab", [0.24, 0.02, 0.76, 0.9]], ["zauberstab", [0.41, 0.049, 0.61, 0.387]]], 227, "Links siehst du die Auswahl und rechts den vergrößerten Rand. Die rote Linie zeigt die Grenze der Auswahl.", []],
+        ["rows", ["Auswahl", "Klicke auf eine Farbe im Bild. Der Zauberstab wählt die zusammenhängende Fläche mit ähnlichen Farben aus und ersetzt die bisherige Auswahl. Bei transparenten Bildern ist die sichtbare Form schon markiert."], ["Toleranz", "Halte die Maustaste gedrückt. Ziehe nach rechts, um weitere Farbtöne einzuschließen, oder nach links, um die Auswahl einzugrenzen."], ["I · Umkehren", "Steht eine bunte Figur vor einer einfarbigen Wand? Wähle zuerst die Wand aus. Drücke dann I, um die Auswahl umzukehren. Jetzt ist die Figur ausgewählt."], ["Pinsel", "Halte beim Malen Umschalt gedrückt, um fehlende Stellen hinzuzufügen. Mit Alt entfernst du überstehende Teile. Halte eine dieser Tasten gedrückt und drehe das Mausrad, um die Pinselgröße zu ändern."], ["Übernehmen", "Mit Strg + Z machst du die letzte Korrektur rückgängig. Drücke die Eingabetaste, um die Maske in den Entwurf zu übernehmen. Mit Esc verwirfst du die Auswahl."]]
+      ],
+      ["Wie ändere ich nur den Umriss?", "Mit „Kontur bearbeiten“ änderst du den Umriss, während die Figur an ihrer Stelle bleibt. Wenn du am grünen Rahmen ziehst, verschiebst du die ganze Figur.", "mask"]
+    ],
+    [
+      "move",
+      "Wie bewege ich eine Ebene?",
+      "Klicke in der Ebenenliste auf das kleine Bild. Lege fest, wann das Motiv erscheint und welchen Weg es zurücklegt. Bei einer Bildspur zählt die Zeit ab der ersten Szene der Spur.",
+      [
+        ["aside", "ebene", 153, 326, [0, 0.24, 1, 0.84], [["Wann ist das Motiv sichtbar?", "Gib unter „Von“ und „Bis“ die Zeiten in Sekunden ein. Nur in dieser Zeit siehst du die Ebene. Mit „Deckkraft“ legst du fest, wie durchsichtig das Motiv nach dem Einblenden bleibt."], ["Wie erscheint das Motiv?", "Mit „Sofort“ siehst du das Motiv gleich. Mit „Einblenden“ erscheint es im ersten Viertel der Zeit. Mit „Ein- und ausblenden“ verschwindet es im letzten Viertel wieder. „Aufwischen“ zeigt es von links nach rechts."], ["Wie zeichne ich den Weg?", "Wähle „Bewegungspfeil zeichnen“. Die Richtung und Länge des Pfeils bestimmen den Weg. Du kannst den Pfeil neben der Figur beginnen lassen. Mit „Bewegung entfernen“ löschst du nur den Weg."]]],
+        ["scheme", "Wann bewegt sich das Motiv und wann verschwindet es wieder?", [["Sichtbarkeit", [[0.25, 0.375, "Ein", 1], [0.375, 0.625, "Sichtbar", 0], [0.625, 0.75, "Aus", 1]]], ["Bewegung", [[0.25, 0.75, "Weg von links nach rechts", 3]]]], [[0, "0 s"], [0.25, "1 s"], [0.5, "2 s"], [0.75, "3 s"], [1, "4 s"]]],
+        ["wide", "Wie ändere ich das Tempo und die Richtung?", "Mit der Bewegungskurve legst du fest, ob die Figur gleich schnell bleibt oder etwa zum Schluss langsamer wird. Mit „Bewegung umkehren“ kehrst du den Weg der Figur um. Ein Video in dieser Ebene läuft dabei weiter vorwärts."]
+      ],
+      ["Was passiert, wenn ich die Szene verlängere?", "Im Beispiel ist die Ebene von Sekunde eins bis drei sichtbar. Verlängerst du die Szene von vier auf acht Sekunden, siehst du die Ebene von Sekunde zwei bis sechs.", "times"]
+    ],
+    [
+      "ten",
+      "Wann erscheinen die Figuren?",
+      "Auch wenn eine Figur ganz vorn steht, kann sie erst am Ende der Szene erscheinen. Im Bildeditor siehst du alle eingeblendeten Figuren zusammen, damit du sie anordnen kannst.",
+      [
+        ["figure", [["gruppe", [0, 0.214, 1, 0.975]]], 222, "Jede Figur hat einen eigenen Umriss. Die Reihenfolge in der Ebenenliste bestimmt, wer vor wem steht.", []],
+        ["scheme", "Wann erscheinen die zehn Figuren im Beispiel?", [["Hintere vier", [[0, 1, "Einblenden", 3]]], ["Mittlere drei", [[0.125, 1, "Aufwischen", 1]]], ["Vordere drei", [[0.25, 1, "Einblenden  ·  zwei mit Bewegungspfeil", 0]]]], [[0, "0 s"], [0.125, "1 s"], [0.25, "2 s"], [1, "8 s"]]],
+        ["rows", ["Überdeckung", "Wo die vordere Figur durchsichtig ist, siehst du die Figur dahinter. Du kannst die Reihenfolge in der Ebenenliste ändern."], ["Zeitliche Staffelung", "Die vier hinteren Figuren siehst du von Anfang an. Nach einer Sekunde erscheinen drei weitere Figuren. Nach zwei Sekunden kommen die letzten drei hinzu. Wenn alle Bewegungen gleichzeitig enden sollen, bleibt den letzten Figuren weniger Zeit."]]
+      ],
+      ["Wie prüfe ich das Zusammenspiel der Figuren?", "Drücke im Bildeditor R. In der Vorschau siehst du, wann jede Figur erscheint und ob die Bewegungen zusammenpassen. Mit Esc kehrst du zum Entwurf zurück.", "preview"]
+    ]
+  ]
+]

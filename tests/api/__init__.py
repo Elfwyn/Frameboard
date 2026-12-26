@@ -1,0 +1,1 @@
+"""Isolated desktop API scenarios."""

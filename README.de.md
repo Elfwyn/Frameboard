@@ -1,103 +1,70 @@
-# Frameboard 0.1.6
+# Frameboard
 
-[English](README.md) · **Deutsch** · [Dokumentation](docs/README.md)
+[English](README.md) · **Deutsch** · [Handbuch (PDF)](docs/Frameboard-Handbuch.pdf) · [Beispiele (ZIP)](docs/Beispiele.zip) · [Versionsgeschichte](changes.md#deutsch)
 
-**[Windows x64 herunterladen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Windows-x64.zip)** · **[Linux x64 herunterladen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Linux-x64.zip)** · [Aktuelles Release](https://github.com/Elfwyn/Frameboard/releases/latest)
+Mit Frameboard planst du Filme, Animationen und Musikvideos Szene für Szene. Du skizzierst Einstellungen, kombinierst sie mit Einzelbildern aus deinem Videomaterial und spielst die Abfolge passend zur Musik ab. Steht das Timing, kannst du das Storyboard zur Besprechung weitergeben oder die Clips mit einer Schnittliste in dein Schnittprogramm übernehmen. Frameboard läuft offline unter Windows und Linux.
 
-Unter **Assets** findest du die fertigen Programme. Die Einträge **Source code** enthalten den Quelltext. Entpacke die passende ZIP-Datei vollständig. Starte unter Windows `Frameboard.exe`, unter Linux im entpackten Ordner `sh Start.sh`. [Starthilfe für beide Systeme](docs/Start.md)
+## Was du mit Frameboard machen kannst
 
-[Handbuch auf Deutsch (PDF)](docs/Frameboard-Handbuch.pdf) · [English user guide (PDF)](docs/Frameboard-User-Guide.pdf) · [Beispiele (ZIP)](docs/Beispiele.zip)
+| Aufgabe | Funktionen |
+| --- | --- |
+| Szenen planen | Ordne die Szenen an, beschreibe Handlung und Kameraführung und lege Dauer und Übergänge fest. |
+| Bilder gestalten | Zeichne auf einem Bild, stelle Motive frei und kombiniere mehrere Ebenen. Lass eine Figur über mehrere Szenen hinweg im Bild bleiben. |
+| Videobilder auswählen | Durchsuche einen Videoordner, springe zu einem Kapitel und gehe Bild für Bild bis zur gewünschten Einstellung. |
+| Auf Musik schneiden | Höre die Tonspur an und orientiere dich an der Wellenform. Übernimm erkannte Taktschläge oder setze eigene Schnittmarken. |
+| Die Wirkung prüfen | Spiele die Abfolge mit Ton, Kamerafahrten, Übergängen und zeitlich versetzten Ebenen ab. Ändere eine Einstellung und prüfe den Schnitt erneut. |
+| Ergebnisse weitergeben | Exportiere ein PDF, PNG-Bilder oder ProRes-Clips mit zusätzlichem Material vor und nach dem Schnitt und einer Schnittliste als CSV. |
 
-**[36 KI-Befehle nach Aufgabe](API.de.md#operations)** · [API Deutsch](API.de.md) · [API English](API.md) · [Skill](skills/frameboard/SKILL.md) · [Alle Parameter als JSON](API-catalog.json)
+<a id="wo-bekomme-ich-frameboard-und-was-brauche-ich-dafür"></a>
 
-**Zur Weitergabe** · Gib unter 0.1.6 den gesamten Ordner `Lizenzen` mit den enthaltenen MPL-Quellen weiter. Nur für die ältere Ausgabe benötigst du die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Drittanbieterhinweise](docs/Third-party.de.md)
+## Installation und Systemvoraussetzungen
 
-> **Hinweis zur Entwicklung**
->
-> Diese Anwendung wurde vollständig mit künstlicher Intelligenz (KI) erstellt.
+Lade unter [Releases](https://github.com/Elfwyn/Frameboard/releases/latest) die ZIP-Datei für dein System herunter und entpacke **den gesamten Ordner**. Beide Pakete enthalten FFmpeg, FFprobe, Schriften, Symbole, Beispielprojekte und beide PDF-Handbücher. Für die fertige App brauchst du weder Node.js noch Rust.
 
-Mit Frameboard erstellst du ein Storyboard für deinen Film. Du kannst Szenen skizzieren, Bilder aus Videos übernehmen und die Bildwechsel auf Musik abstimmen. In der Vorschau siehst du, wie die Szenen zusammenwirken. Für den Schnitt kannst du die passenden Videoausschnitte und eine Schnittliste exportieren.
+| Download | Voraussetzungen | Start |
+| --- | --- | --- |
+| [Windows x64](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Windows-x64.zip) | Windows 10 oder 11 und [Microsoft WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) | Öffne `Frameboard.exe`. Lass `WebView2Loader.dll` im selben Ordner. Das Programm ist unsigniert. |
+| [Linux x64](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Linux-x64.zip) | x86-64, Kernel ab 6.1, glibc ab 2.35, GTK 3, WebKitGTK 4.1 und ALSA | Öffne im entpackten Ordner `Frameboard` ein Terminal und führe `sh Start.sh` aus. |
 
-## Wo bekomme ich Frameboard und was brauche ich dafür?
+Lass den Ordner `tools` neben dem Programm liegen. Die [Starthilfe](docs/Start.md) enthält Installationsbefehle für Linux, Hinweise zu Startproblemen und die Speicherorte der Projekte.
 
-Unter [Releases](https://github.com/Elfwyn/Frameboard/releases/latest) findest du die fertigen Pakete für Windows und Linux. Lade die ZIP-Datei für dein Betriebssystem herunter und entpacke sie vollständig. Die Datei `README.txt` im Paket erklärt, wie du die App startest und welche Bibliotheken du gegebenenfalls installieren musst.
+## Dein erstes Storyboard
 
-- Für **Windows** brauchst du einen 64-Bit-PC mit Windows 10 oder 11 sowie die WebView2-Laufzeit von Microsoft. Die Windows-Ausgabe ist nicht digital signiert.
-- Für **Linux** brauchst du einen x86-64-Rechner mit Kernel 6.1 oder neuer, glibc ab 2.35, GTK 3, WebKitGTK 4.1 und ALSA.
+1. Spiele das Beispiel ab, das beim ersten Start erscheint. Achte bei den vier Einstellungen auf den Wechsel von der Totalen zur Nahaufnahme.
+2. Öffne ein Szenenbild, zeichne etwas ein und übernimm die Änderung. Passe die Szenendauer an und spiele den Schnitt noch einmal ab.
+3. Probiere die [drei Übungen im Handbuch](docs/Frameboard-Handbuch.pdf#page=39) mit Bildern und Musik aus dem Ordner `Beispiele` aus. **F1** öffnet die Hilfe zum aktuellen Werkzeug.
 
-Beide Pakete enthalten FFmpeg, FFprobe, alle Schriften und Symbole sowie das [deutsche Handbuch](docs/Frameboard-Handbuch.pdf) und die englische Ausgabe. Du kannst Frameboard und das Handbuch offline verwenden. Die drei Tutorials in Kapitel 8 beginnen auf Seite 39. Die [Beispielprojekte und Übungsdateien](docs/Beispiele.zip) liegen beiden Paketen bei und sind auch separat verfügbar.
+Frameboard speichert das aktive Projekt automatisch auf deinem Rechner. **Exportiere dein Projekt, bevor du ein anderes öffnest.** Die Datei `.frameboard.json` enthält Bilder und Musik. Kopiere die Originalvideos separat, wenn du den Rechner wechselst.
 
-## Wie kann eine KI das offene Storyboard bearbeiten?
+## Weitere Arbeitsweisen
 
-Mit **0.1.6** kannst du den KI-Modus einschalten, Vorlagen prüfen, Bilder und Videoframes importieren und die 36 Befehle mit `describe` abfragen. Die ältere Version 0.1.5 bietet in den Einstellungen direkt „Nur lesen“ und „Bearbeiten“ mit kleinerem Befehlsumfang.
+<a id="wie-zeichne-ich-mit-einem-tablet-im-lan"></a>
 
-**Beispiel für „Nur lesen“** · Frage „Welche Übergänge kann ich für Szene 1 verwenden?“ Der Skill ruft über die lokale, angemeldete Verbindung zuerst `{"op":"describe"}` und dann `{"op":"describe","operation":"edit"}` auf. Die erlaubten Übergänge stehen unter `request.properties.changes.properties.transition.enum`. Für den Bildeditor gilt `draftRequest`. Seiten 53–56 zeigen alle Befehle und ihre Grenzen.
+- **Am Tablet zeichnen.** Öffne im Bildeditor **LAN**, starte die Freigabe und scanne den QR-Code. Beide Geräte teilen sich Entwurf und Verlauf. Nutze ein vertrauenswürdiges privates Netz und halte den Link geheim. Die Übertragung ist unverschlüsselt. [Einrichtung und Fehlersuche](docs/Frameboard-Handbuch.pdf#page=44)
+- **Ein KI-Programm anbinden.** Schalte unter **Einstellungen** den **KI-Modus** ein. Der Zugriff auf das offene Storyboard startet bei jeder Freigabe mit **Nur lesen**. Änderungen erlaubst du separat mit **Bearbeiten**. Cloud-Clients können Projektinhalte übertragen. Frameboard funktioniert ohne KI-Konto. [Lokale API](API.de.md) · [Skill](skills/frameboard/SKILL.md) · [Befehlskatalog](API-catalog.json)
 
-Schalte in der Desktop-App unter **Einstellungen** den **KI-Modus** ein. Die lokale API startet sofort mit **Nur lesen**. Klicke auf **Schließen**. Lass ein KI-Programm mit lokalem Werkzeugzugriff unter demselben Benutzerkonto die [Skill-Datei](skills/frameboard/SKILL.md) lesen. Das enthaltene Beispiel nutzt Python ab 3.9 ohne Zusatzpakete. Frage nach den ersten drei Szenen und vergleiche die Antwort mit dem Fenster.
+<a id="wie-baue-ich-frameboard-aus-dem-quellcode"></a>
 
-Wähle für Änderungen bei eingeschaltetem **KI-Modus** in den Einstellungen ausdrücklich **Bearbeiten**. Schließe die Einstellungen und bitte die KI im Übungsprojekt, eine Szene anzulegen, ihre Dauer auf fünf Sekunden zu setzen und eine Kamerafahrt einzufügen. Prüfe die Vorschau und lasse den letzten Schritt zurücknehmen. Tabellenänderungen werden sofort gespeichert. Eigene Entwürfe bestätigst du selbst. Die [direkte Dateibearbeitung](docs/Datenformat.md) bleibt möglich.
+## Aus dem Quellcode bauen
 
-Der Skill nutzt nur die lokale API. Er braucht keine Maus-, Tastatur- oder Bildschirmsteuerung. Bereits „Nur lesen“ erlaubt Bildvorschauen. Unter „Bearbeiten“ kannst du eine Szene mit einem neuen PNG, JPEG oder WebP anlegen lassen. Für Einzelbilder öffne in der Konzeptgalerie über „Video importieren“ oder „Ordner“ einen Titel und wähle „Dieses Video für KI freigeben (Sitzung)“. Kehre zur Tabelle zurück und frage „Nimm Bild 3 für eine neue Szene.“ Siehe Handbuch Seite 51.
-
-Auf Seite 52 findest du Beispiele für Schnitt, Ebenen, Takterkennung und PDF-Export. **Bearbeiten** erlaubt auch das Löschen von Szenen und Exporte unter `KI-Exporte`. Bei einem Projektwechsel oder einer Dateiauswahl bleibt der nächste Schritt bei dir.
-
-Schalte den **KI-Modus** in den Einstellungen oder über die Anzeige unten aus. Nach jedem Programmstart ist er aus. Beim erneuten Einschalten gilt wieder **Nur lesen**. Die LAN-Freigabe bleibt unabhängig. Während der Freigabe haben auch andere Programme desselben Kontos Zugriff. Cloud-Clients können Inhalte weitergeben. Frameboard selbst enthält kein Sprachmodell und benötigt keinen Anbieterzugang. [Einrichtung, Beispiele und API](API.de.md) · [Handbuch, Kapitel 10](docs/Frameboard-Handbuch.pdf#page=49)
-
-## Wie zeichne ich mit einem Tablet im LAN?
-
-1. Verbinde beide Geräte mit demselben **vertrauenswürdigen privaten Netz**. Öffne in der Desktop-App eine Szene zum Bearbeiten. Öffne am linken Rand des Bildeditors die Lasche **LAN**. Falls mehrere IPv4-Adressen angeboten werden, wähle die deines lokalen Netzes. Klicke auf **Freigabe starten**.
-2. Scanne den QR-Code oder öffne den vollständigen Link im Browser. Lass die App laufen. Erst wenn der Browser den Empfang des Entwurfs bestätigt, fährt die Lasche automatisch ein. Tippe auf **LAN aktiv**, um sie erneut zu öffnen. Sie bleibt dann offen, bis du sie wieder schließt. Einklappen beendet die Freigabe nicht.
-3. Zeichne mit Stift, Finger oder Maus. Das Menüband bietet die Werkzeuge, die rechten Reiter öffnen Galerie und Ebenen. Auf Touchgeräten kannst du links zoomen und mit der Hand die vergrößerte Ansicht verschieben. Beim Freistellen kannst du zur Auswahl malen oder Teile entfernen.
-4. Über **Bild** kannst du ein PNG-, JPEG- oder WebP-Bild bis 20 MB vom Browsergerät importieren. Es landet direkt in der Projektgalerie am Rechner und bleibt auch beim Verwerfen der Zeichnung erhalten.
-5. **Fertig** übernimmt den Entwurf am Rechner. **Abbrechen** verwirft ihn für alle. Öffne danach am Rechner eine weitere Szene, um im gleichen Browser weiterzuarbeiten. Zum Abschalten klicke am Rechner auf **LAN aktiv → Freigabe beenden**. Ein Projektwechsel oder das Beenden der App beendet die Sitzung ebenfalls.
-
-Kapitel 9 im [Handbuch](docs/Frameboard-Handbuch.pdf#page=44) führt dich auf den Seiten 44 bis 48 durch die gemeinsame Bearbeitung. F1 an der LAN-Lasche öffnet die Anleitung in der App.
-
-**LAN-Port einstellen.** Wähle im Menü **Frameboard → Einstellungen**, im Reiter **Projekt → Einstellungen** oder in der LAN-Lasche über das Zahnrad einen festen TCP-Port. Der Standard ist **37357**. Erlaubt sind ganze Zahlen von 1024 bis 65535 außer den von Browsern gesperrten Ports. Klicke auf **Speichern**. Die Auswahl bleibt auf diesem Gerät im Benutzerprofil erhalten. **Standard 37357 → Speichern** setzt sie zurück.
-
-Eine bestehende Freigabe behält ihren Port. Warte den Abgleich ab und beende die Freigabe, bevor du sie wieder startest. Der neue Port gilt ab diesem Start. Ist er belegt oder gesperrt, meldet Frameboard das und weicht nicht auf einen anderen Port aus. Scanne bei jedem Start den neuen QR-Code, auch bei unverändertem Port.
-
-**Netzwerkzeitüberschreitung?** Prüfe zuerst die aktuelle Einladung unter **LAN aktiv**, den Anschluss zum Heimnetz und die WLAN-Geräteisolierung. Vergleiche den Port im Link mit der Firewall-Regel. Falls die Firewall den Zugriff blockiert, beschränke die eingehende Ausnahme auf den Heimnetzanschluss, die IP des Tablets, die Zieladresse des Rechners und den angezeigten TCP-Port. Entferne die Regel, sobald du sie nicht mehr benötigst. Sie bleibt beim Beenden der Freigabe bestehen.
-
-**Halte den Link geheim.** HTTP und WebSocket sind unverschlüsselt. Wer den Link hat, kann den jeweiligen Entwurf bearbeiten, speichern und verwerfen sowie die Projektbilder und die Tonspur abrufen. Gib den Port nicht ins Internet frei. Bei jedem Start entsteht ein neuer Link.
-
-Abgeschlossene Schritte und der Verlauf für Rückgängig und Wiederholen sind gemeinsam. Während einer Unterbrechung wartet der Browser auf die Wiederverbindung. Bei konkurrierenden Änderungen kannst du den Stand des Rechners übernehmen oder, solange dieselbe Szene offen ist, ausdrücklich mit deinem Entwurf überschreiben. Warte vor dem Neuladen auf das Ende des Abgleichs. Der Browser speichert kein eigenes Projekt. Die Vorschau verwendet die Bilder des Storyboards und die vom Browser unterstützte Tonspur. Externe Originalvideos bleiben am Rechner.
-
-## Wie baue ich Frameboard aus dem Quellcode?
-
-Das Backend ist in Rust geschrieben. Die Desktop-App verwendet Tauri 2. Die Oberfläche basiert auf Vue 3, TypeScript und Quasar.
-
-Installiere Node.js ab Version 22.12 mit npm und eine aktuelle stabile Rust-Toolchain mit Cargo. Unter Linux brauchst du zusätzlich einen C-Compiler, `pkg-config` und die Entwicklungsdateien für GTK 3, WebKitGTK 4.1 und ALSA. Unter Windows brauchst du für den üblichen MSVC-Build die C++-Buildtools von Visual Studio und das Windows SDK.
-
-Öffne ein Terminal im Projektordner und führe die folgenden Befehle aus. Der erste Befehl installiert die JavaScript-Abhängigkeiten in den festgelegten Versionen. Der zweite Befehl baut die Oberfläche und die ausführbare Datei ohne Installationspaket.
+Du brauchst Node.js ab 22.12 mit npm und eine aktuelle stabile Rust-Toolchain mit Cargo. Unter Linux benötigst du außerdem einen C-Compiler, `pkg-config` und die Entwicklungspakete für GTK 3, WebKitGTK 4.1 und ALSA. Für einen MSVC-Build unter Windows installierst du die Visual Studio C++ Build Tools und das Windows SDK.
 
 ```sh
 npm ci
 npm run tauri build -- --no-bundle
 ```
 
-Wenn du keinen eigenen Zielordner für Cargo eingestellt hast, findest du das Programm unter Linux in `src-tauri/target/release/frameboard` und unter Windows in `src-tauri/target/release/frameboard.exe`.
+Das ausführbare Programm liegt standardmäßig in `src-tauri/target/release/`. Lege `ffmpeg` und `ffprobe` im Unterordner `tools/` neben dem Programm ab oder ergänze `PATH`. Der Clip-Export verwendet den Encoder `prores_ks`.
 
-Für den Videoimport und den Export von Clips braucht Frameboard die Programme `ffmpeg` und `ffprobe`. Lege sie im Unterordner `tools/` neben der ausführbaren Datei ab oder füge ihren Ordner zum Suchpfad `PATH` hinzu. Für den Export muss FFmpeg den Encoder `prores_ks` enthalten.
+<a id="wie-starte-und-teste-ich-die-app-während-der-entwicklung"></a>
 
-Die [Bauanleitung für die Veröffentlichung](tools/release/BUILD.md) beschreibt, wie du das Handbuch erzeugst und die ZIP-Pakete mit den Medienwerkzeugen zusammenstellst.
+Mit `npm run desktop` startest du die Entwicklungsumgebung. Weitere Informationen findest du in der [Quellcode-Übersicht](docs/Development.md), den [Tests](tests/README.md) und der [Bauanleitung für die Veröffentlichung](tools/release/BUILD.md).
 
-## Wie starte und teste ich die App während der Entwicklung?
+## Dokumentation und Weitergabe
 
-Mit `npm run desktop` startest du die Desktop-App im Entwicklungsmodus. Mit `npm run dev` kannst du die Oberfläche über den lokalen Vite-Server im Browser testen. Der Browsermodus und das Linux-Startskript [Frameboard.sh](Frameboard.sh) verwenden standardmäßig den Ordner `storyboard/` im Projekt. Die direkt gestartete Desktop-App speichert das Storyboard im persönlichen Datenordner. Mit `FRAMEBOARD_DIR` kannst du einen anderen Arbeitsordner festlegen.
+[Alle Anleitungen](docs/README.md) · [Datenformat](docs/Datenformat.md) · [Änderungen pro Version](changes.md#deutsch) · [Drittanbieterhinweise](docs/Third-party.de.md)
 
-Mit den folgenden Befehlen prüfst du die Oberfläche, die integrierte Hilfe und das Backend. Die Browsertests verwenden Chromium. Falls du bereits eine passende Version installiert hast, kannst du ihren Pfad über `CHROMIUM` angeben und die Installation überspringen.
+Gib zusammen mit Frameboard den vollständigen Ordner `Lizenzen` einschließlich der MPL-Quellen weiter.
 
-```sh
-npm run build
-npx playwright install chromium
-npm test
-node tests/handbook.mjs
-cargo test --manifest-path src-tauri/Cargo.toml --release
-```
-
-Die Medientests benötigen eine FFmpeg-Installation mit Testquellen und dem Encoder libx264. Weitere Testbefehle findest du in [package.json](package.json). Die [Beschreibung des Datenformats](docs/Datenformat.md) erklärt, wie Frameboard Szenen und Medien speichert.
-
-Für die LAN-Freigabe erzeugt `npm run build` zusätzlich den Browser-Editor in `dist-editor/`. Rust bettet ihn beim Kompilieren ein. Auch `npm run desktop` baut diesen Teil beim Start. Starte die Desktop-App nach Änderungen am Browser-Editor neu. Der reine Vite-Modus bietet keine LAN-Freigabe.
-
-Mit `npm run test:lan` nach `npm run build` testest du unter Linux die gebaute Tauri-App mit Chromium. Der Test führt auch den Skill mit Python ab 3.9 gegen die lokale API aus. Er braucht ein Display und eine private IPv4-Adresse. Er öffnet vorübergehend einen LAN-Port für ein temporäres Beispielprojekt und beendet die Freigabe am Testende.
+> **Hinweis zur Entwicklung**
+> Diese Anwendung wurde vollständig mit künstlicher Intelligenz (KI) erstellt.

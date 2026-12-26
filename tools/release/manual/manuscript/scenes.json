@@ -1,0 +1,69 @@
+[
+  "Wie plane ich die Szenen?",
+  [
+    [
+      "scenes",
+      "Wie lese ich das Storyboard?",
+      "Stell dir das Storyboard wie einen Film auf Papier vor. Du liest es von oben nach unten. Jede Zeile zeigt eine Szene und gibt an, wie lange sie im Film zu sehen ist.",
+      [
+        ["figure", [["blatt", [0, 0, 1, 0.62]]], 212, "Über die Nummer (1) öffnest du das Menü. Rechts findest du Regiehinweise (2), Dauer (3) und Vorschau (4).", [[0.052, 0.63, 0.052, 0.49], [0.618, 0.727, 0.618, 0.63], [0.824, 0.653, 0.827, 0.45], [0.832, 0.134, 0.832, 0.083]]],
+        ["rows", ["Szenenzeile", "Klicke in eine Zeile. Die Nummer der Szene wird farbig hinterlegt. Die Befehle im Menüband gelten jetzt für diese Szene. Klicke auf die rote Nummer, um das Szenenmenü zu öffnen."], ["Szenenbild", "Klicke auf das Bild, um es zu bearbeiten. Mit einem Rechtsklick kannst du ein anderes Bild wählen, den Ausschnitt ändern oder das Bild in der nächsten Szene weiterverwenden."], ["Text und Zeit", "Klicke auf den Titel oder eine Anweisung, um den Text zu ändern. Die Zeit im Bild zeigt dir, wann die Szene beginnt. In der Spalte „Dauer“ steht, wie lange sie zu sehen ist."], ["Rechter Rand", "Klicke rechts auf ein kleines Vorschaubild, um zu dieser Szene zu springen. Bei langen Storyboards zeigt ein schmaler Streifen die gesamte Reihenfolge."]],
+        ["cross", ["Wie füge ich Szenen ein, verschiebe oder lösche sie?", "sceneMenu"], ["Wie lege ich Startzeit, Dauer und Vorlauf fest?", "times"]]
+      ],
+      ["Wie wechsle ich zwischen den Ansichten?", "In der Kopfzeile öffnest du die „Konzeptgalerie“ oder die „Vorschau“. Wenn du mit Strg + F1 das Menüband einblendest, findest du beide Schaltflächen rechts neben den Reitern.", "interface"]
+    ],
+    [
+      "sceneMenu",
+      "Wie ändere ich die Szenenfolge?",
+      "Klicke auf die rote Nummer der Szene, die du ändern möchtest. Du kannst das Menü auch mit einem Rechtsklick in die Zeile oder durch langes Drücken öffnen.",
+      [
+        ["figure", [["blatt", [0, 0.176, 1, 0.675]]], 171, "Die rote Nummer gehört zur ganzen Szene. Die Zeitmarke in der Skizze bestimmt ihren Beginn.", []],
+        ["rows", ["Einfügen", "Wähle „Darüber einfügen“ oder „Darunter einfügen“, um eine neue Zeile vor oder nach der Szene anzulegen. Mit „Szene hinzufügen“ fügst du am Ende eine leere Szene ein."], ["Duplizieren", "Wähle „Duplizieren“, wenn du eine ähnliche Szene brauchst. Du kannst die Kopie ändern, ohne das Original zu verändern. Für dasselbe Bild in mehreren Szenen eignet sich eine Bildspur."], ["Verschieben", "Ziehe die rote Nummer an die gewünschte Stelle. Mit „Nach oben“ oder „Nach unten“ verschiebst du die Szene um eine Zeile. Frameboard passt Nummern und Startzeiten an."], ["Ab hier abspielen", "Die Vorschau beginnt mit der gewählten Szene. Wenn du auch den Übergang zu dieser Szene sehen möchtest, starte die Vorschau eine Zeile früher."], ["Szene löschen", "Wenn du die erste Szene einer Bildspur löschst, entfernst du auch die gemeinsamen Ebenen dieser Szene. Prüfe deshalb die Rückfrage. Mit Strg + Z holst du die Szene zurück."]],
+        ["wide", "Was verschiebe ich mit der Szene?", "Wenn du eine Szene verschiebst, nimmst du ihr Bild, ihre Notizen, ihren Liedtext, ihre Dauer und den Übergang zur nächsten Szene mit. Die Taktmarken bleiben an derselben Stelle im Lied."]
+      ],
+      ["Was passiert mit gemeinsamen Bildspuren?", "Eine Bildspur reicht von einer Szene bis zu einer anderen. Wenn du Szenen neu anordnest, prüfe anschließend, in welchen Szenen das gemeinsame Bild zu sehen ist.", "spans"]
+    ],
+    [
+      "times",
+      "Wann beginnt und endet eine Szene?",
+      "Die Zeit im Szenenbild gibt an, wie viel Zeit seit Beginn des Projekts vergangen ist. Jede Szene beginnt, sobald die vorherige endet.",
+      [
+        ["rows", ["Dauer", "Klicke in der Spalte „Dauer“ auf die Zahl. Gib die Länge in Sekunden ein und drücke die Eingabetaste. Der Anfang bleibt gleich. Verlängerst du die Szene, beginnen die folgenden Szenen später."], ["Erste Startzeit", "Bei 0,00 siehst du sofort das erste Bild. Gibst du zum Beispiel 2,00 ein, bleibt das Bild zwei Sekunden lang schwarz. Die Musik beginnt trotzdem sofort."], ["Weitere Startzeiten", "Die gewählte Szene muss später als ihre Vorgängerin beginnen. Verschiebst du den Beginn, ändert sich nur die Länge der vorigen Szene. Die gewählte Szene behält ihre Dauer."], ["Zahlenformat", "Du kannst 3,48 Sekunden als 3,48 oder 00:03.48 eingeben. Die Dauer lässt sich auf eine Hundertstelsekunde genau zwischen 0,01 und 86.400 Sekunden einstellen."]],
+        ["scheme", "Was passiert, wenn Szene 02 eine Sekunde früher beginnt?", [["Vorher", [[0, 0.4166666666666667, "01  ·  5 s", 0], [0.4166666666666667, 0.75, "02  ·  4 s", 1], [0.75, 1, "03  ·  3 s", 3]]], ["Neuer Start", [[0, 0.3333333333333333, "01  ·  4 s", 0], [0.3333333333333333, 0.6666666666666666, "02  ·  4 s", 1], [0.6666666666666666, 0.9166666666666666, "03  ·  3 s", 3]]]], [[0, "0 s"], [0.3333333333333333, "4 s"], [0.4166666666666667, "5 s"], [0.6666666666666666, "8 s"], [0.75, "9 s"], [1, "12 s"]]],
+        ["wide", "Wie behalte ich die Startzeit von Szene 03 bei?", "Im Beispiel beginnt Szene 02 nach vier statt nach fünf Sekunden. Dadurch beginnt Szene 03 schon nach acht Sekunden. Soll sie wie bisher nach neun Sekunden beginnen, verlängere Szene 02 auf fünf Sekunden."],
+        ["wide", "Wann beginnen Bewegungen und Einblendungen?", "Beginnt eine Kamerafahrt in der Mitte der Szene, bleibt das auch so, wenn du die Szene verlängerst. Für eine Ebene, die mehrere Szenen verbindet, zählt die Dauer der ganzen Bildspur."]
+      ],
+      ["Was ist der Unterschied zwischen Startzeit und Videomarke?", "Die Videomarke legt fest, welches Bild aus dem Video du zuerst siehst. Die Startzeit bestimmt, wann es im Storyboard erscheint. Verschiebst du die Szene, beginnt sie weiterhin mit demselben Videobild.", "mark"]
+    ],
+    [
+      "notes",
+      "Wie füge ich Notizen hinzu?",
+      "Neben jedem Bild kannst du aufschreiben, was in der Szene passiert und wie sie aussehen oder klingen soll. Du entscheidest, welche Spalten du dafür brauchst.",
+      [
+        ["aside", "spalten", 132, 319, null, [["Wie wähle ich die Spalten aus?", "Klicke mit der rechten Maustaste auf einen Spaltentitel. Du findest „Spalten“ auch im Reiter „Storyboard“ oder im Menü „Frameboard“. Mit „Zurücksetzen“ siehst du wieder Handlung, Regie und Ton."], ["Wie bearbeite ich einen Text?", "Klicke in das gewünschte Feld und schreibe deinen Text. Die Zeile wächst mit dem Text. Solange du im Feld schreibst, gelten die Tastenkürzel nur für diesen Text."], ["Wo steht der Liedtext?", "Schreibe den Liedtext zur Szene in „Lyrics“. Für Musiknotizen und Dialoge kannst du das Tonfeld oder eigene Spalten verwenden. In der Musikspur siehst du die Wellenform des Liedes."]]],
+        ["rows", ["Handlung und Regie", "Beschreibe unter „Handlung“, was im Bild passiert. Unter „Regie“ hältst du zum Beispiel fest, ob die Kamera ein Gesicht aus der Nähe oder die ganze Person zeigt."], ["Figuren und Licht", "Unter „Mimik & Verhalten“ beschreibst du Gesten und Gesichtsausdrücke. Unter „Stimmung“ hältst du die Atmosphäre fest. Unter „Licht & Farbe“ beschreibst du die Beleuchtung."], ["Effekte und Ton", "Deine Notizen erinnern dich beim Dreh an Geräusche oder Effekte. In der Vorschau hörst du die geladene Musik und siehst die Bewegungen, die du im Bildeditor angelegt hast."]]
+      ],
+      ["Was passiert mit ausgeblendeten Texten?", "Wenn du eine Spalte ausblendest, bleiben deine Einträge gespeichert. Sie erscheinen auch im PDF des Storyboards. Beim Export der Projektdatei bleibt deine Spaltenauswahl erhalten.", "share"]
+    ],
+    [
+      "rail",
+      "Wie finde ich eine bestimmte Szene?",
+      "Am rechten Rand siehst du die Szenen als kleine Bilder in derselben Reihenfolge wie im Storyboard. So kannst du eine Szene suchen, ohne das ganze Blatt durchzublättern.",
+      [
+        ["aside", "leiste", 233, 294, [0.61, 0, 1, 1], [["Wie erkenne ich die Szene?", "Bewege den Mauszeiger über ein Bild. In der vergrößerten Vorschau siehst du Nummer, Titel, Beginn und Dauer der Szene. Vergleiche bei ähnlichen Bildern die Startzeiten."], ["Wie springe ich zur Szene?", "Klicke auf das kleine Bild. Frameboard zeigt die passende Zeile und setzt die Musik auf den Szenenanfang. Drücke die Leertaste, um die Musik zu hören."], ["Wie suche ich nach der Szenennummer?", "Gib oben die Szenennummer ein und drücke die Eingabetaste."]]],
+        ["rows", ["Lange Storyboards", "Wenn du viele Szenen hast, siehst du ganz rechts einen Streifen mit allen Szenen. Klicke auf eine Stelle oder ziehe den Mauszeiger darüber, um den sichtbaren Bereich zu wechseln."], ["Mausrad", "Bewege den Mauszeiger über die kleinen Bilder und drehe das Mausrad, um die benachbarten Szenen zu sehen."], ["Tastatur", "Mit den Pfeiltasten oder Bild auf und Bild ab wechselst du die Vorschau. Pos1 zeigt die erste Szene und Ende die letzte. Die Eingabetaste öffnet die gewählte Zeile."]]
+      ],
+      ["Wie unterscheide ich ähnliche Szenen?", "Wenn der Hintergrund gleich bleibt, achte auf Veränderungen im kleinen Bildfenster. In der Spalte „Bildspuren“ zeigen die Balken, wie lange jedes Bild sichtbar ist.", "spans"]
+    ],
+    [
+      "spans",
+      "Wie nutze ich eine Bildspur?",
+      "Soll der Bahnsteig im Hintergrund bleiben, während du nacheinander verschiedene Figuren zeigst? Verbinde die Szenen mit einer Bildspur.",
+      [
+        ["aside", "spuren", 203, 266, [0.023, 0.137, 0.365, 0.797], [["Was zeigen die Balken?", "Sobald eine Ebene mehrere Szenen verbindet, erscheint die Spalte „Bildspuren“. Ein durchgehender Balken zeigt, wo das Bild sichtbar bleibt. Über den Spaltentitel kannst du die Spalte ausblenden."], ["Wie verbinde ich die Szenen?", "Klicke mit der rechten Maustaste auf das Bild und wähle „In die nächste Szene erweitern“ oder „In die vorige Szene erweitern“. Ziehe am Balken, um die Länge zu ändern. Mit Esc brichst du das Ziehen ab."]]],
+        ["rows", ["Eigenschaften", "Klicke auf den Balken. Wähle die „Bildquelle“ und die Position des Fensters. Gib unter „Bis einschließlich Szene“ die letzte Szene der Spur an. Prüfe die Vorschau und klicke auf „Übernehmen“."], ["Bild im Bild", "Wähle „Szenen im Fenster, Bildquelle als Hintergrund“, damit der Bahnsteig groß bleibt. Sonst erscheint das gemeinsame Bild im kleinen Fenster vor wechselnden Szenenbildern."], ["Änderungen", "Änderst du das Bild in der ersten Szene der Spur, gilt die Änderung für die ganze Spur. Neue Szenen zwischen Anfang und Ende gehören automatisch dazu."], ["Entfernen", "Klicke auf den Papierkorb, um die gemeinsame Ebene zu löschen. Wenn keine Ebene mehr mehrere Szenen verbindet, verschwindet die Spalte."]]
+      ],
+      ["Woran erkenne ich eine gemeinsame Ebene?", "Unter dem Namen einer gemeinsamen Ebene steht der Bereich, etwa „01–03“ für die ersten drei Szenen. Du kannst ihr Fenster auch in einer späteren Szene verschieben. Mit „Skizze bearbeiten“ gelangst du zur ersten Szene der Spur.", "manage"]
+    ]
+  ]
+]

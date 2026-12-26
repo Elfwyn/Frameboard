@@ -16,7 +16,7 @@ Lies vor jeder Änderung die aktuelle Datei ein und prüfe vor dem Ersetzen, ob 
 
 Die Reihenfolge der Einträge in `scenes` bestimmt die Reihenfolge der Szenen. Behalte vorhandene IDs und Felder bei und vergib für jede neue Szene eine eindeutige ID. Lege neue Bilder zuerst in `images/` ab und ändere anschließend den Verweis in `image`. Verwende für jede Version einen eigenen Dateinamen mit der Endung .webp, .png, .jpg oder .jpeg. Der Name darf nur ASCII-Buchstaben, Ziffern, Punkte, Bindestriche und Unterstriche enthalten.
 
-Das Feld `columns` enthält die sichtbaren optionalen [Spalten](../src/columns.ts). Fehlt das Feld, zeigt die App Handlung, Regie und Ton an. Wenn Musik vorhanden ist, kommen die Musikspur und der Liedtext hinzu.
+Das Feld `columns` enthält die sichtbaren optionalen [Spalten](../src/project/columns.ts). Fehlt das Feld, zeigt die App Handlung, Regie und Ton an. Wenn Musik vorhanden ist, kommen die Musikspur und der Liedtext hinzu.
 
 Der Eintrag `track.file` verweist auf die Kopie in `audio/`. In `track.label` steht der ursprüngliche Dateiname. Die optionale Liste `track.markers` enthält die Zeitpunkte der Taktmarken in Sekunden ab Liedbeginn. Die Werte steigen an, haben höchstens zwei Nachkommastellen und kommen jeweils nur einmal vor.
 
@@ -26,7 +26,7 @@ Die optionale Liste `gallery` enthält für jede Kachel die Felder `id`, `title`
 
 Der Wert `offset` gibt den Beginn der ersten Szene in Sekunden an. Jede Szene hat eine Dauer `duration`. Wenn du den Beginn einer späteren Szene verschieben willst, ändere die Dauer ihrer Vorgängerin. Die kleinste Einheit ist eine Hundertstelsekunde. Beim Projektexport enthält `timeline` die berechneten Start- und Endzeiten. Bei einem geteilten Hauptvideo gibt `scene.videoOffset` an, wie viele Sekunden nach der ursprünglichen Videomarke der Ausschnitt beginnt.
 
-Das Feld `transition` enthält einen [Übergang](../src/motion.ts). Der Wert `transitionDuration` gibt an, wie viele Sekunden die Blende am Ende der Szene dauert.
+Das Feld `transition` enthält einen [Übergang](../src/project/timeline/motion.ts). Der Wert `transitionDuration` gibt an, wie viele Sekunden die Blende am Ende der Szene dauert.
 
 ## Wie beschreibt Frameboard Zeichnungen und Ebenen?
 
@@ -38,4 +38,4 @@ Für einen Schwenk verwendest du einen Pfeil vom Typ `arrow`. Für eine Kamerafa
 
 Die Typen `split`, `pip` und `mask` enthalten ein Objekt namens `layer`. Als Quelle dient entweder eine Szenen-ID in `layer.source` oder ein Dateiname in `layer.image`. Eine Maske braucht mindestens drei Punkte in `points`. Weitere geschlossene Punktlisten in `rings` beschreiben Löcher oder getrennte Teilflächen nach der Gerade-Ungerade-Regel. Anfang und Ende des Bewegungspfeils stehen in `layer.travel`. Die Reihenfolge in `marks` bestimmt, welche Ebenen von hinten nach vorn übereinanderliegen.
 
-In `cameraCue` und `layer` geben `from` und `to` den Anfang und das Ende als Anteile zwischen 0 und 1 an. Die [Definitionen der Effekte](../src/effects.ts) beschreiben die weiteren Felder und die zulässigen Bewegungskurven.
+In `cameraCue` und `layer` geben `from` und `to` den Anfang und das Ende als Anteile zwischen 0 und 1 an. Die [Definitionen der Effekte](../src/project/layers/effects.ts) beschreiben die weiteren Felder und die zulässigen Bewegungskurven.

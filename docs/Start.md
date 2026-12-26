@@ -1,12 +1,12 @@
-# Frameboard 0.1.6 starten
+# Frameboard 0.1.7 starten
 
 [English](Getting-started.md) · **Deutsch** · [Dokumentation](README.md)
 
-**Zur Weitergabe** · Gib unter 0.1.6 den gesamten Ordner `Lizenzen` mit den enthaltenen MPL-Quellen weiter. Nur für die ältere Ausgabe benötigst du die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Drittanbieterhinweise](Third-party.de.md)
+**Zur Weitergabe** · Gib unter 0.1.7 den gesamten Ordner `Lizenzen` mit den enthaltenen MPL-Quellen weiter. Nur für die ältere Ausgabe benötigst du die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Drittanbieterhinweise](Third-party.de.md)
 
 [Windows x64 (ZIP)](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Windows-x64.zip) · [Linux x64 (ZIP)](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Linux-x64.zip) · [Handbuch (PDF)](Frameboard-Handbuch.pdf) · [Beispiele (ZIP)](Beispiele.zip)
 
-Diese Seite fasst die [Begleittexte](../tools/release/README.txt) beider Pakete zusammen.
+Diese Seite fasst die [Begleittexte](../tools/release/packaging/README.txt) beider Pakete zusammen.
 
 Mit Frameboard planst du Filmszenen, zeichnest Skizzen und stimmst
 Bildwechsel auf Musik ab. Du kannst dein Storyboard als PDF und
@@ -91,6 +91,8 @@ diesem Gerät gespeichert und gilt ab der nächsten Freigabe. Der
 Schlüssel im Link wechselt bei jedem Start. Ein belegter Port führt
 zu einer Fehlermeldung. Firewall-Ausnahmen bleiben bestehen.
 Die Seiten 47 und 48 erklären die Einstellung und den Zugriff.
+
+Beide Geräte teilen sich Entwurf und Verlauf. Bei einem Konflikt kannst du den Stand des Rechners übernehmen. Wenn du stattdessen deinen Entwurf auf den Rechner überträgst, ersetzt er dort den gesamten Entwurf der geöffneten Szene. Warte vor dem Neuladen des Browsers auf den Abgleich. Der Browser speichert keine eigene Projektkopie.
 
 ## Wie probiere ich Frameboard aus?
 

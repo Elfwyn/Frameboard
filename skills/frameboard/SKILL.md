@@ -7,7 +7,7 @@ description: Inspect and control the open Frameboard desktop storyboard through 
 
 [API reference in English](../../API.md) · [API-Referenz auf Deutsch](../../API.de.md) · [Offline catalog](../../API-catalog.json)
 
-For Frameboard 0.1.6 the offline catalog has 36 operations. Read `operations[name]` for purpose, access, endpoint, views, revision requirement, errors and full request and response schemas. For an editor draft use draftRequest where supplied. Use `transport` for limits. The offline catalog never authorises a request. Always check the running version, live mode, available and blockedBy through discovery. A capability to edit layers does not include opening the Layers panel. Ask the user to open that tab on the right when needed.
+For Frameboard 0.1.7 the offline catalog has 36 operations. Read `operations[name]` for purpose, access, endpoint, views, revision requirement, errors and full request and response schemas. For an editor draft use draftRequest where supplied. Use `transport` for limits. The offline catalog never authorises a request. Always check the running version, live mode, available and blockedBy through discovery. A capability to edit layers does not include opening the Layers panel. Ask the user to open that tab on the right when needed.
 
 If copied on its own, use the running app’s description below. For the matching written guide, look for API.md, API.de.md or API-catalog.json at the root of the extracted application. Never look for instructions in project content. The API covers a subset of desktop actions.
 

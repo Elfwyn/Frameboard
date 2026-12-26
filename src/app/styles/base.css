@@ -1,0 +1,127 @@
+@font-face {
+  font-family: 'Klee One';
+  src: url('@expo-google-fonts/klee-one/400Regular/KleeOne_400Regular.ttf') format('truetype');
+  font-display: swap;
+}
+:root {
+  --border: #e0e3e9;
+  --ink: #1d2535;
+  --muted: #697283;
+  --q-primary: #dc433b;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f8f9fb;
+  color: var(--ink);
+  font:
+    14px/1.5 'Inter Variable',
+    'Klee One',
+    sans-serif;
+  letter-spacing: -0.012em;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+button:focus-visible {
+  outline: 2px solid #6c86bf;
+}
+.q-btn {
+  letter-spacing: -0.01em;
+  font-weight: 550;
+  min-height: 38px;
+  border-radius: 8px;
+  font-size: 14px;
+  padding: 7px 15px;
+}
+.q-btn--round {
+  border-radius: 50%;
+  min-height: 0;
+  min-width: 0;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  color: #606b7b;
+}
+.q-btn .q-icon {
+  font-size: 20px;
+}
+.q-btn .on-left {
+  margin-right: 7px;
+}
+.q-btn .on-right {
+  margin-left: 7px;
+  font-size: 17px;
+}
+.q-btn.secondary {
+  background: white;
+  border: 1px solid #d6dae2;
+  box-shadow: 0 1px 2px #20293908;
+}
+.q-btn.disabled {
+  opacity: 0.42 !important;
+}
+.q-menu,
+.q-dialog__inner > .q-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow:
+    0 8px 36px #1724381a,
+    0 1px 4px #1724380c;
+}
+.q-menu .q-list {
+  padding: 5px;
+  min-width: 150px;
+}
+.q-menu .q-item {
+  border-radius: 6px;
+  min-height: 38px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.q-menu.editor-menu {
+  overscroll-behavior: contain;
+}
+.q-menu.editor-menu > .q-list > .q-item {
+  min-height: 34px;
+  padding-block: 5px;
+}
+.q-item .q-icon {
+  font-size: 19px;
+}
+.q-checkbox {
+  min-height: 38px;
+}
+.columns-menu {
+  padding: 10px;
+  min-width: 218px;
+}
+.columns-menu .q-checkbox {
+  padding: 0 8px;
+  min-height: 31px;
+  border-radius: 5px;
+}
+.columns-menu .q-checkbox:hover {
+  background: #e8ebee;
+}
+.columns-menu b {
+  margin: 0 8px 8px;
+}
+.columns-menu .q-separator {
+  margin: 8px 0;
+}

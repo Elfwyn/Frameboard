@@ -1,0 +1,142 @@
+.cell {
+  padding: 19px 16px;
+  font: 400 clamp(17px, 1.3vw, 20px)/1.44 var(--hand);
+  letter-spacing: -0.015em;
+}
+textarea {
+  width: calc(100% + 10px);
+  display: block;
+  resize: none;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  padding: 0 5px;
+  margin: 0 -5px;
+  outline: none;
+  border-radius: 1px;
+  line-height: inherit;
+  caret-color: #b5332c;
+}
+textarea:hover {
+  background: #827d6910;
+}
+textarea:focus {
+  background: #ecc6531a;
+}
+textarea::placeholder {
+  color: #a7a498;
+}
+.scene-title {
+  font-size: 1.16em;
+  line-height: 1.33;
+  font-weight: 700;
+  color: #202538;
+  margin-bottom: 9px;
+  letter-spacing: -0.025em;
+}
+.tag {
+  display: block;
+  text-align: left;
+  max-width: 100%;
+  line-height: 1.28;
+}
+.shot {
+  border: 1.5px solid #34394b;
+  padding: 1px 7px 0;
+  font-size: 0.95em;
+  transform: rotate(-1.6deg);
+  color: #28304a;
+}
+.cam {
+  color: var(--red);
+  margin: 13px 0 11px;
+  transform: rotate(-1deg);
+}
+.cam:before {
+  content: '→ ';
+  font-family: var(--mono);
+}
+.tag:hover,
+.transition:hover {
+  background: #ebd58455;
+}
+.audio {
+  gap: 8px;
+  margin-bottom: 14px;
+  align-items: flex-start;
+}
+.audio .q-icon {
+  font-size: 17px;
+  margin-top: 3px;
+  color: #444752;
+  flex-shrink: 0;
+}
+.audio textarea {
+  flex: 1;
+  min-width: 0;
+}
+.audio:has(textarea:placeholder-shown):not(:focus-within) {
+  opacity: 0.42;
+}
+.timing {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 17px 3px 15px;
+  gap: 10px;
+}
+.seconds {
+  font: 400 23px/1.3 var(--hand);
+  gap: 4px;
+  justify-content: center;
+  border-bottom: 1px solid #797569;
+  transform: rotate(-3deg);
+}
+.seconds input {
+  font: inherit;
+  text-align: right;
+  padding: 0;
+  width: 1em;
+  field-sizing: content;
+  min-width: 1em;
+  max-width: 3em;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+.seconds:focus-within input {
+  background: #ebd58455;
+  width: 2.5em !important;
+}
+.transition {
+  font: 400 14px var(--hand);
+  color: #4d5262;
+  transform: rotate(-3deg);
+  letter-spacing: -0.04em;
+}
+.append {
+  margin: 22px auto 0;
+  gap: 6px;
+  color: #555449;
+  justify-content: center;
+  font: 18px var(--hand);
+}
+.append .q-icon {
+  font-size: 18px;
+}
+.append:hover {
+  color: var(--red);
+}
+.notice {
+  background: #fff1dc;
+  padding: 12px 20px;
+}
+.small-field {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: white;
+}
+.player .q-btn {
+  color: white;
+}

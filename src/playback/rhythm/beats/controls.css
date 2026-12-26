@@ -1,0 +1,61 @@
+.hints {
+  padding: 10px 0 15px;
+  gap: 4px 15px;
+}
+.controls {
+  border-block: 1px solid #d5d7d4;
+  padding: 12px 0;
+}
+.teal {
+  color: var(--beat);
+}
+.propose,
+.propose.active {
+  color: var(--beat);
+  background: #dcece6;
+}
+.options {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.options input,
+.options select {
+  background: #fffefa;
+  border: 1px solid #b7c1c4;
+  border-radius: 5px;
+  padding: 6px;
+}
+.options input[type='number'] {
+  width: 82px;
+}
+.actions {
+  padding-top: 16px;
+}
+.split-at {
+  background: #26374d;
+  color: white;
+}
+@media (max-width: 850px) {
+  .bar {
+    gap: 6px;
+  }
+  .mast {
+    padding: 6px 12px;
+  }
+  .filename {
+    display: none;
+  }
+  .studio {
+    padding-inline: 10px;
+  }
+  .actions strong {
+    display: none;
+  }
+  .actions .q-space {
+    display: none;
+  }
+  .rhythm :deep(.q-btn) {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+}

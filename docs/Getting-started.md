@@ -1,10 +1,10 @@
-# Getting started with Frameboard 0.1.6
+# Getting started with Frameboard 0.1.7
 
 **English** · [Deutsch](Start.md) · [Documentation](README.md)
 
-**For distribution** · In 0.1.6 keep the complete `Lizenzen` folder including MPL sources with the application. Only version 0.1.4 needs the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Third-party notices](Third-party.en.md)
+**For distribution** · In 0.1.7 keep the complete `Lizenzen` folder including MPL sources with the application. Only version 0.1.4 needs the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Third-party notices](Third-party.en.md)
 
-Sketch scenes, time cuts to music and export a storyboard PDF or clips for editing. This guide covers the startup instructions in both editions of the German [package README](../tools/release/README.txt).
+Sketch scenes, time cuts to music and export a storyboard PDF or clips for editing. This guide covers the startup instructions in both editions of the German [package README](../tools/release/packaging/README.txt).
 
 Download the [Windows x64 ZIP](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Windows-x64.zip) or [Linux x64 ZIP](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Linux-x64.zip) from [Assets](https://github.com/Elfwyn/Frameboard/releases/latest). Extract the entire archive. Keep the `tools` folder containing FFmpeg and FFprobe beside the program. You can run it without Node.js or Rust.
 
@@ -36,6 +36,8 @@ Open a scene image on your computer, open **LAN** on the left and click **Start 
 Use a trusted private network. Traffic is unencrypted. Keep the link secret. Anyone with access can retrieve project images and audio and change, save or discard the draft.
 
 If the connection times out, check the current link and TCP port. The default is **37357**. Open **Settings** from the **Frameboard** menu, the **Project** tab or the gear on the LAN panel. Choose the LAN port and click **Save**. This device remembers it in your profile for the next sharing session. Every session has a new key. Frameboard reports an error if the port is busy. Firewall exceptions remain in place when you stop sharing. See [chapter 9, pages 44–48](Frameboard-User-Guide.pdf#page=44), especially pages 47 and 48.
+
+Changes and undo history are shared. If edits conflict, select **Use computer version** to restore the desktop draft. **Overwrite computer with my draft** replaces the whole draft while the same scene is open. Wait for synchronization before reloading the browser. The browser has no separate project copy.
 
 ## How can I try it out?
 

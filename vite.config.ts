@@ -1,16 +1,24 @@
 import { videoApi, disposeClips } from './videoServer'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import { audioAsset } from './src/audioFormats'
+import { audioAsset } from './src/media/audio/audioFormats'
 import { quasar, transformAssetUrls } from '@quasar/vite-plugin'
 import { defineConfig, type Connect } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import * as fs from 'node:fs/promises'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 // Development and local browser preview share the desktop workspace.
 const dir = process.env.FRAMEBOARD_DIR || path.resolve('storyboard')
 const board = path.join(dir, 'board.json')
+/**
+ * Handle storyboard commands in the development server.
+ * @param req - Incoming request.
+ * @param res - Outgoing response.
+ * @param next - Next middleware.
+ * @returns A promise resolving to the middleware result.
+ */
 const api: Connect.NextHandleFunction = async (req, res, next) => {
   if (req.url != '/_frameboard') return next()
   if (
@@ -29,6 +37,10 @@ const api: Connect.NextHandleFunction = async (req, res, next) => {
       if (raw.length > 96000000) throw Error('ERR:oversize')
     }
     const { command, name, data, previous, contents } = JSON.parse(raw)
+    /**
+     * Read the current workspace file.
+     * @returns A promise resolving to the serialized board.
+     */
     const read = () => fs.readFile(board, 'utf8')
     if (command === 'read_board') return void res.end(await read())
     if (['read_audio', 'add_audio', 'original_audio', 'decoded_audio'].includes(command)) {
@@ -104,18 +116,46 @@ const api: Connect.NextHandleFunction = async (req, res, next) => {
     res.writeHead(409).end((e as Error).message)
   }
 }
+/**
+ * Group the shared UI runtime, translations and offline reference text for both builds.
+ * @param id - Resolved module ID, including any Vite asset query.
+ * @returns A shared chunk name, or undefined to preserve Rollup's automatic splitting.
+ */
+function manualChunks(id: string) {
+  if (id.endsWith('/src/handbook/handbook.json?raw')) return 'handbook'
+  if (id.includes('/src/app/i18n/') || /\/node_modules\/(@intlify|vue-i18n)\//.test(id)) return 'i18n'
+  if (/\/node_modules\/(@vue|vue|quasar)\//.test(id)) return 'ui'
+}
+
 export default defineConfig(({ mode }) => ({
-  build: mode === 'lan' ? { outDir: 'dist-editor', rollupOptions: { input: 'editor.html' } } : {},
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  build: {
+    outDir: mode === 'lan' ? 'dist-editor' : 'dist',
+    rollupOptions: {
+      input: mode === 'lan' ? 'editor.html' : 'index.html',
+      output: { manualChunks, onlyExplicitManualChunks: true },
+    },
+  },
   plugins: [
     vue({ template: { transformAssetUrls } }),
     quasar(),
     {
       name: 'frameboard',
+      /**
+       * Register workspace routes for live development.
+       * @param server - Vite development server.
+       * @returns Nothing.
+       */
       configureServer(server) {
         server.httpServer?.once('close', disposeClips)
         server.middlewares.use(videoApi)
         server.middlewares.use(api)
       },
+      /**
+       * Register workspace routes for local preview.
+       * @param server - Vite preview server.
+       * @returns Nothing.
+       */
       configurePreviewServer(server) {
         server.httpServer?.once('close', disposeClips)
         server.middlewares.use(videoApi)

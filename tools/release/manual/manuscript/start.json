@@ -1,0 +1,73 @@
+[
+  "Wie gebe ich ein Projekt weiter?",
+  [
+    [
+      "start",
+      "Wie lege ich ein neues Storyboard an?",
+      "Beim ersten Start siehst du das Beispiel „Storyboard 01“ mit vier Szenen. Später öffnet Frameboard dein letztes Storyboard. Sichere es, bevor du ein neues anlegst.",
+      [
+        ["wide", "Wo finde ich die Befehle für mein Projekt?", "Öffne im Storyboard oder in der Galerie den Reiter „Projekt“. Wenn das Menüband ausgeblendet ist, findest du die Befehle im Menü „Frameboard“. Klicke auf den Titel des Storyboards, um es umzubenennen."],
+        ["rows", ["Aktives Board", "Warte vor dem Schließen, bis „Gespeichert“ erscheint. Beim nächsten Start am selben Rechner kannst du direkt weiterarbeiten. Du musst dafür keine exportierte Kopie öffnen."], ["Projektdatei", "Mit „Projekt exportieren“ erstellst du eine Datei mit der Endung .frameboard.json. Sie enthält deine Szenen, die Galerie, Bilder, Musik und Taktmarken. Bewahre die Originalvideos getrennt auf."], ["Neues Storyboard", "Wähle „Neues Storyboard“ und bestätige mit „Neu anlegen“. Frameboard ersetzt das bisherige Storyboard durch eine leere Szene. Mit „Projekt öffnen“ kannst du die gesicherte Datei wieder laden."], ["Beispieldateien", "Der Ordner „Beispiele“ enthält fertige Projekte, eine Tonspur und einen kurzen Film. Wenn du „Vier Frames“ öffnest und Frameboard nach dem Video fragt, wähle „Probefilm.mkv“ im selben Ordner."]],
+        ["cross", ["Wie sichere ich mein Projekt und wechsle den Rechner?", "save"], ["Wie erstelle ich ein PDF meines Storyboards?", "share"], ["Wie exportiere ich die Videoclips für den Schnitt?", "clips"]]
+      ],
+      ["Wie starte ich Frameboard?", "Entpacke zuerst das gesamte ZIP. Öffne unter Windows die Datei Frameboard.exe. Unter Linux führst du im entpackten Ordner den Befehl sh Start.sh aus. Lass den Ordner „tools“ neben dem Programm liegen.", "errors"]
+    ],
+    [
+      "save",
+      "Wie sichere und übertrage ich Projekte?",
+      "Frameboard speichert deine Änderungen nur auf diesem Rechner. Im Reiter „Projekt“ oder im Menü „Frameboard“ kannst du eine Kopie für einen anderen Rechner erstellen.",
+      [
+        ["rows", ["Speicherstatus", "Klicke im Bildeditor auf „Fertig“ oder drücke Strg + S. Damit übernimmst du den Entwurf ins Storyboard. Sobald „Gespeichert“ erscheint, sind deine Änderungen auf diesem Rechner gesichert."], ["Projekt exportieren", "Wähle „Projekt exportieren“ und speichere die Datei mit der Endung .frameboard.json. Die Kopie enthält Szenen, Notizen, Bilder, die Galerie, Musik und Taktmarken. Auch ausgeblendete Spalten bleiben erhalten."], ["Projekt öffnen", "Sichere zuerst dein aktuelles Storyboard. Sobald du das Öffnen der Datei bestätigst, ersetzt Frameboard dein Storyboard durch das gewählte Projekt. Die Datei selbst bleibt unverändert. Exportiere das Projekt erneut, um spätere Änderungen weiterzugeben."], ["Rückgängig", "Mit Strg + Z nimmst du eine Änderung zurück. Mit Strg + Umschalt + Z stellst du sie wieder her. Im Textfeld betrifft das nur den Text, im Bildeditor nur den Entwurf."], ["Konflikte", "Hat ein anderes Programm das Storyboard geändert? Wähle „Datei laden“, um diese Änderungen zu übernehmen. Mit „Meine Fassung speichern“ behältst du deine Arbeit. Über „Rückgängig“ kannst du die andere Fassung vorerst wieder aufrufen."]],
+        ["wide", "Wie behalte ich eine frühere Fassung?", "Speichere vor jedem Projektwechsel eine Kopie. Gib der Datei zum Beispiel den Namen „Bahnhof-2026-12-23.frameboard.json“. Am Datum erkennst du später, wann du diese Fassung exportiert hast."],
+        ["wide", "So bearbeitest du dein Projekt auf einem anderen Rechner weiter.", "Wähle „Projekt exportieren“ und kopiere die gespeicherte Datei auf den anderen Rechner. Falls du dort schon an einem Storyboard arbeitest, exportiere auch dieses zuerst. Klicke dann auf „Projekt öffnen“. Wähle die kopierte Datei aus und bestätige mit „Öffnen“."]
+      ],
+      ["Wie nehme ich die Originalvideos mit?", "Für die Vorschau mit bewegten Bildern und den Export von Videoclips brauchst du auch die Originalvideos. Kopiere sie mit oder öffne sie über ein Netzlaufwerk. Wenn Frameboard nach einem Video fragt, wähle die passende Datei aus.", "four"]
+    ],
+    [
+      "share",
+      "Wie gebe ich mein Storyboard weiter?",
+      "Du kannst ein PDF, das Projekt oder einzelne Videoclips weitergeben. Frameboard erzeugt aus der Vorschau keine fertige MP4-Datei. Den Film stellst du im Schnittprogramm fertig.",
+      [
+        ["rows", ["Storyboard als PDF", "Wähle „Storyboard als PDF“, wenn du deine Szenen zeigen oder drucken möchtest. Jede Szene beginnt auf einer eigenen Seite mit Bild und Anweisungen. Längere Texte laufen auf der nächsten Seite weiter."], ["Projekt exportieren", "Wer das Storyboard bearbeiten möchte, braucht Frameboard und die exportierte Projektdatei. Sie enthält auch die Bilder, die Galerie und die Musik."], ["Videoclips", "Wähle „Videoclips für den Schnitt exportieren“, um Videoausschnitte und eine Schnittliste zu erzeugen. Gib auch das PDF mit, damit die Person am Schnittplatz deine Anweisungen kennt."]],
+        ["wide", "Wie blende ich Regiezeichen aus?", "Wähle „Regiezeichen ausblenden“ im Reiter „Storyboard“ oder im Menü „Frameboard“. Freihandlinien bleiben sichtbar. In der Ebenenliste kannst du einzelne Bildteile ausblenden."],
+        ["wide", "Was steht zu jeder Szene im PDF?", "Im PDF stehen deine Kamerahinweise, die Zeiten der Ebenen und deine Notizen. Frameboard übernimmt für die Beschriftungen die Sprache der App. Deine Texte bleiben so, wie du sie geschrieben hast."],
+        ["cross", ["Wie sichere ich mein Projekt und wechsle den Rechner?", "save"], ["Wie exportiere ich die Videoclips für den Schnitt?", "clips"], ["Wie lese ich die Schnittliste?", "csv"]]
+      ],
+      ["Welche Inhalte sehen andere?", "Das PDF enthält auch ausgefüllte Textfelder aus ausgeblendeten Spalten. Die Projektkopie enthält darüber hinaus die gesamte Galerie, einschließlich ungenutzter Bilder.", "notes"]
+    ],
+    [
+      "clips",
+      "Wie exportiere ich Videoclips?",
+      "Frameboard legt für jede Szene einen nummerierten Ordner an. Für jedes sichtbare Bild mit einer Videomarke erhältst du einen eigenen Clip. Das gilt auch für einzelne Ebenen.",
+      [
+        ["wide", "Wo speichere ich die Clips?", "Wähle im Reiter „Projekt“ oder im Menü „Frameboard“ den Befehl „Videoclips für den Schnitt exportieren“. Wähle einen Speicherort mit viel freiem Platz für die großen ProRes-Dateien. Frameboard legt dort für jeden Export einen neuen Ordner an."],
+        ["rows", ["Quellen", "Du erkennst Videomarken an der Filmklappe. Frameboard überspringt ausgeblendete Ebenen und Ebenen mit 0 % Deckkraft. Für den Export braucht mindestens ein sichtbares Bild eine Videomarke."], ["Zuordnung", "Wenn Frameboard nach dem Original fragt, wähle die Videodatei aus. Die App prüft Name, Größe, Bildnummer und Zeitstempel. Brichst du die Suche ab, überspringt sie diese Datei."], ["Ordner und Rollen", "Die ersten vier Ziffern bezeichnen die Szene. Im Dateinamen steht „main“ für das Szenenbild, „pip“ für ein Bildfenster, „mask“ für eine Maske und „split“ für eine Teilfläche."], ["Bild und Ton", "MOV-Dateien enthalten ProRes 422 mit den Bildzeiten der Quelle. Die erste verfügbare Tonspur wird als PCM mit 48 kHz und 24 Bit übernommen."], ["Schnittliste.csv", "In der Liste siehst du, welcher Clip zu welcher Szene gehört und wann er beginnt. Für Szenen ohne Videomarke erhältst du einen leeren Ordner und einen Eintrag in der Liste."]],
+        ["wide", "Woran erkenne ich, ob der Export vollständig ist?", "Prüfe im Bericht, wie viele Clips Frameboard erstellt hat. Die Spalte „Status“ erklärt, warum ein Clip fehlt oder kürzer ist. Wenn du den Export abbrichst, bleiben fertige Clips erhalten."]
+      ],
+      ["Was muss ich im Schnittprogramm selbst gestalten?", "Jeder Clip enthält das Originalvideo für die Dauer der Szene und nach Möglichkeit etwas mehr. Zuschnitt, Deckkraft, Masken, Übergänge, Bewegung und Musik setzt du im Schnittprogramm selbst um.", "handles"]
+    ],
+    [
+      "handles",
+      "Warum ist der Clip länger als die Szene?",
+      "Eine Videomarke bestimmt das erste Bild der Szene. Für Blenden enthält der Clip möglichst auch Bilder vor und nach der Szene.",
+      [
+        ["scheme", "Im Beispiel beginnt die Szene bei Sekunde 10 des Originalvideos.", [["MOV-Datei", [[0, 0.18604651162790697, "Vorlauf", 1], [0.18604651162790697, 0.8837209302325582, "Nutzbereich  ·  3,00 s", 0], [0.8837209302325582, 1, "Nachlauf", 2]]]], [[0, "9,20 s"], [0.18604651162790697, "10,00 s"], [0.8837209302325582, "13,00 s"], [1, "13,50 s"]]],
+        ["rows", ["Vorlauf", "Die Blende am Anfang der Szene dauert 0,80 Sekunden. Deshalb beginnt der Clip schon bei Sekunde 9,20 des Originalvideos."], ["Nutzbereich", "Im Clip beginnt die Szene nach 0,80 Sekunden. Sie dauert drei Sekunden und endet bei Sekunde 3,80. Das Bild an dieser Stelle gehört schon zum Nachlauf."], ["Nachlauf", "Die Blende zur nächsten Szene dauert eine halbe Sekunde. Daher endet der Clip erst bei Sekunde 13,50 des Originalvideos."], ["Harter Schnitt", "Ohne Blende entsteht an dieser Grenze keine zusätzliche Reserve."]],
+        ["wide", "Warum kann die Reserve etwas länger oder kürzer sein?", "Frameboard kann den Clip nur dort schneiden, wo ein neues Videobild beginnt. Wenn die gewünschte Zeit zwischen zwei Bildern liegt, passt die App den Schnitt an."],
+        ["wide", "Was passiert, wenn eine Ebene erst später erscheint?", "Auch dann enthält der Clip die ganze Szene. Im Storyboard-PDF kannst du nachlesen, wann du die Ebene einblenden wolltest."]
+      ],
+      ["Was passiert, wenn das Video zu kurz ist?", "Am Anfang des Videos kann der Vorlauf fehlen. Endet das Video zu früh, fehlt vielleicht ein Teil der Szene. Prüfe in der Schnittliste die Spalten „Head_s“, „Tail_s“ und „Status“.", "csv"]
+    ],
+    [
+      "csv",
+      "Wie lese ich die Schnittliste?",
+      "Öffne „Schnittliste.csv“ in einer Tabellenkalkulation. Wähle das Semikolon als Trennzeichen und den Punkt als Dezimalzeichen. Jede Videoquelle einer Szene hat eine eigene Zeile.",
+      [
+        ["rows", ["Scene, Title, Role", "Diese Spalten nennen die Nummer und den Titel der Szene und zeigen, welche Aufgabe das Video darin hat."], ["TimelineStart_s", "Hier steht, wann die Szene im Storyboard beginnt. „Duration_s“ gibt ihre Dauer an. Die Zeiten in der Tabelle sind in Sekunden angegeben."], ["Source, SourceMark_s", "Hier stehen der Name des Originalvideos und die Zeit der Videomarke. „SourceFrame_1based“ zählt die Bilder im Original ab 1."], ["File, InFrame_0based", "Hier findest du die MOV-Datei und die Nummer des markierten Bildes im Clip. Die Zählung beginnt bei 0 und schließt den Vorlauf ein."], ["ClipIn_s, ClipOut_s", "Diese Werte geben an, wo die Szene im Clip beginnt und endet. Das Bild an der Endzeit gehört schon zum Nachlauf."], ["Head_s, Tail_s", "Hier siehst du, wie viel Vorlauf und Nachlauf der Clip enthält. Die gewünschten Längen findest du in „HeadRequested_s“ und „TailRequested_s“."]],
+        ["wide", "Was bedeutet der Eintrag in der Spalte „Status“?", "Bei „ok“ enthält der Clip den gewünschten Vorlauf und Nachlauf. Die übrigen Einträge erklären, warum Material fehlt."],
+        ["rows", ["short_head, short_tail", "Vorlauf oder Nachlauf ist kürzer als angefordert."], ["short_source", "Die Aufnahme endet vor dem geplanten Szenenende."], ["no_video_source", "Die Szene enthält keine verwendbare Videomarke."], ["source_skipped", "Die Dateiauswahl für diese Quelle wurde abgebrochen."]]
+      ],
+      ["Was bedeutet „frame_time_mismatch“?", "Die gespeicherte Bildnummer und der Zeitpunkt passen nicht zusammen. Wähle „Im Quellvideo finden …“ und prüfe, ob du das richtige Originalvideo geöffnet hast.", "four"]
+    ]
+  ]
+]

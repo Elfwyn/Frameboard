@@ -1,0 +1,60 @@
+[
+  "Wie arbeite ich im LAN?",
+  [
+    [
+      "lan",
+      "Wie verbinde ich mein Tablet?",
+      "Verbinde beide Geräte mit demselben Heimnetz. Öffne am Rechner ein Szenenbild. Im Browser auf dem Tablet erscheint nur der Bildeditor. Du musst dort nichts installieren.",
+      [
+        ["aside", "lan-button", 208, 122, [0, 0.2, 0.46, 0.66], [["Wo finde ich die Freigabe?", "Links am Bild sitzt die Lasche „LAN“, gegenüber von Galerie und Ebenen. Klicke oder tippe darauf. Beende vorher das Freistellen oder Zuschneiden."]]],
+        ["aside", "lan-start", 248, 146, "fit", [["Wer darf mitarbeiten?", "Wer den Link hat und den Rechner erreicht, kann Bilder und Tonspur abrufen, den Entwurf ändern, speichern und verwerfen. Nutze nur dein vertrautes Heimnetz. Lass Frameboard geöffnet und den Rechner wach."]]],
+        ["steps", 1, [["Gib den Bildeditor frei.", "Falls mehrere Adressen erscheinen, wähle unter „IPv4“ den Anschluss zum Heimnetz. Klicke auf „Freigabe starten“. Der QR-Code bleibt zunächst sichtbar."], ["Öffne die Einladung auf dem zweiten Gerät.", "Scanne den QR-Code mit der Kamera und öffne den erkannten Link im Browser. Alternativ klickst du am Rechner ins Adressfeld und kopierst die ganze markierte Adresse einschließlich des Schlüssels hinter dem Zeichen #. Übertrage sie vertraulich."], ["Vergleiche die Szene auf beiden Geräten.", "Sobald der Browser den Empfang des Entwurfs bestätigt, fährt die Lasche ein. „LAN aktiv“ zeigt Code und Adresse erneut. Die Lasche bleibt dann offen, bis du sie schließt. Einklappen beendet die Freigabe nicht."]]]
+      ],
+      ["Halte Link und QR-Code geheim.", "HTTP und WebSocket übertragen die Daten unverschlüsselt. Nutze kein öffentliches WLAN. Falls der Link bekannt geworden ist, klicke auf „LAN aktiv“ und „Freigabe beenden“. Starte bei Bedarf eine neue Sitzung.", "lanTimeout"]
+    ],
+    [
+      "tablet",
+      "Wie zeichne ich mit dem Stift?",
+      "Probiere den Abgleich mit einem kleinen Zeichen aus. Lege das Tablet quer. Du kannst auch mit dem Finger oder der Maus arbeiten.",
+      [
+        ["figure", [["lan-tablet", "fit"]], 288, "Im Reiter „Zeichnen & Regie“ liegt „Freihand“ rechts neben dem Hinweispfeil.", []],
+        ["steps", 1, [["Zeichne eine Linie.", "Tippe auf „Freihand“ und ziehe den Stift über das Bild. Hebe ihn ab. Erst jetzt erscheint der fertige Strich am Rechner. Nimm ihn dort mit dem linken Pfeil zurück und hole ihn am Tablet mit dem rechten Pfeil wieder."], ["Setze ein Motiv ins Bild.", "Öffne rechts die „Konzeptgalerie“ und wähle ein Motiv. Unter „Ebenen“ kannst du es auswählen und seine Reihenfolge ändern. Nutze links die Lupen und die Hand, um Details zu prüfen. Beim Freistellen kannst du zur Auswahl malen oder Teile entfernen."], ["Prüfe die Wirkung.", "Tippe auf „Entwurf abspielen“. Die Vorschau nutzt die Szenenbilder und die Tonspur, sofern der Browser ihr Format unterstützt. Externe Originalvideos bleiben am Rechner."]]]
+      ],
+      ["Wie lade ich ein Bild vom Tablet?", "Wähle unter „Bild“ je nach Szene „Bild laden“ oder „Bild ersetzen“ und eine PNG-, JPEG- oder WebP-Datei bis 20 MB. Der Import bleibt auch nach „Abbrechen“ in der Projektgalerie am Rechner.", "layers"]
+    ],
+    [
+      "draftSync",
+      "Welcher Entwurf bleibt erhalten?",
+      "Der Rechner verwaltet das Projekt und den gemeinsamen Entwurf. Wechselt euch ab und wartet, bis „Abgleich läuft …“ verschwindet. Prüft das Ergebnis auf beiden Geräten.",
+      [
+        ["rows", ["Gemeinsamer Verlauf", "Zeichnen, Verschieben, Löschen und Änderungen an Ebenen erscheinen nach Abschluss des Schritts auf der anderen Seite. Rückgängig und Wiederholen gelten auch für Schritte des anderen Geräts."], ["Unterbrechung", "Lass den Tab offen. Der Browser wartet und verbindet sich automatisch wieder. Beim Neuladen können unbestätigte Schritte verloren gehen. Der Browser speichert keine eigene Projektdatei."]],
+        ["aside", "lan-conflict", 287, 116, "fit", [["Zwei Änderungen zugleich", "Hat sich der Stand am Rechner inzwischen geändert, kann der Browser nachfragen. Vergleicht beide Bilder. Frameboard führt die Entwürfe nicht automatisch zusammen."]]],
+        ["rows", ["Stand vom Rechner übernehmen", "Der Browser lädt den aktuellen Stand. Seine noch nicht übernommenen Änderungen gehen verloren."], ["Rechner mit meinem Stand überschreiben", "Nur beim selben offenen Entwurf verfügbar. Der gesamte Browserentwurf ersetzt den Stand am Rechner. Neuere Änderungen dort gehen verloren. Wähle das nur nach Absprache."]],
+        ["wide", "Wie schließe ich die Szene ab?", "Beende zuerst das Freistellen oder Zuschneiden. Im Bildeditor übernimmt „Fertig“ den Entwurf ins Projekt. „Abbrechen“ verwirft die Änderungen seit dem Öffnen. Beides gilt für alle. Der Browser wartet, bis du am Rechner das nächste Bild öffnest. Die Freigabe folgt auch dieser Szene."]
+      ],
+      ["Wie beende ich den Zugriff?", "Klicke am Rechner auf „LAN aktiv“ und „Freigabe beenden“. Ein Projektwechsel oder das Beenden der App beendet die Sitzung ebenfalls. Ein geschlossener Browser-Tab allein beendet die Freigabe nicht.", "lanTimeout"]
+    ],
+    [
+      "lanPort",
+      "Wie stelle ich den LAN-Port ein?",
+      "Frameboard verwendet für die Freigabe standardmäßig TCP-Port 37357. Der Port bleibt beim Neustart gleich, der geheime Schlüssel im Link wechselt jedes Mal.",
+      [
+        ["aside", "lan-port", 260, 177, "fit", [["Wo finde ich die Einstellung?", "Öffne im Storyboard das Menü „Frameboard“ und wähle „Einstellungen“. Bei eingeblendetem Menüband findest du den Befehl im Reiter „Projekt“."], ["Im Bildeditor", "Öffne die LAN-Lasche und tippe unten auf das Zahnrad neben der Portnummer."]]],
+        ["steps", 1, [["Wähle einen festen Port.", "Wenn die Firewall bereits TCP-Port 37357 für dein Tablet erlaubt, behalte den Standard. Für einen anderen Port gib eine ganze Zahl von 1024 bis 65535 ein. Von Browsern gesperrte Ports lehnt Frameboard ab."], ["Speichere die Einstellung.", "Klicke auf „Speichern“. Frameboard merkt sich den Port in deinem Benutzerprofil auf diesem Gerät. Die Einstellung gilt für alle deine Storyboards und bleibt beim Projektexport auf dem Rechner. Mit „Standard 37357“ und „Speichern“ stellst du den Ausgangswert wieder her."], ["Wechsle erst nach dem Abgleich.", "Eine laufende Freigabe behält ihren Port. Du siehst ihn in der LAN-Lasche und in den Einstellungen. Warte, bis beide Geräte denselben Entwurf zeigen. Klicke dann auf „Freigabe beenden“ und starte die Freigabe neu. Scanne den neuen QR-Code."]]],
+        ["wide", "Was bedeutet „belegt oder gesperrt“?", "Frameboard konnte den Anschluss auf dem Rechner nicht öffnen. Es weicht nicht auf einen anderen Port aus. Prüfe, ob bereits eine zweite Freigabe läuft. Wähle bei Bedarf einen anderen freien Port und passe die Firewall-Regel gezielt an."]
+      ],
+      ["Der QR-Code ist sichtbar, aber das Tablet erreicht den Rechner nicht?", "Vergleiche den Port in der aktuellen Einladung mit dem Zielport der Firewall-Regel. Eine geänderte Einstellung passt die Firewall nicht automatisch an.", "lanTimeout"]
+    ],
+    [
+      "lanTimeout",
+      "Warum erreiche ich den Rechner nicht?",
+      "Bei einer Netzwerkzeitüberschreitung prüfst du zuerst die laufende Freigabe. Ist der Editor schon geladen, lass den Tab mit dem offenen Entwurf stehen.",
+      [
+        ["steps", 1, [["Prüfe die Einladung am Rechner.", "Öffne „LAN aktiv“. Fehlt die Anzeige, starte die Freigabe im Bildeditor. Nach jedem Start brauchst du den neuen Link. Der Schlüssel ist neu. Die IP-Adresse kann sich ändern. Der eingestellte Port bleibt gleich."], ["Vergleiche Adresse und Port.", "Die Zahl hinter dem Doppelpunkt nach der IPv4-Adresse ist der Port, normalerweise 37357. Prüfe, ob der Browser die aktuelle Adresse mit diesem Port und HTTP verwendet. Für einen neuen Verbindungsversuch scanne den aktuellen Code in einem zweiten Tab."], ["Prüfe die Verbindung der Geräte.", "Ein Gastnetz oder die Geräteisolierung im WLAN kann direkte Verbindungen blockieren. Nutze das vertraute Heimnetz auf beiden Geräten. Bei mehreren Anschlüssen prüfe, ob die Freigabe die passende IPv4-Adresse verwendet."]]],
+        ["wide", "Wie prüfe ich die Firewall, ohne sie auszuschalten?", "Suche im Firewall-Protokoll des Rechners zur Uhrzeit des Versuchs nach einer blockierten Verbindung vom Tablet zum aktuellen TCP-Port. Falls nötig, erlaube eingehend nur die IP-Adresse des Tablets am Heimnetzanschluss zur gewählten Rechneradresse und genau diesem TCP-Port."],
+        ["rows", ["Windows", "Prüfe in der Defender-Firewall mit erweiterter Sicherheit die eingehenden Regeln. Begrenze eine Ausnahme auf das private Profil, die beiden IP-Adressen und den lokalen Port."], ["Linux mit UFW", "Prüfe mit „sudo ufw status numbered“ die Regeln. Vergleiche bei einem protokollierten Block die Quelle (SRC), das Ziel (DST), den Anschluss (IN) und den Zielport (DPT) mit deiner Freigabe."]]
+      ],
+      ["Wie lange bleibt die Ausnahme bestehen?", "„Freigabe beenden“ löscht die Firewall-Regel nicht. Entferne die Ausnahme, sobald du sie nicht mehr brauchst. Öffne keinen Portbereich und richte keine Weiterleitung am Router ein.", "lanPort"]
+    ]
+  ]
+]

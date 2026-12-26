@@ -1,3 +1,3 @@
-import { mount } from './mount'
-import App from './App.vue'
+import { mount } from '@/app/mount'
+import App from '@/board/App.vue'
 mount(App)

@@ -1,0 +1,179 @@
+.frame-wrap {
+  position: relative;
+}
+.timestamp {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: #fffef4ed url(/grain.svg);
+  font: 500 12px/1.35 var(--mono);
+  letter-spacing: 0;
+  padding: 3px 7px;
+  color: #30384a;
+  border: solid #54566580;
+  border-width: 0 1px 1px 0;
+  cursor: text;
+}
+.timestamp input {
+  padding: 0;
+  background: none;
+  outline: none;
+  border: none;
+  color: inherit;
+}
+.timestamp:focus-within {
+  color: var(--red);
+  background: #fffadd;
+}
+.timestamp:focus-within input {
+  width: 9ch !important;
+}
+.track-title {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 12px;
+}
+.track-title:hover,
+.load-track:hover {
+  color: var(--red);
+}
+.track-loading {
+  font: 16px var(--hand);
+  padding: 10px;
+}
+.grid .track {
+  position: relative;
+  padding: 0;
+  min-height: 110px;
+}
+.load-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 16px;
+}
+.scene.sounding .num {
+  background: #eebd9d4d;
+  border-radius: 48%;
+}
+.scene.sounding .lyrics {
+  background: #fff0af40;
+}
+.scene.sounding .art {
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+.grid.remainder {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.extra-notice {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  grid-column: 1/3;
+  font: 17px var(--hand);
+  color: #676456;
+}
+.grid.remainder .track {
+  border-right: 1px solid var(--rule);
+  min-height: 116px;
+}
+@media (min-width: 801px) {
+  .musical .cell:not(.track) {
+    padding: 15px 11px;
+    font-size: clamp(16px, 1.2vw, 19px);
+  }
+  .musical .cell .audio {
+    gap: 4px;
+  }
+}
+@media (max-width: 800px) {
+  .grid .track {
+    grid-column: 1/-1;
+    min-height: 155px;
+  }
+  .grid .track:before {
+    display: none;
+  }
+  .grid.remainder .track {
+    border: 0;
+  }
+  .extra-notice {
+    padding: 10px;
+  }
+}
+
+.headings > div {
+  text-align: center;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.headings .track-title {
+  max-width: 100%;
+  line-height: inherit;
+  padding: 0 2px;
+}
+:lang(ja) .headings {
+  letter-spacing: 0.06em;
+}
+
+/* Keep the scene notes on the paper above the live drawing. */
+.scene.editing {
+  scroll-margin-top: 2px;
+}
+.scene.editing .frame {
+  max-height: 28dvh;
+  width: min(100%, 49.7778dvh);
+  margin: auto;
+}
+.scene.editing .frame {
+  mix-blend-mode: normal;
+}
+.scene.editing .frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(-45deg, #47546b55 0 1px, transparent 1px 8px), #fffef872;
+}
+.editing-stamp {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font: 500 13px var(--mono);
+  color: #a93630;
+  background: var(--paper);
+  padding: 5px 10px;
+  border: 1px solid;
+}
+.editing-stamp .q-icon {
+  font-size: 17px;
+}
+@media (max-width: 800px) {
+  .scene.editing {
+    grid-template-columns: 1fr 1fr;
+  }
+  .scene.editing .art {
+    grid-column: 1/-1;
+  }
+  .scene.editing .frame {
+    max-height: 15dvh;
+    width: min(100%, 26.6667dvh);
+  }
+  .scene.editing .cell {
+    grid-column: auto;
+  }
+}
