@@ -10,6 +10,7 @@ Tests audio playback, video decoding, beat markers and shot timing.
 
 - `npm run test:music` runs [music.mjs](music.mjs)
 - `npm run test:footage` runs [footage.mjs](footage.mjs)
+- `npm run test:preview` checks the MP4 frame sequence in [preview.mjs](preview.mjs). The [Rust tests](../../src-tauri/src/export/preview.rs) cover encoding and cancellation.
 
 ## Modules
 

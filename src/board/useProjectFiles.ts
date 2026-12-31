@@ -1,12 +1,13 @@
 import { Channel, invoke } from '@tauri-apps/api/core'
 import { cutPlan } from '@/project/timeline/cutPlan'
 import { tr, errorText } from '@/app/i18n'
-import { type Board } from '@/project/model'
+import { clone, type Board } from '@/project/model'
 import { sceneImages } from '@/project/artwork'
 import { loadImages, addImage } from '@/project/storage/images'
 import { parse } from '@/project/parse'
 import { download } from '@/project/storage/files'
 import { storeAudio } from '@/media/audio/tracks'
+import { exportPreview } from '@/export/preview'
 import { projectBlob } from '@/export/archive'
 import type { useBoardState } from './useBoardState'
 import type { useSceneActions } from './scenes/useSceneActions'
@@ -102,6 +103,44 @@ export function useProjectFiles(
       notice()
     }
   }
+  async function exportMovie() {
+    if (!board.value.scenes.length || transport.loading.value) return
+    transport.pause()
+    let cancelled = false
+    let previous = -1
+    let notice: ReturnType<typeof $q.notify> | undefined
+    try {
+      const saved = await exportPreview(clone(board.value), (percent) => {
+        if (cancelled) return false
+        if (percent === previous) return true
+        previous = percent
+        const message = tr('mp4Export') + ' · ' + percent + ' %'
+        if (!notice) {
+          notice = $q.notify({
+            group: false,
+            timeout: 0,
+            spinner: true,
+            message,
+            actions: [
+              {
+                label: tr('cancel'),
+                color: 'white',
+                handler: () => {
+                  cancelled = true
+                },
+              },
+            ],
+          })
+        } else notice(percent === 100 ? { message, actions: [] } : { message })
+        return true
+      })
+      if (saved) $q.notify({ type: 'positive', message: tr('mp4Saved') })
+      else if (cancelled) $q.notify({ message: tr('clipCancelled') })
+    } finally {
+      if (!cancelled) notice?.()
+    }
+  }
+
   /**
    * Serialize or render a project in the selected format.
    * @param format - Requested export format.
@@ -111,6 +150,7 @@ export function useProjectFiles(
     if (exporting.value) return
     exporting.value = true
     try {
+      if (format === 'mp4') return await exportMovie()
       if (format === 'clips') return await exportClips()
       if (format === 'pdf') {
         await (

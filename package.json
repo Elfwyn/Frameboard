@@ -1,6 +1,6 @@
 {
   "name": "frameboard",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "private": true,
   "type": "module",
   "scripts": {
@@ -28,6 +28,7 @@
     "test:layers": "node tests/layers/layers.mjs",
     "test:frame-layers": "node tests/layers/frame-layers/run.mjs",
     "test:footage": "node tests/media/footage.mjs",
+    "test:preview": "node tests/media/preview.mjs",
     "test:handbook": "node tests/help/handbook/run.mjs",
     "test:tutorials": "node tests/help/tutorials.mjs",
     "test:unit": "python3 -m unittest discover -s tests/unit && node --test tests/unit/*.test.mjs"

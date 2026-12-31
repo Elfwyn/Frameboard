@@ -13,7 +13,7 @@ Mit Frameboard planst du Filme, Animationen und Musikvideos Szene für Szene. Du
 | Videobilder auswählen | Durchsuche einen Videoordner, springe zu einem Kapitel und gehe Bild für Bild bis zur gewünschten Einstellung. |
 | Auf Musik schneiden | Höre die Tonspur an und orientiere dich an der Wellenform. Übernimm erkannte Taktschläge oder setze eigene Schnittmarken. |
 | Die Wirkung prüfen | Spiele die Abfolge mit Ton, Kamerafahrten, Übergängen und zeitlich versetzten Ebenen ab. Ändere eine Einstellung und prüfe den Schnitt erneut. |
-| Ergebnisse weitergeben | Exportiere ein PDF, PNG-Bilder oder ProRes-Clips mit zusätzlichem Material vor und nach dem Schnitt und einer Schnittliste als CSV. |
+| Ergebnisse weitergeben | Exportiere die Vorschau als MP4, ein PDF, PNG-Bilder oder ProRes-Clips mit zusätzlichem Material vor und nach dem Schnitt und einer Schnittliste als CSV. |
 
 <a id="wo-bekomme-ich-frameboard-und-was-brauche-ich-dafür"></a>
 
@@ -36,6 +36,8 @@ Lass den Ordner `tools` neben dem Programm liegen. Die [Starthilfe](docs/Start.m
 
 Frameboard speichert das aktive Projekt automatisch auf deinem Rechner. **Exportiere dein Projekt, bevor du ein anderes öffnest.** Die Datei `.frameboard.json` enthält Bilder und Musik. Kopiere die Originalvideos separat, wenn du den Rechner wechselst.
 
+Unter **Projekt → Vorschau als MP4** speicherst du das ganze Storyboard mit Vorlauf, Musik, Kamerafahrten, Ebenen und Übergängen in 1280 × 720 bei 30 Bildern pro Sekunde. Die MP4 zeigt die Standbilder und Zeichnungen der normalen Vorschau. Die optionale Wiedergabe der Originalvideos bleibt ausgeschaltet.
+
 ## Weitere Arbeitsweisen
 
 <a id="wie-zeichne-ich-mit-einem-tablet-im-lan"></a>
@@ -54,7 +56,7 @@ npm ci
 npm run tauri build -- --no-bundle
 ```
 
-Das ausführbare Programm liegt standardmäßig in `src-tauri/target/release/`. Lege `ffmpeg` und `ffprobe` im Unterordner `tools/` neben dem Programm ab oder ergänze `PATH`. Der Clip-Export verwendet den Encoder `prores_ks`.
+Das ausführbare Programm liegt standardmäßig in `src-tauri/target/release/`. Lege `ffmpeg` und `ffprobe` im Unterordner `tools/` neben dem Programm ab oder ergänze `PATH`. Der MP4-Export verwendet `libx264` oder `mpeg4` und für Musik `aac`. Der Clip-Export verwendet den Encoder `prores_ks`.
 
 <a id="wie-starte-und-teste-ich-die-app-während-der-entwicklung"></a>
 

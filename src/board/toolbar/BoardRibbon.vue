@@ -25,6 +25,7 @@ const {
   future,
   saveState,
   importing,
+  exporting,
   gallery,
   scenes,
   trackLoading,
@@ -92,6 +93,14 @@ const {
       <Cmd icon="file_download" data-help="save" :label="tr('exportProject')" @click="option('json')" />
       <hr />
       <Cmd icon="picture_as_pdf" data-help="share" :label="tr('pdf')" @click="option('pdf')" />
+      <Cmd
+        v-if="isTauri()"
+        icon="movie"
+        data-help="share"
+        :label="tr('mp4Export')"
+        :disabled="exporting || trackLoading || !scenes.length"
+        @click="option('mp4')"
+      />
       <Cmd
         v-if="isTauri()"
         icon="content_cut"

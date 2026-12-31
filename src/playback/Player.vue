@@ -11,7 +11,7 @@ import { sceneImage } from '@/project/storage/images'
 import { number, type Board } from '@/project/model'
 import { useTransport } from './transport'
 import { stamp } from '@/project/timeline/time'
-import { cameraTransform, clamp, transitionTime } from '@/project/timeline/motion'
+import { cameraTransform, clamp, transitionAt } from '@/project/timeline/motion'
 
 const props = defineProps<{ board: Board; index: number; draft?: boolean }>()
 const emit = defineEmits(['close'])
@@ -45,33 +45,19 @@ const frames = computed(() => compose(props.board.scenes).frames)
 const scene = computed(() => frames.value[index.value])
 const next = computed(() => frames.value[index.value + 1])
 const elapsed = computed(() => time.value - starts[index.value])
-const transition = computed(() => scene.value.transition)
-const mix = computed(() => {
-  const duration = scene.value.duration
-  return clamp(1 - (duration - elapsed.value) / transitionTime(scene.value), 0, 1)
-})
-const fade = computed(() => ['Schwarzblende', 'Weißblende'].includes(transition.value))
-const composite = computed(() => !!next.value && transition.value !== 'Schnitt' && mix.value > 0)
-/**
- * Compute camera and transition styling for a preview row.
- * @param index - Scene index.
- * @returns The frame styles.
- */
+const effect = computed(() => transitionAt(scene.value, elapsed.value, next.value))
+
 function filmStyle(index: number) {
-  const u = mix.value
-  const p = 100 * u
-  const push =
-    transition.value === 'Schieben rechts' ? 1 : transition.value === 'Schieben links' ? -1 : 0
-  if (push && next.value) return { transform: 'translateX(' + push * (p - index * 100) + '%)' }
+  const { outgoingX, incomingX, opacity, polygon, radius } = effect.value
+  const x = index ? incomingX : outgoingX
+  if (x) return { transform: 'translateX(' + 100 * x + '%)' }
   if (!index) return {}
-  if (fade.value) return { opacity: Number(u >= 0.5) }
-  if (transition.value === 'Überblendung') return { opacity: u }
-  if (transition.value === 'Wischblende rechts') return { clipPath: 'inset(0 ' + (100 - p) + '% 0 0)' }
-  if (transition.value === 'Wischblende links') return { clipPath: 'inset(0 0 0 ' + (100 - p) + '%)' }
-  if (transition.value === 'Diagonalblende')
-    return { clipPath: 'polygon(0 0,' + 2 * p + '% 0,0 ' + 2 * p + '%)' }
-  if (transition.value === 'Irisblende') return { clipPath: 'circle(' + 0.71 * p + '% at 50% 50%)' }
-  return { opacity: 0 }
+  if (polygon)
+    return {
+      clipPath: 'polygon(' + polygon.map(([x, y]) => x * 100 + '% ' + y * 100 + '%').join(',') + ')',
+    }
+  if (radius) return { clipPath: 'circle(' + radius * 100 + '% at 50% 50%)' }
+  return { opacity }
 }
 /**
  * Move playback by the requested number of scenes.
@@ -174,7 +160,7 @@ onUnmounted(() => {
       <div
         v-else
         class="film"
-        v-for="(s, i) in next && composite ? [scene, next] : [scene]"
+        v-for="(s, i) in next && effect.composite ? [scene, next] : [scene]"
         :key="s.id"
         :style="filmStyle(i)"
       >
@@ -197,11 +183,11 @@ onUnmounted(() => {
         </Overlay>
       </div>
       <div
-        v-if="fade"
+        v-if="effect.fade"
         class="film"
         :style="{
-          background: transition === 'Weißblende' ? 'white' : 'black',
-          opacity: next ? 1 - Math.abs(2 * mix - 1) : mix,
+          background: effect.fade,
+          opacity: effect.fadeOpacity,
         }"
       />
     </div>

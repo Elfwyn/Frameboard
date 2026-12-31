@@ -1624,7 +1624,7 @@
     ],
     "tip": [
       "Wann endet die Vorschau?",
-      "Die Vorschau endet mit dem letzten Bild. Ist die Musik kürzer, läuft das Bild ohne Ton weiter. „Noch ohne Szene“ zeigt an, dass für den Rest des Liedes Bilder fehlen. Die Vorschau erzeugt keine Videodatei.",
+      "Die Vorschau endet mit dem letzten Bild. Ist die Musik kürzer, läuft das Bild ohne Ton weiter. „Noch ohne Szene“ zeigt an, dass für den Rest des Liedes Bilder fehlen. Mit „Vorschau als MP4“ im Menü „Frameboard“ speicherst du den ganzen Ablauf als Video.",
       "share"
     ]
   },
@@ -1810,7 +1810,7 @@
           "save"
         ],
         [
-          "Wie erstelle ich ein PDF meines Storyboards?",
+          "Wie gebe ich die Vorschau als MP4 oder das Storyboard als PDF weiter?",
           "share"
         ],
         [
@@ -1874,35 +1874,43 @@
   },
   {
     "key": "share",
-    "title": "Wie gebe ich mein Storyboard weiter?",
+    "title": "Wie teile ich Vorschau und Storyboard?",
     "chapter": "Wie gebe ich ein Projekt weiter?",
     "page": 35,
-    "intro": "Du kannst ein PDF, das Projekt oder einzelne Videoclips weitergeben. Frameboard erzeugt aus der Vorschau keine fertige MP4-Datei. Den Film stellst du im Schnittprogramm fertig.",
+    "intro": "Zum Ansehen mit Musik genügt eine MP4-Datei. Wer die Szenen weiterbearbeiten möchte, braucht eine Projektkopie oder die Clips für den Schnitt.",
     "blocks": [
+      [
+        "wide",
+        "Wie speichere ich die Vorschau als MP4?",
+        "Wähle im Menü „Frameboard“ oder im Reiter „Projekt“ den Befehl „Vorschau als MP4“. Wähle Dateiname und Speicherort. Die Prozentanzeige zeigt den Fortschritt. Mit „Abbrechen“ stoppst du den Export. Eine vorhandene Datei bleibt dabei erhalten."
+      ],
       [
         "rows",
         [
+          "Bild und Ton",
+          "Der Export beginnt immer von vorn, einschließlich Vorlauf und Musik. Er endet mit der letzten Szene. Ist das Lied kürzer, läuft das Bild ohne Ton weiter."
+        ],
+        [
+          "Videobild",
+          "Die MP4 zeigt Standbilder, Zeichnungen, Kamerafahrten, Ebenen und Übergänge mit 1280 × 720 Pixeln und 30 Bildern pro Sekunde. Der Schalter „Originalvideos“ gilt nur für die Wiedergabe in der App."
+        ],
+        [
           "Storyboard als PDF",
-          "Wähle „Storyboard als PDF“, wenn du deine Szenen zeigen oder drucken möchtest. Jede Szene beginnt auf einer eigenen Seite mit Bild und Anweisungen. Längere Texte laufen auf der nächsten Seite weiter."
+          "Wähle „Storyboard als PDF“ zum Drucken. Jede Szene beginnt auf einer eigenen Seite mit Bild, Kamerahinweisen, Ebenenzeiten und Notizen."
         ],
         [
           "Projekt exportieren",
-          "Wer das Storyboard bearbeiten möchte, braucht Frameboard und die exportierte Projektdatei. Sie enthält auch die Bilder, die Galerie und die Musik."
+          "Mit „Projekt exportieren“ speicherst du eine bearbeitbare Kopie für Frameboard mit Bildern, Galerie und Musik."
         ],
         [
           "Videoclips",
-          "Wähle „Videoclips für den Schnitt exportieren“, um Videoausschnitte und eine Schnittliste zu erzeugen. Gib auch das PDF mit, damit die Person am Schnittplatz deine Anweisungen kennt."
+          "Mit „Videoclips für den Schnitt exportieren“ erhältst du Ausschnitte der Originalvideos und eine Schnittliste. Gib die Regieanweisungen als PDF mit."
         ]
       ],
       [
         "wide",
         "Wie blende ich Regiezeichen aus?",
-        "Wähle „Regiezeichen ausblenden“ im Reiter „Storyboard“ oder im Menü „Frameboard“. Freihandlinien bleiben sichtbar. In der Ebenenliste kannst du einzelne Bildteile ausblenden."
-      ],
-      [
-        "wide",
-        "Was steht zu jeder Szene im PDF?",
-        "Im PDF stehen deine Kamerahinweise, die Zeiten der Ebenen und deine Notizen. Frameboard übernimmt für die Beschriftungen die Sprache der App. Deine Texte bleiben so, wie du sie geschrieben hast."
+        "Die MP4 zeigt keine Regiezeichen. Für das PDF wählst du „Regiezeichen ausblenden“ im Reiter „Storyboard“ oder im Menü „Frameboard“. Freihandlinien bleiben sichtbar."
       ],
       [
         "cross",
@@ -2266,8 +2274,8 @@
             "Wähle im Menü „Frameboard“ oder im Reiter „Projekt“ den Befehl „Projekt exportieren“. Speichere die Datei als Am Bahnsteig.frameboard.json. Die Kopie enthält beide Bilder und die Musik."
           ],
           [
-            "Erstelle ein PDF zum Weitergeben.",
-            "Wähle im selben Menü „Storyboard als PDF“ und öffne das gespeicherte PDF. Du siehst beide Szenen auf getrennten Seiten. Wer die Musik dazu hören möchte, braucht Frameboard und die Projektdatei."
+            "Teile die Vorschau mit Musik.",
+            "Wähle im selben Menü „Vorschau als MP4“. Speichere Am Bahnsteig.mp4 und spiele die Datei ab. Nach drei Sekunden siehst du den Zug. Mit „Storyboard als PDF“ kannst du beide Szenen ausdrucken."
           ]
         ]
       ]
@@ -3034,7 +3042,7 @@
         ],
         [
           "Projekt",
-          "Im Reiter „Projekt“ findest du die Dateibefehle, die Sprache und das Handbuch. Unter „Musikspur“ lädst du Musik. Unter „Storyboard“ wählst du Spalten aus."
+          "Unter „Projekt“ findest du „Vorschau als MP4“, weitere Dateibefehle, Sprache und Handbuch. Unter „Musikspur“ lädst du Musik. Unter „Storyboard“ wählst du Spalten aus."
         ],
         [
           "Sprache",
@@ -3487,7 +3495,7 @@
             "MP4",
             [
               "share",
-              "clips"
+              "preview"
             ]
           ],
           [

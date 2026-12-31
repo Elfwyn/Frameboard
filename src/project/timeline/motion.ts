@@ -1,5 +1,5 @@
 import type { Cue } from '../layers/effects'
-import type { Mark, Scene } from '../model'
+import type { Mark, Point, Scene } from '../model'
 export const transitions = [
   'Schnitt',
   'Überblendung',
@@ -78,9 +78,9 @@ function crop(mark?: Mark) {
  * Interpolate the active camera framing.
  * @param scene - Target scene.
  * @param t - Normalized scene time.
- * @returns A CSS transform.
+ * @returns Normalized crop origin and size.
  */
-export function cameraTransform(scene: Scene, t: number) {
+export function cameraCrop(scene: Scene, t: number) {
   const first = scene.marks.find((m) => m.type === 'start'),
     last = scene.marks.find((m) => m.type === 'zoom')
   const arrow = scene.marks.find((m) => m.type === 'arrow')
@@ -112,6 +112,11 @@ export function cameraTransform(scene: Scene, t: number) {
   }
   t = progress(t, scene.cameraCue)
   const [x, y, size] = from.map((n, i) => n + (to[i] - n) * t)
+  return { x, y, size }
+}
+
+export function cameraTransform(scene: Scene, t: number) {
+  const { x, y, size } = cameraCrop(scene, t)
   return 'scale(' + 1 / size + ') translate(' + -100 * x + '%,' + -100 * y + '%)'
 }
 
@@ -133,4 +138,48 @@ export function progress(t: number, cue: Cue = {}) {
           ? 1 - (1 - u) ** 2
           : u
   return reverse ? 1 - p : p
+}
+
+/** Shared transition geometry in fractions of the preview frame. */
+export function transitionAt(scene: Scene, elapsed: number, next?: Scene) {
+  const kind = scene.transition
+  const u = clamp(1 - (scene.duration - elapsed) / transitionTime(scene), 0, 1)
+  const fade = kind === 'Weißblende' ? 'white' : kind === 'Schwarzblende' ? 'black' : undefined
+  const push = !next ? 0 : kind === 'Schieben rechts' ? 1 : kind === 'Schieben links' ? -1 : 0
+  let polygon: Point[] | undefined
+  if (kind === 'Wischblende rechts')
+    polygon = [
+      [0, 0],
+      [u, 0],
+      [u, 1],
+      [0, 1],
+    ]
+  if (kind === 'Wischblende links')
+    polygon = [
+      [1 - u, 0],
+      [1, 0],
+      [1, 1],
+      [1 - u, 1],
+    ]
+  if (kind === 'Diagonalblende')
+    polygon = [
+      [0, 0],
+      [2 * u, 0],
+      [0, 2 * u],
+    ]
+  const radius = kind === 'Irisblende' ? 0.71 * u : undefined
+  return {
+    composite: !!next && kind !== 'Schnitt' && u > 0,
+    fade,
+    fadeOpacity: next ? 1 - Math.abs(2 * u - 1) : u,
+    outgoingX: push * u,
+    incomingX: push * (u - 1),
+    opacity: fade
+      ? Number(u >= 0.5)
+      : kind === 'Überblendung'
+        ? u
+        : Number(!!(push || polygon || radius)),
+    polygon,
+    radius,
+  }
 }

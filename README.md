@@ -13,7 +13,7 @@ Frameboard is an offline storyboard editor for Windows and Linux. Plan a film, a
 | Find a frame | Browse a video folder, jump to a chapter and step through individual frames to pick the right moment. |
 | Cut to music | Listen to the soundtrack, inspect its waveform and use beat suggestions or your own markers to place cuts. |
 | Review the storyboard | Play the sequence with sound, camera moves, transitions and timed layers. Adjust a shot and replay it. |
-| Hand off the work | Export a PDF, PNG images or ProRes clips with extra frames for trimming and a CSV cut list. |
+| Hand off the work | Export the preview as MP4, a PDF, PNG images or ProRes clips with extra frames for trimming and a CSV cut list. |
 
 <a id="wo-bekomme-ich-frameboard-und-was-brauche-ich-dafür"></a>
 
@@ -36,6 +36,8 @@ Keep the `tools` folder beside the application. See [Getting started](docs/Getti
 
 Frameboard saves the active project locally. **Export your project before opening another one.** The `.frameboard.json` file includes pictures and music. Copy the original videos separately when moving to another computer.
 
+Choose **Project → Preview as MP4** to save the complete storyboard with lead-in, soundtrack, camera moves, layers and transitions at 1280 × 720 and 30 frames per second. The movie uses the stills and drawings from the standard preview. Original video playback stays off.
+
 ## Optional ways to work
 
 <a id="wie-zeichne-ich-mit-einem-tablet-im-lan"></a>
@@ -54,7 +56,7 @@ npm ci
 npm run tauri build -- --no-bundle
 ```
 
-The default executable is in `src-tauri/target/release/`. Supply `ffmpeg` and `ffprobe` in a sibling `tools/` directory or on `PATH`. Clip export uses the `prores_ks` encoder.
+The default executable is in `src-tauri/target/release/`. Supply `ffmpeg` and `ffprobe` in a sibling `tools/` directory or on `PATH`. MP4 export uses `libx264` or `mpeg4` and `aac` for the soundtrack. Clip export uses the `prores_ks` encoder.
 
 <a id="wie-starte-und-teste-ich-die-app-während-der-entwicklung"></a>
 

@@ -27,9 +27,9 @@ cd ../ffmpeg-8.1.4
 ./configure "${cross[@]}" --disable-autodetect --disable-debug --disable-doc --disable-network \
   --disable-ffplay --disable-avdevice --disable-shared --enable-static --enable-zlib \
   --extra-cflags=-I../zlib-1.3.1 --extra-ldflags=-L../zlib-1.3.1 \
-  --disable-encoders --enable-encoder=mjpeg,png,pcm_s16le,pcm_s24le,pcm_f32le,prores_ks \
-  --disable-muxers --enable-muxer=mov,image2,pcm_s16le,pcm_f32le \
-  --disable-demuxers --enable-demuxer=mov,matroska,avi,asf,mpegps,mpegts,flv,ogg,mxf,aac,wav,flac,aiff,mp3 \
+  --disable-encoders --enable-encoder=mjpeg,png,pcm_s16le,pcm_s24le,pcm_f32le,prores_ks,mpeg4,aac \
+  --disable-muxers --enable-muxer=mov,mp4,image2,pcm_s16le,pcm_f32le \
+  --disable-demuxers --enable-demuxer=image2pipe,mov,matroska,avi,asf,mpegps,mpegts,flv,ogg,mxf,aac,wav,flac,aiff,mp3 \
   --disable-protocols --enable-protocol=file,pipe \
   --disable-filters --enable-filter=scale,settb,trim,setpts,atrim,asetpts,aresample,aformat,format,anull,null,nullsink,anullsink,transpose,hflip,vflip,rotate,pan
 make -j"${JOBS:-8}" ffmpeg"$suffix" ffprobe"$suffix"

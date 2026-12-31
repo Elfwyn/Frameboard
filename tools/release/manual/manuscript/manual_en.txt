@@ -320,7 +320,7 @@ Draft | Press R in the image editor to preview a draft before saving. Press Esc 
 Playback | Press Space or click the picture to pause or resume. Drag the red slider to the point you want. Use Left and Right to switch scenes.
 Full screen | Click the full-screen button at the bottom right. Press Esc to return to editing.
 What appears | The film shows freehand lines and visible layers. Direction arrows, notes, dialogue and lyrics are planning aids and stay hidden during playback.
-When does the preview end? | The preview stops at the last image. If the music ends first, the pictures continue in silence. “No scene yet” indicates that part of the song still needs pictures. Preview creates no video file.
+When does the preview end? | The preview stops at the last image. If the music ends first, the pictures continue in silence. “No scene yet” indicates that part of the song still needs pictures. Choose “Preview as MP4” in the Frameboard menu to save the full sequence as a video.
 
 [transition]
 How do I blend into the next scene?
@@ -358,7 +358,7 @@ Project file | “Export project” creates a .frameboard.json file with your sc
 New storyboard | Choose “New storyboard” and confirm with “Create”. Frameboard replaces your current storyboard with one empty scene. Use “Open project” to load your backup.
 Example files | The “Beispiele” folder contains finished projects, an audio track and a short film. If Frameboard asks for the video when you open “Vier Frames”, choose “Probefilm.mkv” in the same folder.
 How do I back up a project and move it to another computer?
-How do I create a PDF of my storyboard?
+How do I share an MP4 preview or a storyboard PDF?
 How do I export video clips for editing?
 How do I launch Frameboard? | Extract the entire ZIP first. On Windows, open Frameboard.exe. On Linux, run sh Start.sh in the extracted folder. Leave the “tools” folder beside the application.
 
@@ -375,13 +375,15 @@ Continue on another computer | Choose “Export project” and copy the saved fi
 How do I take the source videos with me? | You need the original videos for moving previews and clip export. Copy them too or open them from a network drive. When Frameboard asks for a video, select the matching file.
 
 [share]
-How do I share a storyboard?
-Share a PDF, the project or individual clips. Frameboard doesn’t turn the preview into an MP4. Finish your film in a video editor.
-Storyboard PDF | Choose “Export storyboard as PDF” to show or print your scenes. Each scene starts on its own page with a picture and instructions. Long text continues on the following page.
-Export project | To edit the storyboard, the recipient needs Frameboard and the exported project file. It includes the images, gallery and music.
-Video clips | Choose “Export clips for editing” to create video excerpts and a cut list. Include the PDF so the person editing the film has your instructions.
-How do I hide direction marks? | Choose “Hide annotations” on the Storyboard tab or in the Frameboard menu. Freehand lines stay visible. Use the layer list to hide individual parts of the picture.
-What does the PDF show for each scene? | The PDF includes your camera instructions, layer timings and notes. Frameboard uses the application language for labels and keeps your own text as written.
+How do I share a preview or storyboard?
+Share an MP4 to show the sequence with music. For further editing, send a project copy or individual clips.
+How do I save the preview as an MP4? | In the Frameboard menu or on the Project tab, choose “Preview as MP4”. Pick a file name and location. A percentage shows the export progress. Choose “Cancel” to stop the export and keep any existing file intact.
+Picture and sound | Export always starts at the beginning, including the lead-in and soundtrack. It ends with the last scene. If the music ends first, the pictures continue in silence.
+Video | The MP4 shows stills, drawings, camera moves, layers and transitions at 1280 × 720 pixels and 30 frames per second. The “Source videos” switch only affects playback in the app.
+Storyboard PDF | Choose “Export storyboard as PDF” for printing. Each scene starts on its own page with a picture, camera instructions, layer timings and notes.
+Export project | Choose “Export project” to save an editable copy for Frameboard with the pictures, gallery and music.
+Video clips | Choose “Export clips for editing” to create excerpts of the source videos and a cut list. Include the PDF for the shooting directions.
+How do I hide direction marks? | The MP4 omits direction marks. For the PDF, choose “Hide annotations” on the Storyboard tab or in the Frameboard menu. Freehand lines stay visible.
 How do I back up a project and move it to another computer?
 How do I export video clips for editing?
 How do I read the cut list?
@@ -456,7 +458,7 @@ Load the audio track. | Open the Frameboard menu or the Audio track tab. Choose 
 The audio track runs through both rows. The second scene starts after three seconds.
 Play the story from the beginning. | Click the red 01 and choose “Play from here”. You’ll hear a steady beat. After three seconds the picture changes from the platform to the train. Press Esc to return to the storyboard.
 Save a copy for the next exercise. | Choose “Export project” in the Frameboard menu or on the Project tab. Save the file as Am Bahnsteig.frameboard.json. The copy includes both pictures and the music.
-Make a PDF to share. | Choose “Export storyboard as PDF” in the same menu and open the saved PDF. Each scene appears on a separate page. Anyone who wants to hear the music too needs Frameboard and the project file.
+Share the preview with music. | Choose “Preview as MP4” in the same menu. Save Am Bahnsteig.mp4 and play the file. The train appears after three seconds. To print both scenes, choose “Export storyboard as PDF”.
 Why are there twelve seconds of music left? | The track lasts 18 seconds. The preview ends with the last picture after six seconds. “No scene yet” tells you how much music is left for more pictures.
 
 [cutExercise]
@@ -635,7 +637,7 @@ Press Ctrl + F1 to show the tools above the storyboard. Click the arrow at the f
 On every storyboard tab you can reach the arrows on the left and the preview on the right.
 Tab bar | On the left you can undo and redo changes. On the right a tick indicates that your work is saved. You can also switch views and start a preview there.
 Tools | A coloured number or circle on the picture marks the selection. The editor adapts its tools to that selection. In a narrow window, use the list and arrows to reach the tools.
-Project | The Project tab contains file commands, settings, language and the handbook. Use “Audio track” to load music and “Storyboard” to choose columns.
+Project | Project includes “Preview as MP4”, other file commands, settings, language and the handbook. Use “Audio track” to load music and “Storyboard” to choose columns.
 Language | Choose German, English, French or Japanese. Your own text stays as written. The language applies to all projects on this device.
 Handbook | Open “Handbook (German)” or press F1 for help with the current tool. Esc or F1 closes help. Playback stays paused. The built-in help is in German.
 Search | In the built-in handbook press Ctrl + F and enter a German term or a page number. Press Enter to open the first result.

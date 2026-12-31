@@ -4,6 +4,11 @@
 
 ## English
 
+### 0.1.8
+
+- **MP4 export** – Choose **Preview as MP4** in the Frameboard menu or on the Project tab. Save the whole sequence with stills, drawings, layers, camera moves, transitions and music at 1280 × 720 and 30 frames per second. You can cancel the export without replacing an existing movie.
+- **Downloads and help** – Both desktop packages include the updated FFmpeg tools. The [user guide](docs/Frameboard-User-Guide.pdf#page=35), German in-app help and two-scene exercise explain the new export. The **Source videos** switch applies only to playback in the app.
+
 ### 0.1.7
 
 - **Audio fix** – M4A playback and the waveform now stop at the recorded track duration. Padding in the last AAC packet could previously make the soundtrack appear slightly longer.
@@ -44,6 +49,11 @@
 - **Features** – Introduced storyboard planning, rhythm editing, image layers, cutout positioning and rotation, a contextual ribbon and an illustrated handbook.
 
 ## Deutsch
+
+### Version 0.1.8
+
+- **MP4-Export** – Mit **Vorschau als MP4** im Menü **Frameboard** oder im Reiter **Projekt** speicherst du den ganzen Ablauf mit Standbildern, Zeichnungen, Ebenen, Kamerafahrten, Übergängen und Musik in 1280 × 720 bei 30 Bildern pro Sekunde. Bei Abbruch bleibt eine vorhandene Datei erhalten.
+- **Downloads und Hilfe** – Beide Desktop-Pakete enthalten die aktualisierten FFmpeg-Werkzeuge. Das [Handbuch](docs/Frameboard-Handbuch.pdf#page=35), die F1-Hilfe und die Übung mit zwei Szenen erklären den Export. **Originalvideos** wirkt nur bei der Wiedergabe in der App.
 
 ### Version 0.1.7
 

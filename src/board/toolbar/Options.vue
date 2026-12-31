@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import { inject } from 'vue'
+import { AppContext } from '../useApp'
 import ColumnMenu from './ColumnMenu.vue'
 import { ribbonVisible, toggleRibbon } from '@/ui/ribbon/visibility'
 import { isTauri } from '@tauri-apps/api/core'
 import { tr, languages, language, selectLanguage } from '@/app/i18n'
 import { type Column } from '@/project/columns'
 
+const { exporting, trackLoading, scenes } = inject(AppContext)!
 const shown = defineModel<Column[]>('shown', { required: true })
 const annotated = defineModel<boolean>('annotated', { required: true })
 defineProps<{ undo: boolean; redo: boolean }>()
@@ -70,6 +73,16 @@ const emit = defineEmits<{ action: [type: string] }>()
     <q-item data-help="share" clickable v-close-popup @click="emit('action', 'pdf')"
       ><q-icon name="o_picture_as_pdf" />{{ tr('pdf') }}</q-item
     >
+    <q-item
+      v-if="isTauri()"
+      data-help="share"
+      clickable
+      v-close-popup
+      :disable="exporting || trackLoading || !scenes.length"
+      @click="emit('action', 'mp4')"
+    >
+      <q-icon name="movie" />{{ tr('mp4Export') }}
+    </q-item>
     <q-item v-if="isTauri()" data-help="clips" clickable v-close-popup @click="emit('action', 'clips')">
       <q-icon name="content_cut" />{{ tr('clipExport') }}
     </q-item>

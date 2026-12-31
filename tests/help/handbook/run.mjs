@@ -139,6 +139,8 @@ try {
     ['Speichern unter', 'save'],
     ['Tutorial', 'firstSteps'],
     ['MP4', 'share'],
+    ['Vorschau als MP4', 'share'],
+    ['MP4 exportieren', 'share'],
     ['Video exportieren', 'share'],
     ['Rechner wechseln', 'save'],
     ['Größe einer Figur', 'look'],

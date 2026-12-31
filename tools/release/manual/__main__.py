@@ -74,8 +74,8 @@ par(
     L,
     703,
     localise(
-        "Mit Frameboard planst du Szenen und spielst sie mit Musik ab. Du kannst dein Storyboard als PDF oder Projektdatei weitergeben. Den fertigen Film erstellst du später in einem Schnittprogramm.",
-        "Plan scenes and play them back with music. Share your storyboard as a PDF or a project file, then finish the film in your video editor. The examples keep their original German file names.",
+        "Mit Frameboard planst du Szenen und spielst sie mit Musik ab. Speichere die Vorschau als MP4 oder gib dein Storyboard als PDF oder Projektdatei weiter. Für den Schnitt kannst du einzelne Clips exportieren.",
+        "Plan scenes and play them back with music. Save the preview as an MP4, share a PDF or project file, or export clips for editing. The examples keep their original German file names.",
     ),
     width - 16,
     13,

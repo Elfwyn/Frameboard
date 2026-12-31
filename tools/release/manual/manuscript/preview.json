@@ -9,7 +9,7 @@
         ["figure", [["player", [0.0, 0.32, 1, 1]]], 233, "Die Schaltflächen unten wechseln die Szene. Der rote Regler steuert die Abspielposition.", []],
         ["rows", ["Startposition", "Wenn du im Lied eine Stelle innerhalb des Storyboards gewählt hast, beginnt „Vorschau“ dort. Sonst beginnt sie von vorn. Um sicher von vorn zu starten, klicke auf die rote 01 und wähle „Ab hier abspielen“."], ["Entwurf", "Drücke im Bildeditor R, um deinen Entwurf vor dem Speichern anzusehen. Mit Esc kehrst du zum Entwurf zurück."], ["Wiedergabe", "Drücke die Leertaste oder klicke ins Bild, um die Wiedergabe anzuhalten oder fortzusetzen. Ziehe den roten Regler zur gewünschten Stelle. Mit den Pfeiltasten nach links und rechts wechselst du die Szene."], ["Vollbild", "Klicke unten rechts auf die Schaltfläche für das Vollbild. Mit Esc kehrst du zur Bearbeitung zurück."], ["Filminhalt", "Im Film siehst du deine Freihandlinien und die eingeblendeten Ebenen. Regiepfeile, Hinweise, Dialoge und Liedtexte helfen dir bei der Planung und bleiben im Film unsichtbar."]]
       ],
-      ["Wann endet die Vorschau?", "Die Vorschau endet mit dem letzten Bild. Ist die Musik kürzer, läuft das Bild ohne Ton weiter. „Noch ohne Szene“ zeigt an, dass für den Rest des Liedes Bilder fehlen. Die Vorschau erzeugt keine Videodatei.", "share"]
+      ["Wann endet die Vorschau?", "Die Vorschau endet mit dem letzten Bild. Ist die Musik kürzer, läuft das Bild ohne Ton weiter. „Noch ohne Szene“ zeigt an, dass für den Rest des Liedes Bilder fehlen. Mit „Vorschau als MP4“ im Menü „Frameboard“ speicherst du den ganzen Ablauf als Video.", "share"]
     ],
     [
       "transition",

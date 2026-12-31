@@ -2,8 +2,8 @@ Frameboard {version} für {platform} x64
 ===============================================================
 
 Mit Frameboard planst du Filmszenen, zeichnest Skizzen und stimmst
-Bildwechsel auf Musik ab. Du kannst dein Storyboard als PDF und
-die Videoausschnitte für den Schnitt exportieren.
+Bildwechsel auf Musik ab. Du kannst die Vorschau als MP4, dein
+Storyboard als PDF und einzelne Clips für den Schnitt exportieren.
 
 Wie starte ich Frameboard?
 ---------------------------------------------------------------
@@ -19,6 +19,17 @@ Wo finde ich das Handbuch?
 Du kannst das Handbuch auch in der App lesen. Wenn du bei der
 Arbeit eine Frage hast, drücke F1. Frameboard öffnet die Hilfe
 zum aktuellen Werkzeug. Beide Fassungen sind offline verfügbar.
+
+Wie speichere ich die Vorschau als MP4?
+---------------------------------------------------------------
+Wähle im Menü „Frameboard“ oder im Reiter „Projekt“ den Befehl
+„Vorschau als MP4“. Gib Dateiname und Speicherort an. Beim Export
+siehst du den Fortschritt und kannst den Vorgang abbrechen.
+Die Datei zeigt das ganze Storyboard mit Vorlauf, Zeichnungen,
+Standbildern, Ebenen, Kamerafahrten, Übergängen und Musik.
+„Originalvideos“ gilt nur für die Wiedergabe in der App.
+Das Video hat 1280 × 720 Pixel und 30 Bilder pro Sekunde.
+Auf Seite 35 findest du die einzelnen Exportmöglichkeiten.
 
 Wie zeichne ich auf einem Tablet?
 ---------------------------------------------------------------
@@ -136,6 +147,12 @@ Extract everything. Run Frameboard.exe on Windows or sh Start.sh
 on Linux. See Frameboard-User-Guide.pdf for requirements, backup
 instructions and examples. Keep Lizenzen with the application.
 It contains third-party notices and the complete MPL source archives.
+
+Choose “Preview as MP4” in the Frameboard menu or on the Project
+tab. Pick a file name and location. The movie includes the whole
+storyboard with stills, drawings, lead-in, layers, camera moves,
+transitions and music at 1280 × 720 and 30 frames per second.
+“Source videos” only affects playback in the app. See page 35.
 
 For AI tools see chapter 10 on page 49 and API.md. In Settings
 switch on AI mode. It starts in Read only every time. Close

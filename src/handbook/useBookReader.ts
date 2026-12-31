@@ -57,6 +57,8 @@ export function useBookReader(dependencies: Bindings) {
     ['musik laden', ['music']],
     ['musikspur laden', ['music']],
     ['speichern unter', ['save']],
+    ['vorschau als mp4', ['share', 'preview']],
+    ['mp4 exportieren', ['share']],
     ['film exportieren', ['share', 'clips']],
     ['video exportieren', ['share', 'clips']],
     ['einstellungen', ['lanPort']],

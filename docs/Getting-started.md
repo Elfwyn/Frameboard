@@ -1,10 +1,10 @@
-# Getting started with Frameboard 0.1.7
+# Getting started with Frameboard 0.1.8
 
 **English** · [Deutsch](Start.md) · [Documentation](README.md)
 
-**For distribution** · In 0.1.7 keep the complete `Lizenzen` folder including MPL sources with the application. Only version 0.1.4 needs the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Third-party notices](Third-party.en.md)
+**For distribution** · In 0.1.8 keep the complete `Lizenzen` folder including MPL sources with the application. Only version 0.1.4 needs the [0.1.4 licence supplement and MPL sources (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Third-party notices](Third-party.en.md)
 
-Sketch scenes, time cuts to music and export a storyboard PDF or clips for editing. This guide covers the startup instructions in both editions of the German [package README](../tools/release/packaging/README.txt).
+Sketch scenes, time cuts to music and export an MP4 preview, a storyboard PDF or clips for editing. This guide covers the startup instructions in both editions of the German [package README](../tools/release/packaging/README.txt).
 
 Download the [Windows x64 ZIP](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Windows-x64.zip) or [Linux x64 ZIP](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Linux-x64.zip) from [Assets](https://github.com/Elfwyn/Frameboard/releases/latest). Extract the entire archive. Keep the `tools` folder containing FFmpeg and FFprobe beside the program. You can run it without Node.js or Rust.
 
@@ -28,6 +28,12 @@ If libraries are missing, use the command for your distribution.
 ## Where is the guide?
 
 Both packages include the [English PDF](Frameboard-User-Guide.pdf) for offline use. The extracted `Frameboard-Handbuch.pdf` and the built-in help are in German. Press F1 for the current tool. Both PDFs use the same page numbers.
+
+## How do I save the preview as an MP4?
+
+Choose **Preview as MP4** in the **Frameboard** menu or on the **Project** tab. Select a file name and location. You can follow the progress and cancel the export. The movie includes the entire sequence with the lead-in, stills, drawings, layers, camera moves, transitions and any soundtrack. **Source videos** only affects playback in the app.
+
+The MP4 uses 1280 × 720 pixels and 30 frames per second. To save an editable copy, choose **Export project**. [User guide, page 35](Frameboard-User-Guide.pdf#page=35)
 
 ## Can I draw on a tablet?
 

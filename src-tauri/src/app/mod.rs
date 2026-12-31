@@ -21,13 +21,16 @@ pub(crate) fn run() {
         .manage(api::Server::default())
         .on_window_event(|window, event| {
             if matches!(event, tauri::WindowEvent::Destroyed) {
+                window.state::<export::preview::Preview>().reset();
                 api::disable_api(window.state(), window.state());
             }
         })
         .on_page_load(|view, _| {
+            view.state::<export::preview::Preview>().reset();
             sharing::stop_share(view.state());
             api::disable_api(view.state(), view.state());
         })
+        .manage(export::preview::Preview::default())
         .manage(export::Export::default())
         .manage(video::Video::default())
         .manage(video::library::Folder::default())
@@ -54,6 +57,9 @@ pub(crate) fn run() {
             video::decode::video_frames,
             video::playback::clip_audio,
             export::export_file,
+            export::preview::begin_preview,
+            export::preview::preview_frame,
+            export::preview::end_preview,
             export::export_clips,
             export::cancel_clips,
             sharing::listener::share_addresses,

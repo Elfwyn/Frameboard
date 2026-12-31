@@ -1,16 +1,16 @@
-# Frameboard 0.1.7 starten
+# Frameboard 0.1.8 starten
 
 [English](Getting-started.md) · **Deutsch** · [Dokumentation](README.md)
 
-**Zur Weitergabe** · Gib unter 0.1.7 den gesamten Ordner `Lizenzen` mit den enthaltenen MPL-Quellen weiter. Nur für die ältere Ausgabe benötigst du die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Drittanbieterhinweise](Third-party.de.md)
+**Zur Weitergabe** · Gib unter 0.1.8 den gesamten Ordner `Lizenzen` mit den enthaltenen MPL-Quellen weiter. Nur für die ältere Ausgabe benötigst du die [Lizenzbeilage 0.1.4 mit MPL-Quellen (ZIP)](https://github.com/Elfwyn/Frameboard/releases/download/v0.1.4/Frameboard-0.1.4-Licenses.zip). [Drittanbieterhinweise](Third-party.de.md)
 
 [Windows x64 (ZIP)](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Windows-x64.zip) · [Linux x64 (ZIP)](https://github.com/Elfwyn/Frameboard/releases/latest/download/Frameboard-Linux-x64.zip) · [Handbuch (PDF)](Frameboard-Handbuch.pdf) · [Beispiele (ZIP)](Beispiele.zip)
 
 Diese Seite fasst die [Begleittexte](../tools/release/packaging/README.txt) beider Pakete zusammen.
 
 Mit Frameboard planst du Filmszenen, zeichnest Skizzen und stimmst
-Bildwechsel auf Musik ab. Du kannst dein Storyboard als PDF und
-die Videoausschnitte für den Schnitt exportieren.
+Bildwechsel auf Musik ab. Du kannst die Vorschau als MP4, dein
+Storyboard als PDF und einzelne Clips für den Schnitt exportieren.
 
 ## Wie starte ich Frameboard?
 
@@ -69,6 +69,12 @@ Fedora
 Du kannst das Handbuch auch in der App lesen. Wenn du bei der
 Arbeit eine Frage hast, drücke F1. Frameboard öffnet die Hilfe
 zum aktuellen Werkzeug. Beide Fassungen sind offline verfügbar.
+
+## Wie speichere ich die Vorschau als MP4?
+
+Wähle im Menü **Frameboard** oder im Reiter **Projekt** den Befehl **Vorschau als MP4**. Gib einen Dateinamen an und wähle den Speicherort. Du kannst den Fortschritt verfolgen und den Export abbrechen. Die Datei enthält den gesamten Ablauf ab dem Vorlauf mit Standbildern, Zeichnungen, Ebenen, Kamerafahrten, Übergängen und der geladenen Musik. Der Schalter **Originalvideos** wirkt nur in der App.
+
+Die MP4 hat 1280 × 720 Pixel und 30 Bilder pro Sekunde. Für eine bearbeitbare Kopie wählst du **Projekt exportieren**. [Handbuch, Seite 35](Frameboard-Handbuch.pdf#page=35)
 
 ## Wie zeichne ich auf einem Tablet?
 

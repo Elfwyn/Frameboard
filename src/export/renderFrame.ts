@@ -1,4 +1,4 @@
-import { createApp, h } from 'vue'
+import { createApp, h, render } from 'vue'
 import Overlay from '@/ui/scene/Overlay.vue'
 import LayerStack from '@/ui/scene/LayerStack.vue'
 import { cropRect, type Crop } from '@/media/images/crop'
@@ -94,12 +94,33 @@ export async function renderFrame(scene: Scene, frame: SVGSVGElement, annotated:
     const svg = frame.cloneNode(true) as SVGSVGElement
     if (!annotated)
       svg.querySelectorAll('[data-mark]:not([data-kind="pen"])').forEach((el) => el.remove())
-    svg.setAttribute('width', '1600')
-    svg.setAttribute('height', '900')
-    await draw(
-      'data:image/svg+xml;charset=utf-8,' +
-        encodeURIComponent(new XMLSerializer().serializeToString(svg)),
-    )
+    await drawSvg(ctx, svg)
   }
   return canvas
+}
+
+async function drawSvg(ctx: CanvasRenderingContext2D, svg: SVGSVGElement) {
+  svg.setAttribute('width', String(ctx.canvas.width))
+  svg.setAttribute('height', String(ctx.canvas.height))
+  const img = new Image()
+  img.src =
+    'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg))
+  await img.decode()
+  ctx.drawImage(img, 0, 0)
+}
+
+/** The player paints timed layers after the base image's camera movement. */
+export async function drawLayers(
+  ctx: CanvasRenderingContext2D,
+  scene: Scene,
+  scenes: Scene[],
+  time: number,
+) {
+  const holder = document.createElement('div')
+  render(h(Overlay, { marks: [] }, { default: () => h(LayerStack, { scene, scenes, time }) }), holder)
+  try {
+    await drawSvg(ctx, holder.querySelector('svg')!)
+  } finally {
+    render(null, holder)
+  }
 }

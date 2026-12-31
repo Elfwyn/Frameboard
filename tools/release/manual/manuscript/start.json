@@ -8,7 +8,7 @@
       [
         ["wide", "Wo finde ich die Befehle für mein Projekt?", "Öffne im Storyboard oder in der Galerie den Reiter „Projekt“. Wenn das Menüband ausgeblendet ist, findest du die Befehle im Menü „Frameboard“. Klicke auf den Titel des Storyboards, um es umzubenennen."],
         ["rows", ["Aktives Board", "Warte vor dem Schließen, bis „Gespeichert“ erscheint. Beim nächsten Start am selben Rechner kannst du direkt weiterarbeiten. Du musst dafür keine exportierte Kopie öffnen."], ["Projektdatei", "Mit „Projekt exportieren“ erstellst du eine Datei mit der Endung .frameboard.json. Sie enthält deine Szenen, die Galerie, Bilder, Musik und Taktmarken. Bewahre die Originalvideos getrennt auf."], ["Neues Storyboard", "Wähle „Neues Storyboard“ und bestätige mit „Neu anlegen“. Frameboard ersetzt das bisherige Storyboard durch eine leere Szene. Mit „Projekt öffnen“ kannst du die gesicherte Datei wieder laden."], ["Beispieldateien", "Der Ordner „Beispiele“ enthält fertige Projekte, eine Tonspur und einen kurzen Film. Wenn du „Vier Frames“ öffnest und Frameboard nach dem Video fragt, wähle „Probefilm.mkv“ im selben Ordner."]],
-        ["cross", ["Wie sichere ich mein Projekt und wechsle den Rechner?", "save"], ["Wie erstelle ich ein PDF meines Storyboards?", "share"], ["Wie exportiere ich die Videoclips für den Schnitt?", "clips"]]
+        ["cross", ["Wie sichere ich mein Projekt und wechsle den Rechner?", "save"], ["Wie gebe ich die Vorschau als MP4 oder das Storyboard als PDF weiter?", "share"], ["Wie exportiere ich die Videoclips für den Schnitt?", "clips"]]
       ],
       ["Wie starte ich Frameboard?", "Entpacke zuerst das gesamte ZIP. Öffne unter Windows die Datei Frameboard.exe. Unter Linux führst du im entpackten Ordner den Befehl sh Start.sh aus. Lass den Ordner „tools“ neben dem Programm liegen.", "errors"]
     ],
@@ -25,12 +25,12 @@
     ],
     [
       "share",
-      "Wie gebe ich mein Storyboard weiter?",
-      "Du kannst ein PDF, das Projekt oder einzelne Videoclips weitergeben. Frameboard erzeugt aus der Vorschau keine fertige MP4-Datei. Den Film stellst du im Schnittprogramm fertig.",
+      "Wie teile ich Vorschau und Storyboard?",
+      "Zum Ansehen mit Musik genügt eine MP4-Datei. Wer die Szenen weiterbearbeiten möchte, braucht eine Projektkopie oder die Clips für den Schnitt.",
       [
-        ["rows", ["Storyboard als PDF", "Wähle „Storyboard als PDF“, wenn du deine Szenen zeigen oder drucken möchtest. Jede Szene beginnt auf einer eigenen Seite mit Bild und Anweisungen. Längere Texte laufen auf der nächsten Seite weiter."], ["Projekt exportieren", "Wer das Storyboard bearbeiten möchte, braucht Frameboard und die exportierte Projektdatei. Sie enthält auch die Bilder, die Galerie und die Musik."], ["Videoclips", "Wähle „Videoclips für den Schnitt exportieren“, um Videoausschnitte und eine Schnittliste zu erzeugen. Gib auch das PDF mit, damit die Person am Schnittplatz deine Anweisungen kennt."]],
-        ["wide", "Wie blende ich Regiezeichen aus?", "Wähle „Regiezeichen ausblenden“ im Reiter „Storyboard“ oder im Menü „Frameboard“. Freihandlinien bleiben sichtbar. In der Ebenenliste kannst du einzelne Bildteile ausblenden."],
-        ["wide", "Was steht zu jeder Szene im PDF?", "Im PDF stehen deine Kamerahinweise, die Zeiten der Ebenen und deine Notizen. Frameboard übernimmt für die Beschriftungen die Sprache der App. Deine Texte bleiben so, wie du sie geschrieben hast."],
+        ["wide", "Wie speichere ich die Vorschau als MP4?", "Wähle im Menü „Frameboard“ oder im Reiter „Projekt“ den Befehl „Vorschau als MP4“. Wähle Dateiname und Speicherort. Die Prozentanzeige zeigt den Fortschritt. Mit „Abbrechen“ stoppst du den Export. Eine vorhandene Datei bleibt dabei erhalten."],
+        ["rows", ["Bild und Ton", "Der Export beginnt immer von vorn, einschließlich Vorlauf und Musik. Er endet mit der letzten Szene. Ist das Lied kürzer, läuft das Bild ohne Ton weiter."], ["Videobild", "Die MP4 zeigt Standbilder, Zeichnungen, Kamerafahrten, Ebenen und Übergänge mit 1280 × 720 Pixeln und 30 Bildern pro Sekunde. Der Schalter „Originalvideos“ gilt nur für die Wiedergabe in der App."], ["Storyboard als PDF", "Wähle „Storyboard als PDF“ zum Drucken. Jede Szene beginnt auf einer eigenen Seite mit Bild, Kamerahinweisen, Ebenenzeiten und Notizen."], ["Projekt exportieren", "Mit „Projekt exportieren“ speicherst du eine bearbeitbare Kopie für Frameboard mit Bildern, Galerie und Musik."], ["Videoclips", "Mit „Videoclips für den Schnitt exportieren“ erhältst du Ausschnitte der Originalvideos und eine Schnittliste. Gib die Regieanweisungen als PDF mit."]],
+        ["wide", "Wie blende ich Regiezeichen aus?", "Die MP4 zeigt keine Regiezeichen. Für das PDF wählst du „Regiezeichen ausblenden“ im Reiter „Storyboard“ oder im Menü „Frameboard“. Freihandlinien bleiben sichtbar."],
         ["cross", ["Wie sichere ich mein Projekt und wechsle den Rechner?", "save"], ["Wie exportiere ich die Videoclips für den Schnitt?", "clips"], ["Wie lese ich die Schnittliste?", "csv"]]
       ],
       ["Welche Inhalte sehen andere?", "Das PDF enthält auch ausgefüllte Textfelder aus ausgeblendeten Spalten. Die Projektkopie enthält darüber hinaus die gesamte Galerie, einschließlich ungenutzter Bilder.", "notes"]

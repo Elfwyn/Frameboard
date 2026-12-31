@@ -1,6 +1,7 @@
 //! Desktop save dialogs and coordination of clip jobs across both entry points.
 
 pub(crate) mod clips;
+pub(crate) mod preview;
 use crate::media::video::{sources::locate_source, Video};
 use base64::{engine::general_purpose::STANDARD, Engine};
 use clips::{directory, valid_shots, write_shots, Index, Report, Shot};
